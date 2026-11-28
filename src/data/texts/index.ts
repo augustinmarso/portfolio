@@ -15,6 +15,7 @@ import le_choix_de_malo from "./le-choix-de-malo.json";
 import le_jeu_de_la_grenouille from "./le-jeu-de-la-grenouille.json";
 import les_mauvais_lundis from "./les-mauvais-lundis.json";
 import ludilove from "./ludilove.json";
+import montre_aiguilles_en_chaine from "./montre-aiguilles-en-chaine.json";
 import open_mind from "./open-mind.json";
 import points_de_vue from "./points-de-vue.json";
 import porte_cle_jeton_de_caddie from "./porte-cle-jeton-de-caddie.json";
@@ -37,6 +38,7 @@ export const texts: Record<string, ProjectText> = {
   "le-jeu-de-la-grenouille": le_jeu_de_la_grenouille,
   "les-mauvais-lundis": les_mauvais_lundis,
   "ludilove": ludilove,
+  "montre-aiguilles-en-chaine": montre_aiguilles_en_chaine,
   "open-mind": open_mind,
   "points-de-vue": points_de_vue,
   "porte-cle-jeton-de-caddie": porte_cle_jeton_de_caddie,
