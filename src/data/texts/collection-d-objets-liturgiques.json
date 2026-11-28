@@ -17,7 +17,9 @@
     "L'ostensoir posé sur un rocher",
     "Modèle 3D en fil de fer : l'ostensoir",
     "Modèle 3D sans matière : l'ostensoir, vue de trois quarts",
-    "Trois vues du modèle 3D : face, côté, dessus"
+    "Trois vues du modèle 3D : face, côté, dessus",
+    "Recherche de forme en 3D, Spirale : un seul fil enroulé, de l’hostie vers l’extérieur",
+    "Recherche de forme en 3D, Excentriques : cercles tangents en bas, l’onde part d’un point"
   ],
   "processus": [
     2,
@@ -25,7 +27,9 @@
     4,
     7,
     8,
-    9
+    9,
+    10,
+    11
   ],
   "etapes": {
     "03.webp": 2,
@@ -33,6 +37,8 @@
     "05.webp": 4,
     "08.webp": 3,
     "09.webp": 4,
-    "10.webp": 5
+    "10.webp": 5,
+    "recherche-a.webp": 3,
+    "recherche-d.webp": 3
   }
 }

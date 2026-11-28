@@ -15,20 +15,26 @@
     "Maquette imprimée en 3D, pièces séparées",
     "Modèle 3D en fil de fer : les trois pièces du siège",
     "Modèle 3D sans matière : les trois pièces du siège, vue de trois quarts",
-    "Trois vues du modèle 3D : face, côté, dessus"
+    "Trois vues du modèle 3D : face, côté, dessus",
+    "Recherche de forme en 3D, Demi-tube : coque en tôle roulée, galette et pied central",
+    "Recherche de forme en 3D, Biseau : cylindre tranché en biais puis évidé en coque"
   ],
   "processus": [
     3,
     4,
     5,
     6,
-    7
+    7,
+    8,
+    9
   ],
   "etapes": {
     "04.webp": 3,
     "05.webp": 3,
     "06.webp": 3,
     "07.webp": 4,
-    "08.webp": 5
+    "08.webp": 5,
+    "recherche-b.webp": 3,
+    "recherche-c.webp": 3
   }
 }

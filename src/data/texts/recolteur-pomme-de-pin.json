@@ -18,7 +18,9 @@
     "Modélisation sous Rhino et Grasshopper",
     "Modèle 3D en fil de fer : le récolteur",
     "Modèle 3D sans matière : le récolteur, vue de trois quarts",
-    "Trois vues du modèle 3D : face, côté, dessus"
+    "Trois vues du modèle 3D : face, côté, dessus",
+    "Recherche de forme en 3D, Corolle : deux couronnes de pétales qui s'ouvrent la nuit",
+    "Recherche de forme en 3D, Entonnoirs : la pomme de pin réduite à quatre écailles empilées"
   ],
   "processus": [
     4,
@@ -27,7 +29,9 @@
     7,
     8,
     9,
-    10
+    10,
+    11,
+    12
   ],
   "etapes": {
     "05.webp": 2,
@@ -36,6 +40,8 @@
     "08.webp": 4,
     "09.webp": 3,
     "10.webp": 4,
-    "11.webp": 5
+    "11.webp": 5,
+    "recherche-a.webp": 3,
+    "recherche-c.webp": 3
   }
 }

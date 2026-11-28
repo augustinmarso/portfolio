@@ -27,7 +27,8 @@
     "Recherche de formes et de matériaux, poissons et algues",
     "Fiche produit, vues cotées de la monture",
     "Modèle 3D sans matière : la monture, vue de trois quarts",
-    "Trois vues du modèle 3D : face, côté, dessus"
+    "Trois vues du modèle 3D : face, côté, dessus",
+    "Recherche de forme en 3D, Goutte : deux verres en goutte qui remontent vers les tempes"
   ],
   "processus": [
     10,
@@ -39,7 +40,8 @@
     16,
     17,
     18,
-    19
+    19,
+    20
   ],
   "etapes": {
     "06.webp": 2,
@@ -47,6 +49,7 @@
     "08.webp": 2,
     "09.webp": 5,
     "11.webp": 4,
-    "12.webp": 5
+    "12.webp": 5,
+    "recherche-d.webp": 3
   }
 }
