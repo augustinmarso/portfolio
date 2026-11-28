@@ -2234,6 +2234,47 @@
         "sm": "/projects/recolteur-pomme-de-pin/recherche-c-sm.webp",
         "width": 1200,
         "height": 1200
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/v2-01.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/v2-01-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/v2-02.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/v2-02-sm.webp",
+        "width": 2000,
+        "height": 563
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/v2-03.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/v2-03-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/v2-04.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/v2-04-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/v2-05.webp",
+        "width": 1080,
+        "height": 1350
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/v2-06.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/v2-06-sm.webp",
+        "width": 2000,
+        "height": 1450
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/v2-07.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/v2-07-sm.webp",
+        "width": 1920,
+        "height": 1080
       }
     ]
   },
