@@ -2418,14 +2418,14 @@
       {
         "src": "/projects/montre-aiguilles-en-chaine/02.webp",
         "sm": "/projects/montre-aiguilles-en-chaine/02-sm.webp",
-        "width": 1538,
-        "height": 2000
+        "width": 1600,
+        "height": 1600
       },
       {
         "src": "/projects/montre-aiguilles-en-chaine/03.webp",
         "sm": "/projects/montre-aiguilles-en-chaine/03-sm.webp",
-        "width": 1600,
-        "height": 1600
+        "width": 1538,
+        "height": 2000
       },
       {
         "src": "/projects/montre-aiguilles-en-chaine/04.webp",
@@ -2441,12 +2441,18 @@
       },
       {
         "src": "/projects/montre-aiguilles-en-chaine/06.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/06-sm.webp",
+        "width": 1600,
+        "height": 1600
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/07.webp",
         "width": 1053,
         "height": 2000
       },
       {
-        "src": "/projects/montre-aiguilles-en-chaine/07.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/07-sm.webp",
+        "src": "/projects/montre-aiguilles-en-chaine/08.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/08-sm.webp",
         "width": 1600,
         "height": 800
       }
