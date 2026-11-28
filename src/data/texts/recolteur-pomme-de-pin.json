@@ -21,6 +21,7 @@
     "Trois vues du modèle 3D : face, côté, dessus",
     "Recherche de forme en 3D, Corolle : deux couronnes de pétales qui s'ouvrent la nuit",
     "Recherche de forme en 3D, Entonnoirs : la pomme de pin réduite à quatre écailles empilées",
+    "Version 2 sur son site : une crête côtière au-dessus de la mer de brouillard, et la parcelle de jeunes arganiers qu'elle arrose",
     "Version 2 : le récolteur au lever du jour, volets ouverts après une nuit de brouillard",
     "Avant et après : la coque pleine de 2023 et la version 2, à la même échelle",
     "Version 2 : volets fermés le jour pour faire de l'ombre, ouverts la nuit humide pour laisser passer le brouillard",
@@ -40,8 +41,8 @@
     10,
     11,
     12,
-    18,
-    20
+    19,
+    21
   ],
   "etapes": {
     "05.webp": 2,
@@ -53,7 +54,7 @@
     "11.webp": 5,
     "recherche-a.webp": 3,
     "recherche-c.webp": 3,
-    "v2-06.webp": 3,
-    "v2-08.webp": 2
+    "v2-07.webp": 3,
+    "v2-09.webp": 2
   }
 }
