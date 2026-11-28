@@ -2423,134 +2423,22 @@
     },
     "images": [
       {
-        "src": "/projects/points-de-vue/20.webp",
-        "sm": "/projects/points-de-vue/20-sm.webp",
-        "width": 1333,
-        "height": 2000
-      },
-      {
-        "src": "/projects/points-de-vue/21.webp",
-        "sm": "/projects/points-de-vue/21-sm.webp",
+        "src": "/projects/points-de-vue/37.webp",
+        "sm": "/projects/points-de-vue/37-sm.webp",
         "width": 2000,
         "height": 1415
       },
       {
-        "src": "/projects/points-de-vue/22.webp",
-        "width": 1000,
-        "height": 562
-      },
-      {
-        "src": "/projects/points-de-vue/23.webp",
-        "sm": "/projects/points-de-vue/23-sm.webp",
-        "width": 1605,
-        "height": 2000
-      },
-      {
-        "src": "/projects/points-de-vue/24.webp",
-        "width": 1000,
-        "height": 562
-      },
-      {
-        "src": "/projects/points-de-vue/25.webp",
-        "width": 1024,
-        "height": 768
-      },
-      {
-        "src": "/projects/points-de-vue/26.webp",
-        "sm": "/projects/points-de-vue/26-sm.webp",
-        "width": 1403,
-        "height": 2000
-      },
-      {
-        "src": "/projects/points-de-vue/27.webp",
-        "width": 640,
-        "height": 905
-      },
-      {
-        "src": "/projects/points-de-vue/28.webp",
-        "width": 540,
-        "height": 960
-      },
-      {
-        "src": "/projects/points-de-vue/29.webp",
-        "width": 900,
-        "height": 1194
-      },
-      {
-        "src": "/projects/points-de-vue/30.webp",
-        "width": 1200,
-        "height": 1600
-      },
-      {
-        "src": "/projects/points-de-vue/01.webp",
-        "sm": "/projects/points-de-vue/01-sm.webp",
+        "src": "/projects/points-de-vue/38.webp",
+        "sm": "/projects/points-de-vue/38-sm.webp",
         "width": 2000,
-        "height": 1125
+        "height": 1415
       },
       {
-        "src": "/projects/points-de-vue/02.webp",
-        "sm": "/projects/points-de-vue/02-sm.webp",
+        "src": "/projects/points-de-vue/39.webp",
+        "sm": "/projects/points-de-vue/39-sm.webp",
         "width": 2000,
-        "height": 1125
-      },
-      {
-        "src": "/projects/points-de-vue/03.webp",
-        "sm": "/projects/points-de-vue/03-sm.webp",
-        "width": 2000,
-        "height": 1125
-      },
-      {
-        "src": "/projects/points-de-vue/04.webp",
-        "sm": "/projects/points-de-vue/04-sm.webp",
-        "width": 2000,
-        "height": 1125
-      },
-      {
-        "src": "/projects/points-de-vue/05.webp",
-        "sm": "/projects/points-de-vue/05-sm.webp",
-        "width": 2000,
-        "height": 1125
-      },
-      {
-        "src": "/projects/points-de-vue/06.webp",
-        "sm": "/projects/points-de-vue/06-sm.webp",
-        "width": 2000,
-        "height": 1125
-      },
-      {
-        "src": "/projects/points-de-vue/07.webp",
-        "sm": "/projects/points-de-vue/07-sm.webp",
-        "width": 2000,
-        "height": 1125
-      },
-      {
-        "src": "/projects/points-de-vue/08.webp",
-        "sm": "/projects/points-de-vue/08-sm.webp",
-        "width": 2000,
-        "height": 1125
-      },
-      {
-        "src": "/projects/points-de-vue/09.webp",
-        "sm": "/projects/points-de-vue/09-sm.webp",
-        "width": 2000,
-        "height": 1125
-      },
-      {
-        "src": "/projects/points-de-vue/10.webp",
-        "sm": "/projects/points-de-vue/10-sm.webp",
-        "width": 1414,
-        "height": 2000
-      },
-      {
-        "src": "/projects/points-de-vue/11.webp",
-        "width": 750,
-        "height": 2000
-      },
-      {
-        "src": "/projects/points-de-vue/12.webp",
-        "sm": "/projects/points-de-vue/12-sm.webp",
-        "width": 2000,
-        "height": 1125
+        "height": 1415
       },
       {
         "src": "/projects/points-de-vue/31.webp",
@@ -2561,12 +2449,6 @@
       {
         "src": "/projects/points-de-vue/32.webp",
         "sm": "/projects/points-de-vue/32-sm.webp",
-        "width": 2000,
-        "height": 1415
-      },
-      {
-        "src": "/projects/points-de-vue/33.webp",
-        "sm": "/projects/points-de-vue/33-sm.webp",
         "width": 2000,
         "height": 1415
       },
@@ -2583,52 +2465,49 @@
         "height": 1415
       },
       {
-        "src": "/projects/points-de-vue/14.webp",
-        "sm": "/projects/points-de-vue/14-sm.webp",
-        "width": 2000,
-        "height": 1400
-      },
-      {
         "src": "/projects/points-de-vue/36.webp",
         "sm": "/projects/points-de-vue/36-sm.webp",
         "width": 2000,
         "height": 1415
       },
       {
-        "src": "/projects/points-de-vue/13.webp",
-        "sm": "/projects/points-de-vue/13-sm.webp",
-        "width": 1600,
-        "height": 2000
+        "src": "/projects/points-de-vue/40.webp",
+        "sm": "/projects/points-de-vue/40-sm.webp",
+        "width": 2000,
+        "height": 1415
       },
       {
-        "src": "/projects/points-de-vue/15.webp",
-        "sm": "/projects/points-de-vue/15-sm.webp",
-        "width": 2000,
-        "height": 1240
+        "src": "/projects/points-de-vue/41.webp",
+        "width": 1000,
+        "height": 562
       },
       {
-        "src": "/projects/points-de-vue/16.webp",
-        "sm": "/projects/points-de-vue/16-sm.webp",
-        "width": 2000,
-        "height": 860
+        "src": "/projects/points-de-vue/27.webp",
+        "width": 640,
+        "height": 905
       },
       {
-        "src": "/projects/points-de-vue/17.webp",
-        "sm": "/projects/points-de-vue/17-sm.webp",
-        "width": 2000,
-        "height": 1300
+        "src": "/projects/points-de-vue/24.webp",
+        "width": 1000,
+        "height": 562
       },
       {
-        "src": "/projects/points-de-vue/18.webp",
-        "sm": "/projects/points-de-vue/18-sm.webp",
+        "src": "/projects/points-de-vue/42.webp",
+        "sm": "/projects/points-de-vue/42-sm.webp",
         "width": 2000,
-        "height": 1500
+        "height": 1415
       },
       {
-        "src": "/projects/points-de-vue/19.webp",
-        "sm": "/projects/points-de-vue/19-sm.webp",
+        "src": "/projects/points-de-vue/43.webp",
+        "sm": "/projects/points-de-vue/43-sm.webp",
         "width": 2000,
-        "height": 1300
+        "height": 1415
+      },
+      {
+        "src": "/projects/points-de-vue/21.webp",
+        "sm": "/projects/points-de-vue/21-sm.webp",
+        "width": 2000,
+        "height": 1415
       }
     ]
   },
