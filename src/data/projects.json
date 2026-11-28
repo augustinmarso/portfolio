@@ -2551,6 +2551,12 @@
         "sm": "/projects/montre-aiguilles-en-chaine/08-sm.webp",
         "width": 1600,
         "height": 800
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/09.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/09-sm.webp",
+        "width": 1600,
+        "height": 2000
       }
     ]
   }
