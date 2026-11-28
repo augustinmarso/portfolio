@@ -2268,13 +2268,19 @@
         "src": "/projects/recolteur-pomme-de-pin/v2-06.webp",
         "sm": "/projects/recolteur-pomme-de-pin/v2-06-sm.webp",
         "width": 2000,
-        "height": 1450
+        "height": 1500
       },
       {
         "src": "/projects/recolteur-pomme-de-pin/v2-07.webp",
         "sm": "/projects/recolteur-pomme-de-pin/v2-07-sm.webp",
         "width": 1920,
         "height": 1080
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/v2-08.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/v2-08-sm.webp",
+        "width": 2000,
+        "height": 1500
       }
     ]
   },
