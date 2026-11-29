@@ -31,7 +31,18 @@
     "Pictogrammes des quatre gestes de préhension, mains et formes orange",
     "Croquis des positions de la main pour limiter le contact",
     "Poing fermé sur une barre protégée par un autocollant orange",
-    "Prise imprimée en 3D en blanc, vue de face"
+    "Prise imprimée en 3D en blanc, vue de face",
+    "Modèle 3D refait : une base commune et cinq types de préhension, pincée simple, pincée double, crochet, bec et stries",
+    "Pincée double : le pouce d'un côté de la barre, l'index de l'autre",
+    "Pincée double vue de dessus : seuls deux bouts de doigts touchent la prise",
+    "Pincée double, côté doigts : les deux trous se font face",
+    "Prise à pincée double, un petit trou de chaque côté",
+    "Coupe de la pincée double : les deux trous de part et d'autre de la barre",
+    "La base commune : un collier en deux moitiés serré sur la barre par deux vis",
+    "Prise à pincée simple, une cupule pour le pouce",
+    "Prise à crochet, pour deux doigts",
+    "Prise à bec, avec un creux d'appui pour le pouce",
+    "Prise à stries, trois gorges pour les doigts"
   ],
   "processus": [
     15,

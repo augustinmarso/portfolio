@@ -2174,6 +2174,72 @@
         "src": "/projects/ratp/21.webp",
         "width": 1024,
         "height": 1536
+      },
+      {
+        "src": "/projects/ratp/v2-01.webp",
+        "sm": "/projects/ratp/v2-01-sm.webp",
+        "width": 2000,
+        "height": 929
+      },
+      {
+        "src": "/projects/ratp/v2-02.webp",
+        "sm": "/projects/ratp/v2-02-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/ratp/v2-03.webp",
+        "sm": "/projects/ratp/v2-03-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/ratp/v2-04.webp",
+        "sm": "/projects/ratp/v2-04-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/ratp/v2-05.webp",
+        "sm": "/projects/ratp/v2-05-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/ratp/v2-06.webp",
+        "sm": "/projects/ratp/v2-06-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/ratp/v2-07.webp",
+        "sm": "/projects/ratp/v2-07-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/ratp/v2-08.webp",
+        "sm": "/projects/ratp/v2-08-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/ratp/v2-09.webp",
+        "sm": "/projects/ratp/v2-09-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/ratp/v2-10.webp",
+        "sm": "/projects/ratp/v2-10-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/ratp/v2-11.webp",
+        "sm": "/projects/ratp/v2-11-sm.webp",
+        "width": 2000,
+        "height": 1333
       }
     ]
   },
