@@ -7,41 +7,47 @@
     "objet",
     "mobilier"
   ],
-  "intro": "Avec la voiture électrique, le pot d'échappement disparaît : l'objet qui rejetait n'a plus de raison d'être. Échappée en fait une matière. Deux bacs tête-bêche, l'un pour les ordures, l'autre pour le tri, forment une seule pièce de mobilier. Le bac Essence, en acier fumé à boudins obliques, reçoit un sac noir ; le bac Électrique, en inox au relief topographique, reçoit un sac jaune. Le projet comprend aussi le packaging et les plans.",
+  "intro": "Échappée part d’une forme du Range Rover : le toit flottant, ce pavillon noir posé sur la caisse. Deux bacs en trapèze, tête-bêche, forment une seule pièce de mobilier sous un couvercle noir en pente. Le bac sombre, en acier fumé cerclé de joncs, reçoit le sac noir des ordures ; le bac clair, en inox au relief topographique, reçoit le sac jaune du tri. Une pédale par bac ouvre le couvercle, les seaux sortent par le haut. Le projet comprend aussi le packaging et les plans.",
   "captions": [
     "Mise en situation dans l'entrée d'une maison de campagne",
     "Éclaté du carton et calages en pulpe moulée",
     "Packaging : le carton fermé, deux aplats",
-    "La poubelle Échappée, bacs Essence et Électrique",
+    "La poubelle Échappée, bac sombre et bac clair",
     "Rendu d'ensemble, acier fumé et inox mat",
     "Vue de face, les deux bacs côte à côte",
-    "Vue de profil, le bac Électrique en inox",
+    "Vue de profil, le bac clair en inox",
     "Vue arrière, les deux trapèzes tête-bêche",
-    "Bac Essence : boudins en biais, relief qui s'efface",
-    "Bac Électrique : relief topographique en inox",
-    "Pédale en acier sous les boudins",
+    "Bac sombre : joncs en biais, relief qui s’efface",
+    "Bac clair : relief topographique en inox",
+    "Pédale en acier sous les joncs",
     "Les deux bacs ouverts, vus du dessus",
     "Intérieur : le sac jaune du tri dans son seau",
     "Couvercle ouvert, le geste du tri",
-    "Le tri dans l'entrée, bac Électrique ouvert sur le sac jaune",
+    "Le tri dans l’entrée, bac clair ouvert sur le sac jaune",
     "Un meuble avant d'être une poubelle",
     "Le carton ouvert sur ses calages",
     "Patron du carton à plat",
     "Modèle 3D en fil de fer : la poubelle Échappée",
     "Modèle 3D sans matière : la poubelle Échappée, vue de trois quarts",
-    "Trois vues du modèle 3D : face, côté, dessus"
+    "Trois vues du modèle 3D : face, côté, dessus",
+    "Piste A, le toit flottant : deux bacs en trapèze, un couvercle noir posé dessus",
+    "Piste B, le hayon en deux parties : le haut se lève, le bas s’abaisse"
   ],
   "processus": [
     17,
     18,
     19,
-    20
+    20,
+    21,
+    22
   ],
   "etapes": {
     "18.webp": 5,
     "19.webp": 3,
     "20.webp": 4,
-    "21.webp": 5
+    "21.webp": 5,
+    "22.webp": 2,
+    "23.webp": 2
   },
   "masquees": [
     "19.webp",

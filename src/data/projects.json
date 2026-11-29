@@ -695,6 +695,18 @@
         "sm": "/projects/echappee/21-sm.webp",
         "width": 2000,
         "height": 546
+      },
+      {
+        "src": "/projects/echappee/22.webp",
+        "sm": "/projects/echappee/22-sm.webp",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/projects/echappee/23.webp",
+        "sm": "/projects/echappee/23-sm.webp",
+        "width": 1600,
+        "height": 1200
       }
     ]
   },
