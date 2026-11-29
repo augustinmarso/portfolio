@@ -128,5 +128,9 @@
     "5": [
       "Les mêmes fichiers Illustrator servent à la découpe laser et à l'impression. La caisse de rangement est dessinée pour la même machine, avec son plan de découpe."
     ]
-  }
+  },
+  "masquees": [
+    "29.webp",
+    "30.webp"
+  ]
 }

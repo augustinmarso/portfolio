@@ -42,5 +42,9 @@
     "19.webp": 3,
     "20.webp": 4,
     "21.webp": 5
-  }
+  },
+  "masquees": [
+    "19.webp",
+    "20.webp"
+  ]
 }

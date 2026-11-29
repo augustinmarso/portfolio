@@ -12,6 +12,7 @@ export type ProjectText = {
   themes: string[];
   intro: string;
   captions: string[];
+  masquees?: string[]; // planches masquées sur la page projet, par nom de fichier (« 06.webp »)
   processus?: number[]; // indices des planches de l'onglet « processus » (les autres vont dans « produit »)
   // étape de la méthode (1 à 5, voir pages/processus.json) de chaque planche du processus, par nom de fichier
   // (« 06.webp ») pour survivre aux changements d'ordre ; une planche sans étape va dans « autres planches »
@@ -79,9 +80,15 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 // fabrication). Le classement de chaque planche se règle dans l'éditeur en ligne.
 export type ProjectView = "produit" | "processus";
 
+const fileOf = (project: Project, n: number) => project.images[n]?.src.split("/").pop() ?? "";
+// planche masquée (doublon d'une autre) : le fichier reste dans le dépôt, seule la page projet l'ignore
+export const hidden = (project: Project, n: number) => !!project.text?.masquees?.includes(fileOf(project, n));
+
 export function viewIndices(project: Project, view: ProjectView): number[] {
   const proc = project.text?.processus ?? [];
-  const shown = project.images.map((_, n) => n).filter((n) => proc.includes(n) === (view === "processus"));
+  const shown = project.images
+    .map((_, n) => n)
+    .filter((n) => !hidden(project, n) && proc.includes(n) === (view === "processus"));
   // processus : planches rangées dans l'ordre des étapes, les planches sans étape à la fin
   return view === "processus" ? shown.sort((a, b) => (plateStep(project, a) || 99) - (plateStep(project, b) || 99)) : shown;
 }

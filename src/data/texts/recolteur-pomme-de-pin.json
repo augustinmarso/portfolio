@@ -56,5 +56,9 @@
     "recherche-c.webp": 3,
     "v2-07.webp": 3,
     "v2-09.webp": 2
-  }
+  },
+  "masquees": [
+    "09.webp",
+    "10.webp"
+  ]
 }

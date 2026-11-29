@@ -40,5 +40,9 @@
     "10.webp": 5,
     "recherche-a.webp": 3,
     "recherche-d.webp": 3
-  }
+  },
+  "masquees": [
+    "08.webp",
+    "09.webp"
+  ]
 }

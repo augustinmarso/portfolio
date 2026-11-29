@@ -171,7 +171,7 @@ export function ProjectPageView({ project }: { project: Project }) {
             {!memoire && (
               <div className="flex gap-2">
                 <dt className="text-muted-foreground">planches</dt>
-                <dd>{project.images.length}</dd>
+                <dd>{project.images.length - (text?.masquees?.length ?? 0)}</dd>
               </div>
             )}
           </dl>

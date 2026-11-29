@@ -38,5 +38,9 @@
     "17.webp": 3,
     "18.webp": 4,
     "19.webp": 5
-  }
+  },
+  "masquees": [
+    "17.webp",
+    "18.webp"
+  ]
 }

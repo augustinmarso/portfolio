@@ -36,5 +36,9 @@
     "08.webp": 5,
     "recherche-b.webp": 3,
     "recherche-c.webp": 3
-  }
+  },
+  "masquees": [
+    "06.webp",
+    "07.webp"
+  ]
 }
