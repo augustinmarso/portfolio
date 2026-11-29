@@ -33,17 +33,18 @@ export default function CvPage() {
   return (
     <main className="cv-print px-4 pb-16 pt-4 sm:px-6">
       <SiteHeader active="/cv" className="print:hidden" />
-      <p className="hidden text-5xl font-bold tracking-[-0.05em] print:block">augustin marsollier</p>
+      <p className="hidden text-4xl font-bold tracking-[-0.05em] print:block">augustin marsollier</p>
 
-      <div className="grid gap-x-10 gap-y-16 pt-10 text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] print:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] print:gap-y-6 print:pt-4 print:text-[10.5pt]">
-        <div className="grid content-start gap-8 print:gap-4">
+      <div className="grid gap-x-10 gap-y-16 pt-10 text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] print:grid-cols-1 print:gap-y-3 print:pt-2 print:text-[9.5pt]">
+        {/* Imprimé : une seule colonne, sans photo ni logos, texte seul (lisible par les logiciels de tri des candidatures). */}
+        <div className="grid content-start gap-8 print:gap-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element -- portrait fixe (photo LinkedIn), aussi imprimé */}
           <img
             src={asset("/cv-portrait.webp")}
             alt="Augustin Marsollier"
             width={480}
             height={480}
-            className="w-36 rounded-sm object-cover sm:w-44 print:w-[32mm]"
+            className="w-36 rounded-sm object-cover sm:w-44 print:hidden"
           />
           <p>
             {contact.identite.map((l, n) => (
@@ -52,7 +53,7 @@ export default function CvPage() {
               </span>
             ))}
           </p>
-          <p className="font-normal">
+          <p className="font-normal print:flex print:flex-wrap print:gap-x-5">
             {/* Tout est cliquable, aussi dans le PDF imprimé. */}
             <a href={`mailto:${contact.email}`} className="block hover:underline">{contact.email}</a>
             <a href={`tel:${contact.telephone.international}`} className="block hover:underline">{contact.telephone.affichage}</a>
@@ -70,11 +71,11 @@ export default function CvPage() {
           </div>
         </div>
 
-        <div className="grid gap-14 print:gap-3.5">
+        <div className="grid gap-14 print:gap-2.5">
           {SECTIONS.map((s) => (
             <section key={s.title}>
-              <h2 className="text-2xl sm:text-3xl print:text-[15pt]">{s.title}</h2>
-              <dl className="mt-6 grid gap-4 print:mt-2 print:gap-1.5">
+              <h2 className="text-2xl sm:text-3xl print:text-[13pt]">{s.title}</h2>
+              <dl className="mt-6 grid gap-4 print:mt-1 print:gap-1">
                 {s.items.map((it) => (
                   <div key={it.what} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6 print:grid-cols-[7.5rem_1fr] print:gap-4">
                     <dt className="text-muted-foreground">{it.when}</dt>
@@ -83,7 +84,7 @@ export default function CvPage() {
                       {it.href && s.title !== "formation" ? <Ext href={it.href}>{it.what}</Ext> : it.what}
                       {it.logos && <AppLogos className="ml-2" />}
                       {it.detail && (
-                        <span className="mt-1 block font-normal text-muted-foreground">
+                        <span className="mt-1 block font-normal text-muted-foreground print:mt-0">
                           {it.href && s.title === "formation" ? <Ext href={it.href}>{it.detail}</Ext> : it.detail}
                         </span>
                       )}

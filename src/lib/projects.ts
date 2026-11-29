@@ -59,7 +59,10 @@ export const THEMES = [
 export const asset = (src: string) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + src;
 const withBase = (img: ProjectImage) => ({ ...img, src: asset(img.src), sm: img.sm && asset(img.sm) });
 
-export const projects: Project[] = (raw as Project[]).map((p) => ({
+// projets masqués depuis l'éditeur en ligne : absents de l'index, des pages et du plan du site
+const MASQUES = new Set<string>((site as { masques?: string[] }).masques ?? []);
+
+export const projects: Project[] = (raw as Project[]).filter((p) => !MASQUES.has(p.slug)).map((p) => ({
   ...p,
   title: TITLES[p.slug] ?? p.title,
   cover: withBase(p.cover),
