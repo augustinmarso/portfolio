@@ -6,14 +6,17 @@
     "jeu",
     "objet"
   ],
-  "intro": "Le jeu de la grenouille est un loisir flamand ancestral, qui a charmé des générations dans les estaminets et les fêtes de village. Le projet le réinterprète pour la maison. La nouvelle version se fabrique entièrement au laser : un plateau en contreplaqué de 47 × 51 cm, chiffres découpés à jour, qui s'accroche au mur par une attache au dos. Les grenouilles sont en feutre découpé au laser, plié en deux et cousu à la machine ; souples, elles tombent en vrac dans un bac de 7 cm. L'ensemble voyage à plat dans sa boîte en carton kraft.",
+  "intro": "Le jeu de la grenouille est un loisir flamand ancestral, qui a charmé des générations dans les estaminets et les fêtes de village. Le projet le réinterprète pour la maison. La nouvelle version se fabrique entièrement au laser : un plateau en contreplaqué de bouleau de 53 × 70 cm, chiffres découpés à jour, qui s'accroche au mur par une attache au dos. Les grenouilles sont en feutre découpé au laser, plié en deux et cousu à la machine ; souples, elles tombent en vrac dans un bac de 7 cm et se rangent dans un pot en bois. L'ensemble voyage à plat dans sa boîte en carton kraft, chaque pièce dans son calage, avec les règles du jeu.",
   "captions": [
-    "Nouvelle version : plateau en contreplaqué découpé au laser, adossé au mur, grenouilles en feutre",
-    "Un bac de 7 cm de profondeur : les grenouilles en feutre y tombent en vrac",
-    "Chiffres découpés à travers la façade, chants brûlés par le laser",
+    "Le plateau en contreplaqué de bouleau adossé, sur le bleu des grenouilles",
+    "Plateau posé à plat, grenouilles en feutre lancées dessus et autour",
+    "Les cases 5 1 3 2 4 : chiffres découpés à jour, chants brunis par le laser",
+    "Le bac vu de dessus : les grenouilles tombent au fond des cases, pattes repliées",
     "Grenouilles en feutre découpé au laser, plié en deux et cousu à la machine",
-    "Plateau accroché au mur par une attache au dos, grenouilles en vol",
-    "La boîte d'expédition en carton kraft, ouverte : le plateau couché et ses grenouilles",
+    "Le jeu complet : un plateau et dix grenouilles, cinq roses et cinq bleues",
+    "Plateau adossé au mur, trois grenouilles tombées à côté",
+    "La boîte en carton kraft ouverte : chaque pièce dans son calage, la liste du contenu sous le couvercle",
+    "Le kit vu de dessus : plateau, pot en bois des grenouilles, règles du jeu et sachet de visserie",
     "Première version : plateau en bois posé au sol contre le mur, cases 5 1 3 2 4",
     "Première version : plateau en bois vu de face, cases 5 1 3 2 4, grenouille bleue",
     "Première version : grenouilles bleue et rose, rendu de détail",
@@ -37,9 +40,6 @@
     "Recherche de forme en 3D, Cerceaux : un galet au mur et des anneaux à traverser"
   ],
   "processus": [
-    6,
-    7,
-    8,
     9,
     10,
     11,
@@ -57,7 +57,10 @@
     23,
     24,
     25,
-    26
+    26,
+    27,
+    28,
+    29
   ],
   "etapes": {
     "12.webp": 2,

@@ -1589,46 +1589,64 @@
     "slug": "le-jeu-de-la-grenouille",
     "title": "Le Jeu de la Grenouille",
     "cover": {
-      "src": "/projects/le-jeu-de-la-grenouille/thumb-v2.webp",
+      "src": "/projects/le-jeu-de-la-grenouille/thumb-v3.webp",
       "width": 560,
       "height": 373
     },
     "images": [
       {
-        "src": "/projects/le-jeu-de-la-grenouille/v2-01.webp",
+        "src": "/projects/le-jeu-de-la-grenouille/v3-01.webp",
         "width": 2000,
         "height": 1333,
-        "sm": "/projects/le-jeu-de-la-grenouille/v2-01-sm.webp"
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-01-sm.webp"
       },
       {
-        "src": "/projects/le-jeu-de-la-grenouille/v2-02.webp",
+        "src": "/projects/le-jeu-de-la-grenouille/v3-02.webp",
+        "width": 1500,
+        "height": 2000,
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-02-sm.webp"
+      },
+      {
+        "src": "/projects/le-jeu-de-la-grenouille/v3-03.webp",
         "width": 2000,
         "height": 1860,
-        "sm": "/projects/le-jeu-de-la-grenouille/v2-02-sm.webp"
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-03-sm.webp"
       },
       {
-        "src": "/projects/le-jeu-de-la-grenouille/v2-03.webp",
+        "src": "/projects/le-jeu-de-la-grenouille/v3-04.webp",
         "width": 2000,
-        "height": 1200,
-        "sm": "/projects/le-jeu-de-la-grenouille/v2-03-sm.webp"
+        "height": 1333,
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-04-sm.webp"
       },
       {
-        "src": "/projects/le-jeu-de-la-grenouille/v2-04.webp",
+        "src": "/projects/le-jeu-de-la-grenouille/v3-05.webp",
         "width": 2000,
         "height": 2000,
-        "sm": "/projects/le-jeu-de-la-grenouille/v2-04-sm.webp"
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-05-sm.webp"
       },
       {
-        "src": "/projects/le-jeu-de-la-grenouille/v2-05.webp",
-        "width": 1415,
+        "src": "/projects/le-jeu-de-la-grenouille/v3-06.webp",
+        "width": 1500,
         "height": 2000,
-        "sm": "/projects/le-jeu-de-la-grenouille/v2-05-sm.webp"
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-06-sm.webp"
       },
       {
-        "src": "/projects/le-jeu-de-la-grenouille/v2-06.webp",
+        "src": "/projects/le-jeu-de-la-grenouille/v3-07.webp",
+        "width": 2000,
+        "height": 1333,
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-07-sm.webp"
+      },
+      {
+        "src": "/projects/le-jeu-de-la-grenouille/v3-08.webp",
         "width": 2000,
         "height": 1417,
-        "sm": "/projects/le-jeu-de-la-grenouille/v2-06-sm.webp"
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-08-sm.webp"
+      },
+      {
+        "src": "/projects/le-jeu-de-la-grenouille/v3-09.webp",
+        "width": 1636,
+        "height": 2000,
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-09-sm.webp"
       },
       {
         "src": "/projects/le-jeu-de-la-grenouille/01.webp",
