@@ -1829,26 +1829,27 @@
       },
       {
         "src": "/projects/open-mind/02.webp",
-        "width": 923,
-        "height": 923
+        "sm": "/projects/open-mind/02-sm.webp",
+        "width": 2000,
+        "height": 2000
       },
       {
         "src": "/projects/open-mind/03.webp",
         "sm": "/projects/open-mind/03-sm.webp",
-        "width": 1400,
-        "height": 1446
+        "width": 1260,
+        "height": 2000
       },
       {
         "src": "/projects/open-mind/04.webp",
         "sm": "/projects/open-mind/04-sm.webp",
-        "width": 2000,
-        "height": 1120
+        "width": 1244,
+        "height": 1596
       },
       {
         "src": "/projects/open-mind/05.webp",
         "sm": "/projects/open-mind/05-sm.webp",
-        "width": 1260,
-        "height": 2000
+        "width": 1244,
+        "height": 1596
       },
       {
         "src": "/projects/open-mind/06.webp",
@@ -1865,74 +1866,74 @@
       {
         "src": "/projects/open-mind/08.webp",
         "sm": "/projects/open-mind/08-sm.webp",
-        "width": 1244,
-        "height": 1596
+        "width": 1920,
+        "height": 1080
       },
       {
         "src": "/projects/open-mind/09.webp",
         "sm": "/projects/open-mind/09-sm.webp",
-        "width": 1500,
-        "height": 2000
+        "width": 2000,
+        "height": 1125
       },
       {
         "src": "/projects/open-mind/10.webp",
         "sm": "/projects/open-mind/10-sm.webp",
-        "width": 1421,
-        "height": 1730
+        "width": 2000,
+        "height": 1125
       },
       {
         "src": "/projects/open-mind/11.webp",
         "sm": "/projects/open-mind/11-sm.webp",
-        "width": 1659,
-        "height": 913
+        "width": 2000,
+        "height": 608
       },
       {
         "src": "/projects/open-mind/12.webp",
         "sm": "/projects/open-mind/12-sm.webp",
         "width": 2000,
-        "height": 2000
+        "height": 784
       },
       {
         "src": "/projects/open-mind/13.webp",
         "sm": "/projects/open-mind/13-sm.webp",
-        "width": 1558,
-        "height": 2000
-      },
-      {
-        "src": "/projects/open-mind/14.webp",
-        "sm": "/projects/open-mind/14-sm.webp",
-        "width": 1558,
-        "height": 2000
-      },
-      {
-        "src": "/projects/open-mind/15.webp",
-        "sm": "/projects/open-mind/15-sm.webp",
-        "width": 2000,
-        "height": 608
-      },
-      {
-        "src": "/projects/open-mind/16.webp",
-        "sm": "/projects/open-mind/16-sm.webp",
         "width": 2000,
         "height": 560
       },
       {
+        "src": "/projects/open-mind/14.webp",
+        "sm": "/projects/open-mind/14-sm.webp",
+        "width": 2000,
+        "height": 1325
+      },
+      {
+        "src": "/projects/open-mind/15.webp",
+        "sm": "/projects/open-mind/15-sm.webp",
+        "width": 1308,
+        "height": 2000
+      },
+      {
+        "src": "/projects/open-mind/16.webp",
+        "sm": "/projects/open-mind/16-sm.webp",
+        "width": 1558,
+        "height": 2000
+      },
+      {
         "src": "/projects/open-mind/17.webp",
         "sm": "/projects/open-mind/17-sm.webp",
-        "width": 2000,
-        "height": 730
+        "width": 1558,
+        "height": 2000
       },
       {
         "src": "/projects/open-mind/18.webp",
         "sm": "/projects/open-mind/18-sm.webp",
         "width": 2000,
-        "height": 580
+        "height": 730
       },
       {
         "src": "/projects/open-mind/19.webp",
         "sm": "/projects/open-mind/19-sm.webp",
         "width": 2000,
-        "height": 1426
+        "height": 580
       },
       {
         "src": "/projects/open-mind/20.webp",
@@ -1944,7 +1945,7 @@
         "src": "/projects/open-mind/21.webp",
         "sm": "/projects/open-mind/21-sm.webp",
         "width": 2000,
-        "height": 784
+        "height": 1426
       }
     ]
   },
