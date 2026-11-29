@@ -69,7 +69,7 @@ export default function ProcessusPage() {
           const plates = lead ? [lead, ...ex.filter((x) => x.img.src !== lead.img.src)] : [];
           const slides = plates.map(({ project, img }) => ({
             ...img,
-            href: `/projets/${project.slug}/processus`,
+            href: `/projets/${project.slug}#etape-${i + 1}`,
             alt: `${e.titre} : planche`,
           }));
           return (

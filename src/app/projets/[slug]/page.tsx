@@ -28,9 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/projets/[slug]">)
   };
 }
 
-// Onglet « produit » ; l'onglet « processus » est dans ./processus.
 export default async function ProjectPage({ params }: PageProps<"/projets/[slug]">) {
   const project = getProject((await params).slug);
   if (!project) notFound();
-  return <ProjectPageView project={project} view="produit" />;
+  return <ProjectPageView project={project} />;
 }

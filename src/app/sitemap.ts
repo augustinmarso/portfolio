@@ -21,13 +21,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       images: [ogImage(p.slug)],
     })),
-    ...projects
-      .filter((p) => p.text?.processus?.length)
-      .map((p) => ({
-        url: absolute(`/projets/${p.slug}/processus/`),
-        lastModified: now,
-        changeFrequency: "yearly" as const,
-        priority: 0.6,
-      })),
   ];
 }

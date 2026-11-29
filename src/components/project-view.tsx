@@ -14,49 +14,71 @@ import { PointsDeVueBento } from "@/components/points-de-vue-bento";
 import { PartnerLogo } from "@/components/partner-logos";
 import embeds from "@/data/embeds.json";
 import cv from "@/data/pages/cv.json";
-import { plateStep, projects, STEPS, viewIndices, type Project, type ProjectView } from "@/lib/projects";
+import { plateStep, projects, STEPS, viewIndices, type Project } from "@/lib/projects";
+import methode from "@/data/pages/processus.json";
 import { absolute, jsonLd, ogImage, PERSON } from "@/lib/site";
 
-// Page d'un projet, en deux onglets : « produit » (/projets/<slug>/) et « processus » (/projets/<slug>/processus/).
-export function ProjectPageView({ project, view }: { project: Project; view: ProjectView }) {
+// Page d'un projet, d'un seul tenant : le processus étape par étape (méthode de la page Processus),
+// puis le produit fini. Un bouton en haut saute directement au produit (#produit).
+export function ProjectPageView({ project }: { project: Project }) {
   const i = projects.indexOf(project);
   const next = projects[(i + 1) % projects.length];
   const text = project.text;
-  const produit = view === "produit";
   // Vidéos d'autres chaînes (droits non cédés) : lecteur YouTube intégré, jamais une copie du fichier.
-  const embedList = produit
-    ? ((embeds as Record<string, { youtube: string; title: string; credit: string; vertical: boolean }[]>)[project.slug] ?? [])
-    : [];
-  const video = produit ? project.video : undefined;
+  const embedList =
+    (embeds as Record<string, { youtube: string; title: string; credit: string; vertical: boolean }[]>)[project.slug] ?? [];
+  const video = project.video;
   // vidéo en boucle placée après la 1re planche (comme sur Behance) plutôt qu'en tête
   const boucleApres1 = project.slug === "porte-cle-jeton-de-caddie";
   // Mémoire « La société de jeux » : ses 17 doubles pages en image sont remplacées par le mémoire
   // mis en page dans le site (vrai texte en Scoutie Sans, BD et flèches gardées), en pleine largeur.
-  // Il remplace toutes les planches de l'onglet produit ; les croquis restent dans « processus ».
-  const memoire = produit && project.slug === "la-societe-de-jeux";
-  const shown = memoire ? [] : viewIndices(project, view);
-  // processus rangé par étapes de la méthode : un intertitre avant la première planche de chaque étape
-  const byStep = !produit && shown.some((n) => plateStep(project, n));
+  // Il remplace toutes les planches du produit ; les croquis restent dans le processus.
+  const memoire = project.slug === "la-societe-de-jeux";
+  const shown = memoire ? [] : viewIndices(project, "produit");
+  // processus regroupé par étapes de la méthode (planches sans étape : un dernier groupe, étape 0)
+  const groups: { step: number; plates: number[] }[] = [];
+  for (const n of viewIndices(project, "processus")) {
+    const step = plateStep(project, n);
+    const last = groups.at(-1);
+    if (last?.step === step) last.plates.push(n);
+    else groups.push({ step, plates: [n] });
+  }
+  const first = groups[0]?.plates[0] ?? shown[0];
   // logos des partenaires du projet (liste tenue dans pages/cv.json, section « partenaires » du CV)
   const partners = cv.partenaires.filter((p) => p.projet === project.slug);
 
-  const tabs = (
-    <nav aria-label="Onglets du projet" className="mt-6 flex gap-5 text-lg font-semibold tracking-tight">
-      {(["produit", "processus"] as const).map((v) => (
-        <Link
-          key={v}
-          href={v === "produit" ? `/projets/${project.slug}` : `/projets/${project.slug}/processus`}
-          aria-current={v === view ? "page" : undefined}
-          className={cn(
-            "border-b-2 pb-0.5 transition-colors",
-            v === view ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
-          )}
-        >
-          {v}
-        </Link>
+  // Sommaire en haut : les étapes du projet dans l'ordre, puis le produit (mis en avant).
+  const tabs = groups.length > 0 && (
+    <nav aria-label="Sommaire du projet" className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-lg font-semibold tracking-tight">
+      <a href="#produit" className="border-b-2 border-foreground pb-0.5">
+        produit <span aria-hidden>↓</span>
+      </a>
+      {groups.map(({ step }) => (
+        <a key={step} href={`#etape-${step}`} className="text-muted-foreground transition-colors hover:text-foreground">
+          {step ? STEPS[step - 1] : "autres"}
+        </a>
       ))}
     </nav>
   );
+
+  const figure = (n: number, half = false) => {
+    const img = project.images[n];
+    const caption = text?.captions[n];
+    return (
+      <figure key={img.src}>
+        <FadeImg
+          src={img.src}
+          sm={img.sm}
+          alt={caption || `${project.title} — planche ${n + 1}`}
+          width={img.width}
+          height={img.height}
+          priority={n === first && !video}
+          sizes={half ? "(min-width: 768px) 33vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
+        />
+        {caption && <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">{caption.toLowerCase()}</figcaption>}
+      </figure>
+    );
+  };
 
   const nextLink = (
     <Link href={`/projets/${next.slug}`} className="group mt-12 flex items-end justify-between gap-6 border-t pt-6">
@@ -89,7 +111,7 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
 
   return (
     <main className="w-full px-4 pb-16 pt-4 sm:px-6">
-      {produit && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <SiteHeader active={null} />
 
       <section className="grid gap-10 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4">
@@ -155,7 +177,7 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
             {!memoire && (
               <div className="flex gap-2">
                 <dt className="text-muted-foreground">planches</dt>
-                <dd>{shown.length}</dd>
+                <dd>{project.images.length}</dd>
               </div>
             )}
           </dl>
@@ -197,53 +219,73 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
         </div>
 
         <div className="grid gap-12">
-          {produit && project.boucle && !video && !boucleApres1 && (
+          {/* Processus : une section par étape de la méthode — numéro, titre, ce qu'on y fait, notes du projet,
+              puis ses planches regroupées deux par deux (seule ou en trop : la première en pleine largeur). */}
+          {groups.map(({ step, plates }) => (
+            <section key={step} id={`etape-${step}`} className="grid scroll-mt-24 gap-6">
+              <header className="border-t pt-4">
+                <h2 className="flex items-baseline gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
+                  {step ? (
+                    <>
+                      <span className="text-muted-foreground">{String(step).padStart(2, "0")}</span>
+                      <Link href={`/processus#etape-${step}`} className="hover:underline">
+                        {STEPS[step - 1]}
+                      </Link>
+                    </>
+                  ) : (
+                    "autres planches"
+                  )}
+                </h2>
+                {step > 0 && (
+                  <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                    {methode.etapes[step - 1].sousEtapes.join(" · ")}
+                  </p>
+                )}
+              </header>
+              {step > 0 && text?.notesEtapes?.[step] && (
+                <div className="grid max-w-prose gap-3 text-lg leading-relaxed">
+                  {text.notesEtapes[step].map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
+                </div>
+              )}
+              <div className="grid items-start gap-x-4 gap-y-8 sm:grid-cols-2">
+                {plates.map((n, k) => {
+                  const wide = k === 0 && plates.length % 2 === 1;
+                  return (
+                    <div key={n} className={cn(wide && "sm:col-span-2")}>
+                      {figure(n, !wide)}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+
+          {/* Produit : l'aboutissement, en pleine largeur. */}
+          {groups.length > 0 && (
+            <h2 id="produit" className="scroll-mt-24 border-t pt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+              produit
+            </h2>
+          )}
+          {project.boucle && !video && !boucleApres1 && (
             <figure>
               <BoucleVideo video={project.boucle} label={`${project.title} en 3D`} />
             </figure>
           )}
-          {/* le mémoire commence par sa première de couverture, à côté du texte */}
+          {/* le mémoire commence par sa première de couverture */}
           {memoire && <MemoireBook pages="cover" />}
-          {!memoire && !shown.length && (
-            <p className="text-lg font-semibold text-muted-foreground">
-              {produit ? "pas encore de planche produit pour ce projet." : "le processus de ce projet n'est pas encore en ligne."}
-            </p>
-          )}
           {shown.map((n, k) => {
             const img = project.images[n];
-            const caption = text?.captions[n];
-            const step = plateStep(project, n);
-            const newStep = byStep && (k === 0 || plateStep(project, shown[k - 1]) !== step);
             return (
               <Fragment key={img.src}>
-                {newStep && (
-                  <h2 className="flex items-baseline gap-3 border-t pt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-                    {step ? (
-                      <>
-                        <span className="text-muted-foreground">{String(step).padStart(2, "0")}</span>
-                        <Link href={`/processus#etape-${step}`} className="hover:underline">
-                          {STEPS[step - 1]}
-                        </Link>
-                      </>
-                    ) : (
-                      "autres planches"
-                    )}
-                  </h2>
-                )}
-                {newStep && step > 0 && text?.notesEtapes?.[step] && (
-                  <div className="-mt-6 grid max-w-prose gap-3 text-lg leading-relaxed">
-                    {text.notesEtapes[step].map((para) => (
-                      <p key={para}>{para}</p>
-                    ))}
-                  </div>
-                )}
-                {produit && boucleApres1 && k === 1 && project.boucle && (
+                {boucleApres1 && k === 1 && project.boucle && (
                   <figure>
                     <BoucleVideo video={project.boucle} label={`${project.title} en démonstration`} />
                   </figure>
                 )}
                 {/* LudiLove : les composants puis la charte en mouvement, juste avant les planches de la charte. */}
-                {produit && project.slug === "ludilove" && img.src.endsWith("/ludilove/04.webp") && (
+                {project.slug === "ludilove" && img.src.endsWith("/ludilove/04.webp") && (
                   <figure>
                     <LudiloveUiBento />
                     <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
@@ -251,7 +293,7 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
                     </figcaption>
                   </figure>
                 )}
-                {produit && project.slug === "ludilove" && img.src.endsWith("/ludilove/04.webp") && (
+                {project.slug === "ludilove" && img.src.endsWith("/ludilove/04.webp") && (
                   <figure>
                     <LudiloveBento />
                     <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
@@ -260,7 +302,7 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
                   </figure>
                 )}
                 {/* Points de vue : la charte en mouvement, juste avant la planche du logo. */}
-                {produit && project.slug === "points-de-vue" && img.src.endsWith("/points-de-vue/04.webp") && (
+                {project.slug === "points-de-vue" && img.src.endsWith("/points-de-vue/04.webp") && (
                   <figure>
                     <PointsDeVueBento />
                     <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
@@ -268,20 +310,7 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
                     </figcaption>
                   </figure>
                 )}
-              <figure>
-                <FadeImg
-                  src={img.src}
-                  sm={img.sm}
-                  alt={caption || `${project.title} — planche ${n + 1}`}
-                  width={img.width}
-                  height={img.height}
-                  priority={k === 0 && !video}
-                  sizes="(min-width: 768px) 66vw, 100vw"
-                />
-                {caption && (
-                  <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">{caption.toLowerCase()}</figcaption>
-                )}
-              </figure>
+                {figure(n)}
               </Fragment>
             );
           })}
