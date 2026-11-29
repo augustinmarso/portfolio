@@ -14,8 +14,7 @@ import { PointsDeVueBento } from "@/components/points-de-vue-bento";
 import { PartnerLogo } from "@/components/partner-logos";
 import embeds from "@/data/embeds.json";
 import cv from "@/data/pages/cv.json";
-import { plateStep, projects, STEPS, viewIndices, type Project } from "@/lib/projects";
-import methode from "@/data/pages/processus.json";
+import { plateStep, projects, viewIndices, type Project } from "@/lib/projects";
 import { absolute, jsonLd, ogImage, PERSON } from "@/lib/site";
 
 // Page d'un projet, d'un seul tenant : le processus étape par étape (méthode de la page Processus),
@@ -47,17 +46,12 @@ export function ProjectPageView({ project }: { project: Project }) {
   // logos des partenaires du projet (liste tenue dans pages/cv.json, section « partenaires » du CV)
   const partners = cv.partenaires.filter((p) => p.projet === project.slug);
 
-  // Sommaire en haut : les étapes du projet dans l'ordre, puis le produit (mis en avant).
+  // Bouton en haut : saute directement au produit final.
   const tabs = groups.length > 0 && (
     <nav aria-label="Sommaire du projet" className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-lg font-semibold tracking-tight">
       <a href="#produit" className="border-b-2 border-foreground pb-0.5">
         produit final <span aria-hidden>↓</span>
       </a>
-      {groups.map(({ step }) => (
-        <a key={step} href={`#etape-${step}`} className="text-muted-foreground transition-colors hover:text-foreground">
-          {step ? STEPS[step - 1] : "autres"}
-        </a>
-      ))}
     </nav>
   );
 
@@ -219,29 +213,10 @@ export function ProjectPageView({ project }: { project: Project }) {
         </div>
 
         <div className="grid gap-12">
-          {/* Processus : une section par étape de la méthode — numéro, titre, ce qu'on y fait, notes du projet,
+          {/* Processus : dans l'ordre des étapes de la méthode, sans intertitre — notes du projet,
               puis ses planches regroupées deux par deux (seule ou en trop : la première en pleine largeur). */}
           {groups.map(({ step, plates }) => (
-            <section key={step} id={`etape-${step}`} className="grid scroll-mt-24 gap-6">
-              <header className="border-t pt-4">
-                <h2 className="flex items-baseline gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                  {step ? (
-                    <>
-                      <span className="text-muted-foreground">{String(step).padStart(2, "0")}</span>
-                      <Link href={`/processus#etape-${step}`} className="hover:underline">
-                        {STEPS[step - 1]}
-                      </Link>
-                    </>
-                  ) : (
-                    "autres planches"
-                  )}
-                </h2>
-                {step > 0 && (
-                  <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                    {methode.etapes[step - 1].sousEtapes.join(" · ")}
-                  </p>
-                )}
-              </header>
+            <section key={step} className="grid gap-6">
               {step > 0 && text?.notesEtapes?.[step] && (
                 <div className="grid max-w-prose gap-3 text-lg leading-relaxed">
                   {text.notesEtapes[step].map((para) => (
