@@ -51,7 +51,7 @@ export function ProjectPageView({ project }: { project: Project }) {
   const tabs = groups.length > 0 && (
     <nav aria-label="Sommaire du projet" className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-lg font-semibold tracking-tight">
       <a href="#produit" className="border-b-2 border-foreground pb-0.5">
-        produit <span aria-hidden>↓</span>
+        produit final <span aria-hidden>↓</span>
       </a>
       {groups.map(({ step }) => (
         <a key={step} href={`#etape-${step}`} className="text-muted-foreground transition-colors hover:text-foreground">
@@ -265,7 +265,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           {/* Produit : l'aboutissement, en pleine largeur. */}
           {groups.length > 0 && (
             <h2 id="produit" className="scroll-mt-24 border-t pt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-              produit
+              produit final
             </h2>
           )}
           {project.boucle && !video && !boucleApres1 && (
