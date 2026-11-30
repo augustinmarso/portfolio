@@ -1927,6 +1927,30 @@
         "sm": "/projects/ludilove/07-sm.webp",
         "width": 2000,
         "height": 1442
+      },
+      {
+        "src": "/projects/ludilove/08.webp",
+        "sm": "/projects/ludilove/08-sm.webp",
+        "width": 2000,
+        "height": 1495
+      },
+      {
+        "src": "/projects/ludilove/09.webp",
+        "sm": "/projects/ludilove/09-sm.webp",
+        "width": 2000,
+        "height": 1761
+      },
+      {
+        "src": "/projects/ludilove/10.webp",
+        "sm": "/projects/ludilove/10-sm.webp",
+        "width": 2000,
+        "height": 1583
+      },
+      {
+        "src": "/projects/ludilove/11.webp",
+        "sm": "/projects/ludilove/11-sm.webp",
+        "width": 2000,
+        "height": 1848
       }
     ]
   },

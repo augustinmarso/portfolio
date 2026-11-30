@@ -17,6 +17,22 @@
     "Pilier 3 · la découverte et la vente : recommandations, fiche produit, liens d'achat",
     "Charte graphique : les symboles fondateurs, cartes en cœur et pion",
     "Les icônes de l'app, nées de ces deux symboles",
-    "La mascotte, née de la silhouette du pion"
-  ]
+    "La mascotte, née de la silhouette du pion",
+    "Premiers wireframes : connexion, dernière partie, ludothèque, scan de la boîte, nouvelle session, invitation des amis",
+    "Maquettes sur Figma : découvrir, ludothèque, nouvelle session, swipe, fiche produit, inscription, jeu sélectionné",
+    "L'app codée : profil, classement entre amis, ludothèque, match du groupe, fiche jeu",
+    "Les coulisses : la base de jeux sur Supabase et le serveur qui fait tourner l'app"
+  ],
+  "processus": [
+    7,
+    8,
+    9,
+    10
+  ],
+  "etapes": {
+    "08.webp": 2,
+    "09.webp": 3,
+    "10.webp": 4,
+    "11.webp": 4
+  }
 }
