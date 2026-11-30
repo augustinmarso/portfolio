@@ -248,7 +248,8 @@ export function ProjectPageView({ project }: { project: Project }) {
               )}
               <div className="grid items-start gap-x-4 gap-y-8 sm:grid-cols-2">
                 {plates.map((n, k) => {
-                  const wide = k === 0 && plates.length % 2 === 1;
+                  const wide =
+                    k === 0 && plates.length % 2 === 1 && !text?.petites?.includes(project.images[n].src.split("/").pop() ?? "");
                   return (
                     <div key={n} className={cn(wide && "sm:col-span-2")}>
                       {figure(n, !wide)}

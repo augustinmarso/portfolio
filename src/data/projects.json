@@ -206,7 +206,7 @@
   },
   {
     "slug": "collection-d-objets-liturgiques",
-    "title": "Collection d'objets liturgiques",
+    "title": "Ostensoir onde",
     "cover": {
       "src": "/projects/collection-d-objets-liturgiques/thumb.webp",
       "width": 560,
@@ -272,6 +272,12 @@
         "sm": "/projects/collection-d-objets-liturgiques/10-sm.webp",
         "width": 2000,
         "height": 546
+      },
+      {
+        "src": "/projects/collection-d-objets-liturgiques/11.gif",
+        "sm": "/projects/collection-d-objets-liturgiques/11-sm.gif",
+        "width": 1280,
+        "height": 693
       },
       {
         "src": "/projects/collection-d-objets-liturgiques/recherche-a.webp",

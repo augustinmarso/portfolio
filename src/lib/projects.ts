@@ -14,6 +14,7 @@ export type ProjectText = {
   intro: string;
   captions: string[];
   masquees?: string[]; // planches masquées sur la page projet, par nom de fichier (« 06.webp »)
+  petites?: string[]; // planches du processus jamais en pleine largeur, par nom de fichier
   processus?: number[]; // indices des planches de l'onglet « processus » (les autres vont dans « produit »)
   // étape de la méthode (1 à 5, voir pages/processus.json) de chaque planche du processus, par nom de fichier
   // (« 06.webp ») pour survivre aux changements d'ordre ; une planche sans étape va dans « autres planches »
