@@ -70,11 +70,12 @@
     "v2-10.webp": 4
   },
   "masquees": [
-    "09.webp",
-    "10.webp",
+    "01.webp",
+    "02.webp",
     "03.webp",
     "04.webp",
-    "01.webp",
-    "02.webp"
+    "09.webp",
+    "10.webp",
+    "11.webp"
   ]
 }

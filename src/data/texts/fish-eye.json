@@ -57,9 +57,10 @@
     "05.webp": 4
   },
   "masquees": [
-    "11.webp",
     "02.webp",
+    "03.webp",
     "04.webp",
-    "03.webp"
+    "11.webp",
+    "12.webp"
   ]
 }
