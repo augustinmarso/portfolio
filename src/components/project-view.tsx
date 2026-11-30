@@ -45,6 +45,16 @@ export function ProjectPageView({ project }: { project: Project }) {
     else groups.push({ step, plates: [n] });
   }
   const first = groups[0]?.plates[0] ?? shown[0];
+  // Étiquettes façon fiche technique (esprit utilitaire ISPA) : n° de planche dans l'ordre de lecture,
+  // référence du projet (initiales du nom + année) et n° de série dans le portfolio.
+  const pageOrder = [...groups.flatMap((g) => g.plates), ...shown];
+  const plateNo = (n: number) => String(pageOrder.indexOf(n) + 1).padStart(2, "0");
+  const words = project.slug.split("-").filter((w) => w.length > 2);
+  const code = (words.length > 1 ? words.map((w) => w[0]).join("") : (words[0] ?? project.slug).slice(0, 3)).toUpperCase().slice(0, 4);
+  const ref = ["AM", code, text?.year?.slice(-2)].filter(Boolean).join("-");
+  const serial = `${String(projects.findIndex((p) => p.slug === project.slug) + 1).padStart(2, "0")}/${projects.length}`;
+  const dtCls = "pt-1 font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-muted-foreground";
+  const tag = "inline-block border border-current font-mono uppercase tracking-[0.12em]";
   // logos des partenaires du projet (liste tenue dans pages/cv.json, section « partenaires » du CV)
   const partners = cv.partenaires.filter((p) => p.projet === project.slug);
 
@@ -71,7 +81,12 @@ export function ProjectPageView({ project }: { project: Project }) {
           priority={n === first && !video}
           sizes={half ? "(min-width: 768px) 33vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
         />
-        {caption && <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">{caption.toLowerCase()}</figcaption>}
+        {caption && (
+          <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
+            {pageOrder.includes(n) && <span className={cn(tag, "mr-2 px-1 align-[1px] text-[10px] leading-4")}>pl. {plateNo(n)}</span>}
+            {caption.toLowerCase()}
+          </figcaption>
+        )}
       </figure>
     );
   };
@@ -121,18 +136,21 @@ export function ProjectPageView({ project }: { project: Project }) {
           }
         >
           <h1 className="text-4xl font-bold lowercase leading-[0.95] tracking-tight sm:text-5xl">{project.title}</h1>
+          <p className={cn(tag, "mt-3 px-1.5 py-0.5 text-[11px] leading-4")}>
+            réf. {ref} <span aria-hidden>·</span> n° {serial}
+          </p>
           {tabs}
 
           <dl className="mt-8 grid gap-1 text-lg font-semibold leading-snug tracking-tight">
             {text?.year && (
               <div className="flex gap-2">
-                <dt className="text-muted-foreground">année</dt>
+                <dt className={dtCls}>année</dt>
                 <dd>{text.year}</dd>
               </div>
             )}
             {text?.context && (
               <div className="flex gap-2">
-                <dt className="shrink-0 text-muted-foreground">contexte</dt>
+                <dt className={cn(dtCls, "shrink-0")}>contexte</dt>
                 <dd className="lowercase">
                   {/* « ensaama » mène à la page de l'école sur ce projet (ou sa formation). */}
                   {text.ensaama
@@ -151,13 +169,13 @@ export function ProjectPageView({ project }: { project: Project }) {
             )}
             {text?.team && (
               <div className="flex gap-2">
-                <dt className="shrink-0 text-muted-foreground">équipe</dt>
+                <dt className={cn(dtCls, "shrink-0")}>équipe</dt>
                 <dd className="lowercase">{text.team}</dd>
               </div>
             )}
             {text?.presse?.length ? (
               <div className="flex gap-2">
-                <dt className="shrink-0 text-muted-foreground">presse</dt>
+                <dt className={cn(dtCls, "shrink-0")}>presse</dt>
                 <dd className="grid gap-1 lowercase">
                   {text.presse.map((a) => (
                     <a key={a.url} href={a.url} title={a.titre} target="_blank" rel="noreferrer" className="underline decoration-1 underline-offset-4 hover:text-muted-foreground">
@@ -169,7 +187,7 @@ export function ProjectPageView({ project }: { project: Project }) {
             ) : null}
             {text?.themes.length ? (
               <div className="flex gap-2">
-                <dt className="text-muted-foreground">thèmes</dt>
+                <dt className={dtCls}>thèmes</dt>
                 <dd>
                   {text.themes.map((t, n) => (
                     <span key={t}>
@@ -184,7 +202,7 @@ export function ProjectPageView({ project }: { project: Project }) {
             ) : null}
             {!memoire && (
               <div className="flex gap-2">
-                <dt className="text-muted-foreground">planches</dt>
+                <dt className={dtCls}>planches</dt>
                 <dd>{project.images.length - (text?.masquees?.length ?? 0)}</dd>
               </div>
             )}
