@@ -296,7 +296,12 @@
         "width": 1200,
         "height": 1200
       }
-    ]
+    ],
+    "hover": {
+      "src": "/projects/collection-d-objets-liturgiques/survol.webp",
+      "width": 560,
+      "height": 560
+    }
   },
   {
     "slug": "cylinder-chair",
