@@ -1,6 +1,7 @@
 import raw from "@/data/projects.json";
 import methode from "@/data/pages/processus.json";
 import site from "@/data/site.json";
+import plans from "@/data/plans.json";
 import { texts } from "@/data/texts";
 
 export type ProjectImage = { src: string; sm?: string; width: number; height: number };
@@ -36,6 +37,7 @@ export type Project = {
   hover?: ProjectImage; // image montrée au survol dans l'index (quelqu'un qui utilise l'objet…)
   video?: ProjectVideo;
   boucle?: ProjectVideo; // vidéo 3D en boucle, en tête de l'onglet produit (publiée par l'atelier)
+  plan?: string; // plan technique en traits fins, montré en fond de l'index au survol
 };
 
 // Titres d'affichage (les dossiers n'ont pas d'accents) et projets à vidéo : réglés dans site.json,
@@ -46,6 +48,8 @@ const VIDEOS = new Set<string>(site.videos);
 const BOUCLES = new Set<string>((site as { boucles?: string[] }).boucles ?? []);
 // vidéos en boucle qui ont une bande son (bouton pour l'activer)
 const SONS = new Set<string>((site as { sons?: string[] }).sons ?? []);
+// plans techniques : public/projects/<slug>/plan.webp (sources : C:/claude/3d/_plans-portfolio)
+const PLANS = new Set<string>(plans);
 
 
 export const THEMES = [
@@ -83,6 +87,7 @@ export const projects: Project[] = (raw as Project[]).filter((p) => !MASQUES.has
   boucle: BOUCLES.has(p.slug)
     ? { src: asset(`/videos/${p.slug}-boucle.mp4`), poster: asset(`/videos/${p.slug}-boucle.jpg`), son: SONS.has(p.slug) }
     : undefined,
+  plan: PLANS.has(p.slug) ? asset(`/projects/${p.slug}/plan.webp`) : undefined,
 }));
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

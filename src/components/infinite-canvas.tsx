@@ -39,6 +39,44 @@ function useViewport() {
 
 const wrap = (v: number, m: number) => ((v % m) + m) % m;
 
+type ShowPlan = (slug: string | null) => void;
+
+// Plan technique du projet survolé, en traits fins derrière les cartes. État à part : survoler
+// ne redessine pas les centaines de cartes. Chaque plan n'est chargé qu'au premier survol.
+function PlanFond({ projects, showRef }: { projects: Project[]; showRef: React.RefObject<ShowPlan | null> }) {
+  const [current, setCurrent] = useState<string | null>(null);
+  const [seen, setSeen] = useState<string[]>([]);
+  useEffect(() => {
+    showRef.current = (slug) => {
+      setCurrent(slug);
+      if (slug) setSeen((v) => (v.includes(slug) ? v : [...v, slug]));
+    };
+    return () => {
+      showRef.current = null;
+    };
+  }, [showRef]);
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      {projects
+        .filter((p) => p.plan && seen.includes(p.slug))
+        .map((p) => (
+          // eslint-disable-next-line @next/next/no-img-element -- trait sur fond transparent, déjà au bon format
+          <img
+            key={p.slug}
+            src={p.plan}
+            alt=""
+            decoding="async"
+            draggable={false}
+            className={cn(
+              "absolute inset-0 m-auto max-h-[82%] max-w-[90%] transition-opacity duration-700 ease-out",
+              current === p.slug ? "opacity-[0.16]" : "opacity-0"
+            )}
+          />
+        ))}
+    </div>
+  );
+}
+
 export function InfiniteCanvas({ projects, people = false }: { projects: Project[]; people?: PeopleMode }) {
   const router = useRouter();
   const viewport = useViewport();
@@ -165,8 +203,17 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
 
   // Préchargement de la page d'un projet au survol de sa carte, une fois par projet.
   const prefetched = useRef(new Set<string>());
+  const showPlan = useRef<ShowPlan | null>(null);
+  const planSlug = useRef<string | null>(null);
+  const withPlan = useMemo(() => new Set(projects.filter((p) => p.plan).map((p) => p.slug)), [projects]);
   const onPointerOver = (e: React.PointerEvent) => {
     const slug = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-slug]")?.dataset.slug;
+    // hors d'une carte (ou carte sans plan, ou écran tactile) : le plan s'efface
+    const plan = slug && withPlan.has(slug) && e.pointerType === "mouse" ? slug : null;
+    if (plan !== planSlug.current) {
+      planSlug.current = plan;
+      showPlan.current?.(plan);
+    }
     if (!slug || prefetched.current.has(slug)) return;
     prefetched.current.add(slug);
     router.prefetch(`/projets/${slug}`);
@@ -198,8 +245,14 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
-      onPointerLeave={endDrag}
+      onPointerLeave={() => {
+        endDrag();
+        // sortie du canvas (barre du bas, fenêtre) : plus de carte sous la souris
+        planSlug.current = null;
+        showPlan.current?.(null);
+      }}
     >
+      <PlanFond projects={projects} showRef={showPlan} />
       <div ref={zoomRef} className="absolute inset-0 origin-center will-change-transform">
       <div ref={planeRef} className="absolute left-0 top-0 will-change-transform">
         {ready && Array.from({ length: copiesY }).flatMap((_, ty) =>
