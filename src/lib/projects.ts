@@ -22,6 +22,9 @@ export type ProjectText = {
   etapes?: Record<string, number>;
   // textes par étape (« 1 » à « 5 » → paragraphes), écrits dans notes.md de l'atelier
   notesEtapes?: Record<string, string[]>;
+  // texte long sous les planches, par parties ; dans « blocs » : « ## » et « ### » intertitres,
+  // « - » liste, « > » citation, « ? » question en gras, sinon paragraphe
+  texte?: { titre: string; blocs: string[] }[];
 };
 export type ProjectVideo = { src: string; poster: string; son?: boolean };
 export type Project = {

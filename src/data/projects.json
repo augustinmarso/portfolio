@@ -2937,35 +2937,14 @@
       {
         "src": "/projects/compagnons-du-devoir/03.webp",
         "sm": "/projects/compagnons-du-devoir/03-sm.webp",
-        "width": 1920,
-        "height": 1450
+        "width": 1508,
+        "height": 2000
       },
       {
         "src": "/projects/compagnons-du-devoir/04.webp",
         "sm": "/projects/compagnons-du-devoir/04-sm.webp",
-        "width": 1477,
+        "width": 1500,
         "height": 2000
-      },
-      {
-        "src": "/projects/compagnons-du-devoir/05.webp",
-        "width": 982,
-        "height": 2000
-      },
-      {
-        "src": "/projects/compagnons-du-devoir/06.webp",
-        "width": 914,
-        "height": 2000
-      },
-      {
-        "src": "/projects/compagnons-du-devoir/07.webp",
-        "width": 889,
-        "height": 2000
-      },
-      {
-        "src": "/projects/compagnons-du-devoir/08.webp",
-        "sm": "/projects/compagnons-du-devoir/08-sm.webp",
-        "width": 1920,
-        "height": 1450
       }
     ]
   }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { SiteHeader } from "@/components/site-header";
 import { FadeImg } from "@/components/fade-img";
@@ -369,6 +369,13 @@ export function ProjectPageView({ project }: { project: Project }) {
             );
           })}
 
+          {text?.texte?.map((partie) => (
+            <section key={partie.titre} className="grid max-w-prose gap-3 border-t pt-4 text-lg leading-relaxed">
+              <h2 className="mb-2 text-2xl font-bold tracking-tight sm:text-3xl">{partie.titre}</h2>
+              {texteBlocs(partie.blocs)}
+            </section>
+          ))}
+
           {/* Dans la colonne des images : la section va jusqu'en bas et le texte ne se décolle jamais. */}
           {!memoire && nextLink}
         </div>
@@ -382,4 +389,27 @@ export function ProjectPageView({ project }: { project: Project }) {
       )}
     </main>
   );
+}
+
+// Blocs du texte long (ProjectText.texte) : les lignes « - » qui se suivent forment une liste.
+function texteBlocs(blocs: string[]) {
+  const out: ReactNode[] = [];
+  for (let i = 0; i < blocs.length; i++) {
+    const b = blocs[i];
+    if (b.startsWith("- ")) {
+      const items: string[] = [];
+      while (blocs[i]?.startsWith("- ")) items.push(blocs[i++].slice(2));
+      i--;
+      out.push(
+        <ul key={i} className="list-disc space-y-1 pl-5">
+          {items.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+      );
+    } else if (b.startsWith("### ")) out.push(<h4 key={i} className="mt-2 font-semibold">{b.slice(4)}</h4>);
+    else if (b.startsWith("## ")) out.push(<h3 key={i} className="mt-4 text-xl font-bold tracking-tight">{b.slice(3)}</h3>);
+    else if (b.startsWith("> ")) out.push(<blockquote key={i} className="border-l-2 pl-4 italic text-muted-foreground">{b.slice(2)}</blockquote>);
+    else if (b.startsWith("? ")) out.push(<p key={i} className="font-semibold">{b.slice(2)}</p>);
+    else out.push(<p key={i}>{b}</p>);
+  }
+  return out;
 }

@@ -12,11 +12,80 @@
   "captions": [
     "Croquis de recherche : espaces d'intimité, travaux de réception, échange de savoir-faire",
     "Schéma de principe : de la petite à la grande maison",
-    "Habiter et vivre ensemble : immersions à Paris et à Caen",
-    "Quelle expérience de vie proposer aujourd'hui ?",
-    "Le rythme de chaque métier",
-    "La vie dans les différentes maisons",
-    "La cohabitation",
-    "Le temps pour soi"
+    "Paris, Maison des Compagnons : entretiens avec de jeunes compagnons",
+    "Paris, Maison des Compagnons : table ronde de lancement"
+  ],
+  "texte": [
+    {
+      "titre": "A. Rythmes quotidiens et modes de vie",
+      "blocs": [
+        "## 1. L'existant (en cours de développement)",
+        "- plus de chambres individuelles ou doubles dans les maisons rénovées, au lieu des grands dortoirs ;",
+        "- des soirées et des week-ends libres, avec plus de liberté pour sortir le soir ;",
+        "- des espaces de détente : foyer, salle de sport, salle de musique, bibliothèque ;",
+        "- des activités culturelles et sportives proposées, mais pas obligatoires ;",
+        "- plus d'autonomie en fin de parcours, quand les compagnons plus avancés vivent en studio ou en appartement partagé.",
+        "## 2. Adapter le rythme quotidien à chaque corps de métier",
+        "Les métiers ne vivent pas aux mêmes heures et font tous appel à des rythmes spécifiques.",
+        "### Boulanger",
+        "Rythme type : lever vers 3-4 h, fin en fin de matinée, sieste l'après-midi. Ce qui coince dans la maison :",
+        "- il dort pendant que les autres vivent, et inversement",
+        "- il manque souvent le dîner ou les cours du soir",
+        "- il réveille ou est réveillé par son camarade de chambre",
+        "### Pâtissier, cuisinier",
+        "Rythme type : service le midi et le soir, coupure l'après-midi, travail le week-end. Ce qui coince dans la maison :",
+        "- absent aux repas communs et aux soirées",
+        "- il rentre tard",
+        "### Charpentier, couvreur, maçon",
+        "Rythme type : départ tôt (6-7 h), chantier physique, grands déplacements. Ce qui coince dans la maison :",
+        "- fatigue physique le soir, besoin de récupérer",
+        "- absent toute la semaine pendant les déplacements",
+        "### Menuisier, ébéniste, mécanicien, maroquinier",
+        "Rythme type : horaires d'atelier réguliers (8 h-17 h). Ce qui coince dans la maison : c'est sur leur rythme que la maison est calée, ils sont les moins pénalisés.",
+        "## 3. L'impact de la maison sur le rythme quotidien",
+        "Les métiers imposent un train de vie très différent, comme expliqué précédemment. Pourtant, le rythme imposé est très strict dans les grandes maisons. Tout le monde suit le même programme quotidien. Dans les petites maisons, l'organisation en interne est plus souple et ce sont les apprenants qui s'autogèrent.",
+        "? Modularité du rythme quotidien pour l'adapter au mode de vie de chaque corps de métier ?"
+      ]
+    },
+    {
+      "titre": "B. La vie dans les différentes maisons",
+      "blocs": [
+        "## 1. Lien entre les corps de métier",
+        "Le logement détermine aussi les liens qu'entretiennent les différents corps de métier.",
+        "- Dans une petite maison (2 à ~50), les itinérants cohabitent peu importe leur formation.",
+        "- Dans un plus grand bâtiment (Strasbourg en est l'exemple le plus concret, avec près de 300 apprenants), les itinérants n'ont pas le temps de sociabiliser avec les autres corps de métier. Ils peinent déjà à rencontrer tous les membres de leur propre formation.",
+        "? L'échelle, au-delà de définir le confort, définit le rythme de vie.",
+        "## 2. Personnalisation des espaces de vie personnels",
+        "Les résidents sont présents à court terme. Se sentir chez soi dans un lieu communautaire passe par l'appropriation de l'espace personnel. Penser un espace de vie qu'on peut facilement et rapidement moduler ou personnaliser peut permettre de réellement habiter la maison compagnonnique à échelle individuelle. C'est se créer un cocon, un refuge, qui peut aider à contrebalancer l'obligation permanente de faire communauté (sans perdre cet aspect, mais c'est important de prendre en compte l'individu).",
+        "> « À force de vivre à plusieurs, on se construit sous forme de groupe, mais moins d'un point de vue personnel. »",
+        "? Comment encourager l'apprenant à se créer son espace malgré un départ dans moins d'un an ?",
+        "## 3. Personnalisation des maisons",
+        "Penser un espace personnalisable à l'échelle de la maison fait aussi sens. Ils sont très attachés aux maisons porteuses d'histoire compagnonnique (celle de Nantes par exemple).",
+        "> « Les travaux de réception nous aident à nous approprier nos espaces, ils incarnent notre identité. »",
+        "? Préparer la future maison à recevoir une identité forte ? Suggérer visuellement qu'elle va évoluer au fil du temps ?"
+      ]
+    },
+    {
+      "titre": "C. Cohabitation",
+      "blocs": [
+        "## 1. Accueil d'internationaux",
+        "Améliorer le dialogue et l'échange de savoir-faire entre tous les individus provenant de différents horizons. On pourrait rendre ce territoire spécifiquement plus ouvert à l'international, étant donné sa localisation (présence de la Manche, contexte historique).",
+        "## 2. Entente entre tranches d'âge variées",
+        "Selon nos témoignages, les personnes plus âgées (25-30 ans) qui souhaitent rejoindre les compagnons ont plus de mal à s'intégrer, étant donné qu'il faut s'adapter à un nouveau mode de vie et cohabiter avec des personnes plus jeunes.",
+        "Les couples : sujet tabou, aujourd'hui accepté ; cependant, l'évolution de la société tend de moins en moins au modèle du couple.",
+        "## 3. Trouver son identité hors de la communauté",
+        "- Mieux attirer et retenir les jeunes : la question du temps pour soi pèse dans les abandons et dans l'image du compagnonnage auprès des nouvelles générations.",
+        "- La découverte de soi : du temps libre permet de développer une passion, ce qui peut nourrir le métier (dessin, culture, sport).",
+        "- Le design d'espace : du mobilier modulable, des cloisons légères, des « niches » personnelles dans les chambres partagées et des espaces à usage selon l'heure permettent d'agir sans tout reconstruire.",
+        "- Un collectif choisi plutôt que subi : quand on peut se retirer, on revient plus volontiers vers le groupe.",
+        "- Un modèle à reprendre : ces solutions peuvent servir dans d'autres lieux de vie collective (internats, foyers de jeunes travailleurs)."
+      ]
+    },
+    {
+      "titre": "D. Le temps pour soi",
+      "blocs": [
+        "Il est difficile pour la plupart des compagnons de trouver un temps pour soi en raison de la charge de travail et de la vie en communauté. Les moments où ils ne travaillent pas sont consacrés au ménage, au rangement, aux tâches ménagères. Ils vivent à plusieurs, parfois dans les mêmes chambres, et sont constamment ensemble. Un témoignage nous a expliqué avoir ce sentiment « d'identité collective », et qu'il est difficile de développer ses propres centres d'intérêt et sa personnalité. Cependant, certaines mesures ont été mises en place : ils incitent à prendre du temps libre dans la semaine en l'intégrant dans leur emploi du temps (un soir dans la semaine)."
+      ]
+    }
   ]
 }
