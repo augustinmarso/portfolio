@@ -14,8 +14,6 @@
     "Vue éclatée du KAI final : coque, manchon de liège, cuve d'eau, cuve de préparation, bouchon",
     "KAI final ouvert, le bouchon posé à côté",
     "Coupe légendée du KAI final et température de la préparation après 10 heures, version par version",
-    "Préparation versée dans le KAI et servie à la cuillère",
-    "Rendu du KAI révisé : couvercle plat en hêtre isolé de liège, inox brossé",
     "Bouteilles de lait cru fermentant sur un radiateur",
     "Kaïku basques, références de forme et de geste",
     "Courbe de fermentation du lait cru, étapes de préparation",
@@ -29,12 +27,13 @@
     "Dessin au trait des pièces du KAI reliées à l'assemblage",
     "Trois vues du modèle 3D : face, côté, dessus",
     "Les versions de recherche du KAI en gris, leur coupe par matière et leur résultat",
-    "Premières recherches de thermos, 2024 : trois modèles en gris",
     "Simulation de la chaleur dans chaque version, six heures après avoir versé l'eau (calcul en Python, pas une mesure)",
     "Dessin au trait des pièces du KAI final",
     "Comment la chaleur a été testée : modèle 3D (Rhino, Blender), coupe par matière et calcul en Python (NumPy, SciPy), film avec FFmpeg"
   ],
   "processus": [
+    6,
+    7,
     8,
     9,
     10,
@@ -48,10 +47,7 @@
     18,
     19,
     20,
-    21,
-    22,
-    23,
-    24
+    21
   ],
   "etapes": {
     "17.webp": 3,
@@ -67,7 +63,6 @@
     "10.webp": 4,
     "11.webp": 4,
     "25.webp": 3,
-    "26.webp": 3,
     "27.webp": 4,
     "28.webp": 5,
     "29.webp": 4
