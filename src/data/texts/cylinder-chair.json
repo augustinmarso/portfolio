@@ -9,15 +9,15 @@
   "intro": "Le projet vise une série de sièges faciles à ranger pour une école primaire. Les pièces sont des cylindres qui s'emboîtent. Les enfants peuvent s'asseoir, tourner, rouler ou empiler les sièges, pour un usage à la fois fonctionnel et imaginatif.",
   "captions": [
     "Trois pièces cylindriques, rendu 3D orange",
-    "Siège empilé sur un cylindre cannelé, cylindre fermé couché, en classe",
-    "Sièges déployés dans une salle de jeu, avec personnages dessinés",
+    "Sièges empilés en classe",
+    "Sièges déployés dans une salle de jeu",
     "Croquis des trois éléments du siège",
     "Maquette imprimée en 3D, pièces séparées",
-    "Modèle 3D en fil de fer : les trois pièces du siège",
-    "Modèle 3D sans matière : les trois pièces du siège, vue de trois quarts",
-    "Trois vues du modèle 3D : face, côté, dessus",
-    "Recherche de forme en 3D, Demi-tube : coque en tôle roulée, galette et pied central",
-    "Recherche de forme en 3D, Biseau : cylindre tranché en biais puis évidé en coque"
+    "Modèle 3D en fil de fer",
+    "Modèle 3D sans matière",
+    "Trois vues : face, côté, dessus",
+    "Recherche de forme, Demi-tube : tôle roulée et pied central",
+    "Recherche de forme, Biseau : cylindre tranché en biais"
   ],
   "processus": [
     3,
@@ -34,8 +34,8 @@
     "06.webp": 3,
     "07.webp": 4,
     "08.webp": 5,
-    "recherche-b.webp": 3,
-    "recherche-c.webp": 3
+    "recherche-b.webp": 2,
+    "recherche-c.webp": 2
   },
   "masquees": [
     "06.webp",

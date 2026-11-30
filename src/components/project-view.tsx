@@ -298,7 +298,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                 <figure>
                   <VideoPlayer src={video.src} poster={video.poster} label={`Essais de chaleur — ${project.title}`} />
                   <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                    la chaleur dans cinq versions, visualisée dans blender : températures calculées en python (numpy, scipy), projetées sur les modèles 3d
+                    la chaleur dans cinq versions, simulée en python
                   </figcaption>
                 </figure>
               )}
@@ -343,7 +343,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                   <figure>
                     <LudiloveUiBento />
                     <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                      les composants des écrans principaux : accueil, swipe, stories, match, partie, profil, scan, achat
+                      les écrans principaux
                     </figcaption>
                   </figure>
                 )}
@@ -351,7 +351,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                   <figure>
                     <LudiloveBento />
                     <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                      charte en mouvement : logo, mascotte, navigation, typographie, couleurs et pictogrammes
+                      la charte en mouvement
                     </figcaption>
                   </figure>
                 )}
@@ -360,7 +360,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                   <figure>
                     <PointsDeVueBento />
                     <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                      charte en mouvement : les habitants du logo, les trois publics, les encres qui se mélangent, les pictogrammes, la ligne au sol et le label
+                      la charte en mouvement
                     </figcaption>
                   </figure>
                 )}

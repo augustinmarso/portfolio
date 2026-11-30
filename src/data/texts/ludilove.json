@@ -11,17 +11,17 @@
   ],
   "intro": "On joue moins, en partie à cause des écrans, et les parties créent parfois des tensions. LudiLove est une application mobile qui détourne les mécaniques des réseaux pour recréer du lien autour du jeu de société. Elle repose sur trois piliers : le jeu, de la boîte scannée au carnet de points ; la communauté, avec stories, défis et classement ; la découverte et la vente, avec recommandations, idées cadeaux et box mensuelle.",
   "captions": [
-    "L'univers visuel : couleurs, typographie Quicksand et logo",
-    "Pilier 1 · le jeu : scanner une boîte, matcher, compter les points",
-    "Pilier 2 · la communauté : stories, classement entre amis, test de personnalité",
-    "Pilier 3 · la découverte et la vente : recommandations, fiche produit, liens d'achat",
-    "Charte graphique : les symboles fondateurs, cartes en cœur et pion",
-    "Les icônes de l'app, nées de ces deux symboles",
-    "La mascotte, née de la silhouette du pion",
-    "Premiers wireframes : connexion, dernière partie, ludothèque, scan de la boîte, nouvelle session, invitation des amis",
-    "Maquettes sur Figma : découvrir, ludothèque, nouvelle session, swipe, fiche produit, inscription, jeu sélectionné",
-    "L'app codée : profil, classement entre amis, ludothèque, match du groupe, fiche jeu",
-    "Les coulisses : la base de jeux sur Supabase et le serveur qui fait tourner l'app"
+    "Univers visuel : couleurs, typo, logo",
+    "Pilier 1, le jeu",
+    "Pilier 2, la communauté",
+    "Pilier 3, la découverte et la vente",
+    "Les symboles : cœur et pion",
+    "Les icônes de l'app",
+    "La mascotte",
+    "Premiers wireframes",
+    "Maquettes sur Figma",
+    "L'app codée",
+    "Coulisses : Supabase et le serveur"
   ],
   "processus": [
     7,
@@ -34,5 +34,9 @@
     "09.webp": 3,
     "10.webp": 4,
     "11.webp": 4
-  }
+  },
+  "masquees": [
+    "05.webp",
+    "08.webp"
+  ]
 }
