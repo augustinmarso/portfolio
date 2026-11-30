@@ -16,5 +16,9 @@
     "Vue d'ensemble : boîte en titane sablé, bracelet en cuir surpiqué",
     "Profil : une boîte de 7,6 mm posée sur son bracelet",
     "Fiche technique : la montre, ses pièces et ses matières"
+  ],
+  "masquees": [
+    "08.webp",
+    "09.webp"
   ]
 }

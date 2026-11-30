@@ -37,5 +37,9 @@
   "etapes": {
     "19.webp": 3,
     "20.webp": 3
-  }
+  },
+  "masquees": [
+    "19.webp",
+    "20.webp"
+  ]
 }

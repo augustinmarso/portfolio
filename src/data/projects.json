@@ -1262,7 +1262,7 @@
     "slug": "kai",
     "title": "KAI",
     "cover": {
-      "src": "/projects/kai/thumb.webp",
+      "src": "/projects/kai/thumb-v2.webp",
       "width": 560,
       "height": 560
     },
@@ -1274,6 +1274,18 @@
         "height": 2000
       },
       {
+        "src": "/projects/kai/09.webp",
+        "sm": "/projects/kai/09-sm.webp",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "src": "/projects/kai/12.webp",
+        "sm": "/projects/kai/12-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
         "src": "/projects/kai/02.webp",
         "sm": "/projects/kai/02-sm.webp",
         "width": 1500,
@@ -1283,24 +1295,6 @@
         "src": "/projects/kai/03.webp",
         "sm": "/projects/kai/03-sm.webp",
         "width": 1414,
-        "height": 2000
-      },
-      {
-        "src": "/projects/kai/04.webp",
-        "sm": "/projects/kai/04-sm.webp",
-        "width": 1602,
-        "height": 2000
-      },
-      {
-        "src": "/projects/kai/05.webp",
-        "sm": "/projects/kai/05-sm.webp",
-        "width": 2000,
-        "height": 1625
-      },
-      {
-        "src": "/projects/kai/06.webp",
-        "sm": "/projects/kai/06-sm.webp",
-        "width": 1243,
         "height": 2000
       },
       {
@@ -1316,16 +1310,10 @@
         "height": 2000
       },
       {
-        "src": "/projects/kai/09.webp",
-        "sm": "/projects/kai/09-sm.webp",
-        "width": 1536,
-        "height": 1024
-      },
-      {
-        "src": "/projects/kai/10.webp",
-        "sm": "/projects/kai/10-sm.webp",
-        "width": 1938,
-        "height": 2000
+        "src": "/projects/kai/17.webp",
+        "sm": "/projects/kai/17-sm.webp",
+        "width": 2000,
+        "height": 1500
       },
       {
         "src": "/projects/kai/11.webp",
@@ -1334,22 +1322,34 @@
         "height": 2000
       },
       {
-        "src": "/projects/kai/12.webp",
-        "sm": "/projects/kai/12-sm.webp",
-        "width": 1920,
-        "height": 1080
+        "src": "/projects/kai/04.webp",
+        "sm": "/projects/kai/04-sm.webp",
+        "width": 1602,
+        "height": 2000
       },
       {
-        "src": "/projects/kai/17.webp",
-        "sm": "/projects/kai/17-sm.webp",
+        "src": "/projects/kai/05.webp",
+        "sm": "/projects/kai/05-sm.webp",
         "width": 2000,
-        "height": 1500
+        "height": 1625
+      },
+      {
+        "src": "/projects/kai/10.webp",
+        "sm": "/projects/kai/10-sm.webp",
+        "width": 1938,
+        "height": 2000
       },
       {
         "src": "/projects/kai/18.webp",
         "sm": "/projects/kai/18-sm.webp",
         "width": 2000,
         "height": 1500
+      },
+      {
+        "src": "/projects/kai/06.webp",
+        "sm": "/projects/kai/06-sm.webp",
+        "width": 1243,
+        "height": 2000
       },
       {
         "src": "/projects/kai/19.webp",
@@ -1589,7 +1589,7 @@
     "slug": "le-jeu-de-la-grenouille",
     "title": "Le Jeu de la Grenouille",
     "cover": {
-      "src": "/projects/le-jeu-de-la-grenouille/thumb-v3.webp",
+      "src": "/projects/le-jeu-de-la-grenouille/thumb-v3-07.webp",
       "width": 560,
       "height": 373
     },
@@ -2247,12 +2247,12 @@
     "slug": "recolteur-pomme-de-pin",
     "title": "Recolteur pomme de pin",
     "cover": {
-      "src": "/projects/recolteur-pomme-de-pin/thumb.webp",
+      "src": "/projects/recolteur-pomme-de-pin/thumb-v2.webp",
       "width": 560,
       "height": 560
     },
     "hover": {
-      "src": "/projects/recolteur-pomme-de-pin/hover.webp",
+      "src": "/projects/recolteur-pomme-de-pin/hover-v2.webp",
       "width": 560,
       "height": 560
     },

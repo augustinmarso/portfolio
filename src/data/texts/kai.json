@@ -9,27 +9,31 @@
   "intro": "Un chauffe-biberon ne sert que quelques mois, car le bébé grandit vite. KAI élargit cet usage : c'est un cuiseur à chauffe douce sans aucun composant électrique. Il tient 2 litres de préparation à température stable pendant plus de 10 heures à partir d'une simple bouilloire d'eau chaude, selon le principe du vase Dewar. Le geste s'inspire du kaïku basque.",
   "captions": [
     "Identité du projet, Projet Design Zéro Déchet",
+    "Préparation versée dans le KAI et servie à la cuillère",
+    "Rendu du KAI révisé : couvercle plat en hêtre isolé de liège, inox brossé",
     "Bouteilles de lait cru fermentant sur un radiateur",
     "Kaïku basques, références de forme et de geste",
-    "Vue en coupe, cuve d'eau chaude et cuve de préparation",
-    "Vue éclatée du couvercle en bois, des cuves et de la coque",
-    "Dessin au trait des pièces du KAI reliées à l'assemblage",
     "Courbe de fermentation du lait cru, étapes de préparation",
     "Brevet de 1907 d'une bouteille à double paroi sous vide",
-    "Préparation versée dans le KAI et servie à la cuillère",
-    "KAI et ses éléments posés sur un évier",
-    "Rendu du KAI fermé, couvercle en bois et poignée",
-    "Rendu du KAI révisé : couvercle plat en hêtre isolé de liège, inox brossé",
     "Modèle 3D en fil de fer : le KAI, pièces alignées",
+    "Première version : rendu du KAI fermé, couvercle en bois et poignée",
+    "Première version : vue en coupe, cuve d'eau chaude et cuve de préparation",
+    "Première version : vue éclatée du couvercle en bois, des cuves et de la coque",
+    "Première version : le KAI et ses éléments posés sur un évier",
     "Modèle 3D sans matière : le KAI, pièces alignées, vue de trois quarts",
+    "Dessin au trait des pièces du KAI reliées à l'assemblage",
     "Trois vues du modèle 3D : face, côté, dessus"
   ],
   "processus": [
-    1,
-    2,
+    3,
+    4,
     5,
     6,
     7,
+    8,
+    9,
+    10,
+    11,
     12,
     13,
     14
@@ -42,10 +46,15 @@
     "03.webp": 2,
     "08.webp": 2,
     "07.webp": 2,
-    "06.webp": 5
+    "06.webp": 5,
+    "04.webp": 4,
+    "05.webp": 4,
+    "10.webp": 4,
+    "11.webp": 4
   },
   "masquees": [
     "17.webp",
-    "18.webp"
+    "18.webp",
+    "19.webp"
   ]
 }
