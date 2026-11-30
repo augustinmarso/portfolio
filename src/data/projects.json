@@ -1844,7 +1844,12 @@
         "width": 2000,
         "height": 2251
       }
-    ]
+    ],
+    "hover": {
+      "src": "/projects/le-jeu-de-la-grenouille/survol.webp",
+      "width": 560,
+      "height": 560
+    }
   },
   {
     "slug": "ludilove",
