@@ -1126,7 +1126,12 @@
         "width": 1200,
         "height": 1200
       }
-    ]
+    ],
+    "hover": {
+      "src": "/projects/fish-eye/survol.webp",
+      "width": 420,
+      "height": 560
+    }
   },
   {
     "slug": "gorillachoc",
@@ -2583,7 +2588,7 @@
     "slug": "points-de-vue",
     "title": "Points de vue",
     "cover": {
-      "src": "/projects/points-de-vue/thumb-v2.webp",
+      "src": "/projects/points-de-vue/thumb-v3.webp",
       "width": 446,
       "height": 560
     },
