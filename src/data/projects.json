@@ -1388,16 +1388,63 @@
         "height": 2000
       },
       {
-        "src": "/projects/kai/17.webp",
-        "sm": "/projects/kai/17-sm.webp",
+        "src": "/projects/kai/33.webp",
+        "sm": "/projects/kai/33-sm.webp",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "src": "/projects/kai/34.webp",
+        "sm": "/projects/kai/34-sm.webp",
+        "width": 1459,
+        "height": 931
+      },
+      {
+        "src": "/projects/kai/35.webp",
+        "sm": "/projects/kai/35-sm.webp",
+        "width": 806,
+        "height": 966
+      },
+      {
+        "src": "/projects/kai/32-v2.webp",
+        "sm": "/projects/kai/32-v2-sm.webp",
+        "width": 1289,
+        "height": 683
+      },
+      {
+        "src": "/projects/kai/36.webp",
+        "sm": "/projects/kai/36-sm.webp",
         "width": 2000,
-        "height": 1500
+        "height": 2061
       },
       {
         "src": "/projects/kai/11.webp",
         "sm": "/projects/kai/11-sm.webp",
         "width": 2000,
         "height": 2000
+      },
+      {
+        "src": "/projects/kai/25-v3.webp",
+        "sm": "/projects/kai/25-v3-sm.webp",
+        "width": 2000,
+        "height": 775
+      },
+      {
+        "src": "/projects/kai/06.webp",
+        "sm": "/projects/kai/06-sm.webp",
+        "width": 1243,
+        "height": 2000
+      },
+      {
+        "src": "/projects/kai/28.webp",
+        "width": 582,
+        "height": 2000
+      },
+      {
+        "src": "/projects/kai/17.webp",
+        "sm": "/projects/kai/17-sm.webp",
+        "width": 2000,
+        "height": 1500
       },
       {
         "src": "/projects/kai/04.webp",
@@ -1424,57 +1471,10 @@
         "height": 1500
       },
       {
-        "src": "/projects/kai/06.webp",
-        "sm": "/projects/kai/06-sm.webp",
-        "width": 1243,
-        "height": 2000
-      },
-      {
         "src": "/projects/kai/19.webp",
         "sm": "/projects/kai/19-sm.webp",
         "width": 2000,
         "height": 546
-      },
-      {
-        "src": "/projects/kai/25-v3.webp",
-        "sm": "/projects/kai/25-v3-sm.webp",
-        "width": 2000,
-        "height": 775
-      },
-      {
-        "src": "/projects/kai/28.webp",
-        "width": 582,
-        "height": 2000
-      },
-      {
-        "src": "/projects/kai/32-v2.webp",
-        "sm": "/projects/kai/32-v2-sm.webp",
-        "width": 1289,
-        "height": 683
-      },
-      {
-        "src": "/projects/kai/33.webp",
-        "sm": "/projects/kai/33-sm.webp",
-        "width": 1448,
-        "height": 1086
-      },
-      {
-        "src": "/projects/kai/34.webp",
-        "sm": "/projects/kai/34-sm.webp",
-        "width": 1459,
-        "height": 931
-      },
-      {
-        "src": "/projects/kai/35.webp",
-        "sm": "/projects/kai/35-sm.webp",
-        "width": 806,
-        "height": 966
-      },
-      {
-        "src": "/projects/kai/36.webp",
-        "sm": "/projects/kai/36-sm.webp",
-        "width": 2000,
-        "height": 2061
       }
     ],
     "hover": {
