@@ -1012,6 +1012,18 @@
         "sm": "/projects/ephemeride/49-sm.webp",
         "width": 2000,
         "height": 1333
+      },
+      {
+        "src": "/projects/ephemeride/50.webp",
+        "sm": "/projects/ephemeride/50-sm.webp",
+        "width": 1110,
+        "height": 452
+      },
+      {
+        "src": "/projects/ephemeride/51.webp",
+        "sm": "/projects/ephemeride/51-sm.webp",
+        "width": 2000,
+        "height": 492
       }
     ]
   },
@@ -1346,15 +1358,15 @@
         "height": 1444
       },
       {
-        "src": "/projects/kai/02.webp",
-        "sm": "/projects/kai/02-sm.webp",
-        "width": 1500,
-        "height": 2000
+        "src": "/projects/kai/02-v2.webp",
+        "sm": "/projects/kai/02-v2-sm.webp",
+        "width": 2000,
+        "height": 1867
       },
       {
-        "src": "/projects/kai/03.webp",
-        "sm": "/projects/kai/03-sm.webp",
-        "width": 1414,
+        "src": "/projects/kai/03-v2.webp",
+        "sm": "/projects/kai/03-v2-sm.webp",
+        "width": 1373,
         "height": 2000
       },
       {
@@ -1424,15 +1436,27 @@
         "height": 546
       },
       {
-        "src": "/projects/kai/25-v2.webp",
-        "sm": "/projects/kai/25-v2-sm.webp",
+        "src": "/projects/kai/25-v3.webp",
+        "sm": "/projects/kai/25-v3-sm.webp",
         "width": 2000,
-        "height": 765
+        "height": 775
       },
       {
         "src": "/projects/kai/28.webp",
         "width": 582,
         "height": 2000
+      },
+      {
+        "src": "/projects/kai/32.webp",
+        "sm": "/projects/kai/32-sm.webp",
+        "width": 1999,
+        "height": 696
+      },
+      {
+        "src": "/projects/kai/33.webp",
+        "sm": "/projects/kai/33-sm.webp",
+        "width": 1448,
+        "height": 1086
       }
     ],
     "hover": {
@@ -1572,6 +1596,12 @@
         "src": "/projects/la-societe-de-jeux/20.webp",
         "width": 1150,
         "height": 881
+      },
+      {
+        "src": "/projects/la-societe-de-jeux/21.webp",
+        "sm": "/projects/la-societe-de-jeux/21-sm.webp",
+        "width": 2000,
+        "height": 1125
       }
     ]
   },
@@ -2347,6 +2377,18 @@
         "sm": "/projects/ratp/14-sm.webp",
         "width": 1254,
         "height": 1254
+      },
+      {
+        "src": "/projects/ratp/22.webp",
+        "sm": "/projects/ratp/22-sm.webp",
+        "width": 2000,
+        "height": 366
+      },
+      {
+        "src": "/projects/ratp/23.webp",
+        "sm": "/projects/ratp/23-sm.webp",
+        "width": 2000,
+        "height": 1300
       }
     ]
   },

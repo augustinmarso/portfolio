@@ -28,15 +28,18 @@
     "Corpus : ouvrages, sources web et jeux de référence",
     "Brochure du mémoire, couverture La société de jeux",
     "Croquis du plateau de tric-trac",
-    "Croquis de la table de tric-trac"
+    "Croquis de la table de tric-trac",
+    "Carte mentale du mémoire"
   ],
   "processus": [
     18,
-    19
+    19,
+    20
   ],
   "etapes": {
     "19.webp": 3,
-    "20.webp": 3
+    "20.webp": 3,
+    "21.webp": 2
   },
   "masquees": [
     "19.webp",

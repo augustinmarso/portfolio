@@ -37,7 +37,9 @@
     "Jaune : bouton",
     "Jaune : stries",
     "La base : un collier serré par deux vis",
-    "Trois prises imprimées sur des barres"
+    "Trois prises imprimées sur des barres",
+    "Recherches de prises modelées en argile",
+    "Les douze prises au trait, par couleur"
   ],
   "processus": [
     15,
@@ -45,7 +47,9 @@
     17,
     18,
     19,
-    20
+    20,
+    27,
+    28
   ],
   "etapes": {
     "16.webp": 1,
@@ -53,6 +57,8 @@
     "18.webp": 2,
     "19.webp": 3,
     "20.webp": 4,
-    "21.webp": 4
+    "21.webp": 4,
+    "22.webp": 2,
+    "23.webp": 3
   }
 }

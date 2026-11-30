@@ -53,7 +53,9 @@
     "Fichiers de découpe laser",
     "Pictogrammes des saisons et de la météo",
     "Plan de découpe de la caisse : treize panneaux",
-    "Cases : queues droites et tenons"
+    "Cases : queues droites et tenons",
+    "Variantes : plaques suspendues, miroir central",
+    "Concurrence : calendriers et horloges existants"
   ],
   "processus": [
     13,
@@ -87,7 +89,9 @@
     41,
     42,
     43,
-    44
+    44,
+    45,
+    46
   ],
   "etapes": {
     "14.webp": 1,
@@ -121,7 +125,9 @@
     "47.webp": 5,
     "49.webp": 5,
     "11.webp": 3,
-    "12.webp": 1
+    "12.webp": 1,
+    "50.webp": 3,
+    "51.webp": 2
   },
   "notesEtapes": {
     "4": [

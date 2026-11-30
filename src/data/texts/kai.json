@@ -16,8 +16,8 @@
     "Vue éclatée du KAI",
     "Ouvert : le lait fermenté, la louche, un bol",
     "Coupe légendée",
-    "Lait cru fermentant sur un radiateur",
-    "Kaïku basques, références de forme et de geste",
+    "Le lait cru : au chaud, puis caillé",
+    "Kaïku basques, références de forme",
     "Yaourtière SEB, l'usage à remplacer (photo : Pinpin, Wikimedia, CC BY-SA 3.0)",
     "Courbe de fermentation du lait cru",
     "Brevet de 1907 : bouteille à double paroi",
@@ -30,7 +30,9 @@
     "Les pièces reliées à l'assemblage, au trait",
     "Trois vues : face, côté, dessus",
     "Les versions de recherche et leurs résultats",
-    "Les pièces du KAI final, au trait"
+    "Les pièces du KAI final, au trait",
+    "Schémas et mode d'emploi",
+    "Croquis de recherche"
   ],
   "processus": [
     7,
@@ -47,14 +49,14 @@
     18,
     19,
     20,
-    21
+    21,
+    22,
+    23
   ],
   "etapes": {
     "17.webp": 3,
     "18.webp": 4,
     "19.webp": 5,
-    "02.webp": 1,
-    "03.webp": 2,
     "08.webp": 2,
     "07.webp": 2,
     "06.webp": 5,
@@ -62,9 +64,13 @@
     "05.webp": 4,
     "10.webp": 4,
     "11.webp": 4,
-    "25-v2.webp": 3,
     "28.webp": 5,
-    "31.webp": 2
+    "31.webp": 2,
+    "02-v2.webp": 1,
+    "32.webp": 3,
+    "33.webp": 3,
+    "25-v3.webp": 3,
+    "03-v2.webp": 2
   },
   "masquees": [
     "04.webp",
@@ -73,5 +79,8 @@
     "17.webp",
     "18.webp",
     "19.webp"
+  ],
+  "petites": [
+    "25-v3.webp"
   ]
 }
