@@ -38,7 +38,8 @@
     "Livret des règles ouvert, plateau illustré et grenouille",
     "Modèle 3D sans matière : le plateau et les grenouilles, vue de trois quarts",
     "Recherche de forme en 3D, Roseaux : version au sol, coupelles perchées à hauteurs variées",
-    "Recherche de forme en 3D, Cerceaux : un galet au mur et des anneaux à traverser"
+    "Recherche de forme en 3D, Cerceaux : un galet au mur et des anneaux à traverser",
+    "Plan de découpe laser : dos, façade, 14 entretoises et 4 cloisons en contreplaqué de bouleau, patron de la grenouille en feutre"
   ],
   "processus": [
     10,
@@ -61,7 +62,8 @@
     27,
     28,
     29,
-    30
+    30,
+    31
   ],
   "etapes": {
     "12.webp": 2,
@@ -84,11 +86,13 @@
     "recherche-d.webp": 3,
     "08.webp": 4,
     "09.webp": 4,
-    "10.webp": 4
+    "10.webp": 4,
+    "plan-decoupe-laser.webp": 5
   },
   "masquees": [
     "v3-01.webp",
     "v3-03.webp",
-    "20.webp"
+    "20.webp",
+    "v3-09.webp"
   ]
 }

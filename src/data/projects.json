@@ -1810,6 +1810,12 @@
         "sm": "/projects/le-jeu-de-la-grenouille/recherche-d-sm.webp",
         "width": 1200,
         "height": 1200
+      },
+      {
+        "src": "/projects/le-jeu-de-la-grenouille/plan-decoupe-laser.webp",
+        "sm": "/projects/le-jeu-de-la-grenouille/plan-decoupe-laser-sm.webp",
+        "width": 2000,
+        "height": 1488
       }
     ]
   },
