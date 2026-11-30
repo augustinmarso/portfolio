@@ -366,7 +366,12 @@
         "width": 1200,
         "height": 1200
       }
-    ]
+    ],
+    "hover": {
+      "src": "/projects/cylinder-chair/survol.webp",
+      "width": 440,
+      "height": 560
+    }
   },
   {
     "slug": "de-passager-a-equipier",
