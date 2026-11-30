@@ -69,7 +69,7 @@ function PlanFond({ projects, showRef }: { projects: Project[]; showRef: React.R
             draggable={false}
             className={cn(
               "absolute inset-0 m-auto max-h-[82%] max-w-[90%] transition-opacity duration-700 ease-out",
-              current === p.slug ? "opacity-[0.16]" : "opacity-0"
+              current === p.slug ? "opacity-[0.3]" : "opacity-0"
             )}
           />
         ))}
