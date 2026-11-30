@@ -28,10 +28,12 @@
     "Volet en lin et PLA : bosses et rainures guident la rosée vers le bec, le filet à brouillard est derrière",
     "Vue éclatée : chapeau, volets, filet, gouttière, filtre, poche de 200 L, pieds en bambou et vis de fondation",
     "Schéma de fonctionnement de la version 2 : fermé le jour sec, ouvert la nuit humide, puis l'eau jusqu'aux cultures",
-    "Version 2 en studio : moitié volets ouverts, moitié fermés, mire de 1,80 m pour l'échelle",
+    "Version 2 en studio : moitié volets ouverts, moitié fermés",
     "De la première version à la version 2 : le constat, ce que disent les recherches, la réponse"
   ],
   "processus": [
+    0,
+    1,
     4,
     5,
     6,
@@ -45,6 +47,8 @@
     21
   ],
   "etapes": {
+    "01.webp": 1,
+    "02.webp": 1,
     "05.webp": 2,
     "06.webp": 2,
     "07.webp": 3,

@@ -15,8 +15,8 @@
       "livrables": "analyse du terrain, parcours usager",
       "exemples": [
         "ratp 15",
-        "ephemeride 15",
-        "ephemeride 16"
+        "ephemeride 19",
+        "ephemeride 20"
       ]
     },
     {
@@ -51,7 +51,7 @@
         "cylinder-chair 4",
         "le-jeu-de-la-grenouille 13",
         "le-jeu-de-la-grenouille 14",
-        "ephemeride 23",
+        "ephemeride 27",
         "recolteur-pomme-de-pin 8",
         "cafetiere-au-beurre 12"
       ]

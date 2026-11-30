@@ -84,5 +84,10 @@
     "08.webp": 4,
     "09.webp": 4,
     "10.webp": 4
-  }
+  },
+  "masquees": [
+    "v3-01.webp",
+    "v3-03.webp",
+    "20.webp"
+  ]
 }
