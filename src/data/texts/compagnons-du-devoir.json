@@ -12,10 +12,29 @@
   "captions": [
     "Croquis de recherche : espaces d'intimité, travaux de réception, échange de savoir-faire",
     "Schéma de principe : de la petite à la grande maison",
-    "Paris, Maison des Compagnons : entretiens avec de jeunes compagnons",
+    "Paris, Maison des Compagnons : lancement du projet dans le réfectoire",
     "Paris, Maison des Compagnons : table ronde de lancement"
   ],
   "texte": [
+    {
+      "titre": "Habiter et vivre ensemble",
+      "blocs": [
+        "## Immersion",
+        "- Maison des Compagnons de Paris, 01/10/2026",
+        "- Maison des Compagnons de Caen, 09/10/2026",
+        "## Perception",
+        "? Quelle était votre perception des Compagnons du Devoir en démarrant le projet ?",
+        "![Référence : le réfectoire d'une maison des Compagnons](/projects/compagnons-du-devoir/texte-refectoire.webp)",
+        "## Immersion / Compréhension",
+        "? Quelle expérience de vie proposer aujourd'hui ?",
+        "- Vie quotidienne",
+        "- Place de la vie de couple",
+        "- Lieux de vie partagés",
+        "- Qualité des temps collectifs",
+        "- Localisation",
+        "![Paris, Maison des Compagnons : entretiens avec de jeunes compagnons](/projects/compagnons-du-devoir/texte-entretiens.webp)"
+      ]
+    },
     {
       "titre": "A. Rythmes quotidiens et modes de vie",
       "blocs": [
@@ -74,6 +93,8 @@
         "Selon nos témoignages, les personnes plus âgées (25-30 ans) qui souhaitent rejoindre les compagnons ont plus de mal à s'intégrer, étant donné qu'il faut s'adapter à un nouveau mode de vie et cohabiter avec des personnes plus jeunes.",
         "Les couples : sujet tabou, aujourd'hui accepté ; cependant, l'évolution de la société tend de moins en moins au modèle du couple.",
         "## 3. Trouver son identité hors de la communauté",
+        "Passions, activités, ouverture sur le monde.",
+        "### Opportunités",
         "- Mieux attirer et retenir les jeunes : la question du temps pour soi pèse dans les abandons et dans l'image du compagnonnage auprès des nouvelles générations.",
         "- La découverte de soi : du temps libre permet de développer une passion, ce qui peut nourrir le métier (dessin, culture, sport).",
         "- Le design d'espace : du mobilier modulable, des cloisons légères, des « niches » personnelles dans les chambres partagées et des espaces à usage selon l'heure permettent d'agir sans tout reconstruire.",
@@ -84,7 +105,11 @@
     {
       "titre": "D. Le temps pour soi",
       "blocs": [
-        "Il est difficile pour la plupart des compagnons de trouver un temps pour soi en raison de la charge de travail et de la vie en communauté. Les moments où ils ne travaillent pas sont consacrés au ménage, au rangement, aux tâches ménagères. Ils vivent à plusieurs, parfois dans les mêmes chambres, et sont constamment ensemble. Un témoignage nous a expliqué avoir ce sentiment « d'identité collective », et qu'il est difficile de développer ses propres centres d'intérêt et sa personnalité. Cependant, certaines mesures ont été mises en place : ils incitent à prendre du temps libre dans la semaine en l'intégrant dans leur emploi du temps (un soir dans la semaine)."
+        "Il est difficile pour la plupart des compagnons de trouver un temps pour soi en raison de la charge de travail et de la vie en communauté. Les moments où ils ne travaillent pas sont consacrés au ménage, au rangement, aux tâches ménagères. Ils vivent à plusieurs, parfois dans les mêmes chambres, et sont constamment ensemble. Un témoignage nous a expliqué avoir ce sentiment « d'identité collective », et qu'il est difficile de développer ses propres centres d'intérêt et sa personnalité. Cependant, certaines mesures ont été mises en place : ils incitent à prendre du temps libre dans la semaine en l'intégrant dans leur emploi du temps (un soir dans la semaine).",
+        "## Intégrer de nouveaux types de profils (l'accueil)",
+        "- Les personnes de l'international : améliorer le dialogue et l'échange de savoir-faire entre tous les individus provenant de différents horizons. On pourrait rendre ce territoire spécifiquement plus ouvert à l'international, étant donné sa localisation (présence de la Manche, contexte historique).",
+        "- Les personnes plus âgées : selon nos témoignages, les personnes plus âgées (25-30 ans) qui souhaitent rejoindre les compagnons ont plus de mal à s'intégrer, étant donné qu'il faut s'adapter à un nouveau mode de vie et cohabiter avec des personnes plus jeunes.",
+        "- Les couples : sujet tabou, aujourd'hui accepté ; cependant, l'évolution de la société tend de moins en moins au modèle du couple."
       ]
     }
   ]

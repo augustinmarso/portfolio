@@ -14,7 +14,7 @@ import { PointsDeVueBento } from "@/components/points-de-vue-bento";
 import { PartnerLogo } from "@/components/partner-logos";
 import embeds from "@/data/embeds.json";
 import cv from "@/data/pages/cv.json";
-import { plateStep, projects, viewIndices, type Project } from "@/lib/projects";
+import { asset, plateStep, projects, viewIndices, type Project } from "@/lib/projects";
 import { absolute, jsonLd, ogImage, PERSON } from "@/lib/site";
 
 // Page d'un projet, d'un seul tenant : le processus étape par étape (méthode de la page Processus),
@@ -404,6 +404,15 @@ function texteBlocs(blocs: string[]) {
         <ul key={i} className="list-disc space-y-1 pl-5">
           {items.map((t) => <li key={t}>{t}</li>)}
         </ul>
+      );
+    } else if (b.startsWith("![")) {
+      const [, alt, src] = b.match(/^!\[(.*)\]\((.*)\)$/) ?? [];
+      out.push(
+        <figure key={i} className="my-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(src)} alt={alt} loading="lazy" className="h-auto w-full" />
+          <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{alt.toLowerCase()}</figcaption>
+        </figure>
       );
     } else if (b.startsWith("### ")) out.push(<h4 key={i} className="mt-2 font-semibold">{b.slice(4)}</h4>);
     else if (b.startsWith("## ")) out.push(<h3 key={i} className="mt-4 text-xl font-bold tracking-tight">{b.slice(3)}</h3>);

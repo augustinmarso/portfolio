@@ -24,7 +24,7 @@ export type ProjectText = {
   // textes par étape (« 1 » à « 5 » → paragraphes), écrits dans notes.md de l'atelier
   notesEtapes?: Record<string, string[]>;
   // texte long sous les planches, par parties ; dans « blocs » : « ## » et « ### » intertitres,
-  // « - » liste, « > » citation, « ? » question en gras, sinon paragraphe
+  // « - » liste, « > » citation, « ? » question en gras, « ![légende](/projects/…) » image, sinon paragraphe
   texte?: { titre: string; blocs: string[] }[];
 };
 export type ProjectVideo = { src: string; poster: string; son?: boolean };
