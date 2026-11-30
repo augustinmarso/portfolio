@@ -2583,14 +2583,14 @@
     "slug": "points-de-vue",
     "title": "Points de vue",
     "cover": {
-      "src": "/projects/points-de-vue/thumb.webp",
+      "src": "/projects/points-de-vue/thumb-v2.webp",
       "width": 446,
       "height": 560
     },
     "hover": {
-      "src": "/projects/points-de-vue/hover.webp",
-      "width": 560,
-      "height": 315
+      "src": "/projects/points-de-vue/survol.webp",
+      "width": 446,
+      "height": 560
     },
     "images": [
       {
