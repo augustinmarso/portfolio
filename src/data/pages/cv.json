@@ -194,6 +194,13 @@
       "type": "partenariat"
     },
     {
+      "nom": "Les Compagnons du Devoir et du Tour de France",
+      "logo": "/partenaires/compagnons-du-devoir.svg",
+      "projet": "compagnons-du-devoir",
+      "ratio": 1.07,
+      "type": "partenariat"
+    },
+    {
       "nom": "Mobilier national",
       "logo": "/partenaires/mobilier-national.png",
       "projet": "les-mauvais-lundis",

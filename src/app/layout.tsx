@@ -53,10 +53,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col">
-        {/* filtre des logos : leurs parties sombres deviennent bleu pâle (#8a99d6), le blanc devient transparent */}
+        {/* filtre des logos : leurs parties sombres deviennent bleu (#6b7cc4, un peu plus foncé que le bleu pâle #8a99d6 des pictos), le blanc devient transparent */}
         <svg aria-hidden width="0" height="0" className="absolute">
           <filter id="logo-bleu" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0 0 0 0 0.541  0 0 0 0 0.6  0 0 0 0 0.839  -0.2126 -0.7152 -0.0722 1 0" />
+            <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.486  0 0 0 0 0.769  -0.2126 -0.7152 -0.0722 1 0" />
           </filter>
         </svg>
         <LoadingScreen />
