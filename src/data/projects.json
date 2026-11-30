@@ -1641,11 +1641,17 @@
     "slug": "le-jeu-de-la-grenouille",
     "title": "Le Jeu de la Grenouille",
     "cover": {
-      "src": "/projects/le-jeu-de-la-grenouille/thumb-v3-07.webp",
+      "src": "/projects/le-jeu-de-la-grenouille/thumb-v3-vol.webp",
       "width": 560,
-      "height": 373
+      "height": 560
     },
     "images": [
+      {
+        "src": "/projects/le-jeu-de-la-grenouille/v3-vol.webp",
+        "width": 2000,
+        "height": 2000,
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-vol-sm.webp"
+      },
       {
         "src": "/projects/le-jeu-de-la-grenouille/v3-01.webp",
         "width": 2000,
