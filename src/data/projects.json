@@ -2912,5 +2912,61 @@
       "width": 560,
       "height": 560
     }
+  },
+  {
+    "slug": "compagnons-du-devoir",
+    "title": "Compagnons du Devoir",
+    "cover": {
+      "src": "/projects/compagnons-du-devoir/thumb.webp",
+      "width": 560,
+      "height": 315
+    },
+    "images": [
+      {
+        "src": "/projects/compagnons-du-devoir/01.webp",
+        "sm": "/projects/compagnons-du-devoir/01-sm.webp",
+        "width": 2000,
+        "height": 1125
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/02.webp",
+        "sm": "/projects/compagnons-du-devoir/02-sm.webp",
+        "width": 2000,
+        "height": 1125
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/03.webp",
+        "sm": "/projects/compagnons-du-devoir/03-sm.webp",
+        "width": 1920,
+        "height": 1450
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/04.webp",
+        "sm": "/projects/compagnons-du-devoir/04-sm.webp",
+        "width": 1477,
+        "height": 2000
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/05.webp",
+        "width": 982,
+        "height": 2000
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/06.webp",
+        "width": 914,
+        "height": 2000
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/07.webp",
+        "width": 889,
+        "height": 2000
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/08.webp",
+        "sm": "/projects/compagnons-du-devoir/08-sm.webp",
+        "width": 1920,
+        "height": 1450
+      }
+    ]
   }
 ]

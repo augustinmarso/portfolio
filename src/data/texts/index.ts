@@ -3,6 +3,7 @@ import type { ProjectText } from "@/lib/projects";
 import banc_tapis_petite_voiture from "./banc-tapis-petite-voiture.json";
 import cafetiere_au_beurre from "./cafetiere-au-beurre.json";
 import collection_d_objets_liturgiques from "./collection-d-objets-liturgiques.json";
+import compagnons_du_devoir from "./compagnons-du-devoir.json";
 import cylinder_chair from "./cylinder-chair.json";
 import de_passager_a_equipier from "./de-passager-a-equipier.json";
 import echappee from "./echappee.json";
@@ -26,6 +27,7 @@ export const texts: Record<string, ProjectText> = {
   "banc-tapis-petite-voiture": banc_tapis_petite_voiture,
   "cafetiere-au-beurre": cafetiere_au_beurre,
   "collection-d-objets-liturgiques": collection_d_objets_liturgiques,
+  "compagnons-du-devoir": compagnons_du_devoir,
   "cylinder-chair": cylinder_chair,
   "de-passager-a-equipier": de_passager_a_equipier,
   "echappee": echappee,

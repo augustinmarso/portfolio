@@ -3,6 +3,7 @@
     "banc-tapis-petite-voiture",
     "cafetiere-au-beurre",
     "collection-d-objets-liturgiques",
+    "compagnons-du-devoir",
     "cylinder-chair",
     "de-passager-a-equipier",
     "echappee",
@@ -22,6 +23,7 @@
     "points-de-vue"
   ],
   "titles": {
+    "compagnons-du-devoir": "Compagnons du Devoir · Habiter et vivre ensemble",
     "ephemeride": "Éphéméride",
     "la-societe-de-jeux": "La société de jeux",
     "porte-cle-jeton-de-caddie": "Porte-clé jeton de caddie",
