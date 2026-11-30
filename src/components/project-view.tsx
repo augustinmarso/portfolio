@@ -242,7 +242,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                 <figure>
                   <VideoPlayer src={video.src} poster={video.poster} label={`Essais de chaleur — ${project.title}`} />
                   <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
-                    essais de chaleur des sept versions : calcul en python (numpy, scipy), film assemblé avec ffmpeg
+                    la chaleur dans cinq versions, visualisée dans blender : températures calculées en python (numpy, scipy), projetées sur les modèles 3d
                   </figcaption>
                 </figure>
               )}

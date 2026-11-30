@@ -30,7 +30,7 @@
     "Dessin au trait des pièces du KAI reliées à l'assemblage",
     "Trois vues du modèle 3D : face, côté, dessus",
     "Les versions de recherche du KAI en gris, leur coupe par matière et leur résultat",
-    "Simulation de la chaleur dans chaque version, six heures après avoir versé l'eau (calcul en Python, pas une mesure)",
+    "La chaleur dans cinq versions, visualisée dans Blender six heures après avoir versé l'eau (températures calculées en Python, projetées sur les modèles 3D)",
     "Dessin au trait des pièces du KAI final",
     "Comment la chaleur a été testée : modèle 3D (Rhino, Blender), coupe par matière et calcul en Python (NumPy, SciPy), film avec FFmpeg"
   ],
