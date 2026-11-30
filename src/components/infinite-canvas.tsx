@@ -39,40 +39,68 @@ function useViewport() {
 
 const wrap = (v: number, m: number) => ((v % m) + m) % m;
 
-type ShowPlan = (slug: string | null) => void;
+// Plans techniques en traits fins derrière les cartes, l'un après l'autre comme un GIF : chacun
+// apparaît, reste, disparaît, puis le suivant (ordre mélangé). Un seul chargé à la fois, le suivant
+// préchargé pendant que le courant est à l'écran.
+const PLAN_OPACITE = 0.38;
+const PLAN_DUREE = 7000; // ms : 1,6 s d'apparition, ~3,8 s à l'écran, 1,6 s de disparition, puis un blanc
 
-// Plan technique du projet survolé, en traits fins derrière les cartes. État à part : survoler
-// ne redessine pas les centaines de cartes. Chaque plan n'est chargé qu'au premier survol.
-function PlanFond({ projects, showRef }: { projects: Project[]; showRef: React.RefObject<ShowPlan | null> }) {
-  const [current, setCurrent] = useState<string | null>(null);
-  const [seen, setSeen] = useState<string[]>([]);
+function PlanFond({ projects }: { projects: Project[] }) {
+  const [order, setOrder] = useState<string[]>([]);
+  const [i, setI] = useState(0);
+  const imgRef = useRef<HTMLImageElement>(null);
+  // ordre mélangé après le montage (rendu serveur et client identiques)
   useEffect(() => {
-    showRef.current = (slug) => {
-      setCurrent(slug);
-      if (slug) setSeen((v) => (v.includes(slug) ? v : [...v, slug]));
+    const plans = projects.filter((p) => p.plan).map((p) => p.plan as string);
+    for (let k = plans.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [plans[k], plans[j]] = [plans[j], plans[k]];
+    }
+    setOrder(plans); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [projects]);
+  const src = order.length ? order[i % order.length] : null;
+  useEffect(() => {
+    if (order.length > 1) new Image().src = order[(i + 1) % order.length]; // préchargement du suivant
+  }, [order, i]);
+  // l'animation part une fois l'image chargée (déjà en cache ou non) ; à la fin, plan suivant
+  useEffect(() => {
+    const el = imgRef.current;
+    if (!el || !src) return;
+    let anim: Animation | null = null;
+    let timer = 0;
+    const play = () => {
+      anim = el.animate(
+        [
+          { opacity: 0 },
+          { opacity: PLAN_OPACITE, offset: 0.23 },
+          { opacity: PLAN_OPACITE, offset: 0.77 },
+          { opacity: 0, offset: 1 },
+        ],
+        { duration: PLAN_DUREE * 0.92, easing: "ease-in-out", fill: "forwards" }
+      );
+      anim.finished.then(() => (timer = window.setTimeout(() => setI((v) => v + 1), PLAN_DUREE * 0.08))).catch(() => {});
     };
+    if (el.complete && el.naturalWidth) play();
+    else el.addEventListener("load", play, { once: true });
     return () => {
-      showRef.current = null;
+      el.removeEventListener("load", play);
+      anim?.cancel();
+      window.clearTimeout(timer);
     };
-  }, [showRef]);
+  }, [src]);
+  if (!src) return null;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      {projects
-        .filter((p) => p.plan && seen.includes(p.slug))
-        .map((p) => (
-          // eslint-disable-next-line @next/next/no-img-element -- trait sur fond transparent, déjà au bon format
-          <img
-            key={p.slug}
-            src={p.plan}
-            alt=""
-            decoding="async"
-            draggable={false}
-            className={cn(
-              "absolute inset-0 m-auto max-h-[82%] max-w-[90%] transition-opacity duration-700 ease-out",
-              current === p.slug ? "opacity-[0.38]" : "opacity-0"
-            )}
-          />
-        ))}
+      {/* eslint-disable-next-line @next/next/no-img-element -- trait sur fond transparent, déjà au bon format */}
+      <img
+        key={src}
+        ref={imgRef}
+        src={src}
+        alt=""
+        decoding="async"
+        draggable={false}
+        className="absolute inset-0 m-auto max-h-[82%] max-w-[90%] opacity-0"
+      />
     </div>
   );
 }
@@ -203,17 +231,8 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
 
   // Préchargement de la page d'un projet au survol de sa carte, une fois par projet.
   const prefetched = useRef(new Set<string>());
-  const showPlan = useRef<ShowPlan | null>(null);
-  const planSlug = useRef<string | null>(null);
-  const withPlan = useMemo(() => new Set(projects.filter((p) => p.plan).map((p) => p.slug)), [projects]);
   const onPointerOver = (e: React.PointerEvent) => {
     const slug = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-slug]")?.dataset.slug;
-    // hors d'une carte (ou carte sans plan, ou écran tactile) : le plan s'efface
-    const plan = slug && withPlan.has(slug) && e.pointerType === "mouse" ? slug : null;
-    if (plan !== planSlug.current) {
-      planSlug.current = plan;
-      showPlan.current?.(plan);
-    }
     if (!slug || prefetched.current.has(slug)) return;
     prefetched.current.add(slug);
     router.prefetch(`/projets/${slug}`);
@@ -245,14 +264,9 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
-      onPointerLeave={() => {
-        endDrag();
-        // sortie du canvas (barre du bas, fenêtre) : plus de carte sous la souris
-        planSlug.current = null;
-        showPlan.current?.(null);
-      }}
+      onPointerLeave={endDrag}
     >
-      <PlanFond projects={projects} showRef={showPlan} />
+      <PlanFond projects={projects} />
       <div ref={zoomRef} className="absolute inset-0 origin-center will-change-transform">
       <div ref={planeRef} className="absolute left-0 top-0 will-change-transform">
         {ready && Array.from({ length: copiesY }).flatMap((_, ty) =>
