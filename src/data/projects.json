@@ -60,6 +60,11 @@
         "sm": "/projects/banc-tapis-petite-voiture/08-sm.webp",
         "width": 2000,
         "height": 1333
+      },
+      {
+        "src": "/projects/banc-tapis-petite-voiture/hammer-nail.webp",
+        "width": 750,
+        "height": 1047
       }
     ]
   },

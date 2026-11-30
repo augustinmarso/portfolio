@@ -5,7 +5,7 @@
   "themes": [
     "mobilier",
     "jeu",
-    "espace public"
+    "enfance"
   ],
   "intro": "Un exercice : construire un banc avec de simples tasseaux de bois et des matériaux de réemploi, en s'inspirant du livre « Hammer & Nail ». Le dossier est un tapis de petite voiture tendu entre les montants. Il fait du banc un support de jeu autant que d'assise, installé dans la rue ou un jardin.",
   "captions": [
@@ -16,6 +16,7 @@
     "Deux personnes approchent du banc dans une allée",
     "Deux personnes installent le banc",
     "Deux personnes assises côte à côte",
-    "Une personne allongée sur l'assise"
+    "Une personne allongée sur l'assise",
+    "La référence : le livre « Hammer & Nail » d’Erik Eje Almqvist (Pavilion, 2022), des meubles cloués d’après Enzo Mari"
   ]
 }
