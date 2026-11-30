@@ -345,13 +345,15 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
         </g>
       </svg>
 
-      {/* Vignettes rectangulaires en noir et blanc, posées à l'extérieur de leur point (couleur au survol). */}
+      {/* Vignettes en noir et blanc, au format de leur image, posées à l'extérieur de leur point (couleur au survol). */}
       {frame.nodes
         .filter((n) => n.kind === "project")
         .map((n) => {
           const c = n.project!.cover;
-          const tw = thumbW(size.w, k);
-          const th = tw * 0.6; // recadrage paysage uniforme, comme des tirages
+          // format d'origine de l'image (pas de recadrage), à surface égale pour toutes les vignettes
+          const r = c.height / c.width;
+          const tw = thumbW(size.w, k) * Math.sqrt(0.6 / r);
+          const th = tw * r;
           const ox = n.x - size.w / 2;
           const oy = n.y - size.h / 2;
           const len = Math.hypot(ox, oy) || 1;
