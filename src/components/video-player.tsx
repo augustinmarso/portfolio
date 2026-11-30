@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
 
 // Vidéo de démonstration cadrée sur le téléphone : lecture automatique en boucle,
 // sans barre de lecture ; un clic met en pause, le bouton lecture n'apparaît qu'en pause.
-export function VideoPlayer({ src, poster, label }: { src: string; poster: string; label: string }) {
+// phone : maquette de téléphone, coins blancs hors du contour arrondi (rayon ≈ 100 px sur 620) masqués
+export function VideoPlayer({ src, poster, label, phone }: { src: string; poster: string; label: string; phone?: boolean }) {
   const [playing, setPlaying] = useState(true);
   const userPaused = useRef(false);
 
@@ -31,6 +32,7 @@ export function VideoPlayer({ src, poster, label }: { src: string; poster: strin
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         className="mx-auto block max-h-[calc(100dvh-120px)] w-auto cursor-pointer"
+        style={phone ? { borderRadius: "16.5% / 7.8%" } : undefined}
       />
       <button
         type="button"

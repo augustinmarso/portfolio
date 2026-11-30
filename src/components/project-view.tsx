@@ -209,7 +209,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           {video && !videoDedans && (
             <div className={cn("mt-12", project.boucle && "md:min-h-[260dvh]")}>
               <figure className="md:sticky md:top-[84px]">
-                <VideoPlayer src={video.src} poster={video.poster} label={`Vidéo de présentation — ${project.title}`} />
+                <VideoPlayer src={video.src} poster={video.poster} label={`Vidéo de présentation — ${project.title}`} phone={video.src.endsWith("/de-passager-a-equipier.mp4") || video.src.endsWith("/ludilove.mp4")} />
               </figure>
             </div>
           )}
