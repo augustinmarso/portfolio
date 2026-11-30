@@ -202,7 +202,12 @@
         "width": 1200,
         "height": 1200
       }
-    ]
+    ],
+    "hover": {
+      "src": "/projects/cafetiere-au-beurre/survol.webp",
+      "width": 420,
+      "height": 560
+    }
   },
   {
     "slug": "collection-d-objets-liturgiques",
@@ -1403,7 +1408,12 @@
         "width": 582,
         "height": 2000
       }
-    ]
+    ],
+    "hover": {
+      "src": "/projects/kai/survol.webp",
+      "width": 560,
+      "height": 420
+    }
   },
   {
     "slug": "la-societe-de-jeux",
@@ -2427,7 +2437,12 @@
         "width": 1280,
         "height": 693
       }
-    ]
+    ],
+    "hover": {
+      "src": "/projects/recolteur-pomme-de-pin/survol.webp",
+      "width": 560,
+      "height": 315
+    }
   },
   {
     "slug": "les-mauvais-lundis",
@@ -2557,7 +2572,12 @@
         "width": 2000,
         "height": 1250
       }
-    ]
+    ],
+    "hover": {
+      "src": "/projects/les-mauvais-lundis/survol.webp",
+      "width": 373,
+      "height": 560
+    }
   },
   {
     "slug": "points-de-vue",
