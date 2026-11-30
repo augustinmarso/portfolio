@@ -15,7 +15,6 @@
     "Vue éclatée du KAI final : coque, manchon de liège, cuve d'eau, cuve de préparation, bouchon",
     "Le KAI final ouvert : le lait fermenté dans la cuve, la louche, un bol servi",
     "Coupe légendée du KAI final et température de la préparation après 10 heures, version par version",
-    "Préparation versée dans le KAI et servie à la cuillère",
     "Bouteilles de lait cru fermentant sur un radiateur",
     "Kaïku basques, références de forme et de geste",
     "Yaourtière SEB électrique, la référence d'usage à remplacer (photo : Pinpin, Wikimedia Commons, CC BY-SA 3.0)",
@@ -35,6 +34,7 @@
     "Comment la chaleur a été testée : modèle 3D (Rhino, Blender), coupe par matière et calcul en Python (NumPy, SciPy), film avec FFmpeg"
   ],
   "processus": [
+    7,
     8,
     9,
     10,
@@ -50,8 +50,7 @@
     20,
     21,
     22,
-    23,
-    24
+    23
   ],
   "etapes": {
     "17.webp": 3,
