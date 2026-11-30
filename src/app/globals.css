@@ -192,19 +192,19 @@
 /* Deuxième version des couleurs : bleu sur beige, prélevés dans la planche « L'ostensoir »
    (collection d'objets liturgiques). Classe posée sur <html> par le bouton de l'en-tête. */
 .ostensoir {
-  --background: #f6e6d9;
+  --background: #f3ede1;
   --foreground: #433f78;
-  --card: #f6e6d9;
+  --card: #f3ede1;
   --card-foreground: #433f78;
-  --popover: #f6e6d9;
+  --popover: #f3ede1;
   --popover-foreground: #433f78;
   --primary: #615d93;
-  --primary-foreground: #f6e6d9;
-  --secondary: #efdccd;
+  --primary-foreground: #f3ede1;
+  --secondary: #ebe4d6;
   --secondary-foreground: #433f78;
-  --muted: #efdccd;
+  --muted: #ebe4d6;
   --muted-foreground: #56518a; /* texte secondaire ≥ 4,5:1 sur le beige */
-  --accent: #efdccd;
+  --accent: #ebe4d6;
   --accent-foreground: #433f78;
   --border: color-mix(in srgb, #615d93 22%, transparent);
   --input: color-mix(in srgb, #615d93 30%, transparent);

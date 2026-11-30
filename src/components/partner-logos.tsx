@@ -7,7 +7,7 @@ export type Partner = { nom: string; logo: string; projet: string; ratio: number
 // sinon les logotypes très larges écrasent les emblèmes carrés. `scale` agrandit le tout.
 export const logoHeight = (ratio: number, scale = 1) => Math.round(Math.min(44, Math.sqrt(3000 / ratio)) * scale);
 
-// Tous passés en niveaux de gris pour former une bande homogène (le noir uni effacerait les logos à fond plein, comme Silmo).
+// Tous en bleu pâle (filtre #logo-bleu de la mise en page) pour former une bande homogène.
 export function PartnerLogo({ p, scale }: { p: Partner; scale?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- petits logos fixes, aussi imprimés
@@ -16,7 +16,7 @@ export function PartnerLogo({ p, scale }: { p: Partner; scale?: number }) {
       alt={p.nom}
       title={p.nom}
       style={{ height: logoHeight(p.ratio, scale) }}
-      className="w-auto object-contain grayscale dark:invert"
+      className="w-auto object-contain [filter:url(#logo-bleu)]"
     />
   );
 }
@@ -27,7 +27,7 @@ export function PartnerLogos({ partners }: { partners: Partner[] }) {
     <ul className="flex flex-wrap items-center gap-x-10 gap-y-6 print:gap-x-6 print:gap-y-3">
       {partners.map((p) => (
         <li key={p.nom}>
-          <Link href={`/projets/${p.projet}/`} className="block opacity-70 transition-opacity hover:opacity-100 print:opacity-90">
+          <Link href={`/projets/${p.projet}/`} className="block transition-opacity hover:opacity-70">
             <PartnerLogo p={p} />
           </Link>
         </li>

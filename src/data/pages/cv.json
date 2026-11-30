@@ -192,6 +192,13 @@
       "projet": "points-de-vue",
       "ratio": 3.12,
       "type": "partenariat"
+    },
+    {
+      "nom": "Mobilier national",
+      "logo": "/partenaires/mobilier-national.png",
+      "projet": "les-mauvais-lundis",
+      "ratio": 4.37,
+      "type": "concours"
     }
   ]
 }

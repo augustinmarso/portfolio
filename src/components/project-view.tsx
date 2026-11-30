@@ -249,7 +249,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           {partners.length > 0 && (
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4" aria-label="Partenaires du projet">
               {partners.map((p) => (
-                <span key={p.nom} className="opacity-70">
+                <span key={p.nom}>
                   <PartnerLogo p={p} scale={0.85} />
                 </span>
               ))}

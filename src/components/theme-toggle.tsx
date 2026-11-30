@@ -18,7 +18,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Changer les couleurs du site"
       title="Changer les couleurs"
-      className="size-4 shrink-0 self-center rounded-full border-2 border-[#615d93] bg-[#f6e6d9] transition-transform hover:scale-125 ostensoir:border-neutral-900 ostensoir:bg-white"
+      className="size-4 shrink-0 self-center rounded-full border-2 border-[#615d93] bg-[#f3ede1] transition-transform hover:scale-125 ostensoir:border-neutral-900 ostensoir:bg-white"
     />
   );
 }
