@@ -39,7 +39,8 @@
     "Modèle 3D sans matière : le plateau et les grenouilles, vue de trois quarts",
     "Recherche de forme en 3D, Roseaux : version au sol, coupelles perchées à hauteurs variées",
     "Recherche de forme en 3D, Cerceaux : un galet au mur et des anneaux à traverser",
-    "Plan de découpe laser : dos, façade, 14 entretoises et 4 cloisons en contreplaqué de bouleau, patron de la grenouille en feutre"
+    "Planche bois : dos, façade, 14 entretoises et 4 cloisons imbriqués dans un panneau de contreplaqué de bouleau, traits de coupe en rouge",
+    "Planche feutre : cinq grenouilles imbriquées par planche, une planche rose et une planche bleue"
   ],
   "processus": [
     10,
@@ -63,7 +64,8 @@
     28,
     29,
     30,
-    31
+    31,
+    32
   ],
   "etapes": {
     "12.webp": 2,
@@ -87,7 +89,8 @@
     "08.webp": 4,
     "09.webp": 4,
     "10.webp": 4,
-    "plan-decoupe-laser.webp": 5
+    "planche-bois.webp": 5,
+    "planche-feutre.webp": 5
   },
   "masquees": [
     "v3-01.webp",

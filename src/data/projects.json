@@ -1818,10 +1818,16 @@
         "height": 1200
       },
       {
-        "src": "/projects/le-jeu-de-la-grenouille/plan-decoupe-laser.webp",
-        "sm": "/projects/le-jeu-de-la-grenouille/plan-decoupe-laser-sm.webp",
+        "src": "/projects/le-jeu-de-la-grenouille/planche-bois.webp",
+        "sm": "/projects/le-jeu-de-la-grenouille/planche-bois-sm.webp",
         "width": 2000,
-        "height": 1488
+        "height": 1861
+      },
+      {
+        "src": "/projects/le-jeu-de-la-grenouille/planche-feutre.webp",
+        "sm": "/projects/le-jeu-de-la-grenouille/planche-feutre-sm.webp",
+        "width": 2000,
+        "height": 2440
       }
     ]
   },
