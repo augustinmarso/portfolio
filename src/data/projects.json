@@ -1457,6 +1457,18 @@
         "sm": "/projects/kai/33-sm.webp",
         "width": 1448,
         "height": 1086
+      },
+      {
+        "src": "/projects/kai/34.webp",
+        "sm": "/projects/kai/34-sm.webp",
+        "width": 1459,
+        "height": 931
+      },
+      {
+        "src": "/projects/kai/35.webp",
+        "sm": "/projects/kai/35-sm.webp",
+        "width": 806,
+        "height": 966
       }
     ],
     "hover": {

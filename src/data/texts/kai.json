@@ -32,7 +32,9 @@
     "Les versions de recherche et leurs résultats",
     "Les pièces du KAI final, au trait",
     "Schémas et mode d'emploi",
-    "Croquis de recherche"
+    "Croquis de recherche",
+    "Croquis de recherche : la forme inclinée",
+    "Croquis : le KAI en forme de kaïku"
   ],
   "processus": [
     7,
@@ -51,7 +53,9 @@
     20,
     21,
     22,
-    23
+    23,
+    24,
+    25
   ],
   "etapes": {
     "17.webp": 3,
@@ -70,7 +74,9 @@
     "32.webp": 3,
     "33.webp": 3,
     "25-v3.webp": 3,
-    "03-v2.webp": 2
+    "03-v2.webp": 2,
+    "34.webp": 3,
+    "35.webp": 2
   },
   "masquees": [
     "04.webp",
@@ -81,6 +87,8 @@
     "19.webp"
   ],
   "petites": [
-    "25-v3.webp"
+    "25-v3.webp",
+    "34.webp",
+    "35.webp"
   ]
 }
