@@ -53,6 +53,7 @@ export const THEMES = [
   "espace public",
   "enfance",
   "nature",
+  "biomimétisme",
   "rituel",
 ] as const;
 
