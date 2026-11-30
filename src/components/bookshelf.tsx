@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const SHELF_H = 228; // hauteur utile de l'étagère, en px à l'échelle 1
 const DEPTH = 150; // profondeur des livres
 const px = (n: number) => `calc(${n}px * var(--s))`;
-const INK = "#1e1e1e"; // trait
+const INK = "var(--ink, #1e1e1e)"; // trait (bleu dans la version ostensoir)
 const LINE = `1.5px solid ${INK}`;
 const PAGES = `repeating-linear-gradient(90deg, transparent 0 5px, ${INK} 5px 6px), #f6f1e6`; // tranche : quelques traits sur un aplat crème
 const shade = (c: string, k: number) => `color-mix(in srgb, ${c} ${k}%, ${INK})`;

@@ -38,6 +38,7 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant ostensoir (&:is(.ostensoir *));
 
 @theme inline {
   --color-background: var(--background);
@@ -150,6 +151,29 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Deuxième version des couleurs : bleu sur beige, prélevés dans la planche « L'ostensoir »
+   (collection d'objets liturgiques). Classe posée sur <html> par le bouton de l'en-tête. */
+.ostensoir {
+  --background: #f6e6d9;
+  --foreground: #615d93;
+  --card: #f6e6d9;
+  --card-foreground: #615d93;
+  --popover: #f6e6d9;
+  --popover-foreground: #615d93;
+  --primary: #615d93;
+  --primary-foreground: #f6e6d9;
+  --secondary: #efdccd;
+  --secondary-foreground: #615d93;
+  --muted: #efdccd;
+  --muted-foreground: #827ba2;
+  --accent: #efdccd;
+  --accent-foreground: #615d93;
+  --border: color-mix(in srgb, #615d93 22%, transparent);
+  --input: color-mix(in srgb, #615d93 30%, transparent);
+  --ring: color-mix(in srgb, #615d93 55%, transparent);
+  --ink: #615d93; /* traits de la bibliothèque (pourquoi) */
 }
 
 @layer base {

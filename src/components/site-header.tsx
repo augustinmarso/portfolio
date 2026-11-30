@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { SiteNav, type NavHref } from "@/components/site-nav";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 function Bar({ active }: { active: NavHref }) {
   return (
@@ -8,7 +9,10 @@ function Bar({ active }: { active: NavHref }) {
       <Link href="/" className="text-lg font-bold tracking-tight">
         augustin marsollier
       </Link>
-      <SiteNav active={active} />
+      <div className="flex items-baseline gap-x-4 sm:gap-x-5">
+        <SiteNav active={active} />
+        <ThemeToggle />
+      </div>
     </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ImageZoom } from "@/components/image-zoom";
 import { LoadingScreen } from "@/components/loading-screen";
 import { OffscreenPause } from "@/components/offscreen-pause";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -41,12 +42,22 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className="h-full antialiased">
+    // suppressHydrationWarning : le script ci-dessous peut ajouter la classe « ostensoir » avant React
+    <html lang="fr" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        {/* version des couleurs choisie lors d'une visite précédente, remise avant l'affichage */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("couleurs")==="ostensoir")document.documentElement.classList.add("ostensoir")}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">
         <LoadingScreen />
         {children}
         <SmoothScroll />
         <OffscreenPause />
+        <ImageZoom />
       </body>
     </html>
   );
