@@ -29,6 +29,8 @@ export function ProjectPageView({ project }: { project: Project }) {
   const video = project.video;
   // vidéo en boucle placée après la 1re planche (comme sur Behance) plutôt qu'en tête
   const boucleApres1 = project.slug === "porte-cle-jeton-de-caddie";
+  // KAI : le film des essais de chaleur va dans le processus (étape 4, « éprouver »), pas dans la colonne de côté
+  const videoDedans = project.slug === "kai";
   // Mémoire « La société de jeux » : ses 17 doubles pages en image sont remplacées par le mémoire
   // mis en page dans le site (vrai texte en Scoutie Sans, BD et flèches gardées), en pleine largeur.
   // Il remplace toutes les planches du produit ; les croquis restent dans le processus.
@@ -204,7 +206,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           {/* Exception : le téléphone sous le texte ; une fois apparu, il reste fixe pendant le défilement. */}
           {/* Avec une vidéo 3D en dessous : le téléphone reste accroché le long d'une piste haute (≈ 2 écrans
               de défilement) ; la vidéo 3D n'arrive qu'à la fin de cette piste, puis reste accrochée à son tour. */}
-          {video && (
+          {video && !videoDedans && (
             <div className={cn("mt-12", project.boucle && "md:min-h-[260dvh]")}>
               <figure className="md:sticky md:top-[84px]">
                 <VideoPlayer src={video.src} poster={video.poster} label={`Vidéo de présentation — ${project.title}`} />
@@ -235,6 +237,14 @@ export function ProjectPageView({ project }: { project: Project }) {
                     <p key={para}>{para}</p>
                   ))}
                 </div>
+              )}
+              {video && videoDedans && step === 4 && (
+                <figure>
+                  <VideoPlayer src={video.src} poster={video.poster} label={`Essais de chaleur — ${project.title}`} />
+                  <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
+                    essais de chaleur des sept versions : calcul en python (numpy, scipy), film assemblé avec ffmpeg
+                  </figcaption>
+                </figure>
               )}
               <div className="grid items-start gap-x-4 gap-y-8 sm:grid-cols-2">
                 {plates.map((n, k) => {
