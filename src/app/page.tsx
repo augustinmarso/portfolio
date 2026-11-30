@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { firstVisible } from "@/lib/canvas-layout";
+import { HomeDecor } from "@/components/home-decor";
 import { HomeViews } from "@/components/home-views";
 import { SiteHeader } from "@/components/site-header";
 import { projects } from "@/lib/projects";
@@ -40,6 +41,7 @@ export default function Home() {
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PERSON) }} />
 
+      <HomeDecor />
       <HomeViews projects={projects} />
 
       <SiteHeader active="/" />

@@ -93,7 +93,7 @@ export function ProjectPageView({ project }: { project: Project }) {
 
   // Cartouche de plan (NF EN ISO 7200), en pied de page projet : esprit dessin industriel.
   const cartouche = (
-    <dl className="mt-16 grid grid-cols-2 border-l border-t border-foreground/40 font-mono text-[10px] uppercase leading-tight sm:grid-cols-4 lg:grid-cols-8 [&>div]:border-b [&>div]:border-r [&>div]:border-foreground/40 [&>div]:px-2 [&>div]:py-1.5 [&_dd]:mt-0.5 [&_dt]:text-muted-foreground">
+    <dl className="mt-16 grid grid-cols-2 border-l border-t border-[var(--grid)] font-mono text-[10px] uppercase leading-tight sm:grid-cols-4 lg:grid-cols-8 [&>div]:border-b [&>div]:border-r [&>div]:border-[var(--grid)] [&>div]:px-2 [&>div]:py-1.5 [&_dd]:mt-0.5 [&_dt]:text-muted-foreground">
       <div className="col-span-2"><dt>titre</dt><dd className="normal-case">{project.title}</dd></div>
       <div><dt>réf.</dt><dd>{ref}</dd></div>
       <div><dt>date</dt><dd>{text?.year ?? "—"}</dd></div>

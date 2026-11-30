@@ -28,8 +28,6 @@ export function SiteHeader({ active, className }: { active: NavHref; className?:
       </div>
       <div className={cn(BAR, "fixed inset-x-0 top-0 z-50 bg-background px-4 sm:px-6")}>
         <Bar active={active} />
-        {/* réglet gradué (mm), esprit dessin industriel */}
-        <span aria-hidden className="ruler pointer-events-none absolute inset-x-0 bottom-0 h-2" />
       </div>
     </header>
   );
