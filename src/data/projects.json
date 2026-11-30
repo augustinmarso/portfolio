@@ -2753,6 +2753,11 @@
         "width": 1600,
         "height": 2000
       }
-    ]
+    ],
+    "hover": {
+      "src": "/projects/montre-aiguilles-en-chaine/survol.webp",
+      "width": 560,
+      "height": 560
+    }
   }
 ]
