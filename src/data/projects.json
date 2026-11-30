@@ -2955,12 +2955,24 @@
       {
         "src": "/projects/compagnons-du-devoir/03.webp",
         "sm": "/projects/compagnons-du-devoir/03-sm.webp",
-        "width": 1500,
-        "height": 2000
+        "width": 2000,
+        "height": 1125
       },
       {
         "src": "/projects/compagnons-du-devoir/04.webp",
         "sm": "/projects/compagnons-du-devoir/04-sm.webp",
+        "width": 2000,
+        "height": 1125
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/05.webp",
+        "sm": "/projects/compagnons-du-devoir/05-sm.webp",
+        "width": 1500,
+        "height": 2000
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/06.webp",
+        "sm": "/projects/compagnons-du-devoir/06-sm.webp",
         "width": 1500,
         "height": 2000
       }
