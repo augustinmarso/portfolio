@@ -72,16 +72,15 @@
     "recherche-a.webp": 3
   },
   "masquees": [
+    "21.webp",
+    "22.webp",
     "09.webp",
-    "10.webp",
     "11.webp",
     "12.webp",
     "14.webp",
     "15.webp",
-    "16.webp",
     "17.webp",
-    "21.webp",
-    "22.webp",
-    "23.webp"
+    "10.webp",
+    "16.webp"
   ]
 }
