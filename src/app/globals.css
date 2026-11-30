@@ -96,7 +96,7 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.45 0 0); /* ≈ 7:1 sur blanc, lisible en petit */
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -157,19 +157,19 @@
    (collection d'objets liturgiques). Classe posée sur <html> par le bouton de l'en-tête. */
 .ostensoir {
   --background: #f6e6d9;
-  --foreground: #615d93;
+  --foreground: #433f78;
   --card: #f6e6d9;
-  --card-foreground: #615d93;
+  --card-foreground: #433f78;
   --popover: #f6e6d9;
-  --popover-foreground: #615d93;
+  --popover-foreground: #433f78;
   --primary: #615d93;
   --primary-foreground: #f6e6d9;
   --secondary: #efdccd;
-  --secondary-foreground: #615d93;
+  --secondary-foreground: #433f78;
   --muted: #efdccd;
-  --muted-foreground: #827ba2;
+  --muted-foreground: #56518a; /* texte secondaire ≥ 4,5:1 sur le beige */
   --accent: #efdccd;
-  --accent-foreground: #615d93;
+  --accent-foreground: #433f78;
   --border: color-mix(in srgb, #615d93 22%, transparent);
   --input: color-mix(in srgb, #615d93 30%, transparent);
   --ring: color-mix(in srgb, #615d93 55%, transparent);

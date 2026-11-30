@@ -1268,9 +1268,9 @@
     "slug": "kai",
     "title": "KAI",
     "cover": {
-      "src": "/projects/kai/thumb-v3.webp",
+      "src": "/projects/kai/thumb-v4.webp",
       "width": 560,
-      "height": 560
+      "height": 420
     },
     "images": [
       {
@@ -1893,14 +1893,9 @@
     "slug": "open-mind",
     "title": "Open Mind",
     "cover": {
-      "src": "/projects/open-mind/thumb.webp",
+      "src": "/projects/open-mind/thumb-v2.webp",
       "width": 560,
-      "height": 314
-    },
-    "hover": {
-      "src": "/projects/open-mind/hover.webp",
-      "width": 560,
-      "height": 314
+      "height": 560
     },
     "images": [
       {
@@ -2294,14 +2289,9 @@
     "slug": "recolteur-pomme-de-pin",
     "title": "Recolteur pomme de pin",
     "cover": {
-      "src": "/projects/recolteur-pomme-de-pin/thumb-v2.webp",
+      "src": "/projects/recolteur-pomme-de-pin/thumb-v3.webp",
       "width": 560,
-      "height": 560
-    },
-    "hover": {
-      "src": "/projects/recolteur-pomme-de-pin/hover-v2.webp",
-      "width": 560,
-      "height": 560
+      "height": 315
     },
     "images": [
       {
