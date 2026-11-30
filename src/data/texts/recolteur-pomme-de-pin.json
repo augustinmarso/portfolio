@@ -29,7 +29,8 @@
     "Vue éclatée : chapeau, volets, filet, gouttière, filtre, poche de 200 L, pieds en bambou et vis de fondation",
     "Schéma de fonctionnement de la version 2 : fermé le jour sec, ouvert la nuit humide, puis l'eau jusqu'aux cultures",
     "Version 2 en studio : moitié volets ouverts, moitié fermés",
-    "De la première version à la version 2 : le constat, ce que disent les recherches, la réponse"
+    "De la première version à la version 2 : le constat, ce que disent les recherches, la réponse",
+    "Version 2 dans Rhino et Grasshopper : un seul curseur, l'angle d'ouverture, fait pivoter tous les volets sur leurs charnières"
   ],
   "processus": [
     0,
@@ -38,6 +39,7 @@
     5,
     6,
     7,
+    22,
     8,
     9,
     10,
@@ -63,7 +65,8 @@
     "v2-07.webp": 3,
     "v2-09.webp": 2,
     "v2-03.webp": 3,
-    "v2-01.webp": 5
+    "v2-01.webp": 5,
+    "v2-10.webp": 4
   },
   "masquees": [
     "09.webp",

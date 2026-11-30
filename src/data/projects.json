@@ -2436,6 +2436,11 @@
         "sm": "/projects/recolteur-pomme-de-pin/v2-09-sm.webp",
         "width": 2000,
         "height": 1183
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/v2-10.webp",
+        "width": 1280,
+        "height": 693
       }
     ]
   },
