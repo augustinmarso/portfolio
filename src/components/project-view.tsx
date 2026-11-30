@@ -153,6 +153,18 @@ export function ProjectPageView({ project }: { project: Project }) {
                 <dd className="lowercase">{text.team}</dd>
               </div>
             )}
+            {text?.presse?.length ? (
+              <div className="flex gap-2">
+                <dt className="shrink-0 text-muted-foreground">presse</dt>
+                <dd className="grid gap-1 lowercase">
+                  {text.presse.map((a) => (
+                    <a key={a.url} href={a.url} title={a.titre} target="_blank" rel="noreferrer" className="underline decoration-1 underline-offset-4 hover:text-muted-foreground">
+                      {a.media}, {a.date}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            ) : null}
             {text?.themes.length ? (
               <div className="flex gap-2">
                 <dt className="text-muted-foreground">thèmes</dt>

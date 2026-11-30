@@ -30,5 +30,13 @@
   ],
   "masquees": [
     "27.webp"
+  ],
+  "presse": [
+    {
+      "media": "Ouest-France",
+      "date": "30 novembre 2026",
+      "titre": "48 heures d’observation, 512 photos, 23 entretiens… : à Granville, de futurs designers repensent des cadres de vie",
+      "url": "https://www.ouest-france.fr/normandie/granville-50400/48-heures-dobservation-512-photos-23-entretiens-a-granville-de-futurs-designers-repensent-des-cadres-de-vie-6f922fbe-ea82-11f1-9369-66ef1b7e4135"
+    }
   ]
 }
