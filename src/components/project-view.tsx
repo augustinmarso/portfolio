@@ -82,7 +82,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           sizes={half ? "(min-width: 768px) 33vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
         />
         {caption && (
-          <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
+          <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
             {pageOrder.includes(n) && <span className={cn(tag, "mr-2 px-1 align-[1px] text-[10px] leading-4")}>pl. {plateNo(n)}</span>}
             {caption.toLowerCase()}
           </figcaption>
@@ -277,7 +277,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           {embedList.map((embed) => (
             <figure key={embed.youtube} className="mt-12">
               <YouTubeEmbed id={embed.youtube} title={embed.title} vertical={embed.vertical} />
-              <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">{embed.credit}</figcaption>
+              <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{embed.credit}</figcaption>
             </figure>
           ))}
         </div>
@@ -297,7 +297,7 @@ export function ProjectPageView({ project }: { project: Project }) {
               {video && videoDedans && step === 4 && (
                 <figure>
                   <VideoPlayer src={video.src} poster={video.poster} label={`Essais de chaleur — ${project.title}`} />
-                  <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
+                  <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
                     la chaleur dans cinq versions, visualisée dans blender : températures calculées en python (numpy, scipy), projetées sur les modèles 3d
                   </figcaption>
                 </figure>
@@ -342,7 +342,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                 {project.slug === "ludilove" && img.src.endsWith("/ludilove/04.webp") && (
                   <figure>
                     <LudiloveUiBento />
-                    <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
+                    <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
                       les composants des écrans principaux : accueil, swipe, stories, match, partie, profil, scan, achat
                     </figcaption>
                   </figure>
@@ -350,7 +350,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                 {project.slug === "ludilove" && img.src.endsWith("/ludilove/04.webp") && (
                   <figure>
                     <LudiloveBento />
-                    <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
+                    <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
                       charte en mouvement : logo, mascotte, navigation, typographie, couleurs et pictogrammes
                     </figcaption>
                   </figure>
@@ -359,7 +359,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                 {project.slug === "points-de-vue" && img.src.endsWith("/points-de-vue/04.webp") && (
                   <figure>
                     <PointsDeVueBento />
-                    <figcaption className="mt-3 text-sm font-semibold text-muted-foreground">
+                    <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
                       charte en mouvement : les habitants du logo, les trois publics, les encres qui se mélangent, les pictogrammes, la ligne au sol et le label
                     </figcaption>
                   </figure>

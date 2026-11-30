@@ -34,16 +34,16 @@ export default function CvPage() {
     <main className="cv-print px-4 pb-16 pt-4 sm:px-6">
       <SiteHeader active="/cv" className="print:hidden" />
 
-      <div className="grid gap-x-10 gap-y-16 pt-10 text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] print:grid-cols-1 print:gap-y-5 print:pt-0 print:text-[10pt]">
+      <div className="grid gap-x-10 gap-y-16 pt-10 text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] print:grid-cols-1 print:gap-y-4 print:pt-0 print:text-[9.5pt]">
         {/* Imprimé : en-tête photo + nom + coordonnées, puis deux colonnes ; vrai texte, lisible par les logiciels de tri des candidatures. */}
-        <div className="grid content-start gap-8 print:grid-cols-[34mm_1fr] print:gap-x-6 print:gap-y-1.5">
+        <div className="grid content-start gap-8 print:grid-cols-[30mm_1fr] print:gap-x-6 print:gap-y-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element -- portrait fixe (photo LinkedIn), aussi imprimé */}
           <img
             src={asset("/cv-portrait.webp")}
             alt="Augustin Marsollier"
             width={480}
             height={480}
-            className="w-36 rounded-sm object-cover sm:w-44 print:col-start-1 print:row-span-4 print:row-start-1 print:size-[34mm]"
+            className="w-36 rounded-sm object-cover sm:w-44 print:col-start-1 print:row-span-4 print:row-start-1 print:size-[30mm]"
           />
           <p className="hidden font-bold leading-none tracking-[-0.05em] print:col-start-2 print:block print:text-[24pt]">augustin marsollier</p>
           <p className="print:col-start-2">
@@ -72,13 +72,13 @@ export default function CvPage() {
         </div>
 
         {/* Imprimé : colonne étroite (stage recherché, compétences) et colonne large (formation, expériences). */}
-        <div className="grid gap-14 print:grid-flow-dense print:grid-cols-[56mm_1fr] print:gap-x-8 print:gap-y-6 print:border-t print:border-black/25 print:pt-6">
+        <div className="grid gap-14 print:grid-flow-dense print:grid-cols-[56mm_1fr] print:gap-x-8 print:gap-y-4 print:border-t print:border-black/25 print:pt-4">
           {SECTIONS.map((s) => {
             const side = s.title === "stage recherché" || s.title === "compétences";
             return (
             <section key={s.title} className={side ? "print:col-start-1" : "print:col-start-2"}>
               <h2 className="text-2xl sm:text-3xl print:font-mono print:text-[8pt] print:font-normal print:uppercase print:text-black/60">{s.title}</h2>
-              <dl className="mt-6 grid gap-4 print:mt-2 print:gap-1.5">
+              <dl className="mt-6 grid gap-4 print:mt-1.5 print:gap-1">
                 {s.items.map((it) => (
                   <div key={it.what} className={`grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6 ${side ? "print:grid-cols-1 print:gap-0" : "print:grid-cols-[27mm_1fr] print:gap-3"}`}>
                     <dt className="text-muted-foreground print:tabular-nums">{it.when}</dt>
