@@ -1447,10 +1447,10 @@
         "height": 2000
       },
       {
-        "src": "/projects/kai/32.webp",
-        "sm": "/projects/kai/32-sm.webp",
-        "width": 1999,
-        "height": 696
+        "src": "/projects/kai/32-v2.webp",
+        "sm": "/projects/kai/32-v2-sm.webp",
+        "width": 1289,
+        "height": 683
       },
       {
         "src": "/projects/kai/33.webp",
@@ -1469,6 +1469,12 @@
         "sm": "/projects/kai/35-sm.webp",
         "width": 806,
         "height": 966
+      },
+      {
+        "src": "/projects/kai/36.webp",
+        "sm": "/projects/kai/36-sm.webp",
+        "width": 2000,
+        "height": 2061
       }
     ],
     "hover": {
