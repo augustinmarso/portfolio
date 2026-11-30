@@ -14,9 +14,7 @@
       "outils": "entretiens, questionnaires, photographies, croquis d’usage, cartographie de parcours",
       "livrables": "analyse du terrain, parcours usager",
       "exemples": [
-        "ratp 15",
-        "ephemeride 19",
-        "ephemeride 20"
+        "ratp 15"
       ]
     },
     {
@@ -30,9 +28,7 @@
       "outils": "carnet de croquis, archives, bibliothèques, planches de recherche",
       "livrables": "moodboard, planches de recherche, cahier des charges",
       "exemples": [
-        "fish-eye 6",
-        "kai 6",
-        "le-jeu-de-la-grenouille 17"
+        "points-de-vue 16"
       ]
     },
     {
@@ -46,13 +42,7 @@
       "outils": "carton, découpe laser, impression 3D, essais techniques, storyboard, règles de jeu",
       "livrables": "trois pistes en croquis et en maquettes, recherches techniques, storyboards, piste retenue",
       "exemples": [
-        "cylinder-chair 3",
-        "cylinder-chair 4",
-        "le-jeu-de-la-grenouille 23",
-        "le-jeu-de-la-grenouille 24",
-        "ephemeride 27",
-        "recolteur-pomme-de-pin 11",
-        "cafetiere-au-beurre 12"
+        "ephemeride 22"
       ]
     },
     {
@@ -66,13 +56,7 @@
       "outils": "Rhino, Fusion 360, atelier, fiches matériaux, tests d’usage",
       "livrables": "modèle 3D, prototype testé, synthèse des tests, choix des matériaux et procédés",
       "exemples": [
-        "le-choix-de-malo 10",
-        "le-choix-de-malo 11",
-        "gorillachoc 17",
-        "ratp 19",
-        "de-passager-a-equipier 29",
-        "kai 9",
-        "ephemeride 35"
+        "open-mind 14"
       ]
     },
     {
@@ -86,12 +70,7 @@
       "outils": "Blender, plans cotés, notices, packaging, édition",
       "livrables": "dossier de fabrication, packaging et notices, suivi jusqu’à la série",
       "exemples": [
-        "kai 13",
-        "le-jeu-de-la-grenouille 27",
-        "open-mind 9",
-        "cylinder-chair 7",
-        "fish-eye 11",
-        "ephemeride 41"
+        "cafetiere-au-beurre 0"
       ]
     }
   ]

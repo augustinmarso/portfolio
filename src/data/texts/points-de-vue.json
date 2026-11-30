@@ -26,10 +26,12 @@
     "2. Modifier le test : les questions s'adaptent à chaque affiche et à chaque public",
     "3. Étudier les données : les réponses deviennent des résultats à transmettre aux partenaires",
     "Le kit de l'animateur : questionnaires papier, flyer et petit guide des trois étapes",
-    "Le fonctionnement : on trouve le lieu et le public, les habitants donnent leur avis, les recommandations reviennent au graphiste avant la diffusion"
+    "Le fonctionnement : on trouve le lieu et le public, les habitants donnent leur avis, les recommandations reviennent au graphiste avant la diffusion",
+    "En atelier : les carnets et les fiches du test sur la table"
   ],
   "masquees": [
-    "27.webp"
+    "27.webp",
+    "table-carnets.webp"
   ],
   "presse": [
     {
