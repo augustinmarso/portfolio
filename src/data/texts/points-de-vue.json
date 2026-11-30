@@ -2,6 +2,7 @@
   "slug": "points-de-vue",
   "year": "2026",
   "context": "DSAA Design Produit, ENSAAMA — avec Granville Terre et Mer (CLIC/Santé)",
+  "demo": "https://augustinmarso.github.io/points-de-vue/",
   "team": "Augustin Marsollier, Coline Rio, Yanis Zine",
   "ensaama": "https://ensaama.net/site/home/formations/dsaa/design-produit-strategies-et-innovations-industrielles-produire-autrement",
   "themes": [
@@ -26,12 +27,10 @@
     "2. Modifier le test : les questions s'adaptent à chaque affiche et à chaque public",
     "3. Étudier les données : les réponses deviennent des résultats à transmettre aux partenaires",
     "Le kit de l'animateur : questionnaires papier, flyer et petit guide des trois étapes",
-    "Le fonctionnement : on trouve le lieu et le public, les habitants donnent leur avis, les recommandations reviennent au graphiste avant la diffusion",
-    "En atelier : les carnets et les fiches du test sur la table"
+    "Le fonctionnement : on trouve le lieu et le public, les habitants donnent leur avis, les recommandations reviennent au graphiste avant la diffusion"
   ],
   "masquees": [
-    "27.webp",
-    "table-carnets.webp"
+    "27.webp"
   ],
   "presse": [
     {

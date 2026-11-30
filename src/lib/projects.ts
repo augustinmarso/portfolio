@@ -10,6 +10,7 @@ export type ProjectText = {
   team?: string; // projet d'équipe : les membres, affichés à part pour garder le contexte court
   ensaama?: string; // page du site de l'ENSAAMA sur ce projet (ou sa formation) : lien sur « ensaama »
   presse?: { media: string; date: string; titre: string; url: string }[]; // articles parus sur le projet
+  demo?: string; // site ou application en ligne à essayer : bouton « tester l’application »
   themes: string[];
   intro: string;
   captions: string[];

@@ -208,6 +208,17 @@ export function ProjectPageView({ project }: { project: Project }) {
             )}
           </dl>
 
+          {text?.demo && (
+            <a
+              href={text.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-flex items-center gap-2 border-y border-foreground py-1.5 text-lg font-semibold tracking-tight hover:bg-muted"
+            >
+              tester l’application <span aria-hidden>↗</span>
+            </a>
+          )}
+
           {partners.length > 0 && (
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4" aria-label="Partenaires du projet">
               {partners.map((p) => (
