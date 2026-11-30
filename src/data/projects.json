@@ -2574,8 +2574,8 @@
     "title": "Points de vue",
     "cover": {
       "src": "/projects/points-de-vue/thumb.webp",
-      "width": 560,
-      "height": 315
+      "width": 446,
+      "height": 560
     },
     "hover": {
       "src": "/projects/points-de-vue/hover.webp",
@@ -2651,6 +2651,11 @@
         "src": "/projects/points-de-vue/27.webp",
         "width": 640,
         "height": 905
+      },
+      {
+        "src": "/projects/points-de-vue/fiche-remplie.webp",
+        "width": 900,
+        "height": 1273
       },
       {
         "src": "/projects/points-de-vue/24.webp",
