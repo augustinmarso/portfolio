@@ -191,7 +191,7 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 cursor-grab touch-none select-none overflow-hidden bg-background active:cursor-grabbing"
+      className="fixed inset-0 cursor-grab touch-none select-none overflow-hidden active:cursor-grabbing"
       onClickCapture={onClick}
       onPointerOver={onPointerOver}
       onPointerDown={onPointerDown}

@@ -523,3 +523,37 @@
 @media (prefers-reduced-motion: reduce) {
   .bookshelf [class*="ref-in"] { animation: none; }
 }
+
+/* Fond technique (esprit ISPA) : quadrillage fin tous les 20 px, trait plus marqué tous les 160 px et repère
+   en croix au centre de chaque carreau. Masque SVG teinté par la couleur du texte : suit les thèmes ; absent à l'impression. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--foreground);
+  opacity: 0.11;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='black'%3E%3Cpath d='M20 0V160M40 0V160M60 0V160M80 0V160M100 0V160M120 0V160M140 0V160M0 20H160M0 40H160M0 60H160M0 80H160M0 100H160M0 120H160M0 140H160' stroke-opacity='.3' stroke-width='.5'/%3E%3Cpath d='M.5 0V160M0 .5H160' stroke-width='.75'/%3E%3Cpath d='M80 70V90M70 80H90' stroke-width='1.25'/%3E%3Ccircle cx='80' cy='80' r='4' stroke-width='.75'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='black'%3E%3Cpath d='M20 0V160M40 0V160M60 0V160M80 0V160M100 0V160M120 0V160M140 0V160M0 20H160M0 40H160M0 60H160M0 80H160M0 100H160M0 120H160M0 140H160' stroke-opacity='.3' stroke-width='.5'/%3E%3Cpath d='M.5 0V160M0 .5H160' stroke-width='.75'/%3E%3Cpath d='M80 70V90M70 80H90' stroke-width='1.25'/%3E%3Ccircle cx='80' cy='80' r='4' stroke-width='.75'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size: 160px 160px;
+  mask-size: 160px 160px;
+}
+@media print {
+  body::before {
+    display: none;
+  }
+}
+
+/* Réglet sous l'en-tête : un trait par « millimètre » (4 px), plus long tous les 5 et tous les 10, comme une règle graduée. */
+.ruler {
+  color: color-mix(in srgb, var(--foreground) 45%, transparent);
+  border-bottom: 1px solid currentColor;
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to right, currentColor 1px, transparent 1px);
+  background-size: 4px 3px, 20px 5px, 40px 8px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}

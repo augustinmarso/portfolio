@@ -91,7 +91,33 @@ export function ProjectPageView({ project }: { project: Project }) {
     );
   };
 
+  // Cartouche de plan (NF EN ISO 7200), en pied de page projet : esprit dessin industriel.
+  const cartouche = (
+    <dl className="mt-16 grid grid-cols-2 border-l border-t border-foreground/40 font-mono text-[10px] uppercase leading-tight sm:grid-cols-4 lg:grid-cols-8 [&>div]:border-b [&>div]:border-r [&>div]:border-foreground/40 [&>div]:px-2 [&>div]:py-1.5 [&_dd]:mt-0.5 [&_dt]:text-muted-foreground">
+      <div className="col-span-2"><dt>titre</dt><dd className="normal-case">{project.title}</dd></div>
+      <div><dt>réf.</dt><dd>{ref}</dd></div>
+      <div><dt>date</dt><dd>{text?.year ?? "—"}</dd></div>
+      <div><dt>dessiné par</dt><dd>a. marsollier</dd></div>
+      <div><dt>format · unités</dt><dd>A4 ISO 216 · <span className="normal-case">mm</span></dd></div>
+      <div>
+        <dt>projection</dt>
+        <dd className="flex items-center gap-1.5">
+          {/* symbole de la projection européenne (ISO 5456-2) : tronc de cône et ses deux cercles */}
+          <svg viewBox="0 0 28 12" className="h-3 w-7" fill="none" stroke="currentColor" strokeWidth="1" aria-label="projection européenne">
+            <path d="M2 4 L12 1 L12 11 L2 8 Z" />
+            <circle cx="21" cy="6" r="5" />
+            <circle cx="21" cy="6" r="2" />
+          </svg>
+          ISO 5456-2
+        </dd>
+      </div>
+      <div><dt>norme · feuille</dt><dd>NF EN ISO 7200 · {serial}</dd></div>
+    </dl>
+  );
+
   const nextLink = (
+    <>
+    {cartouche}
     <Link href={`/projets/${next.slug}`} className="group mt-12 flex items-end justify-between gap-6 border-t pt-6">
       <div>
         <span className="text-lg font-semibold text-muted-foreground">projet suivant</span>
@@ -105,6 +131,7 @@ export function ProjectPageView({ project }: { project: Project }) {
         className="hidden h-28 w-auto object-cover sm:block"
       />
     </Link>
+    </>
   );
 
   const structured = {
