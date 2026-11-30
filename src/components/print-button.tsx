@@ -8,7 +8,7 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex items-center gap-2 border-y border-foreground py-1.5 text-lg font-semibold hover:bg-muted print:hidden"
+      className="inline-flex items-center gap-2 text-lg font-semibold underline-offset-4 hover:underline print:hidden"
     >
       <Printer className="size-4" />
       imprimer le cv (pdf)

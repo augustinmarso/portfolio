@@ -240,7 +240,7 @@ export function ProjectPageView({ project }: { project: Project }) {
               href={text.demo}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 border-y border-foreground py-1.5 text-lg font-semibold tracking-tight hover:bg-muted"
+              className="mt-6 inline-flex items-center gap-2 text-lg font-semibold tracking-tight underline-offset-4 hover:underline"
             >
               tester l’application <span aria-hidden>↗</span>
             </a>

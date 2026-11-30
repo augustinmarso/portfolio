@@ -104,10 +104,6 @@
           "when": "numérique",
           "what": "Prototypes d'applications et de sites web avec l'IA (Claude Code), automatisation avec n8n",
           "logos": true
-        },
-        {
-          "when": "ia",
-          "what": "Prompt engineering (ChatGPT, Nano Banana), images et vidéos génératives"
         }
       ]
     }
