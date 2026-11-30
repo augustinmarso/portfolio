@@ -24,7 +24,7 @@
     "Croquis de recherche : dérouleur, élastique à mémoire de forme, cordon dans la porte",
     "Tests de forme de la version 1 : cinq tracés génératifs, une seule voie pour le cordon",
     "Version 1 : le méandre libre, gardé comme point de départ",
-    "Mini-étude : de 1 à 6 allers-retours, rendus et mesurés ; 3 boucles gardent le virage le plus doux",
+    "Étude paramétrique sous Rhino et Grasshopper : de 1 à 5 allers-retours, boucles rondes ou oblongues ; 3 boucles gardent le virage le plus doux",
     "Modèle 3D sans matière : les billes dans la gorge",
     "Modèle 3D sans matière : le tube-guide à fente",
     "Scénario d'utilisation au trait : fermée, on ouvre, grande ouverte, on lâche",
@@ -50,12 +50,12 @@
     "12.webp": 3,
     "13.webp": 3,
     "14.webp": 3,
-    "15.webp": 3,
     "16.webp": 4,
     "17.webp": 4,
     "18.webp": 4,
     "19.webp": 5,
     "20.webp": 5,
-    "21.webp": 5
+    "21.webp": 5,
+    "15.gif": 3
   }
 }
