@@ -73,7 +73,8 @@
     "cylinder-chair",
     "de-passager-a-equipier",
     "porte-cle-jeton-de-caddie",
-    "points-de-vue"
+    "points-de-vue",
+    "robinet-chronometre"
   ],
   "sons": [
     "cylinder-chair"
