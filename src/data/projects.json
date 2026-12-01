@@ -129,47 +129,7 @@
         "height": 2000
       },
       {
-        "src": "/projects/cafetiere-au-beurre/09.webp",
-        "width": 840,
-        "height": 1188
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/10.webp",
-        "width": 840,
-        "height": 1188
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/11.webp",
-        "width": 840,
-        "height": 1188
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/12.webp",
-        "width": 840,
-        "height": 1188
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/13.webp",
-        "width": 840,
-        "height": 1188
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/14.webp",
-        "width": 840,
-        "height": 1188
-      },
-      {
         "src": "/projects/cafetiere-au-beurre/15.webp",
-        "width": 840,
-        "height": 1188
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/16.webp",
-        "width": 840,
-        "height": 1188
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/17.webp",
         "width": 840,
         "height": 1188
       },
@@ -189,22 +149,10 @@
         "height": 1188
       },
       {
-        "src": "/projects/cafetiere-au-beurre/21.webp",
-        "sm": "/projects/cafetiere-au-beurre/21-sm.webp",
-        "width": 1500,
-        "height": 2000
-      },
-      {
         "src": "/projects/cafetiere-au-beurre/22.webp",
         "sm": "/projects/cafetiere-au-beurre/22-sm.webp",
         "width": 1500,
         "height": 2000
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/23.webp",
-        "sm": "/projects/cafetiere-au-beurre/23-sm.webp",
-        "width": 2000,
-        "height": 800
       },
       {
         "src": "/projects/cafetiere-au-beurre/recherche-a.webp",
@@ -355,24 +303,6 @@
         "sm": "/projects/cylinder-chair/05-sm.webp",
         "width": 2000,
         "height": 1333
-      },
-      {
-        "src": "/projects/cylinder-chair/06.webp",
-        "sm": "/projects/cylinder-chair/06-sm.webp",
-        "width": 2000,
-        "height": 1500
-      },
-      {
-        "src": "/projects/cylinder-chair/07.webp",
-        "sm": "/projects/cylinder-chair/07-sm.webp",
-        "width": 2000,
-        "height": 1500
-      },
-      {
-        "src": "/projects/cylinder-chair/08.webp",
-        "sm": "/projects/cylinder-chair/08-sm.webp",
-        "width": 2000,
-        "height": 546
       },
       {
         "src": "/projects/cylinder-chair/recherche-b.webp",

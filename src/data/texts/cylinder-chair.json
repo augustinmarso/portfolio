@@ -14,9 +14,6 @@
     "Sièges déployés dans une salle de jeu",
     "Croquis des trois éléments du siège",
     "Maquette imprimée en 3D, pièces séparées",
-    "Modèle 3D en fil de fer",
-    "Modèle 3D sans matière",
-    "Trois vues : face, côté, dessus",
     "Recherche de forme, Demi-tube : tôle roulée et pied central",
     "Recherche de forme, Biseau : cylindre tranché en biais"
   ],
@@ -24,23 +21,12 @@
     3,
     4,
     5,
-    6,
-    7,
-    8,
-    9
+    6
   ],
   "etapes": {
     "04.webp": 3,
     "05.webp": 3,
-    "06.webp": 3,
-    "07.webp": 4,
-    "08.webp": 5,
     "recherche-b.webp": 2,
     "recherche-c.webp": 2
-  },
-  "masquees": [
-    "06.webp",
-    "07.webp",
-    "08.webp"
-  ]
+  }
 }
