@@ -17,16 +17,17 @@
     "Le lièvre de Rabier gravé recto verso, chants brunis par le laser",
     "La tortue sur son traîneau, la ficelle nouée dans le trou",
     "La ficelle enroulée sur le bâton gravé de la morale",
-    "Le dépliant du guide pédagogique, une feuille pliée en trois volets A5",
     "Le Lièvre et la Tortue, la fable et son poème illustrés par Benjamin Rabier en 1906",
     "Fables de La Fontaine illustrées par Benjamin Rabier, couverture de l'édition Tallandier",
     "Les quatre fables du kit chez Rabier, le Lièvre et la Tortue, le Corbeau et le Renard, la Grenouille et le Bœuf, le Renard et la Cigogne",
     "Du dessin de Rabier au tracé laser, le lièvre redessiné en vecteurs",
     "Le lièvre et la tortue prêts pour la gravure, découpe en rouge",
+    "Le dépliant du guide pédagogique, une feuille pliée en trois volets A5",
     "Le dépliant ouvert, la règle du jeu, le dossier pédagogique et la fable sur trois volets A5",
     "Les trois volets du dépliant, la règle du jeu, le dossier pédagogique et la fable"
   ],
   "processus": [
+    7,
     8,
     9,
     10,
@@ -36,11 +37,12 @@
     14
   ],
   "etapes": {
+    "08.webp": 1,
     "09.webp": 1,
-    "10.webp": 1,
-    "11.webp": 2,
+    "10.webp": 2,
+    "11.webp": 3,
     "12.webp": 3,
-    "13.webp": 3,
+    "13.webp": 5,
     "14.webp": 5,
     "15.webp": 5
   }
