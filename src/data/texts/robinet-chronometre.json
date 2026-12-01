@@ -12,10 +12,13 @@
     "Photo sur fond, le mitigeur-chronomètre",
     "Sur fond noir, le flexible en serpent",
     "La gravure du sablier dans la buée",
+    "Le sablier minuteur dans la buée",
     "Mise en situation sur un mur de zellige",
     "Le sablier minuteur, grains et « 5 min » gravés",
     "Le pommeau de douche, l'eau qui sort",
+    "Le principe en trois étapes",
     "Le mécanisme du mitigeur, eau chaude, froide et mélangée",
+    "Le mécanisme de minuterie de cuisine",
     "Le mouvement de minuterie dans le sablier",
     "La navette à mi-course, l'eau tiédit",
     "Vue de face, la gravure du dessin de janvier",
@@ -26,11 +29,11 @@
     "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur"
   ],
   "processus": [
-    11,
-    12,
-    13,
     14,
-    15
+    15,
+    16,
+    17,
+    18
   ],
   "etapes": {
     "carnet.webp": 2,

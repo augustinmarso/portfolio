@@ -2974,8 +2974,20 @@
         "height": 1600
       },
       {
+        "src": "/projects/robinet-chronometre/08.webp",
+        "sm": "/projects/robinet-chronometre/08-sm.webp",
+        "width": 2000,
+        "height": 1600
+      },
+      {
         "src": "/projects/robinet-chronometre/09.webp",
         "sm": "/projects/robinet-chronometre/09-sm.webp",
+        "width": 1235,
+        "height": 2000
+      },
+      {
+        "src": "/projects/robinet-chronometre/10.webp",
+        "sm": "/projects/robinet-chronometre/10-sm.webp",
         "width": 2000,
         "height": 1333
       },
@@ -2989,11 +3001,17 @@
         "src": "/projects/robinet-chronometre/12.webp",
         "sm": "/projects/robinet-chronometre/12-sm.webp",
         "width": 2000,
-        "height": 1417
+        "height": 1600
       },
       {
         "src": "/projects/robinet-chronometre/13.webp",
         "sm": "/projects/robinet-chronometre/13-sm.webp",
+        "width": 2000,
+        "height": 1417
+      },
+      {
+        "src": "/projects/robinet-chronometre/14.webp",
+        "sm": "/projects/robinet-chronometre/14-sm.webp",
         "width": 2000,
         "height": 1167
       },
