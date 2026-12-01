@@ -11,6 +11,7 @@ import ephemeride from "./ephemeride.json";
 import fish_eye from "./fish-eye.json";
 import gorillachoc from "./gorillachoc.json";
 import kai from "./kai.json";
+import kit_fables_de_la_fontaine from "./kit-fables-de-la-fontaine.json";
 import la_societe_de_jeux from "./la-societe-de-jeux.json";
 import le_choix_de_malo from "./le-choix-de-malo.json";
 import le_jeu_de_la_grenouille from "./le-jeu-de-la-grenouille.json";
@@ -35,6 +36,7 @@ export const texts: Record<string, ProjectText> = {
   "fish-eye": fish_eye,
   "gorillachoc": gorillachoc,
   "kai": kai,
+  "kit-fables-de-la-fontaine": kit_fables_de_la_fontaine,
   "la-societe-de-jeux": la_societe_de_jeux,
   "le-choix-de-malo": le_choix_de_malo,
   "le-jeu-de-la-grenouille": le_jeu_de_la_grenouille,

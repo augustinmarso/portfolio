@@ -1,0 +1,73 @@
+{
+  "slug": "kit-fables-de-la-fontaine",
+  "year": "2026",
+  "context": "Projet personnel — kit pédagogique pour l'école primaire, fabriqué en fablab",
+  "themes": [
+    "jeu",
+    "enfance",
+    "objet"
+  ],
+  "intro": "Les Fables de La Fontaine sont une passion : des histoires courtes, des animaux qui parlent, et une morale qu'on retient toute sa vie, surtout dans l'édition illustrée par Benjamin Rabier en 1906. Ce kit les fait découvrir aux élèves de primaire par le jeu, avec un seul but : qu'ils comprennent la morale. On joue d'abord, on lit ensuite la fable, puis on formule la morale avec ses mots. Chaque fable devient un petit jeu en contreplaqué de 3 mm, découpé et gravé au laser d'après les dessins de Rabier. Le premier, Le Lièvre et la Tortue, est une course à la ficelle : chaque joueur enroule la ficelle sur son bâton pour ramener son personnage jusqu'à lui. La ficelle du lièvre est plus courte, 1,20 m contre 2 m pour la tortue, mais le lièvre part après : comme dans la fable, il prend son temps. En rejouant, la classe découvre que ce n'est pas sa vitesse qui le fait perdre, c'est son retard. Une règle du jeu et un dossier pédagogique accompagnent l'enseignant.",
+  "captions": [
+    "Mise en situation dans une classe de primaire, la course prête à partir",
+    "Mise en situation vue de dessus, 1,20 m de ficelle pour le lièvre, 2 m pour la tortue",
+    "Éclaté, la figurine s'emboîte sans colle dans la fente de son traîneau",
+    "Photo sur fond, le lièvre et la tortue sur leurs traîneaux, ficelles enroulées sur les bâtons",
+    "Au ras du sol, le lièvre près de l'arrivée, la tortue loin derrière, mais le lièvre part après",
+    "Le lièvre de Rabier gravé recto verso, chants brunis par le laser",
+    "La tortue sur son traîneau, la ficelle nouée dans le trou",
+    "La ficelle enroulée sur le bâton gravé de la morale",
+    "Le Lièvre et la Tortue, la fable et son poème illustrés par Benjamin Rabier en 1906",
+    "Fables de La Fontaine illustrées par Benjamin Rabier, couverture de l'édition Tallandier",
+    "Les quatre fables du kit chez Rabier, le Lièvre et la Tortue, le Corbeau et le Renard, la Grenouille et le Bœuf, le Renard et la Cigogne",
+    "Du dessin de Rabier au tracé laser, le lièvre redessiné en vecteurs",
+    "Le lièvre et la tortue prêts pour la gravure, découpe en rouge",
+    "La plaque sortie de la découpeuse, la tortue se détache, le lièvre est déjà sorti",
+    "Plan de découpe laser, recto puis verso d'une plaque de contreplaqué 3 mm",
+    "La règle du jeu, le lièvre a la ficelle la plus courte mais il part après",
+    "Le dossier pédagogique, deux séances pour comprendre la morale en la vivant",
+    "La fable de La Fontaine et la grille d'observation de l'enseignant"
+  ],
+  "processus": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "etapes": {
+    "09.webp": 1,
+    "10.webp": 1,
+    "11.webp": 2,
+    "12.webp": 3,
+    "13.webp": 3,
+    "14.webp": 4,
+    "15.webp": 5,
+    "16.webp": 5,
+    "17.webp": 5,
+    "18.webp": 5
+  },
+  "notesEtapes": {
+    "1": [
+      "Tout part de ma passion pour les Fables de La Fontaine, et de l’édition illustrée par Benjamin Rabier en 1906. Une fable tient en une page : une histoire, des animaux, et une morale qu’on retient longtemps. Je me demande comment la faire vivre à des enfants de primaire avant même qu’ils la lisent."
+    ],
+    "2": [
+      "Je choisis quatre fables où l’action se joue : Le Lièvre et la Tortue, Le Corbeau et le Renard, La Grenouille qui se veut faire aussi grosse que le Bœuf, Le Renard et la Cigogne. La séquence de classe retenue est simple : jouer, puis lire la fable, puis comprendre la morale."
+    ],
+    "3": [
+      "Chaque fable devient un geste de jeu. Pour Le Lièvre et la Tortue, une course à la ficelle : on enroule la ficelle sur un bâton pour ramener son personnage. Les personnages de Rabier sont redessinés en vecteurs pour être gravés au laser."
+    ],
+    "4": [
+      "Le jeu tient sur une seule plaque de contreplaqué de 3 mm, découpée et gravée recto verso : la plaque est retournée dans son cadre pour graver le dos des personnages. Les figurines s’emboîtent en force dans la fente de leur traîneau, sans colle."
+    ],
+    "5": [
+      "Le but est que les élèves comprennent la morale. La règle la fait vivre : la ficelle du lièvre est plus courte, 1,20 m contre 2 m pour la tortue, mais le lièvre part après, en comptant jusqu’à 10. La classe rejoue en changeant cette attente et découvre que ce n’est pas la vitesse du lièvre qui le fait perdre, c’est son retard.",
+      "Le dossier pédagogique guide l’enseignant sur deux séances : jouer, puis lire la fable et y retrouver ce qu’on a vécu, puis formuler la morale avec ses mots."
+    ]
+  }
+}
