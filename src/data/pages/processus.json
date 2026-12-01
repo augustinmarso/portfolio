@@ -1,18 +1,18 @@
 {
   "surtitre": "méthode · design produit et service",
   "titre": "de l’usage au prototype",
-  "intro": "Ce qui m’intéresse, c’est la narration et le jeu : j’aime raconter des histoires à travers les objets. Un projet part d’un geste ordinaire ; je l’observe, je l’analyse, j’expérimente avec la matière, je me trompe et je recommence. À l’intérieur de chaque étape, je procède par allers-retours ; chaque étape se termine par un jalon, où je présente le travail et où nous validons ensemble avant de passer à la suite.",
+  "intro": "Ce qui m’intéresse, c’est la narration et le jeu : j’aime raconter des histoires à travers les objets, et à travers les services qui vont avec : qui prête, qui explique, qui répare. Un projet part d’un geste ordinaire ; je l’observe, je l’analyse, j’expérimente avec la matière, je me trompe (souvent) et je recommence. À l’intérieur de chaque étape, je procède par allers-retours ; chaque étape se termine par un jalon, où je présente le travail et où nous validons ensemble avant de passer à la suite.",
   "etapes": [
     {
       "titre": "s’étonner",
       "sousEtapes": [
         "analyse du brief",
         "enquête de terrain et entretiens",
-        "cartographie du parcours usager"
+        "cartographie du parcours usager et du service"
       ],
-      "texte": "Je pars du brief, que je lis et questionne, puis je vais sur le terrain observer les gestes du quotidien et écouter les usagers. Je reconstitue leur parcours complet, en travaillant avec eux.",
+      "texte": "Je pars du brief, que je lis et questionne, puis je vais sur le terrain observer les gestes du quotidien et écouter les usagers, mais aussi ceux qui font tourner le service : soignants, agents, vendeurs, réparateurs. Je reconstitue le parcours complet, avant, pendant et après l’objet, en travaillant avec eux. Les gens ne font jamais tout à fait ce qu’ils disent faire : c’est là que le projet commence.",
       "outils": "entretiens, questionnaires, photographies, croquis d’usage, cartographie de parcours",
-      "livrables": "analyse du terrain, parcours usager",
+      "livrables": "analyse du terrain, parcours usager, carte des acteurs du service",
       "exemples": [
         "ratp 15"
       ]
@@ -24,7 +24,7 @@
         "références croisées entre domaines",
         "problématique et cahier des charges"
       ],
-      "texte": "J’analyse l’existant : objets anciens, solutions voisines, qui ont souvent résolu le problème simplement et avec peu de matière. Je croise ces références, je dessine rapidement de nombreuses idées, puis je formule une problématique et des critères de choix.",
+      "texte": "J’analyse l’existant : objets anciens, solutions voisines, qui ont souvent résolu le problème simplement et avec peu de matière, bien avant moi. Je regarde aussi les services qui existent déjà autour : prêt, location, consigne, réparation. Je croise ces références, je dessine rapidement de nombreuses idées, puis je formule une problématique et des critères de choix.",
       "outils": "carnet de croquis, archives, bibliothèques, planches de recherche",
       "livrables": "moodboard, planches de recherche, cahier des charges",
       "exemples": [
@@ -38,8 +38,8 @@
         "itérations dessin, maquette, CAO",
         "recherche technique et faisabilité"
       ],
-      "texte": "Je développe trois pistes, chacune pensée comme un système, avec ses éléments, ses règles et ses interactions. Chaque piste progresse par itérations entre le dessin, la maquette et la 3D. En parallèle, je mène une recherche technique sur chacune : principes mécaniques, assemblages, matériaux envisageables et premiers essais de faisabilité. Je choisis ensuite la piste à développer avec le commanditaire et les usagers, au regard des critères définis.",
-      "outils": "carton, découpe laser, impression 3D, essais techniques, storyboard, règles de jeu",
+      "texte": "Je développe trois pistes, chacune pensée comme un système : l’objet et le service autour, avec ses éléments, ses règles et ses interactions. Je garde toujours une piste un peu déraisonnable : c’est souvent elle qui fait avancer les deux autres. Chaque piste progresse par itérations entre le dessin, la maquette et la 3D. En parallèle, je mène une recherche technique sur chacune : principes mécaniques, assemblages, matériaux envisageables et premiers essais de faisabilité. Je choisis ensuite la piste à développer avec le commanditaire et les usagers, au regard des critères définis.",
+      "outils": "carton, découpe laser, impression 3D, essais techniques, storyboard, scénarios de service, règles de jeu",
       "livrables": "trois pistes en croquis et en maquettes, recherches techniques, storyboards, piste retenue",
       "exemples": [
         "ephemeride 22"
@@ -53,7 +53,7 @@
         "prototypage et essais techniques",
         "tests utilisateurs et analyse psychologique"
       ],
-      "texte": "Je choisis des matériaux et des procédés simples, réparables et disponibles localement, puis je prototype avec des artisans, des ateliers et des ingénieurs. Le projet confronte alors mes intentions aux limites techniques et économiques ; ces contraintes orientent souvent les meilleures décisions. Les tests avec les usagers me permettent d’analyser ce que l’objet produit chez eux : ce qu’il fait ressentir, les habitudes qu’il installe, l’image de soi qu’il renvoie.",
+      "texte": "Je choisis des matériaux et des procédés simples, réparables et disponibles localement, puis je prototype avec des artisans, des ateliers et des ingénieurs. Le projet confronte alors mes intentions aux limites techniques et économiques ; ces contraintes orientent souvent les meilleures décisions. Un prototype casse rarement là où je l’attendais. Je teste aussi le service en vrai : qui explique, qui range, qui répare. Les tests avec les usagers me permettent d’analyser ce que l’objet produit chez eux : ce qu’il fait ressentir, les habitudes qu’il installe, l’image de soi qu’il renvoie.",
       "outils": "Rhino, Fusion 360, atelier, fiches matériaux, tests d’usage",
       "livrables": "modèle 3D, prototype testé, synthèse des tests, choix des matériaux et procédés",
       "exemples": [
@@ -65,11 +65,11 @@
       "sousEtapes": [
         "plans cotés et dossier de fabrication",
         "suivi de fabrication en série",
-        "packaging, notices et retour d’usage"
+        "packaging, notices, service et retour d’usage"
       ],
-      "texte": "Je rends le projet lisible pour ceux qui le fabriquent comme pour ceux qui l’utilisent : plans, dossier de fabrication, notices, packaging et mise en récit. J’accompagne la fabrication, puis j’observe l’objet en usage ; ce retour nourrit le projet suivant.",
+      "texte": "Je rends le projet lisible pour ceux qui le fabriquent comme pour ceux qui l’utilisent : plans, dossier de fabrication, notices, packaging et mise en récit. Je prévois aussi la vie du service après la livraison : prise en main, entretien, réparation, retour. J’accompagne la fabrication, puis j’observe l’objet en usage ; ce retour nourrit le projet suivant. Une bonne notice se reconnaît à ceci : personne ne m’appelle.",
       "outils": "Blender, plans cotés, notices, packaging, édition",
-      "livrables": "dossier de fabrication, packaging et notices, suivi jusqu’à la série",
+      "livrables": "dossier de fabrication, packaging et notices, mode d’emploi du service, suivi jusqu’à la série",
       "exemples": [
         "cafetiere-au-beurre 0"
       ]
