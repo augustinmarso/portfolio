@@ -197,7 +197,7 @@ export function ProjectPageView({ project }: { project: Project }) {
       <section className={cn("grid gap-x-10 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4", !text?.accroche && "gap-y-10")}>
         {/* la grande phrase du projet : juste au-dessus des images, avant tous les textes (en tête sur téléphone) */}
         {text?.accroche && (
-          <p className="max-w-4xl text-balance py-14 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl md:col-start-2 md:row-start-1 md:py-24 md:text-5xl">
+          <p className="max-w-4xl text-balance py-14 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl md:col-start-2 md:row-start-1 md:mx-auto md:py-24 md:text-center md:text-5xl">
             «{String.fromCharCode(160)}{text.accroche}{String.fromCharCode(160)}»
           </p>
         )}
