@@ -17,7 +17,6 @@
     "Le pommeau de douche, l'eau qui sort",
     "Le principe en trois étapes",
     "Le mécanisme du mitigeur, eau chaude, froide et mélangée",
-    "Le mécanisme de minuterie de cuisine",
     "Le mouvement de minuterie dans le sablier",
     "La navette à mi-course, l'eau tiédit",
     "Vue de face, la gravure du dessin de janvier",
@@ -28,11 +27,11 @@
     "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur"
   ],
   "processus": [
+    12,
     13,
     14,
     15,
-    16,
-    17
+    16
   ],
   "etapes": {
     "carnet.webp": 2,
@@ -43,7 +42,8 @@
   },
   "masquees": [
     "08.webp",
-    "06.webp"
+    "06.webp",
+    "12.webp"
   ],
   "grandes": [
     "07.webp"
