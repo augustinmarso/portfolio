@@ -88,7 +88,10 @@ export default function PourquoiPage() {
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">ouvrages</h2>
           <ul className="mt-5">
             {OUVRAGES.map((o) => (
-              <li key={o.titre}>{o.titre}</li>
+              <li key={o.titre}>
+                {/* auteur : le nom complet ouvre le champ « detail » */}
+                {o.titre}, <span className="text-muted-foreground">{o.detail.split(",")[0]}</span>
+              </li>
             ))}
           </ul>
         </section>
