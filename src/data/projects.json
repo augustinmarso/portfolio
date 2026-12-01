@@ -832,7 +832,7 @@
         "src": "/projects/ephemeride/48.webp",
         "sm": "/projects/ephemeride/48-sm.webp",
         "width": 2000,
-        "height": 1250
+        "height": 1333
       },
       {
         "src": "/projects/ephemeride/14.webp",
@@ -969,8 +969,9 @@
       },
       {
         "src": "/projects/ephemeride/43.webp",
-        "width": 820,
-        "height": 2000
+        "sm": "/projects/ephemeride/43-sm.webp",
+        "width": 1640,
+        "height": 1312
       },
       {
         "src": "/projects/ephemeride/44.webp",
@@ -993,8 +994,8 @@
       {
         "src": "/projects/ephemeride/42.webp",
         "sm": "/projects/ephemeride/42-sm.webp",
-        "width": 2000,
-        "height": 1349
+        "width": 1483,
+        "height": 2000
       },
       {
         "src": "/projects/ephemeride/46.webp",
@@ -1004,14 +1005,14 @@
       {
         "src": "/projects/ephemeride/47.webp",
         "sm": "/projects/ephemeride/47-sm.webp",
-        "width": 1291,
-        "height": 2000
+        "width": 2000,
+        "height": 1001
       },
       {
         "src": "/projects/ephemeride/49.webp",
         "sm": "/projects/ephemeride/49-sm.webp",
         "width": 2000,
-        "height": 1333
+        "height": 1250
       },
       {
         "src": "/projects/ephemeride/50.webp",
