@@ -2985,6 +2985,18 @@
         "height": 1600
       },
       {
+        "src": "/projects/robinet-chronometre/05.webp",
+        "sm": "/projects/robinet-chronometre/05-sm.webp",
+        "width": 2000,
+        "height": 1600
+      },
+      {
+        "src": "/projects/robinet-chronometre/main-5min.webp",
+        "sm": "/projects/robinet-chronometre/main-5min-sm.webp",
+        "width": 2000,
+        "height": 1601
+      },
+      {
         "src": "/projects/robinet-chronometre/07.webp",
         "sm": "/projects/robinet-chronometre/07-sm.webp",
         "width": 2000,
