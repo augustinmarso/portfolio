@@ -21,19 +21,22 @@
     "Premiers wireframes",
     "Maquettes sur Figma",
     "L'app codée",
-    "Coulisses : Supabase et le serveur"
+    "Coulisses : Supabase et le serveur",
+    "Jeux de société réunis au début du projet"
   ],
   "processus": [
     7,
     8,
     9,
-    10
+    10,
+    11
   ],
   "etapes": {
     "08.webp": 2,
     "09.webp": 3,
     "10.webp": 4,
-    "11.webp": 4
+    "11.webp": 4,
+    "12.webp": 1
   },
   "masquees": [
     "05.webp",

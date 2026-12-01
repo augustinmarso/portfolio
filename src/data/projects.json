@@ -1621,11 +1621,6 @@
         "sm": "/projects/la-societe-de-jeux/21-sm.webp",
         "width": 2000,
         "height": 1125
-      },
-      {
-        "src": "/projects/la-societe-de-jeux/22.webp",
-        "width": 683,
-        "height": 911
       }
     ]
   },
@@ -2005,6 +2000,11 @@
         "sm": "/projects/ludilove/11-sm.webp",
         "width": 2000,
         "height": 1848
+      },
+      {
+        "src": "/projects/ludilove/12.webp",
+        "width": 683,
+        "height": 911
       }
     ]
   },
