@@ -11,6 +11,7 @@
     "La douche coule, le mitigeur-chronomètre au mur",
     "Photo sur fond, le mitigeur-chronomètre",
     "De trois quarts, côté minuteur",
+    "Vu de dessus",
     "Mise en situation sur un mur de zellige",
     "Le sablier minuteur, grains et « 5 min » gravés",
     "Le pommeau de douche, l'eau qui sort",
@@ -27,11 +28,11 @@
     "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur"
   ],
   "processus": [
-    12,
     13,
     14,
     15,
-    16
+    16,
+    17
   ],
   "etapes": {
     "carnet.webp": 2,
