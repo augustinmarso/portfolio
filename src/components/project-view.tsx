@@ -194,22 +194,22 @@ export function ProjectPageView({ project }: { project: Project }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <SiteHeader active={null} />
 
-      {/* la grande phrase du projet, au-dessus de tout */}
-      {text?.accroche && (
-        <p className="max-w-5xl text-balance pt-8 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl md:pt-10 md:text-5xl">
-          {text.accroche}
-        </p>
-      )}
-
-      <section className="grid gap-10 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4">
+      <section className={cn("grid gap-x-10 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4", !text?.accroche && "gap-y-10")}>
+        {/* la grande phrase du projet : juste au-dessus des images, avant tous les textes (en tête sur téléphone) */}
+        {text?.accroche && (
+          <p className="max-w-4xl text-balance py-8 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl md:col-start-2 md:row-start-1 md:py-12 md:text-5xl">
+            {text.accroche}
+          </p>
+        )}
         {/* Texte figé : collé à sa position de départ (barre 52 px + marges 16 + 16), il ne bouge jamais ;
             plus haut que la place (écran − 84 px en haut − 64 px de marge basse), il défile dans sa propre colonne. */}
         <div
-          className={
+          className={cn(
+            text?.accroche && "pb-10 md:col-start-1 md:row-span-2 md:row-start-1",
             video || embedList.length
               ? "md:pb-4" // projets avec téléphone ou vidéos YouTube : le texte défile avec la page (sinon colonne figée, vidéos coupées)
-              : "no-scrollbar md:sticky md:top-[84px] md:max-h-[calc(100dvh-164px)] md:self-start md:overflow-y-auto md:pb-4"
-          }
+              : "no-scrollbar md:sticky md:top-[84px] md:max-h-[calc(100dvh-164px)] md:self-start md:overflow-y-auto md:pb-4",
+          )}
         >
           <h1 className="text-4xl font-bold lowercase leading-[0.95] tracking-tight sm:text-5xl">{project.title}</h1>
           <p className={cn(tag, "mt-3 px-1.5 py-0.5 text-[11px] leading-4")}>
@@ -341,7 +341,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="grid gap-12">
+        <div className={cn("grid gap-12", text?.accroche && "md:col-start-2 md:row-start-2")}>
           {/* Processus : dans l'ordre des étapes de la méthode, sans intertitre — notes du projet,
               puis ses planches regroupées deux par deux (seule ou en trop : la première en pleine largeur). */}
           {groups.map(({ step, plates }) => (
