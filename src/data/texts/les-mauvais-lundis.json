@@ -59,5 +59,9 @@
     "19.webp": 5,
     "20.webp": 5,
     "photoshop.webp": 4
-  }
+  },
+  "masquees": [
+    "20.webp",
+    "19.webp"
+  ]
 }
