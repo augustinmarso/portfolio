@@ -13,6 +13,7 @@
     "Sur fond noir, le flexible en serpent",
     "La gravure du sablier dans la buée",
     "Le sablier minuteur dans la buée",
+    "Le bulbe du sablier, en contre-plongée",
     "Mise en situation sur un mur de zellige",
     "Le sablier minuteur, grains et « 5 min » gravés",
     "Le pommeau de douche, l'eau qui sort",
@@ -29,11 +30,11 @@
     "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur"
   ],
   "processus": [
-    14,
     15,
     16,
     17,
-    18
+    18,
+    19
   ],
   "etapes": {
     "carnet.webp": 2,
