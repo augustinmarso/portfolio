@@ -11,7 +11,7 @@ const MindMap = dynamic(() => import("@/components/mind-map").then((m) => m.Mind
 import type { Project } from "@/lib/projects";
 import { Moodboard } from "@/components/moodboard";
 
-type View = "canvas" | "arborescence";
+type View = "canvas" | "arborescence" | "moodboard";
 
 // L'index est le canvas infini. L'arborescence des thèmes ne s'ouvre que par les liens
 // des thèmes (/?vue=arborescence) ; un bouton y ramène au canvas.
@@ -46,13 +46,6 @@ export function HomeViews({ projects }: { projects: Project[] }) {
     : "";
   const mapProjects = useMemo(() => projects.filter(inRange), [projects, range]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Thème choisi dans la carte : le moodboard ne garde que ses projets.
-  const [theme, setTheme] = useState<string | null>(null);
-  const moodProjects = useMemo(
-    () => (theme ? mapProjects.filter((p) => p.text?.themes.includes(theme)) : mapProjects),
-    [mapProjects, theme]
-  );
-
   // Retour au canvas : on retire aussi ?vue=arborescence de l'adresse.
   const backToCanvas = () => {
     setView("canvas");
@@ -64,12 +57,12 @@ export function HomeViews({ projects }: { projects: Project[] }) {
       {hideCss && <style>{hideCss}</style>}
       {view === "canvas" ? (
         <InfiniteCanvas projects={projects} people={people} />
+      ) : view === "moodboard" ? (
+        // Moodboard : seulement l'agglomérat des couvertures, en grand
+        <Moodboard projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
       ) : (
-        // Carte des thèmes et moodboard côte à côte (l'un sous l'autre sur téléphone) : choisir un thème
-        // dans les étiquettes met à jour les deux.
-        <div className="fixed bottom-24 left-4 right-16 top-16 grid grid-rows-2 gap-2 sm:bottom-16 sm:left-6 sm:right-24 lg:grid-cols-2 lg:grid-rows-1">
-          <MindMap projects={mapProjects} className="h-full lg:h-full" onFocus={setTheme} />
-          <Moodboard key={theme ?? ""} projects={moodProjects} className="min-h-0" />
+        <div className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24">
+          <MindMap projects={mapProjects} className="h-full" />
         </div>
       )}
 
@@ -81,20 +74,25 @@ export function HomeViews({ projects }: { projects: Project[] }) {
         <p className="pointer-events-none hidden text-sm text-muted-foreground sm:block">
           {view === "canvas"
             ? "glisser pour explorer, cliquer pour ouvrir"
-            : "choisir un thème en haut, zoomer les images à la molette, cliquer pour ouvrir"}
+            : view === "moodboard"
+            ? "molette ou pincer pour zoomer, cliquer pour ouvrir"
+            : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
         </p>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
           {view === "canvas" ? (
             <>
-              <button type="button" onClick={() => setView("arborescence")} className="text-muted-foreground hover:text-foreground">
+              <button type="button" onClick={() => setView("moodboard")} className="text-muted-foreground hover:text-foreground">
                 moodboard
               </button>
               <PeopleSwitch people={people} onChange={setPeople} />
             </>
           ) : (
+            <>
+              {view === "moodboard" && <PeopleSwitch people={people} onChange={setPeople} />}
             <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
               ← retour à l&apos;index
             </button>
+            </>
           )}
         </div>
       </div>

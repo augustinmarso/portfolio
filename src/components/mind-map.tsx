@@ -30,15 +30,7 @@ type N = SimulationNodeDatum & { id: string; kind: Kind; label: string; r: numbe
 type L = SimulationLinkDatum<N> & { source: N; target: N; secondary?: boolean; cross?: "theme" | "project"; weight?: number };
 type View = { id: string; kind: Kind; label: string; r: number; dot: number; x: number; y: number; theme?: string; project?: Project; side?: 1 | -1 };
 
-export function MindMap({
-  projects,
-  className,
-  onFocus,
-}: {
-  projects: Project[];
-  className?: string;
-  onFocus?: (theme: string | null) => void; // catégorie choisie dans les étiquettes du haut
-}) {
+export function MindMap({ projects, className }: { projects: Project[]; className?: string }) {
   const router = useRouter();
   const boxRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 1100, h: 760 });
@@ -55,7 +47,6 @@ export function MindMap({
     projects.forEach((p) => p.text?.themes.includes(focus) && p.text.themes.forEach((t) => s.add(t)));
     return s;
   }, [focus, open, projects]);
-  useEffect(() => onFocus?.(focus), [focus, onFocus]);
   const [hover, setHover] = useState<string | null>(null);
   const [frame, setFrame] = useState<{
     nodes: View[];
