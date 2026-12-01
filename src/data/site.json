@@ -3,7 +3,6 @@
     "banc-tapis-petite-voiture",
     "cafetiere-au-beurre",
     "collection-d-objets-liturgiques",
-    "compagnons-du-devoir",
     "cylinder-chair",
     "de-passager-a-equipier",
     "echappee",
@@ -11,7 +10,6 @@
     "fish-eye",
     "gorillachoc",
     "kai",
-    "kit-fables-de-la-fontaine",
     "la-societe-de-jeux",
     "le-choix-de-malo",
     "le-jeu-de-la-grenouille",
@@ -20,9 +18,12 @@
     "porte-cle-jeton-de-caddie",
     "ratp",
     "recolteur-pomme-de-pin",
-    "robinet-chronometre",
     "les-mauvais-lundis",
-    "points-de-vue"
+    "points-de-vue",
+    "montre-aiguilles-en-chaine",
+    "compagnons-du-devoir",
+    "kit-fables-de-la-fontaine",
+    "robinet-chronometre"
   ],
   "titles": {
     "compagnons-du-devoir": "Compagnons du Devoir · Habiter et vivre ensemble",
@@ -78,5 +79,8 @@
   ],
   "sons": [
     "cylinder-chair"
+  ],
+  "masques": [
+    "compagnons-du-devoir"
   ]
 }
