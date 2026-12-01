@@ -14,12 +14,15 @@
     "Le mouvement de minuterie dans l'os",
     "La navette à mi-course, l'eau tiédit",
     "Vue de face, au repos",
-    "Le modèle 3D de janvier 2026"
+    "Le modèle 3D de janvier 2026",
+    "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur"
   ],
   "processus": [
-    6
+    6,
+    7
   ],
   "etapes": {
-    "07.webp": 3
+    "07.webp": 3,
+    "rhino-5min.webp": 3
   }
 }
