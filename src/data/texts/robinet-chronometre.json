@@ -15,6 +15,7 @@
     "Le sablier minuteur dans la buée",
     "Le bulbe du sablier, en contre-plongée",
     "Mise en situation sur un mur de zellige",
+    "Sous la douche, en contre-plongée",
     "Le sablier minuteur, grains et « 5 min » gravés",
     "Le pommeau de douche, l'eau qui sort",
     "Le principe en trois étapes",
@@ -30,11 +31,11 @@
     "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur"
   ],
   "processus": [
-    15,
     16,
     17,
     18,
-    19
+    19,
+    20
   ],
   "etapes": {
     "carnet.webp": 2,
