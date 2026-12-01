@@ -2983,7 +2983,12 @@
     "slug": "kit-fables-de-la-fontaine",
     "title": "Kit Fables de La Fontaine",
     "cover": {
-      "src": "/projects/kit-fables-de-la-fontaine/thumb.webp",
+      "src": "/projects/kit-fables-de-la-fontaine/thumb-v2.webp",
+      "width": 560,
+      "height": 373
+    },
+    "hover": {
+      "src": "/projects/kit-fables-de-la-fontaine/hover.webp",
       "width": 560,
       "height": 373
     },
