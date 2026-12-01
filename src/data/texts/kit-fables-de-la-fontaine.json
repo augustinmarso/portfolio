@@ -49,5 +49,17 @@
   },
   "lire": {
     "13.webp": "/projects/kit-fables-de-la-fontaine/depliant.pdf"
-  }
+  },
+  "jeux": [
+    {
+      "titre": "le lièvre et la tortue",
+      "image": "/projects/kit-fables-de-la-fontaine/jeu-1.svg",
+      "planche": "01.webp"
+    },
+    {
+      "titre": "le corbeau et le renard",
+      "image": "/projects/kit-fables-de-la-fontaine/jeu-2.svg",
+      "planche": "14.webp"
+    }
+  ]
 }

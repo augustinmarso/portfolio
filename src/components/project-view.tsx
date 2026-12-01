@@ -87,7 +87,7 @@ export function ProjectPageView({ project }: { project: Project }) {
       />
     );
     return (
-      <figure key={img.src}>
+      <figure key={img.src} id={`planche-${fileOf(n).replace(/\.\w+$/, "")}`} className="scroll-mt-24">
         {lire ? (
           <a href={asset(lire)} target="_blank" rel="noreferrer" title="lire le document" className="block">
             {image}
@@ -186,6 +186,17 @@ export function ProjectPageView({ project }: { project: Project }) {
             réf. {ref} <span aria-hidden>·</span> n° {serial}
           </p>
           {tabs}
+          {text?.jeux?.length ? (
+            <nav aria-label="Les jeux du projet" className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-4">
+              {text.jeux.map((j) => (
+                <a key={j.planche} href={`#planche-${j.planche.replace(/\.\w+$/, "")}`} title={j.titre} className="group grid justify-items-start gap-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={asset(j.image)} alt="" className="h-20 w-auto transition-opacity group-hover:opacity-60 dark:invert" />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground group-hover:text-foreground">{j.titre}</span>
+                </a>
+              ))}
+            </nav>
+          ) : null}
 
           <dl className="mt-8 grid gap-1 text-lg font-semibold leading-snug tracking-tight">
             {text?.year && (
