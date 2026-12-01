@@ -38,7 +38,8 @@
     "La cigogne de Rabier",
     "Le vase en étoile et le renard, sur leur plaque",
     "Le dîner des deux compères",
-    "Le dépliant du Renard et de la Cigogne"
+    "Le dépliant du Renard et de la Cigogne",
+    "La plaque sortie de la découpeuse laser"
   ],
   "processus": [
     8,
@@ -47,7 +48,8 @@
     11,
     12,
     19,
-    28
+    28,
+    29
   ],
   "etapes": {
     "09.webp": 1,
@@ -56,7 +58,8 @@
     "12.webp": 5,
     "13.webp": 5,
     "20.webp": 5,
-    "29.webp": 5
+    "29.webp": 5,
+    "30.webp": 4
   },
   "lire": {
     "13.webp": "/projects/kit-fables-de-la-fontaine/depliant.pdf"

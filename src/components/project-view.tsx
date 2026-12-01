@@ -62,6 +62,28 @@ export function ProjectPageView({ project }: { project: Project }) {
   // logos des partenaires du projet (liste tenue dans pages/cv.json, section « partenaires » du CV)
   const partners = cv.partenaires.filter((p) => p.projet === project.slug);
 
+  // Projet en plusieurs jeux (kit Fables) : dessin vectoriel d'un jeu, teint de la couleur du texte (suit le thème) :
+  // le SVG sert de masque à un fond « currentColor » ; l'image invisible donne la taille.
+  type Jeu = NonNullable<NonNullable<typeof text>["jeux"]>[number];
+  const ancreJeu = (j: Jeu) => `jeu-${j.planche.replace(/\.\w+$/, "")}`;
+  const picto = (j: Jeu, hauteur: string) => (
+    <span
+      aria-hidden
+      className="inline-block bg-current"
+      style={{
+        maskImage: `url(${asset(j.image)})`,
+        WebkitMaskImage: `url(${asset(j.image)})`,
+        maskSize: "contain",
+        WebkitMaskSize: "contain",
+        maskRepeat: "no-repeat",
+        WebkitMaskRepeat: "no-repeat",
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset(j.image)} alt="" className={cn(hauteur, "w-auto opacity-0")} />
+    </span>
+  );
+
   // Bouton en haut : saute directement au produit final.
   const tabs = groups.length > 0 && (
     <nav aria-label="Sommaire du projet" className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-lg font-semibold tracking-tight">
@@ -189,25 +211,8 @@ export function ProjectPageView({ project }: { project: Project }) {
           {text?.jeux?.length ? (
             <nav aria-label="Les jeux du projet" className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-4">
               {text.jeux.map((j) => (
-                <a
-                  key={j.planche}
-                  href={`#planche-${j.planche.replace(/\.\w+$/, "")}`}
-                  title={j.titre}
-                  aria-label={j.titre}
-                  // dessin teint de la couleur du texte (suit le thème) : le SVG sert de masque à un fond « currentColor »
-                  className="inline-block bg-current text-foreground transition-opacity hover:opacity-60"
-                  style={{
-                    maskImage: `url(${asset(j.image)})`,
-                    WebkitMaskImage: `url(${asset(j.image)})`,
-                    maskSize: "contain",
-                    WebkitMaskSize: "contain",
-                    maskRepeat: "no-repeat",
-                    WebkitMaskRepeat: "no-repeat",
-                  }}
-                >
-                  {/* l'image invisible donne la taille du lien */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(j.image)} alt="" className="h-20 w-auto opacity-0" />
+                <a key={j.planche} href={`#${ancreJeu(j)}`} title={j.titre} aria-label={j.titre} className="text-foreground transition-opacity hover:opacity-60">
+                  {picto(j, "h-20")}
                 </a>
               ))}
             </nav>
@@ -381,6 +386,15 @@ export function ProjectPageView({ project }: { project: Project }) {
             for (let j = k; petite(n) && j < shown.length && petite(shown[j]); j++) serie.push(shown[j]);
             return (
               <Fragment key={img.src}>
+                {(() => {
+                  const j = text?.jeux?.find((x) => x.planche === fileOf(n));
+                  return j ? (
+                    <div id={ancreJeu(j)} className="grid scroll-mt-24 justify-items-center gap-6 py-24 text-foreground sm:py-40">
+                      {picto(j, "h-32 sm:h-40")}
+                      <h3 className="text-2xl font-bold lowercase tracking-tight sm:text-3xl">{j.titre}</h3>
+                    </div>
+                  ) : null;
+                })()}
                 {boucleApres1 && k === 1 && project.boucle && (
                   <figure>
                     <BoucleVideo video={project.boucle} label={`${project.title} en démonstration`} />
