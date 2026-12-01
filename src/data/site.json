@@ -20,6 +20,7 @@
     "porte-cle-jeton-de-caddie",
     "ratp",
     "recolteur-pomme-de-pin",
+    "robinet-chronometre",
     "les-mauvais-lundis",
     "points-de-vue"
   ],
@@ -40,7 +41,8 @@
     "le-jeu-de-la-grenouille": "Le Jeu de la Grenouille",
     "cylinder-chair": "Cylinder chair",
     "points-de-vue": "Points de vue · Granville Terre et Mer",
-    "kit-fables-de-la-fontaine": "Kit Fables de La Fontaine"
+    "kit-fables-de-la-fontaine": "Kit Fables de La Fontaine",
+    "robinet-chronometre": "Robinet-chronomètre"
   },
   "covers": {
     "kai": "11",

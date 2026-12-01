@@ -1,0 +1,25 @@
+{
+  "slug": "robinet-chronometre",
+  "year": "2026",
+  "context": "Projet personnel",
+  "themes": [
+    "objet",
+    "rituel"
+  ],
+  "intro": "Sous la douche, on perd vite la notion du temps, et l'eau chaude avec. Ce mitigeur la mesure à votre place : on tourne l'os de droite sur le nombre de minutes voulu, comme un minuteur de cuisine, et le mouvement mécanique logé dedans fait glisser, minute après minute, le mélange du chaud vers le froid. À zéro, il ne reste que l'eau froide : la douche s'arrête d'elle-même, sans pile ni capteur. L'os de gauche ouvre et ferme l'eau.",
+  "captions": [
+    "Mise en situation sur un mur de zellige",
+    "Photo sur fond, le robinet-chronomètre",
+    "Le principe en trois étapes",
+    "Le mouvement de minuterie dans l'os",
+    "La navette à mi-course, l'eau tiédit",
+    "Vue de face, au repos",
+    "Le modèle 3D de janvier 2026"
+  ],
+  "processus": [
+    6
+  ],
+  "etapes": {
+    "07.webp": 3
+  }
+}

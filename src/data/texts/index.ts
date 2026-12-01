@@ -22,6 +22,7 @@ import open_mind from "./open-mind.json";
 import points_de_vue from "./points-de-vue.json";
 import porte_cle_jeton_de_caddie from "./porte-cle-jeton-de-caddie.json";
 import ratp from "./ratp.json";
+import robinet_chronometre from "./robinet-chronometre.json";
 import recolteur_pomme_de_pin from "./recolteur-pomme-de-pin.json";
 
 export const texts: Record<string, ProjectText> = {
@@ -47,5 +48,6 @@ export const texts: Record<string, ProjectText> = {
   "points-de-vue": points_de_vue,
   "porte-cle-jeton-de-caddie": porte_cle_jeton_de_caddie,
   "ratp": ratp,
+  "robinet-chronometre": robinet_chronometre,
   "recolteur-pomme-de-pin": recolteur_pomme_de_pin,
 };
