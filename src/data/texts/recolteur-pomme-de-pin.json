@@ -31,7 +31,11 @@
     "Fonctionnement : fermé le jour, ouvert la nuit",
     "En studio : volets ouverts et fermés",
     "De la première version à la version 2",
-    "Sous Grasshopper : un curseur fait pivoter tous les volets"
+    "Sous Grasshopper : un curseur fait pivoter tous les volets",
+    "Inspiration : Solar Gate, des volets en écailles de pomme de pin derrière les fenêtres d’un bâtiment, Fribourg (ICD/IntCDC Université de Stuttgart, photo Roland Halbe)",
+    "Inspiration : Solar Gate, les écailles imprimées s’ouvrent quand l’air est humide (ICD/IntCDC Université de Stuttgart)",
+    "Inspiration : HygroSkin, un pavillon dont les ouvertures réagissent à l’humidité (Achim Menges, ICD Université de Stuttgart, 2013)",
+    "Inspiration : HygroSkin, une ouverture ouverte puis fermée selon l’humidité (ICD Université de Stuttgart)"
   ],
   "processus": [
     0,
@@ -49,7 +53,11 @@
     13,
     15,
     19,
-    21
+    21,
+    23,
+    24,
+    25,
+    26
   ],
   "etapes": {
     "01.webp": 1,
@@ -67,7 +75,11 @@
     "v2-09-v2.webp": 2,
     "v2-03.webp": 3,
     "v2-01.webp": 5,
-    "v2-10.webp": 4
+    "v2-10.webp": 4,
+    "inspi-solar-gate.webp": 2,
+    "inspi-solar-gate-fenetres.webp": 2,
+    "inspi-hygroskin.webp": 2,
+    "inspi-hygroskin-ouverture.webp": 2
   },
   "masquees": [
     "01.webp",

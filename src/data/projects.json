@@ -2567,6 +2567,28 @@
         "src": "/projects/recolteur-pomme-de-pin/v2-10.webp",
         "width": 1280,
         "height": 693
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/inspi-solar-gate.webp",
+        "width": 2000,
+        "height": 1501,
+        "sm": "/projects/recolteur-pomme-de-pin/inspi-solar-gate-sm.webp"
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/inspi-solar-gate-fenetres.webp",
+        "width": 2000,
+        "height": 1125,
+        "sm": "/projects/recolteur-pomme-de-pin/inspi-solar-gate-fenetres-sm.webp"
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/inspi-hygroskin.webp",
+        "width": 825,
+        "height": 550
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/inspi-hygroskin-ouverture.webp",
+        "width": 825,
+        "height": 550
       }
     ],
     "hover": {
