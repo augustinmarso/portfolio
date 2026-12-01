@@ -2919,23 +2919,23 @@
   },
   {
     "slug": "robinet-chronometre",
-    "title": "Robinet-chronomètre",
+    "title": "Mitigeur-chronomètre",
     "cover": {
       "src": "/projects/robinet-chronometre/thumb.webp",
       "width": 560,
-      "height": 373
+      "height": 448
     },
     "hover": {
       "src": "/projects/robinet-chronometre/survol.webp",
       "width": 560,
-      "height": 373
+      "height": 448
     },
     "images": [
       {
         "src": "/projects/robinet-chronometre/01.webp",
         "sm": "/projects/robinet-chronometre/01-sm.webp",
-        "width": 2000,
-        "height": 1600
+        "width": 1600,
+        "height": 2000
       },
       {
         "src": "/projects/robinet-chronometre/02.webp",
@@ -2946,8 +2946,8 @@
       {
         "src": "/projects/robinet-chronometre/03.webp",
         "sm": "/projects/robinet-chronometre/03-sm.webp",
-        "width": 1582,
-        "height": 2000
+        "width": 2000,
+        "height": 1600
       },
       {
         "src": "/projects/robinet-chronometre/04.webp",
@@ -2959,17 +2959,47 @@
         "src": "/projects/robinet-chronometre/05.webp",
         "sm": "/projects/robinet-chronometre/05-sm.webp",
         "width": 2000,
-        "height": 1417
+        "height": 1600
       },
       {
         "src": "/projects/robinet-chronometre/06.webp",
         "sm": "/projects/robinet-chronometre/06-sm.webp",
-        "width": 2000,
-        "height": 1167
+        "width": 1235,
+        "height": 2000
       },
       {
         "src": "/projects/robinet-chronometre/07.webp",
         "sm": "/projects/robinet-chronometre/07-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/robinet-chronometre/08.webp",
+        "sm": "/projects/robinet-chronometre/08-sm.webp",
+        "width": 2000,
+        "height": 1600
+      },
+      {
+        "src": "/projects/robinet-chronometre/09.webp",
+        "sm": "/projects/robinet-chronometre/09-sm.webp",
+        "width": 2000,
+        "height": 1600
+      },
+      {
+        "src": "/projects/robinet-chronometre/10.webp",
+        "sm": "/projects/robinet-chronometre/10-sm.webp",
+        "width": 2000,
+        "height": 1417
+      },
+      {
+        "src": "/projects/robinet-chronometre/11.webp",
+        "sm": "/projects/robinet-chronometre/11-sm.webp",
+        "width": 2000,
+        "height": 1167
+      },
+      {
+        "src": "/projects/robinet-chronometre/origine.webp",
+        "sm": "/projects/robinet-chronometre/origine-sm.webp",
         "width": 2000,
         "height": 1500
       },

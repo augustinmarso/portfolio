@@ -1,19 +1,24 @@
 {
   "slug": "robinet-chronometre",
   "year": "2026",
-  "context": "Projet personnel",
+  "context": "DN MADE Objet Service, ENSAAMA — sujet « La Maison économe »",
   "themes": [
     "objet",
     "rituel"
   ],
-  "intro": "Sous la douche, on perd vite la notion du temps, et l'eau chaude avec. Ce mitigeur la mesure à votre place : on tourne l'os de droite sur le nombre de minutes voulu, comme un minuteur de cuisine, et le mouvement mécanique logé dedans fait glisser, minute après minute, le mélange du chaud vers le froid. À zéro, il ne reste que l'eau froide : la douche s'arrête d'elle-même, sans pile ni capteur. L'os de gauche ouvre et ferme l'eau.",
+  "intro": "Sous la douche, on perd vite la notion du temps, et l'eau chaude avec. Ce mitigeur la mesure à votre place : on tourne le sablier de droite sur le nombre de minutes voulu, comme un minuteur de cuisine, et le mouvement mécanique logé dedans fait glisser, minute après minute, le mélange du chaud vers le froid. À zéro, il ne reste que l'eau froide : la douche s'arrête d'elle-même, sans pile ni capteur. Le sablier de gauche ouvre et ferme l'eau.",
   "captions": [
+    "La douche coule, le mitigeur-chronomètre au mur",
+    "Photo sur fond, le mitigeur-chronomètre",
     "Mise en situation sur un mur de zellige",
-    "Photo sur fond, le robinet-chronomètre",
+    "Le sablier minuteur, grains et « 5 min » gravés",
+    "Le pommeau de douche, l'eau qui sort",
     "Le principe en trois étapes",
-    "Le mouvement de minuterie dans l'os",
+    "Le mécanisme du mitigeur, eau chaude, froide et mélangée",
+    "Le mécanisme de minuterie de cuisine",
+    "Le mouvement de minuterie dans le sablier",
     "La navette à mi-course, l'eau tiédit",
-    "Vue de face, au repos",
+    "Vue de face, la gravure du dessin de janvier",
     "Le modèle 3D de janvier 2026",
     "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur",
     "Page de carnet : le mitigeur à descente de température par minute écoulée",
@@ -21,14 +26,14 @@
     "Référence : mitigeur thermostatique de douche, la température d’un côté, le débit de l’autre (Hansgrohe Ecostat 1001 CL)"
   ],
   "processus": [
-    6,
-    7,
-    8,
-    9,
-    10
+    11,
+    12,
+    13,
+    14,
+    15
   ],
   "etapes": {
-    "07.webp": 3,
+    "origine.webp": 3,
     "rhino-5min.webp": 3,
     "carnet.webp": 2,
     "ref-minuteur.webp": 2,
