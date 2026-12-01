@@ -2,13 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { viewIndices, type Project } from "@/lib/projects";
+import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-// Moodboard : un agglomérat d'images serrées au milieu de l'écran, de forme ovale et bosselée.
+// Agglomérat des couvertures : une image par projet, serrées au milieu de l'écran, de forme ovale et bosselée.
 // Il ne se déplace pas ; on zoome à la molette ou en pinçant, autour du pointeur.
 
-const MAX = 84; // images affichées
 const GAP = 0.03; // marge autour de chaque image, en largeur de colonne
 
 type Tile = { slug: string; title: string; src: string; x: number; y: number; h: number };
@@ -17,15 +16,8 @@ type Tile = { slug: string; title: string; src: string; x: number; y: number; h:
 // d'une ellipse et les colonnes sont centrées en hauteur : l'ensemble dessine un ovale dont le bord
 // ondule, puisque les images n'ont pas toutes la même hauteur.
 function layout(projects: Project[]) {
-  const imgs: { p: Project; src: string; r: number }[] = [];
-  // peu de projets (un thème choisi) : davantage d'images de chacun
-  const parProjet = Math.min(12, Math.max(4, Math.ceil(60 / Math.max(1, projects.length))));
-  for (let k = 0; k < parProjet; k++)
-    for (const p of projects) {
-      const img = p.images[viewIndices(p, "produit")[k]];
-      if (img) imgs.push({ p, src: img.sm ?? img.src, r: img.height / img.width });
-    }
-  imgs.length = Math.min(imgs.length, MAX);
+  // une seule image par projet : sa couverture (rien de l'intérieur des projets)
+  const imgs = projects.map((p) => ({ p, src: p.cover.src, r: p.cover.height / p.cover.width }));
   const total = imgs.reduce((s, i) => s + i.r, 0);
   // nombre de colonnes pour un ovale environ 1,4 fois plus large que haut
   const cols = Math.max(3, Math.round(Math.sqrt(1.78 * total)));
