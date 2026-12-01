@@ -41,7 +41,14 @@
     "Le dîner des deux compères",
     "Le dépliant du Renard et de la Cigogne",
     "La plaque sortie de la découpeuse laser",
-    "Le dépliant du Renard et de la Cigogne, debout sur la table"
+    "Le dépliant du Renard et de la Cigogne, debout sur la table",
+    "Le Héron sur une table de la classe",
+    "La partie vue de haut : la rivière, les nids, la réserve de poissons",
+    "La rivière à midi, les vagues ont couvert la carpe et le brochet",
+    "Au dos des poissons, leur valeur : 1, 2, 4, 8",
+    "Le nid vide de celui qui a trop attendu",
+    "Le héron de Rabier",
+    "La rivière et le héron couché, sur leur plaque"
   ],
   "processus": [
     8,
@@ -81,6 +88,11 @@
       "titre": "le renard et la cigogne",
       "image": "/projects/kit-fables-de-la-fontaine/jeu-3.svg",
       "planche": "21.webp"
+    },
+    {
+      "titre": "le héron",
+      "image": "/projects/kit-fables-de-la-fontaine/jeu-4.svg",
+      "planche": "33.webp"
     }
   ]
 }
