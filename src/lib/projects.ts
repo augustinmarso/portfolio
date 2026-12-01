@@ -17,6 +17,9 @@ export type ProjectText = {
   captions: string[];
   masquees?: string[]; // planches masquées sur la page projet, par nom de fichier (« 06.webp »)
   petites?: string[]; // planches du processus jamais en pleine largeur, par nom de fichier
+  // planche qui ouvre un document à lire au clic (« 05.webp » → « /projects/…/depliant.pdf »), au lieu du zoom.
+  // Clé par nom de fichier : à mettre à jour si l'atelier renumérote les planches.
+  lire?: Record<string, string>;
   processus?: number[]; // indices des planches de l'onglet « processus » (les autres vont dans « produit »)
   // étape de la méthode (1 à 5, voir pages/processus.json) de chaque planche du processus, par nom de fichier
   // (« 06.webp ») pour survivre aux changements d'ordre ; une planche sans étape va dans « autres planches »

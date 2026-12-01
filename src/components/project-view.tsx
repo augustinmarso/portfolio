@@ -70,21 +70,36 @@ export function ProjectPageView({ project }: { project: Project }) {
   const figure = (n: number, half = false) => {
     const img = project.images[n];
     const caption = text?.captions[n];
+    const lire = text?.lire?.[img.src.split("/").pop() ?? ""];
+    const image = (
+      <FadeImg
+        src={img.src}
+        sm={img.sm}
+        alt={caption || `${project.title} — planche ${n + 1}`}
+        width={img.width}
+        height={img.height}
+        priority={n === first && !video}
+        sizes={half ? "(min-width: 768px) 33vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
+      />
+    );
     return (
       <figure key={img.src}>
-        <FadeImg
-          src={img.src}
-          sm={img.sm}
-          alt={caption || `${project.title} — planche ${n + 1}`}
-          width={img.width}
-          height={img.height}
-          priority={n === first && !video}
-          sizes={half ? "(min-width: 768px) 33vw, 100vw" : "(min-width: 768px) 66vw, 100vw"}
-        />
+        {lire ? (
+          <a href={asset(lire)} target="_blank" rel="noreferrer" title="lire le document" className="block">
+            {image}
+          </a>
+        ) : (
+          image
+        )}
         {caption && (
           <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
             {pageOrder.includes(n) && <span className={cn(tag, "mr-2 px-1 align-[1px] text-[10px] leading-4")}>pl. {plateNo(n)}</span>}
             {caption.toLowerCase()}
+            {lire && (
+              <a href={asset(lire)} target="_blank" rel="noreferrer" className="ml-2 text-foreground underline decoration-1 underline-offset-4">
+                lire (pdf)
+              </a>
+            )}
           </figcaption>
         )}
       </figure>

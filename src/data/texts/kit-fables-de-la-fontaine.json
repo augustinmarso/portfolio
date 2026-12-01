@@ -37,5 +37,8 @@
     "11.webp": 3,
     "12.webp": 5,
     "13.webp": 5
+  },
+  "lire": {
+    "13.webp": "/projects/kit-fables-de-la-fontaine/depliant.pdf"
   }
 }
