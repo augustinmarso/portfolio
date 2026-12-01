@@ -18,7 +18,6 @@
     "Portées, essai sur une tête 3D",
     "Charnière rivetée à cinq charnons",
     "Logo dépoli sur la branche",
-    "Première version, rendu 3D",
     "Première version, vue de face",
     "Première version, boîte de sardines",
     "Lunettes portées, portrait en extérieur",
@@ -27,8 +26,7 @@
     "Formes et matériaux : poissons et algues",
     "Fiche produit, vues cotées",
     "Modèle 3D sans matière",
-    "Trois vues : face, côté, dessus",
-    "Recherche de forme, Goutte : verres remontant vers les tempes"
+    "Trois vues : face, côté, dessus"
   ],
   "processus": [
     10,
@@ -39,26 +37,21 @@
     15,
     16,
     17,
-    18,
-    19,
-    20
+    18
   ],
   "etapes": {
+    "03.webp": 4,
+    "04.webp": 4,
+    "05.webp": 4,
     "06.webp": 2,
     "07.webp": 2,
     "08.webp": 2,
     "09.webp": 5,
     "11.webp": 4,
-    "12.webp": 5,
-    "recherche-d.webp": 3,
-    "02.webp": 4,
-    "03.webp": 4,
-    "04.webp": 4,
-    "05.webp": 4
+    "12.webp": 5
   },
   "masquees": [
     "11.webp",
-    "02.webp",
     "04.webp",
     "03.webp"
   ]

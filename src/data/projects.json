@@ -1060,12 +1060,6 @@
         "height": 1200
       },
       {
-        "src": "/projects/fish-eye/02.webp",
-        "sm": "/projects/fish-eye/02-sm.webp",
-        "width": 2000,
-        "height": 2000
-      },
-      {
         "src": "/projects/fish-eye/03.webp",
         "sm": "/projects/fish-eye/03-sm.webp",
         "width": 1500,
@@ -1116,12 +1110,6 @@
         "sm": "/projects/fish-eye/12-sm.webp",
         "width": 2000,
         "height": 546
-      },
-      {
-        "src": "/projects/fish-eye/recherche-d.webp",
-        "sm": "/projects/fish-eye/recherche-d-sm.webp",
-        "width": 1200,
-        "height": 1200
       }
     ]
   },
