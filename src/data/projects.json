@@ -206,6 +206,11 @@
         "sm": "/projects/cafetiere-au-beurre/recherche-a-sm.webp",
         "width": 1200,
         "height": 1200
+      },
+      {
+        "src": "/projects/cafetiere-au-beurre/rhino.webp",
+        "width": 373,
+        "height": 555
       }
     ],
     "hover": {
@@ -1913,6 +1918,11 @@
         "sm": "/projects/le-jeu-de-la-grenouille/planche-feutre-v2-sm.webp",
         "width": 2000,
         "height": 2251
+      },
+      {
+        "src": "/projects/le-jeu-de-la-grenouille/bandeau.webp",
+        "width": 683,
+        "height": 911
       }
     ],
     "hover": {
@@ -2003,6 +2013,11 @@
       },
       {
         "src": "/projects/ludilove/12.webp",
+        "width": 683,
+        "height": 911
+      },
+      {
+        "src": "/projects/ludilove/presentation.webp",
         "width": 683,
         "height": 911
       }
@@ -2692,6 +2707,12 @@
         "sm": "/projects/les-mauvais-lundis/20-sm.webp",
         "width": 2000,
         "height": 1250
+      },
+      {
+        "src": "/projects/les-mauvais-lundis/photoshop.webp",
+        "width": 1749,
+        "height": 911,
+        "sm": "/projects/les-mauvais-lundis/photoshop-sm.webp"
       }
     ],
     "hover": {

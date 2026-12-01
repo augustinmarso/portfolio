@@ -40,7 +40,8 @@
     "Recherche de forme, Roseaux : coupelles perchées",
     "Recherche de forme, Cerceaux : anneaux à traverser",
     "Plan de découpe du bois",
-    "Plan de découpe du feutre"
+    "Plan de découpe du feutre",
+    "Bandeau des cases 5 1 3 2 4 découpé au laser"
   ],
   "processus": [
     10,
@@ -65,7 +66,8 @@
     29,
     30,
     31,
-    32
+    32,
+    33
   ],
   "etapes": {
     "12.webp": 2,
@@ -90,7 +92,8 @@
     "09.webp": 4,
     "10.webp": 4,
     "planche-bois-v2.webp": 5,
-    "planche-feutre-v2.webp": 5
+    "planche-feutre-v2.webp": 5,
+    "bandeau.webp": 4
   },
   "masquees": [
     "v3-01.webp",
