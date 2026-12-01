@@ -23,7 +23,7 @@ const dotRadius = (kind: Kind) => (kind === "root" ? 6 : kind === "theme" ? 5 : 
 const thumbW = (w: number, k: number) => (w < 600 ? 60 : 96 * k);
 
 // Couleur de la catégorie choisie : son point, son nom, ses liens et le contour de ses projets.
-const ACCENT = "#1d1bff";
+const ACCENT = "#433f78"; // bleu du site (version bleu sur beige, icône d'onglet)
 
 type Kind = "root" | "theme" | "project";
 type N = SimulationNodeDatum & { id: string; kind: Kind; label: string; r: number; theme?: string; project?: Project };
@@ -38,9 +38,15 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
   const [open, setOpen] = useState<Set<string>>(() =>
     typeof window !== "undefined" && window.innerWidth < 900 ? new Set() : new Set(THEMES)
   );
-  // Catégorie choisie : seule ouverte, avec tous ses projets ; le reste passe en retrait.
+  // Catégorie choisie : ouverte avec tous ses projets, et les catégories qui la croisent
+  // s'ouvrent aussi ; le reste passe en retrait.
   const [focus, setFocus] = useState<string | null>(null);
-  const shown = useMemo(() => (focus ? new Set([focus]) : open), [focus, open]);
+  const shown = useMemo(() => {
+    if (!focus) return open;
+    const s = new Set([focus]);
+    projects.forEach((p) => p.text?.themes.includes(focus) && p.text.themes.forEach((t) => s.add(t)));
+    return s;
+  }, [focus, open, projects]);
   const [hover, setHover] = useState<string | null>(null);
   const [frame, setFrame] = useState<{
     nodes: View[];
@@ -61,7 +67,10 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
     () =>
       THEMES.map((t) => ({
         theme: t,
-        projects: projects.filter((p) => (t === focus ? p.text?.themes.includes(t) : p.text?.themes[0] === t)),
+        // (un projet de la catégorie choisie n'est pas répété sous son premier thème)
+        projects: projects.filter((p) =>
+          t === focus ? p.text?.themes.includes(t) : p.text?.themes[0] === t && !(focus && p.text?.themes.includes(focus))
+        ),
       })).filter((g) => projects.some((p) => p.text?.themes.includes(g.theme))),
     [projects, focus]
   );
@@ -277,7 +286,12 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
       });
     return s;
   }, [focus, projects]);
-  const dim = (id: string) => (lit && !lit.has(id) ? 0.2 : 1);
+  // Les projets des catégories associées, ouvertes elles aussi, restent lisibles en second plan.
+  const dim = (id: string) => {
+    if (!lit || lit.has(id)) return 1;
+    const p = id.startsWith("p:") && projects.find((x) => `p:${x.slug}` === id);
+    return p && shown.has(p.text?.themes[0] ?? "") ? 0.5 : 0.2;
+  };
 
   return (
     <div
