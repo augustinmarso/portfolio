@@ -29,6 +29,7 @@
     "Le fromage de la Vache qui rit dans son cran",
     "Fin de partie, le fromage est tombé",
     "Les pièces du Corbeau et les sept sachets",
+    "Les sept sachets de compliments en feutre cousu",
     "Le dépliant du Corbeau et du Renard",
     "Le Renard et la Cigogne sur une table de la classe",
     "Le dîner vu de haut : l'assiette, le vase, les deux pinces et les bols",
@@ -47,9 +48,9 @@
     10,
     11,
     12,
-    19,
-    28,
-    29
+    20,
+    29,
+    30
   ],
   "etapes": {
     "09.webp": 1,
