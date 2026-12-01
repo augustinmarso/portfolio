@@ -12,6 +12,7 @@ export type ProjectText = {
   ensaama?: string; // page du site de l'ENSAAMA sur ce projet (ou sa formation) : lien sur « ensaama »
   presse?: { media: string; date: string; titre: string; url: string }[]; // articles parus sur le projet
   demo?: string; // site ou application en ligne à essayer : bouton « tester l’application »
+  enCours?: boolean; // projet pas fini : badge « en cours » sur la carte de l'index et la page projet
   themes: string[];
   intro: string;
   captions: string[];

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FadeImg } from "@/components/fade-img";
+import { EnCours } from "@/components/en-cours";
 import { cn } from "@/lib/utils";
 import { LABEL, layoutTile, startOffset } from "@/lib/canvas-layout";
 import type { Project } from "@/lib/projects";
@@ -310,6 +311,9 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
                         )}
                         style={people ? undefined : blinkTiming(p.project.slug, tx, ty)}
                       />
+                    )}
+                    {p.project.text?.enCours && (
+                      <EnCours className="pointer-events-none absolute left-1.5 top-1.5 border-transparent bg-background/90 px-1 py-[3px] text-[9px] leading-none text-foreground" />
                     )}
                   </div>
                   <div className="pt-1.5 text-[12px] font-semibold leading-none transition-[opacity,filter] duration-700 ease-out">

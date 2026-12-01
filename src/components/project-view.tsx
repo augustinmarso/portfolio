@@ -4,6 +4,7 @@ import { Fragment, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { SiteHeader } from "@/components/site-header";
 import { FadeImg } from "@/components/fade-img";
+import { EnCours } from "@/components/en-cours";
 import { VideoPlayer } from "@/components/video-player";
 import { BoucleVideo } from "@/components/boucle-video";
 import { YouTubeEmbed } from "@/components/youtube-embed";
@@ -207,6 +208,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           <p className={cn(tag, "mt-3 px-1.5 py-0.5 text-[11px] leading-4")}>
             réf. {ref} <span aria-hidden>·</span> n° {serial}
           </p>
+          {text?.enCours && <EnCours className="ml-2 mt-3 align-top px-1.5 py-0.5 text-[11px] leading-4" />}
           {tabs}
           {text?.jeux?.length ? (
             <nav aria-label="Les jeux du projet" className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-4">
