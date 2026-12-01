@@ -15,31 +15,22 @@
     "Pilier 1, le jeu",
     "Pilier 2, la communauté",
     "Pilier 3, la découverte et la vente",
-    "Les symboles : cœur et pion",
-    "Les icônes de l'app",
     "La mascotte",
-    "Premiers wireframes",
     "Maquettes sur Figma",
     "L'app codée",
     "Coulisses : Supabase et le serveur",
     "Présentation : l'application projetée et les écrans imprimés"
   ],
   "processus": [
+    5,
+    6,
     7,
-    8,
-    9,
-    10,
-    11
+    8
   ],
   "etapes": {
-    "08.webp": 2,
     "09.webp": 3,
     "10.webp": 4,
     "11.webp": 4,
     "presentation.webp": 5
-  },
-  "masquees": [
-    "05.webp",
-    "08.webp"
-  ]
+  }
 }
