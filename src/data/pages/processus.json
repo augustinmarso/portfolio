@@ -38,7 +38,7 @@
         "itérations dessin, maquette, CAO",
         "recherche technique et faisabilité"
       ],
-      "texte": "Je développe trois pistes, chacune pensée comme un système, avec ses éléments, ses règles et ses interactions, et racontée en storyboard. Chaque piste progresse par itérations entre le dessin, la maquette et la 3D. En parallèle, je mène une recherche technique sur chacune : principes mécaniques, assemblages, matériaux envisageables et premiers essais de faisabilité. Je choisis ensuite la piste à développer avec le commanditaire et les usagers, au regard des critères définis.",
+      "texte": "Je développe trois pistes, chacune pensée comme un système, avec ses éléments, ses règles et ses interactions. Chaque piste progresse par itérations entre le dessin, la maquette et la 3D. En parallèle, je mène une recherche technique sur chacune : principes mécaniques, assemblages, matériaux envisageables et premiers essais de faisabilité. Je choisis ensuite la piste à développer avec le commanditaire et les usagers, au regard des critères définis.",
       "outils": "carton, découpe laser, impression 3D, essais techniques, storyboard, règles de jeu",
       "livrables": "trois pistes en croquis et en maquettes, recherches techniques, storyboards, piste retenue",
       "exemples": [
@@ -67,7 +67,7 @@
         "suivi de fabrication en série",
         "packaging, notices et retour d’usage"
       ],
-      "texte": "Je rends le projet lisible pour ceux qui le fabriquent comme pour ceux qui l’utilisent : plans, dossier de fabrication, notices, packaging et mise en récit. J’accompagne la fabrication jusqu’aux premières pièces de série, puis j’observe l’objet en usage ; ce retour nourrit le projet suivant.",
+      "texte": "Je rends le projet lisible pour ceux qui le fabriquent comme pour ceux qui l’utilisent : plans, dossier de fabrication, notices, packaging et mise en récit. J’accompagne la fabrication, puis j’observe l’objet en usage ; ce retour nourrit le projet suivant.",
       "outils": "Blender, plans cotés, notices, packaging, édition",
       "livrables": "dossier de fabrication, packaging et notices, suivi jusqu’à la série",
       "exemples": [
