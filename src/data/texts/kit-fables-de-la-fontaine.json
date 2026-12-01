@@ -29,7 +29,16 @@
     "Le fromage de la Vache qui rit dans son cran",
     "Fin de partie, le fromage est tombé",
     "Les pièces du Corbeau et les sept sachets",
-    "Le dépliant du Corbeau et du Renard"
+    "Le dépliant du Corbeau et du Renard",
+    "Le Renard et la Cigogne sur une table de la classe",
+    "Le dîner vu de haut : l'assiette, le vase, les deux pinces et les bols",
+    "L'assiette du renard et le brouet de feutre",
+    "Le bec de la cigogne plonge dans le vase en étoile",
+    "Le renard de Rabier et son vase",
+    "La cigogne de Rabier",
+    "Le vase en étoile et le renard, sur leur plaque",
+    "Le dîner des deux compères",
+    "Le dépliant du Renard et de la Cigogne"
   ],
   "processus": [
     8,
@@ -37,7 +46,8 @@
     10,
     11,
     12,
-    19
+    19,
+    28
   ],
   "etapes": {
     "09.webp": 1,
@@ -45,7 +55,8 @@
     "11.webp": 3,
     "12.webp": 5,
     "13.webp": 5,
-    "20.webp": 5
+    "20.webp": 5,
+    "29.webp": 5
   },
   "lire": {
     "13.webp": "/projects/kit-fables-de-la-fontaine/depliant.pdf"
@@ -60,6 +71,11 @@
       "titre": "le corbeau et le renard",
       "image": "/projects/kit-fables-de-la-fontaine/jeu-2.svg",
       "planche": "14.webp"
+    },
+    {
+      "titre": "le renard et la cigogne",
+      "image": "/projects/kit-fables-de-la-fontaine/jeu-3.svg",
+      "planche": "21.webp"
     }
   ]
 }
