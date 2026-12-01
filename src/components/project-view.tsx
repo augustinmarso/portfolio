@@ -14,13 +14,12 @@ import { PointsDeVueBento } from "@/components/points-de-vue-bento";
 import { PartnerLogo } from "@/components/partner-logos";
 import embeds from "@/data/embeds.json";
 import cv from "@/data/pages/cv.json";
-import { asset, plateStep, projects, viewIndices, type Project, type ProjectView } from "@/lib/projects";
+import { asset, plateStep, projects, viewIndices, type Project } from "@/lib/projects";
 import { absolute, jsonLd, ogImage, PERSON } from "@/lib/site";
 
-// Page d'un projet, en deux onglets : « produit » (/projets/<slug>/) et « processus » (/projets/<slug>/processus/),
-// le processus rangé dans l'ordre des étapes de la méthode (page Processus).
-export function ProjectPageView({ project, view }: { project: Project; view: ProjectView }) {
-  const produit = view === "produit";
+// Page d'un projet, d'un seul tenant : le processus étape par étape (méthode de la page Processus),
+// puis le produit fini. Un bouton en haut saute directement au produit (#produit).
+export function ProjectPageView({ project }: { project: Project }) {
   const i = projects.indexOf(project);
   const next = projects[(i + 1) % projects.length];
   const text = project.text;
@@ -36,17 +35,17 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
   // mis en page dans le site (vrai texte en Scoutie Sans, BD et flèches gardées), en pleine largeur.
   // Il remplace toutes les planches du produit ; les croquis restent dans le processus.
   const memoire = project.slug === "la-societe-de-jeux";
-  const shown = memoire || !produit ? [] : viewIndices(project, "produit");
+  const shown = memoire ? [] : viewIndices(project, "produit");
   // processus regroupé par étapes de la méthode (planches sans étape : un dernier groupe, étape 0)
   const groups: { step: number; plates: number[] }[] = [];
-  for (const n of produit ? [] : viewIndices(project, "processus")) {
+  for (const n of viewIndices(project, "processus")) {
     const step = plateStep(project, n);
     const last = groups.at(-1);
     if (last?.step === step) last.plates.push(n);
     else groups.push({ step, plates: [n] });
   }
   const first = groups[0]?.plates[0] ?? shown[0];
-  // Étiquettes façon fiche technique (esprit utilitaire ISPA) : n° de planche dans l'ordre de lecture de l'onglet,
+  // Étiquettes façon fiche technique (esprit utilitaire ISPA) : n° de planche dans l'ordre de lecture,
   // référence du projet (initiales du nom + année) et n° de série dans le portfolio.
   const pageOrder = [...groups.flatMap((g) => g.plates), ...shown];
   const plateNo = (n: number) => String(pageOrder.indexOf(n) + 1).padStart(2, "0");
@@ -59,21 +58,12 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
   // logos des partenaires du projet (liste tenue dans pages/cv.json, section « partenaires » du CV)
   const partners = cv.partenaires.filter((p) => p.projet === project.slug);
 
-  const tabs = (
-    <nav aria-label="Onglets du projet" className="mt-6 flex gap-5 text-lg font-semibold tracking-tight">
-      {(["produit", "processus"] as const).map((v) => (
-        <Link
-          key={v}
-          href={v === "produit" ? `/projets/${project.slug}` : `/projets/${project.slug}/processus`}
-          aria-current={v === view ? "page" : undefined}
-          className={cn(
-            "border-b-2 pb-0.5 transition-colors",
-            v === view ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
-          )}
-        >
-          {v}
-        </Link>
-      ))}
+  // Bouton en haut : saute directement au produit final.
+  const tabs = groups.length > 0 && (
+    <nav aria-label="Sommaire du projet" className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-lg font-semibold tracking-tight">
+      <a href="#produit" className="border-b-2 border-foreground pb-0.5">
+        produit final <span aria-hidden>↓</span>
+      </a>
     </nav>
   );
 
@@ -341,19 +331,19 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
             </section>
           ))}
 
-          {!memoire && !groups.length && !shown.length && (
-            <p className="text-lg font-semibold text-muted-foreground">
-              {produit ? "pas encore de planche produit pour ce projet." : "le processus de ce projet n'est pas encore en ligne."}
-            </p>
-          )}
           {/* Produit : l'aboutissement, en pleine largeur. */}
-          {produit && project.boucle && !video && !boucleApres1 && (
+          {groups.length > 0 && (
+            <h2 id="produit" className="scroll-mt-24 border-t pt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+              produit final
+            </h2>
+          )}
+          {project.boucle && !video && !boucleApres1 && (
             <figure>
               <BoucleVideo video={project.boucle} label={`${project.title} en 3D`} />
             </figure>
           )}
           {/* le mémoire commence par sa première de couverture */}
-          {produit && memoire && <MemoireBook pages="cover" />}
+          {memoire && <MemoireBook pages="cover" />}
           {shown.map((n, k) => {
             const img = project.images[n];
             return (
@@ -394,7 +384,7 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
             );
           })}
 
-          {produit && text?.texte?.map((partie) => (
+          {text?.texte?.map((partie) => (
             <section key={partie.titre} className="grid max-w-prose gap-3 border-t pt-4 text-lg leading-relaxed">
               <h2 className="mb-2 text-2xl font-bold tracking-tight sm:text-3xl">{partie.titre}</h2>
               {texteBlocs(partie.blocs)}
@@ -402,11 +392,11 @@ export function ProjectPageView({ project, view }: { project: Project; view: Pro
           ))}
 
           {/* Dans la colonne des images : la section va jusqu'en bas et le texte ne se décolle jamais. */}
-          {(!memoire || !produit) && nextLink}
+          {!memoire && nextLink}
         </div>
       </section>
 
-      {produit && memoire && (
+      {memoire && (
         <section aria-label="Le mémoire" className="mt-20">
           <MemoireBook pages="rest" />
           {nextLink}
