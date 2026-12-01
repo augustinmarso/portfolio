@@ -3160,6 +3160,17 @@
         "width": 1243,
         "height": 2000,
         "sm": "/projects/robinet-chronometre/carnet-sm.webp"
+      },
+      {
+        "src": "/projects/robinet-chronometre/ref-minuteur.webp",
+        "width": 1193,
+        "height": 2000
+      },
+      {
+        "src": "/projects/robinet-chronometre/ref-mitigeur.webp",
+        "width": 1707,
+        "height": 2000,
+        "sm": "/projects/robinet-chronometre/ref-mitigeur-sm.webp"
       }
     ]
   }

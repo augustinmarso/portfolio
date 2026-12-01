@@ -16,16 +16,22 @@
     "Vue de face, au repos",
     "Le modèle 3D de janvier 2026",
     "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur",
-    "Page de carnet : le mitigeur à descente de température par minute écoulée"
+    "Page de carnet : le mitigeur à descente de température par minute écoulée",
+    "Référence : minuteur de cuisine à mouvement d'horlogerie, brevet US 2 543 032 (1951)",
+    "Référence : mitigeur thermostatique en coupe, demande de brevet US 2007/0194137"
   ],
   "processus": [
     6,
     7,
-    8
+    8,
+    9,
+    10
   ],
   "etapes": {
     "07.webp": 3,
     "rhino-5min.webp": 3,
-    "carnet.webp": 1
+    "carnet.webp": 1,
+    "ref-minuteur.webp": 2,
+    "ref-mitigeur.webp": 2
   }
 }
