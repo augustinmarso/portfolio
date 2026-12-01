@@ -60,27 +60,6 @@
           "photo": "/manifeste/clouscard.webp"
         }
       ]
-    },
-    {
-      "id": "inspirations",
-      "titre": "projets qui m'inspirent",
-      "liste": [
-        {
-          "nom": "Re:Mix — Open Funk",
-          "detail": "Blender open source, modulaire et réparable",
-          "texte": "Re:Mix s'adapte à ce qu'on a déjà : il se visse sur les bocaux de conserve standard de la cuisine au lieu d'imposer son propre bol. Sa base modulaire s'assemble sans colle, par jonctions en puzzle, et se démonte avec des outils courants. Les plans sont open source pour être refabriqués localement."
-        },
-        {
-          "nom": "Baptistère de Notre-Dame de Paris — Guillaume Bardet",
-          "detail": "Mobilier liturgique en bronze, 2024",
-          "texte": "Pour la cathédrale restaurée, Guillaume Bardet a conçu l'ensemble du mobilier liturgique en bronze, coulé dans une fonderie française. Il dialogue avec la pierre et sa patine évolue avec le temps. Un objet pensé pour durer des siècles, au service du sacré plutôt que de la consommation."
-        },
-        {
-          "nom": "Rotoman — Maximum",
-          "detail": "Tabouret en polyéthylène recyclé, fabriqué en France",
-          "texte": "Le Rotoman est fait des éprouvettes jetées après les tests de qualité du plastique. Les marques de test, visibles sous l'assise, deviennent l'ornement."
-        }
-      ]
     }
   ],
   "notes": [
@@ -211,6 +190,15 @@
       "encre": "#F4F1EA",
       "h": 0.82,
       "l": 32
+    },
+    {
+      "auteur": "Guénon",
+      "titre": "Le Roi du monde",
+      "detail": "René Guénon, 1927",
+      "couleur": "#E9E1CF",
+      "encre": "#2B2B2B",
+      "h": 0.86,
+      "l": 36
     }
   ]
 }
