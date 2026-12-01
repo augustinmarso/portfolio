@@ -3069,7 +3069,7 @@
         "src": "/projects/kit-fables-de-la-fontaine/13.webp",
         "sm": "/projects/kit-fables-de-la-fontaine/13-sm.webp",
         "width": 2000,
-        "height": 1333
+        "height": 960
       },
       {
         "src": "/projects/kit-fables-de-la-fontaine/14.webp",
@@ -3081,7 +3081,7 @@
         "src": "/projects/kit-fables-de-la-fontaine/15.webp",
         "sm": "/projects/kit-fables-de-la-fontaine/15-sm.webp",
         "width": 2000,
-        "height": 960
+        "height": 1333
       }
     ]
   }
