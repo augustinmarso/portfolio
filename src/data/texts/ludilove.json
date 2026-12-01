@@ -22,7 +22,6 @@
     "Maquettes sur Figma",
     "L'app codée",
     "Coulisses : Supabase et le serveur",
-    "Jeux de société réunis au début du projet",
     "Présentation : l'application projetée et les écrans imprimés"
   ],
   "processus": [
@@ -30,15 +29,13 @@
     8,
     9,
     10,
-    11,
-    12
+    11
   ],
   "etapes": {
     "08.webp": 2,
     "09.webp": 3,
     "10.webp": 4,
     "11.webp": 4,
-    "12.webp": 1,
     "presentation.webp": 5
   },
   "masquees": [
