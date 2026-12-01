@@ -189,10 +189,25 @@ export function ProjectPageView({ project }: { project: Project }) {
           {text?.jeux?.length ? (
             <nav aria-label="Les jeux du projet" className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-4">
               {text.jeux.map((j) => (
-                <a key={j.planche} href={`#planche-${j.planche.replace(/\.\w+$/, "")}`} title={j.titre} className="group grid justify-items-start gap-2">
+                <a
+                  key={j.planche}
+                  href={`#planche-${j.planche.replace(/\.\w+$/, "")}`}
+                  title={j.titre}
+                  aria-label={j.titre}
+                  // dessin teint de la couleur du texte (suit le thème) : le SVG sert de masque à un fond « currentColor »
+                  className="inline-block bg-current text-foreground transition-opacity hover:opacity-60"
+                  style={{
+                    maskImage: `url(${asset(j.image)})`,
+                    WebkitMaskImage: `url(${asset(j.image)})`,
+                    maskSize: "contain",
+                    WebkitMaskSize: "contain",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskRepeat: "no-repeat",
+                  }}
+                >
+                  {/* l'image invisible donne la taille du lien */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(j.image)} alt="" className="h-20 w-auto transition-opacity group-hover:opacity-60 dark:invert" />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground group-hover:text-foreground">{j.titre}</span>
+                  <img src={asset(j.image)} alt="" className="h-20 w-auto opacity-0" />
                 </a>
               ))}
             </nav>
