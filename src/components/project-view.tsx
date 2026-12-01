@@ -194,6 +194,13 @@ export function ProjectPageView({ project }: { project: Project }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <SiteHeader active={null} />
 
+      {/* la grande phrase du projet, au-dessus de tout */}
+      {text?.accroche && (
+        <p className="max-w-5xl text-balance pt-8 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl md:pt-10 md:text-5xl">
+          {text.accroche}
+        </p>
+      )}
+
       <section className="grid gap-10 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4">
         {/* Texte figé : collé à sa position de départ (barre 52 px + marges 16 + 16), il ne bouge jamais ;
             plus haut que la place (écran − 84 px en haut − 64 px de marge basse), il défile dans sa propre colonne. */}

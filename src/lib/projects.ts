@@ -14,6 +14,7 @@ export type ProjectText = {
   demo?: string; // site ou application en ligne à essayer : bouton « tester l’application »
   enCours?: boolean; // projet pas fini : badge « en cours » sur la carte de l'index et la page projet
   themes: string[];
+  accroche?: string; // la grande phrase du projet, affichée au-dessus de tout sur sa page
   intro: string;
   captions: string[];
   masquees?: string[]; // planches masquées sur la page projet, par nom de fichier (« 06.webp »)
