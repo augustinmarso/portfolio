@@ -8,35 +8,39 @@
   ],
   "intro": "Sous la douche, on perd vite la notion du temps, et l'eau chaude avec. Ce mitigeur la mesure à votre place : on tourne le sablier de droite sur le nombre de minutes voulu, comme un minuteur de cuisine, et le mouvement mécanique logé dedans fait glisser, minute après minute, le mélange du chaud vers le froid. À zéro, il ne reste que l'eau froide : la douche s'arrête d'elle-même, sans pile ni capteur. Le sablier de gauche ouvre et ferme l'eau.",
   "captions": [
+    "Page de carnet : le mitigeur à descente de température par minute écoulée",
+    "Référence : minuteur à ressort spiral, brevet US 4 035 793 (1977)",
+    "Référence : mitigeur thermostatique de douche, la température d’un côté, le débit de l’autre (Hansgrohe Ecostat 1001 CL)",
+    "Le modèle 3D de janvier 2026",
+    "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur",
+    "Le sablier minuteur, grains et « 5 min » gravés",
     "La douche coule, le mitigeur-chronomètre au mur",
     "Photo sur fond, le mitigeur-chronomètre",
     "Mise en situation sur un mur de zellige",
-    "Le sablier minuteur, grains et « 5 min » gravés",
     "Le pommeau de douche, l'eau qui sort",
     "Le principe en trois étapes",
     "Le mécanisme du mitigeur, eau chaude, froide et mélangée",
     "Le mécanisme de minuterie de cuisine",
     "Le mouvement de minuterie dans le sablier",
     "La navette à mi-course, l'eau tiédit",
-    "Vue de face, la gravure du dessin de janvier",
-    "Le modèle 3D de janvier 2026",
-    "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur",
-    "Page de carnet : le mitigeur à descente de température par minute écoulée",
-    "Référence : minuteur à ressort spiral, brevet US 4 035 793 (1977)",
-    "Référence : mitigeur thermostatique de douche, la température d’un côté, le débit de l’autre (Hansgrohe Ecostat 1001 CL)"
+    "Vue de face, la gravure du dessin de janvier"
   ],
   "processus": [
-    11,
-    12,
-    13,
-    14,
-    15
+    0,
+    1,
+    2,
+    3,
+    4
   ],
   "etapes": {
-    "origine.webp": 3,
-    "rhino-5min.webp": 3,
     "carnet.webp": 2,
     "ref-minuteur.webp": 2,
-    "ref-mitigeur.webp": 2
-  }
+    "ref-mitigeur.webp": 2,
+    "origine.webp": 3,
+    "rhino-5min.webp": 3
+  },
+  "masquees": [
+    "08.webp",
+    "06.webp"
+  ]
 }
