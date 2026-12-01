@@ -15,7 +15,6 @@
     "Mise en situation sur un mur de zellige",
     "Le sablier minuteur, grains et « 5 min » gravés",
     "Le pommeau de douche, l'eau qui sort",
-    "Le principe en trois étapes",
     "Le mécanisme du mitigeur, eau chaude, froide et mélangée",
     "Le mouvement de minuterie dans le sablier",
     "La navette à mi-course, l'eau tiédit",
@@ -27,11 +26,11 @@
     "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur"
   ],
   "processus": [
+    11,
     12,
     13,
     14,
-    15,
-    16
+    15
   ],
   "etapes": {
     "carnet.webp": 2,
@@ -41,7 +40,6 @@
     "rhino-5min.webp": 3
   },
   "masquees": [
-    "08.webp",
     "06.webp",
     "12.webp"
   ],
