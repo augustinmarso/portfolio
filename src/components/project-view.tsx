@@ -55,6 +55,10 @@ export function ProjectPageView({ project }: { project: Project }) {
   const serial = `${String(projects.findIndex((p) => p.slug === project.slug) + 1).padStart(2, "0")}/${projects.length}`;
   const dtCls = "pt-1 font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-muted-foreground";
   const tag = "inline-block border border-current font-mono uppercase tracking-[0.12em]";
+  // taille choisie dans l'éditeur : « grande » (pleine largeur) ou « petite » (demi-largeur)
+  const fileOf = (n: number) => project.images[n].src.split("/").pop() ?? "";
+  const petite = (n: number) => !!text?.petites?.includes(fileOf(n));
+  const grande = (n: number) => !!text?.grandes?.includes(fileOf(n));
   // logos des partenaires du projet (liste tenue dans pages/cv.json, section « partenaires » du CV)
   const partners = cv.partenaires.filter((p) => p.projet === project.slug);
 
@@ -319,8 +323,7 @@ export function ProjectPageView({ project }: { project: Project }) {
               )}
               <div className="grid items-start gap-x-4 gap-y-8 sm:grid-cols-2">
                 {plates.map((n, k) => {
-                  const wide =
-                    k === 0 && plates.length % 2 === 1 && !text?.petites?.includes(project.images[n].src.split("/").pop() ?? "");
+                  const wide = grande(n) || (k === 0 && plates.length % 2 === 1 && !petite(n));
                   return (
                     <div key={n} className={cn(wide && "sm:col-span-2")}>
                       {figure(n, !wide)}
@@ -346,6 +349,10 @@ export function ProjectPageView({ project }: { project: Project }) {
           {memoire && <MemoireBook pages="cover" />}
           {shown.map((n, k) => {
             const img = project.images[n];
+            // petites qui se suivent : rendues ensemble, en deux colonnes, par la première de la série
+            if (petite(n) && k > 0 && petite(shown[k - 1])) return null;
+            const serie: number[] = [];
+            for (let j = k; petite(n) && j < shown.length && petite(shown[j]); j++) serie.push(shown[j]);
             return (
               <Fragment key={img.src}>
                 {boucleApres1 && k === 1 && project.boucle && (
@@ -379,7 +386,13 @@ export function ProjectPageView({ project }: { project: Project }) {
                     </figcaption>
                   </figure>
                 )}
-                {figure(n)}
+                {serie.length ? (
+                  <div className="grid items-start gap-x-4 gap-y-8 sm:grid-cols-2">
+                    {serie.map((m) => figure(m, true))}
+                  </div>
+                ) : (
+                  figure(n)
+                )}
               </Fragment>
             );
           })}

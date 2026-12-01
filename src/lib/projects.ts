@@ -16,7 +16,8 @@ export type ProjectText = {
   intro: string;
   captions: string[];
   masquees?: string[]; // planches masquées sur la page projet, par nom de fichier (« 06.webp »)
-  petites?: string[]; // planches du processus jamais en pleine largeur, par nom de fichier
+  petites?: string[]; // planches en demi-largeur (processus et produit), par nom de fichier
+  grandes?: string[]; // planches toujours en pleine largeur, par nom de fichier (choix fait dans l'éditeur)
   // planche qui ouvre un document à lire au clic (« 05.webp » → « /projects/…/depliant.pdf »), au lieu du zoom.
   // Clé par nom de fichier : à mettre à jour si l'atelier renumérote les planches.
   lire?: Record<string, string>;
