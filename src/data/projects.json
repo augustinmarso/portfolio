@@ -76,6 +76,11 @@
       "width": 420,
       "height": 560
     },
+    "hover": {
+      "src": "/projects/cafetiere-au-beurre/survol.webp",
+      "width": 420,
+      "height": 560
+    },
     "images": [
       {
         "src": "/projects/cafetiere-au-beurre/01.webp",
@@ -212,18 +217,18 @@
         "width": 373,
         "height": 555
       }
-    ],
-    "hover": {
-      "src": "/projects/cafetiere-au-beurre/survol.webp",
-      "width": 420,
-      "height": 560
-    }
+    ]
   },
   {
     "slug": "collection-d-objets-liturgiques",
     "title": "Ostensoir onde",
     "cover": {
       "src": "/projects/collection-d-objets-liturgiques/thumb.webp",
+      "width": 560,
+      "height": 560
+    },
+    "hover": {
+      "src": "/projects/collection-d-objets-liturgiques/survol.webp",
       "width": 560,
       "height": 560
     },
@@ -306,18 +311,18 @@
         "width": 1200,
         "height": 1200
       }
-    ],
-    "hover": {
-      "src": "/projects/collection-d-objets-liturgiques/survol.webp",
-      "width": 560,
-      "height": 560
-    }
+    ]
   },
   {
     "slug": "cylinder-chair",
     "title": "Cylinder chair",
     "cover": {
       "src": "/projects/cylinder-chair/thumb.webp",
+      "width": 440,
+      "height": 560
+    },
+    "hover": {
+      "src": "/projects/cylinder-chair/survol.webp",
       "width": 440,
       "height": 560
     },
@@ -381,12 +386,7 @@
         "width": 1200,
         "height": 1200
       }
-    ],
-    "hover": {
-      "src": "/projects/cylinder-chair/survol.webp",
-      "width": 440,
-      "height": 560
-    }
+    ]
   },
   {
     "slug": "de-passager-a-equipier",
@@ -1041,6 +1041,11 @@
       "width": 420,
       "height": 560
     },
+    "hover": {
+      "src": "/projects/fish-eye/survol.webp",
+      "width": 420,
+      "height": 560
+    },
     "images": [
       {
         "src": "/projects/fish-eye/21.webp",
@@ -1165,12 +1170,7 @@
         "width": 1200,
         "height": 1200
       }
-    ],
-    "hover": {
-      "src": "/projects/fish-eye/survol.webp",
-      "width": 420,
-      "height": 560
-    }
+    ]
   },
   {
     "slug": "gorillachoc",
@@ -1318,6 +1318,11 @@
     "title": "KAI",
     "cover": {
       "src": "/projects/kai/thumb-v4.webp",
+      "width": 560,
+      "height": 420
+    },
+    "hover": {
+      "src": "/projects/kai/survol.webp",
       "width": 560,
       "height": 420
     },
@@ -1482,12 +1487,7 @@
         "width": 2000,
         "height": 546
       }
-    ],
-    "hover": {
-      "src": "/projects/kai/survol.webp",
-      "width": 560,
-      "height": 420
-    }
+    ]
   },
   {
     "slug": "la-societe-de-jeux",
@@ -1729,6 +1729,11 @@
       "width": 560,
       "height": 560
     },
+    "hover": {
+      "src": "/projects/le-jeu-de-la-grenouille/survol.webp",
+      "width": 560,
+      "height": 560
+    },
     "images": [
       {
         "src": "/projects/le-jeu-de-la-grenouille/v3-vol.webp",
@@ -1924,12 +1929,7 @@
         "width": 683,
         "height": 911
       }
-    ],
-    "hover": {
-      "src": "/projects/le-jeu-de-la-grenouille/survol.webp",
-      "width": 560,
-      "height": 560
-    }
+    ]
   },
   {
     "slug": "ludilove",
@@ -2434,6 +2434,11 @@
       "width": 560,
       "height": 315
     },
+    "hover": {
+      "src": "/projects/recolteur-pomme-de-pin/survol.webp",
+      "width": 560,
+      "height": 315
+    },
     "images": [
       {
         "src": "/projects/recolteur-pomme-de-pin/01.webp",
@@ -2448,16 +2453,6 @@
         "height": 1500
       },
       {
-        "src": "/projects/recolteur-pomme-de-pin/03.webp",
-        "width": 1015,
-        "height": 1500
-      },
-      {
-        "src": "/projects/recolteur-pomme-de-pin/04.webp",
-        "width": 999,
-        "height": 1476
-      },
-      {
         "src": "/projects/recolteur-pomme-de-pin/05.webp",
         "sm": "/projects/recolteur-pomme-de-pin/05-sm.webp",
         "width": 1536,
@@ -2467,12 +2462,6 @@
         "src": "/projects/recolteur-pomme-de-pin/06.webp",
         "width": 570,
         "height": 320
-      },
-      {
-        "src": "/projects/recolteur-pomme-de-pin/07.webp",
-        "sm": "/projects/recolteur-pomme-de-pin/07-sm.webp",
-        "width": 2000,
-        "height": 1503
       },
       {
         "src": "/projects/recolteur-pomme-de-pin/08.webp",
@@ -2487,18 +2476,6 @@
         "height": 1500
       },
       {
-        "src": "/projects/recolteur-pomme-de-pin/10.webp",
-        "sm": "/projects/recolteur-pomme-de-pin/10-sm.webp",
-        "width": 2000,
-        "height": 1500
-      },
-      {
-        "src": "/projects/recolteur-pomme-de-pin/11.webp",
-        "sm": "/projects/recolteur-pomme-de-pin/11-sm.webp",
-        "width": 2000,
-        "height": 546
-      },
-      {
         "src": "/projects/recolteur-pomme-de-pin/recherche-a.webp",
         "sm": "/projects/recolteur-pomme-de-pin/recherche-a-sm.webp",
         "width": 1200,
@@ -2509,12 +2486,6 @@
         "sm": "/projects/recolteur-pomme-de-pin/recherche-c-sm.webp",
         "width": 1200,
         "height": 1200
-      },
-      {
-        "src": "/projects/recolteur-pomme-de-pin/v2-01.webp",
-        "sm": "/projects/recolteur-pomme-de-pin/v2-01-sm.webp",
-        "width": 1920,
-        "height": 1080
       },
       {
         "src": "/projects/recolteur-pomme-de-pin/v2-02.webp",
@@ -2569,18 +2540,6 @@
         "height": 693
       },
       {
-        "src": "/projects/recolteur-pomme-de-pin/inspi-solar-gate.webp",
-        "width": 2000,
-        "height": 1501,
-        "sm": "/projects/recolteur-pomme-de-pin/inspi-solar-gate-sm.webp"
-      },
-      {
-        "src": "/projects/recolteur-pomme-de-pin/inspi-solar-gate-fenetres.webp",
-        "width": 2000,
-        "height": 1125,
-        "sm": "/projects/recolteur-pomme-de-pin/inspi-solar-gate-fenetres-sm.webp"
-      },
-      {
         "src": "/projects/recolteur-pomme-de-pin/inspi-hygroskin.webp",
         "width": 825,
         "height": 550
@@ -2590,18 +2549,18 @@
         "width": 825,
         "height": 550
       }
-    ],
-    "hover": {
-      "src": "/projects/recolteur-pomme-de-pin/survol.webp",
-      "width": 560,
-      "height": 315
-    }
+    ]
   },
   {
     "slug": "les-mauvais-lundis",
     "title": "Les mauvais lundis — Mobilier national",
     "cover": {
       "src": "/projects/les-mauvais-lundis/thumb-v2.webp",
+      "width": 373,
+      "height": 560
+    },
+    "hover": {
+      "src": "/projects/les-mauvais-lundis/survol.webp",
       "width": 373,
       "height": 560
     },
@@ -2731,12 +2690,7 @@
         "height": 911,
         "sm": "/projects/les-mauvais-lundis/photoshop-sm.webp"
       }
-    ],
-    "hover": {
-      "src": "/projects/les-mauvais-lundis/survol.webp",
-      "width": 373,
-      "height": 560
-    }
+    ]
   },
   {
     "slug": "points-de-vue",
@@ -2920,6 +2874,11 @@
       "width": 560,
       "height": 560
     },
+    "hover": {
+      "src": "/projects/montre-aiguilles-en-chaine/survol.webp",
+      "width": 560,
+      "height": 560
+    },
     "images": [
       {
         "src": "/projects/montre-aiguilles-en-chaine/01.webp",
@@ -2968,12 +2927,7 @@
         "width": 1600,
         "height": 2000
       }
-    ],
-    "hover": {
-      "src": "/projects/montre-aiguilles-en-chaine/survol.webp",
-      "width": 560,
-      "height": 560
-    }
+    ]
   },
   {
     "slug": "compagnons-du-devoir",
