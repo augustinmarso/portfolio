@@ -3044,26 +3044,26 @@
       {
         "src": "/projects/kit-fables-de-la-fontaine/09.webp",
         "sm": "/projects/kit-fables-de-la-fontaine/09-sm.webp",
-        "width": 2000,
-        "height": 1333
+        "width": 1482,
+        "height": 2000
       },
       {
         "src": "/projects/kit-fables-de-la-fontaine/10.webp",
         "sm": "/projects/kit-fables-de-la-fontaine/10-sm.webp",
-        "width": 1482,
+        "width": 1478,
         "height": 2000
       },
       {
         "src": "/projects/kit-fables-de-la-fontaine/11.webp",
         "sm": "/projects/kit-fables-de-la-fontaine/11-sm.webp",
-        "width": 1478,
-        "height": 2000
+        "width": 2000,
+        "height": 697
       },
       {
         "src": "/projects/kit-fables-de-la-fontaine/12.webp",
         "sm": "/projects/kit-fables-de-la-fontaine/12-sm.webp",
         "width": 2000,
-        "height": 697
+        "height": 1333
       },
       {
         "src": "/projects/kit-fables-de-la-fontaine/13.webp",
@@ -3080,32 +3080,8 @@
       {
         "src": "/projects/kit-fables-de-la-fontaine/15.webp",
         "sm": "/projects/kit-fables-de-la-fontaine/15-sm.webp",
-        "width": 1730,
-        "height": 780
-      },
-      {
-        "src": "/projects/kit-fables-de-la-fontaine/16.webp",
-        "sm": "/projects/kit-fables-de-la-fontaine/16-sm.webp",
         "width": 2000,
-        "height": 1333
-      },
-      {
-        "src": "/projects/kit-fables-de-la-fontaine/17.webp",
-        "sm": "/projects/kit-fables-de-la-fontaine/17-sm.webp",
-        "width": 1413,
-        "height": 2000
-      },
-      {
-        "src": "/projects/kit-fables-de-la-fontaine/18.webp",
-        "sm": "/projects/kit-fables-de-la-fontaine/18-sm.webp",
-        "width": 1413,
-        "height": 2000
-      },
-      {
-        "src": "/projects/kit-fables-de-la-fontaine/19.webp",
-        "sm": "/projects/kit-fables-de-la-fontaine/19-sm.webp",
-        "width": 1413,
-        "height": 2000
+        "height": 960
       }
     ]
   }

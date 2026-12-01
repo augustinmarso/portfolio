@@ -10,7 +10,6 @@
   ],
   "intro": "Les Fables de La Fontaine sont une passion : des histoires courtes, des animaux qui parlent, et une morale qu'on retient toute sa vie, surtout dans l'édition illustrée par Benjamin Rabier en 1906. Ce kit les fait découvrir aux élèves de primaire par le jeu, avec un seul but : qu'ils comprennent la morale. On joue d'abord, on lit ensuite la fable, puis on formule la morale avec ses mots. Chaque fable devient un petit jeu en contreplaqué de 3 mm, découpé et gravé au laser d'après les dessins de Rabier. Le premier, Le Lièvre et la Tortue, est une course à la ficelle : chaque joueur enroule la ficelle sur son bâton pour ramener son personnage jusqu'à lui. La ficelle du lièvre est plus courte, 1,20 m contre 2 m pour la tortue, mais le lièvre part après : comme dans la fable, il prend son temps. En rejouant, la classe découvre que ce n'est pas sa vitesse qui le fait perdre, c'est son retard. Une règle du jeu et un dossier pédagogique accompagnent l'enseignant.",
   "captions": [
-    "Mise en situation dans une classe de primaire, la course prête à partir",
     "Mise en situation vue de dessus, 1,20 m de ficelle pour le lièvre, 2 m pour la tortue",
     "Éclaté, la figurine s'emboîte sans colle dans la fente de son traîneau",
     "Photo sur fond, le lièvre et la tortue sur leurs traîneaux, ficelles enroulées sur les bâtons",
@@ -24,34 +23,25 @@
     "Les quatre fables du kit chez Rabier, le Lièvre et la Tortue, le Corbeau et le Renard, la Grenouille et le Bœuf, le Renard et la Cigogne",
     "Du dessin de Rabier au tracé laser, le lièvre redessiné en vecteurs",
     "Le lièvre et la tortue prêts pour la gravure, découpe en rouge",
-    "La plaque sortie de la découpeuse, la tortue se détache, le lièvre est déjà sorti",
     "Le dépliant ouvert, la règle du jeu, le dossier pédagogique et la fable sur trois volets A5",
-    "La règle du jeu, le lièvre a la ficelle la plus courte mais il part après",
-    "Le dossier pédagogique, deux séances pour comprendre la morale en la vivant",
-    "La fable de La Fontaine et la grille d'observation de l'enseignant"
+    "Les trois volets du dépliant, la règle du jeu, le dossier pédagogique et la fable"
   ],
   "processus": [
+    8,
     9,
     10,
     11,
     12,
     13,
-    14,
-    15,
-    16,
-    17,
-    18
+    14
   ],
   "etapes": {
+    "09.webp": 1,
     "10.webp": 1,
-    "11.webp": 1,
-    "12.webp": 2,
+    "11.webp": 2,
+    "12.webp": 3,
     "13.webp": 3,
-    "14.webp": 3,
-    "15.webp": 4,
-    "16.webp": 5,
-    "17.webp": 5,
-    "18.webp": 5,
-    "19.webp": 5
+    "14.webp": 5,
+    "15.webp": 5
   }
 }
