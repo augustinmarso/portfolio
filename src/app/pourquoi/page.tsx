@@ -2,11 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { absolute } from "@/lib/site";
 import { SiteHeader } from "@/components/site-header";
-import { SideScrollNav } from "@/components/side-scroll-nav";
-import { FadeImg } from "@/components/fade-img";
-import { asset } from "@/lib/projects";
-import { Bookshelf } from "@/components/bookshelf";
-import { WordReveal } from "@/components/word-reveal";
 import { EXERGUE, NOTES, OUVRAGES, SECTIONS, TITRE } from "@/data/manifeste";
 
 export const metadata: Metadata = {
@@ -45,97 +40,59 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-const SOMMAIRE = [...SECTIONS, { id: "notes", titre: "notes" }, { id: "ouvrages", titre: "ouvrages" }];
-
+// Page volontairement nue : un seul bloc de texte, sans effet ni image ; seuls le titre et les intertitres sont gros.
 export default function PourquoiPage() {
   return (
     <main className="px-4 pb-24 pt-4 sm:px-6">
       <SiteHeader active="/pourquoi" />
 
-      <header className="pt-10 sm:pt-16">
-        <p className="text-lg font-semibold tracking-tight text-muted-foreground">manifeste · dsaa ensaama · 2026</p>
-        <h1 className="mt-4 max-w-[18ch] text-[clamp(40px,7.5vw,120px)] font-bold leading-[0.95] tracking-[-0.05em]">
+      <article className="max-w-[62ch] pt-10 text-lg leading-relaxed sm:pt-16 sm:text-xl">
+        <p className="text-muted-foreground">manifeste · dsaa ensaama · 2026</p>
+        <h1 className="mt-4 text-4xl font-bold leading-[1] tracking-tight sm:text-6xl">
           <Rich text={TITRE} />
         </h1>
-      </header>
 
-      <WordReveal text={EXERGUE.texte} caption={EXERGUE.source} />
+        <blockquote className="mt-12">
+          <p>{EXERGUE.texte}</p>
+          <footer className="mt-2 text-muted-foreground">{EXERGUE.source}</footer>
+        </blockquote>
 
-      <div className="grid gap-x-10 gap-y-10 text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <aside className="hidden lg:block">
-          <div className="sticky top-24">
-            <SideScrollNav items={SOMMAIRE} />
-          </div>
-        </aside>
-
-        <article className="grid gap-24">
-          {SECTIONS.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-24">
-              <h2 className="text-2xl sm:text-3xl">{s.titre}</h2>
-              {s.paragraphes && (
-                <div className="mt-6 grid max-w-[62ch] gap-5 font-normal leading-relaxed">
-                  {s.paragraphes.map((p, i) => (
-                    <p key={i}>
-                      <Rich text={p} />
-                    </p>
-                  ))}
-                </div>
-              )}
-              {s.liste?.some((it) => it.photo) && (
-                <ul className="mt-8 grid grid-cols-3 gap-3 sm:gap-6">
-                  {s.liste.map((it) => (
-                    <li key={it.nom} className="group">
-                      <FadeImg
-                        src={asset(it.photo!)}
-                        alt={`Portrait de ${it.nom}`}
-                        width={405}
-                        height={543}
-                        sizes="(min-width: 1024px) 20vw, 30vw"
-                        className="grayscale transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                        frameClassName="overflow-hidden rounded-sm"
-                      />
-                      <p className="mt-3 text-base sm:text-lg">{it.nom}</p>
-                      <p className="mt-0.5 text-sm font-normal text-muted-foreground sm:text-base">{it.detail}</p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {s.liste && !s.liste.some((it) => it.photo) && (
-                <dl className="mt-6 grid gap-6">
-                  {s.liste.map((it) => (
-                    <div key={it.nom} className="max-w-[62ch]">
-                      <dt>{it.nom}</dt>
-                      <dd className="mt-1 font-normal text-muted-foreground">{it.detail}</dd>
-                      {it.texte && <dd className="mt-3 font-normal leading-relaxed">{it.texte}</dd>}
-                    </div>
-                  ))}
-                </dl>
-              )}
-            </section>
-          ))}
-
-          <section id="notes" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl">notes</h2>
-            <ol className="mt-6 grid max-w-[62ch] gap-4 text-base font-normal leading-relaxed sm:text-lg">
-              {NOTES.map((n, i) => (
-                <li key={n.terme} id={`note-${i + 1}`} className="grid grid-cols-[2rem_1fr] scroll-mt-24">
-                  <span className="text-muted-foreground">{i + 1}</span>
-                  <span>
-                    <span className="font-semibold">{n.terme}</span> : {n.texte}
-                  </span>
-                </li>
-              ))}
-            </ol>
+        {SECTIONS.map((s) => (
+          <section key={s.id} id={s.id} className="mt-16 scroll-mt-24">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{s.titre}</h2>
+            {s.paragraphes?.map((p, i) => (
+              <p key={i} className="mt-5">
+                <Rich text={p} />
+              </p>
+            ))}
+            {s.liste?.map((it) => (
+              <p key={it.nom} className="mt-5">
+                <span className="font-bold">{it.nom}</span>, {it.detail.charAt(0).toLowerCase() + it.detail.slice(1)}.{it.texte && <> {it.texte}</>}
+              </p>
+            ))}
           </section>
+        ))}
 
-          <section id="ouvrages" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl">ouvrages</h2>
-            <div className="mt-8">
-              <Bookshelf books={OUVRAGES} />
-            </div>
-          </section>
-        </article>
-      </div>
+        <section id="notes" className="mt-16 scroll-mt-24">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">notes</h2>
+          <ol className="mt-5 grid gap-3 text-base sm:text-lg">
+            {NOTES.map((n, i) => (
+              <li key={n.terme} id={`note-${i + 1}`} className="scroll-mt-24">
+                {i + 1}. <span className="font-bold">{n.terme}</span> : {n.texte}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="ouvrages" className="mt-16 scroll-mt-24">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">ouvrages</h2>
+          <ul className="mt-5">
+            {OUVRAGES.map((o) => (
+              <li key={o.titre}>{o.titre}</li>
+            ))}
+          </ul>
+        </section>
+      </article>
     </main>
   );
 }
