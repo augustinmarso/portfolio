@@ -137,7 +137,7 @@ export function ProjectPageView({ project }: { project: Project }) {
     <dl className="mt-16 grid grid-cols-2 border-l border-t border-[var(--grid)] font-mono text-[10px] uppercase leading-tight sm:grid-cols-4 lg:grid-cols-8 [&>div]:border-b [&>div]:border-r [&>div]:border-[var(--grid)] [&>div]:px-2 [&>div]:py-1.5 [&_dd]:mt-0.5 [&_dt]:text-muted-foreground">
       <div className="col-span-2"><dt>titre</dt><dd className="normal-case">{project.title}</dd></div>
       <div><dt>réf.</dt><dd>{ref}</dd></div>
-      <div><dt>date</dt><dd>{text?.year ?? "—"}</dd></div>
+      <div><dt>commencé en</dt><dd>{text?.year ?? "—"}</dd></div>
       <div><dt>dessiné par</dt><dd>a. marsollier</dd></div>
       <div><dt>format · unités</dt><dd>A4 ISO 216 · <span className="normal-case">mm</span></dd></div>
       <div>
