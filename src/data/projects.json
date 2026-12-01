@@ -2914,6 +2914,48 @@
         "sm": "/projects/kit-fables-de-la-fontaine/13-sm.webp",
         "width": 2000,
         "height": 1333
+      },
+      {
+        "src": "/projects/kit-fables-de-la-fontaine/14.webp",
+        "sm": "/projects/kit-fables-de-la-fontaine/14-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/kit-fables-de-la-fontaine/15.webp",
+        "sm": "/projects/kit-fables-de-la-fontaine/15-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/kit-fables-de-la-fontaine/16.webp",
+        "sm": "/projects/kit-fables-de-la-fontaine/16-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/kit-fables-de-la-fontaine/17.webp",
+        "sm": "/projects/kit-fables-de-la-fontaine/17-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/kit-fables-de-la-fontaine/18.webp",
+        "sm": "/projects/kit-fables-de-la-fontaine/18-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/kit-fables-de-la-fontaine/19.webp",
+        "sm": "/projects/kit-fables-de-la-fontaine/19-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/kit-fables-de-la-fontaine/20.webp",
+        "sm": "/projects/kit-fables-de-la-fontaine/20-sm.webp",
+        "width": 2000,
+        "height": 945
       }
     ]
   },
