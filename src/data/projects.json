@@ -3154,6 +3154,12 @@
         "src": "/projects/robinet-chronometre/rhino-5min.webp",
         "width": 662,
         "height": 336
+      },
+      {
+        "src": "/projects/robinet-chronometre/carnet.webp",
+        "width": 1243,
+        "height": 2000,
+        "sm": "/projects/robinet-chronometre/carnet-sm.webp"
       }
     ]
   }
