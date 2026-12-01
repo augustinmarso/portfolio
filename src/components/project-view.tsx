@@ -221,7 +221,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           <dl className="mt-8 grid gap-1 text-lg font-semibold leading-snug tracking-tight">
             {text?.year && (
               <div className="flex gap-2">
-                <dt className={dtCls}>année</dt>
+                <dt className={dtCls}>commencé en</dt>
                 <dd>{text.year}</dd>
               </div>
             )}
