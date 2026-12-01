@@ -65,6 +65,7 @@ export const THEMES = [
   "biomimétisme",
   "rituel",
   "cuisine",
+  "éducation",
 ] as const;
 
 // next/image n'ajoute pas le basePath aux images non optimisées : on le préfixe ici.
