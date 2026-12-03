@@ -105,7 +105,7 @@ export function ProjectPageView({ project }: { project: Project }) {
       <FadeImg
         src={img.src}
         sm={img.sm}
-        alt={caption || `${project.title} — planche ${n + 1}`}
+        alt={caption || `${project.title}, planche ${n + 1}`}
         width={img.width}
         height={img.height}
         priority={n === first && !video}
@@ -142,7 +142,7 @@ export function ProjectPageView({ project }: { project: Project }) {
     <dl className="mt-16 grid grid-cols-2 border-l border-t border-[var(--grid)] font-mono text-[10px] uppercase leading-tight sm:grid-cols-4 lg:grid-cols-8 [&>div]:border-b [&>div]:border-r [&>div]:border-[var(--grid)] [&>div]:px-2 [&>div]:py-1.5 [&_dd]:mt-0.5 [&_dt]:text-muted-foreground">
       <div className="col-span-2"><dt>titre</dt><dd className="normal-case">{project.title}</dd></div>
       <div><dt>réf.</dt><dd>{ref}</dd></div>
-      <div><dt>commencé en</dt><dd>{text?.year ?? "—"}</dd></div>
+      <div><dt>commencé en</dt><dd>{text?.year}</dd></div>
       <div><dt>dessiné par</dt><dd>a. marsollier</dd></div>
       <div><dt>format · unités</dt><dd>A4 ISO 216 · <span className="normal-case">mm</span></dd></div>
       <div>
@@ -339,7 +339,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           {video && !videoDedans && (
             <div className={cn("mt-12", project.boucle && "md:min-h-[260dvh]")}>
               <figure className="md:sticky md:top-[84px]">
-                <VideoPlayer src={video.src} poster={video.poster} label={`Vidéo de présentation — ${project.title}`} phone={video.src.endsWith("/de-passager-a-equipier.mp4") || video.src.endsWith("/ludilove.mp4")} />
+                <VideoPlayer src={video.src} poster={video.poster} label={`Vidéo de présentation : ${project.title}`} phone={video.src.endsWith("/de-passager-a-equipier.mp4") || video.src.endsWith("/ludilove.mp4")} />
               </figure>
             </div>
           )}
@@ -370,7 +370,7 @@ export function ProjectPageView({ project }: { project: Project }) {
               )}
               {video && videoDedans && step === 4 && (
                 <figure>
-                  <VideoPlayer src={video.src} poster={video.poster} label={`Essais de chaleur — ${project.title}`} />
+                  <VideoPlayer src={video.src} poster={video.poster} label={`Essais de chaleur : ${project.title}`} />
                   <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
                     la chaleur dans cinq versions, simulée en python
                   </figcaption>

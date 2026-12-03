@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description: "Contacter Augustin Marsollier, designer objet et service à Paris : projets, collaborations, stages, appel visio.",
   alternates: { canonical: absolute("/contact/") },
-  openGraph: { url: absolute("/contact/"), title: "Contact — Augustin Marsollier" },
+  openGraph: { url: absolute("/contact/"), title: "Contact · Augustin Marsollier" },
 };
 
 // Coordonnées dans pages/contact.json (modifiables depuis l'éditeur en ligne).
@@ -39,7 +39,7 @@ export default function ContactPage() {
             <a href={PHONE.href} className="hover:underline">
               {PHONE.display}
             </a>
-            {" — "}
+            {" · "}
             <a href={`mailto:${EMAIL}`} className="hover:underline">
               {EMAIL}
             </a>

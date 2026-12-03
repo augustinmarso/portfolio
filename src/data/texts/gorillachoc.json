@@ -1,7 +1,7 @@
 {
   "slug": "gorillachoc",
   "year": "2023",
-  "context": "Projet personnel",
+  "context": "Concours d'entrée des Arts Décoratifs 2023, sujet « Matière première »",
   "themes": [
     "packaging",
     "nature",
@@ -9,7 +9,7 @@
     "cuisine"
   ],
   "accroche": "À Pâques, ce gorille porte sur son dos ce que le chocolat nous cache.",
-  "intro": "L'industrie du chocolat repose sur l'exploitation des producteurs ivoiriens et sur la déforestation des forêts tropicales. À Pâques, aucun symbole ne renvoie à l'Afrique, pourtant terre du cacao. GorillaChoc propose un gorille en chocolat moulé à partir d'une empreinte imprimée en 3D, dont la boîte se pose sur le dos comme un fardeau.",
+  "intro": "Le concours d'entrée des Arts Décoratifs demandait de traiter la « matière première ». J'ai choisi le cacao : son industrie repose sur l'exploitation des producteurs ivoiriens et sur la déforestation des forêts tropicales. À Pâques, aucun symbole ne renvoie à l'Afrique, pourtant terre du cacao. GorillaChoc propose un gorille en chocolat moulé à partir d'une empreinte imprimée en 3D, dont la boîte se pose sur le dos comme un fardeau.",
   "captions": [
     "Boîte kraft ouverte, logo GorillaChoc",
     "Boîte fermée, texte sur le cacao durable",
@@ -52,5 +52,6 @@
     "19.webp": 4,
     "20.webp": 4,
     "21.webp": 5
-  }
+  },
+  "brief": "/briefs/gorillachoc.pdf"
 }

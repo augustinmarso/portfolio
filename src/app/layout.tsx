@@ -10,7 +10,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
-  title: { default: "Portfolio Augustin Marsollier — designer objet et service", template: "%s — Portfolio Augustin Marsollier" },
+  title: { default: "Portfolio Augustin Marsollier, designer objet et service", template: "%s · Portfolio Augustin Marsollier" },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -32,11 +32,11 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     siteName: SITE_NAME,
     url: `${SITE_URL}/`,
-    title: "Augustin Marsollier — designer objet et service",
+    title: "Augustin Marsollier, designer objet et service",
     description: SITE_DESCRIPTION,
     images: [{ url: ogImage(), width: 1200, height: 630, alt: "Portfolio d'Augustin Marsollier" }],
   },
-  twitter: { card: "summary_large_image", title: "Augustin Marsollier — designer objet et service", description: SITE_DESCRIPTION, images: [ogImage()] },
+  twitter: { card: "summary_large_image", title: "Augustin Marsollier, designer objet et service", description: SITE_DESCRIPTION, images: [ogImage()] },
   robots: { index: true, follow: true },
 };
 

@@ -24,7 +24,7 @@ export default function Home() {
       ))}
       {/* Pour les moteurs de recherche et les lecteurs d'écran : l'index est sinon dessiné en JavaScript. */}
       <div className="sr-only">
-        <h1>Augustin Marsollier — designer objet et service, portfolio</h1>
+        <h1>Augustin Marsollier, designer objet et service, portfolio</h1>
         <p>{SITE_DESCRIPTION}</p>
         <nav aria-label="Projets">
           <ul>

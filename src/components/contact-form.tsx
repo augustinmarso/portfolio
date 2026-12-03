@@ -13,8 +13,8 @@ export function ContactForm({ email, formspreeId }: { email: string; formspreeId
     const form = e.currentTarget;
     const data = new FormData(form);
     if (!formspreeId) {
-      const subject = `Contact portfolio — ${data.get("name")}`;
-      const body = `${data.get("message")}\n\n${data.get("name")} — ${data.get("email")}`;
+      const subject = `Contact portfolio : ${data.get("name")}`;
+      const body = `${data.get("message")}\n\n${data.get("name")}, ${data.get("email")}`;
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       return;
     }
@@ -54,7 +54,7 @@ export function ContactForm({ email, formspreeId }: { email: string; formspreeId
           {state === "sent" && "message envoyé, merci !"}
           {state === "error" && (
             <>
-              l&apos;envoi a échoué — écrivez directement à{" "}
+              l&apos;envoi a échoué, écrivez directement à{" "}
               <a href={`mailto:${email}`} className="underline">
                 {email}
               </a>

@@ -45,7 +45,7 @@ export function AppTelephone({ src, title, vue, className, children }: {
         ref={dialog}
         onClose={() => setOpen(false)}
         onClick={(e) => e.target === e.currentTarget && close()} // clic sur le fond : fermer
-        aria-label={`${title} — application`}
+        aria-label={`${title}, application`}
         className="m-auto overflow-visible bg-transparent p-0 backdrop:bg-black/60"
       >
         {open && (
@@ -59,7 +59,7 @@ export function AppTelephone({ src, title, vue, className, children }: {
           >
             <iframe
               src={src}
-              title={`${title} — application`}
+              title={`${title}, application`}
               className={cn("size-full bg-white", pc ? "rounded-sm" : "rounded-[38px]")}
             />
           </div>

@@ -184,7 +184,7 @@ export function Bookshelf({ books }: { books: Ouvrage[] }) {
         {book ? (
           <span key={label} className="block animate-[ref-in_450ms_ease-out]">
             <span className="font-semibold">{book.titre}</span>
-            <span className="text-muted-foreground"> — {book.detail}</span>
+            <span className="text-muted-foreground">, {book.detail}</span>
           </span>
         ) : (
           <span className={cn("text-muted-foreground transition-opacity duration-500", shown ? "opacity-100" : "opacity-0")}>

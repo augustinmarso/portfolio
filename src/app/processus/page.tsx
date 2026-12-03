@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Processus de design d'Augustin Marsollier : observer, chercher, maquetter, prototyper et transmettre, de l'usage au prototype, racontés étape par étape.",
   alternates: { canonical: absolute("/processus/") },
-  openGraph: { url: absolute("/processus/"), title: "Processus — Augustin Marsollier" },
+  openGraph: { url: absolute("/processus/"), title: "Processus · Augustin Marsollier" },
 };
 
 // Contenu dans pages/processus.json (modifiable depuis l'éditeur en ligne).

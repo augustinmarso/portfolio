@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "Manifeste d'Augustin Marsollier : matérialisme énergétique, décroissance du design et croissance spirituelle. Foi, fin du modèle industriel, intelligence artificielle et localisme.",
   alternates: { canonical: absolute("/pourquoi/") },
-  openGraph: { url: absolute("/pourquoi/"), title: "Pourquoi — manifeste d'Augustin Marsollier" },
+  openGraph: { url: absolute("/pourquoi/"), title: "Pourquoi : manifeste d'Augustin Marsollier" },
 };
 
 // Texte enrichi : [n] devient un appel de note, [[texte|/chemin]] un lien interne.

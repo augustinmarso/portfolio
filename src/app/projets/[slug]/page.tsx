@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/projets/[slug]">)
     openGraph: {
       type: "article",
       url,
-      title: `${project.title} — Augustin Marsollier`,
+      title: `${project.title} · Augustin Marsollier`,
       description,
       images: [{ url: ogImage(project.slug), width: 1200, height: 630, alt: project.title }],
     },
