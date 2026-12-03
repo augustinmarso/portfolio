@@ -19,7 +19,8 @@
     "Jeton emboîté dans la tête de la clé",
     "Les quatre versions, jetons emboîtés, rendu 3D",
     "Planche découpée au laser, rendu 3D",
-    "Les pièces des quatre versions"
+    "Les pièces des quatre versions",
+    "Tracés de découpe laser : toutes les formes de clé et de jeton essayées"
   ],
   "processus": [
     3,
@@ -27,7 +28,8 @@
     5,
     6,
     10,
-    11
+    11,
+    12
   ],
   "etapes": {
     "04.webp": 3,
@@ -35,6 +37,7 @@
     "06.webp": 1,
     "07.webp": 5,
     "11.webp": 5,
-    "12.webp": 5
+    "12.webp": 5,
+    "traces-decoupe.webp": 3
   }
 }

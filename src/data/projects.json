@@ -2110,6 +2110,12 @@
         "sm": "/projects/porte-cle-jeton-de-caddie/12-sm.webp",
         "width": 1800,
         "height": 1200
+      },
+      {
+        "src": "/projects/porte-cle-jeton-de-caddie/traces-decoupe.webp",
+        "sm": "/projects/porte-cle-jeton-de-caddie/traces-decoupe-sm.webp",
+        "width": 1161,
+        "height": 624
       }
     ]
   },
