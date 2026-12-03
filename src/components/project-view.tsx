@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { FileText, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SiteHeader } from "@/components/site-header";
 import { FadeImg } from "@/components/fade-img";
@@ -304,7 +305,7 @@ export function ProjectPageView({ project }: { project: Project }) {
               rel="noreferrer"
               className="mt-6 mr-8 inline-flex items-center gap-2 text-lg font-semibold tracking-tight underline-offset-4 hover:underline"
             >
-              lire le brief <span aria-hidden>↗</span>
+              lire le brief {/\.pdf$/i.test(text.brief) ? <FileText aria-hidden className="size-5" /> : <Globe aria-hidden className="size-5" />}
             </a>
           )}
           {/* Sur ordinateur, l'app s'ouvre dans un cadre de téléphone (ou d'ordinateur : demoVue « pc ») par-dessus la page. */}
@@ -315,7 +316,7 @@ export function ProjectPageView({ project }: { project: Project }) {
               vue={text.demoVue}
               className="mt-6 inline-flex items-center gap-2 text-lg font-semibold tracking-tight underline-offset-4 hover:underline"
             >
-              tester l’application <span aria-hidden>↗</span>
+              tester l’application <Globe aria-hidden className="size-5" />
             </AppTelephone>
           )}
 
