@@ -98,6 +98,7 @@ export function ProjectPageView({ project }: { project: Project }) {
     const img = project.images[n];
     const caption = text?.captions[n];
     const lire = text?.lire?.[img.src.split("/").pop() ?? ""];
+    const logiciel = text?.logiciels?.[fileOf(n)];
     const image = (
       <FadeImg
         src={img.src}
@@ -122,6 +123,7 @@ export function ProjectPageView({ project }: { project: Project }) {
           <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
             {pageOrder.includes(n) && <span className={cn(tag, "mr-2 px-1 align-[1px] text-[10px] leading-4")}>pl. {plateNo(n)}</span>}
             {caption.toLowerCase()}
+            {logiciel && ` · logiciel : ${logiciel.toLowerCase()}`}
             {lire && (
               <a href={asset(lire)} target="_blank" rel="noreferrer" className="ml-2 text-foreground underline decoration-1 underline-offset-4">
                 lire (pdf)
@@ -346,11 +348,6 @@ export function ProjectPageView({ project }: { project: Project }) {
               puis ses planches regroupées deux par deux (seule ou en trop : la première en pleine largeur). */}
           {groups.map(({ step, plates }) => (
             <section key={step} className="grid gap-6">
-              {step > 0 && text?.logiciels?.[step] && (
-                <p className="font-mono text-[13px] uppercase tracking-wide text-muted-foreground">
-                  logiciel : {text.logiciels[step]}
-                </p>
-              )}
               {step > 0 && text?.notesEtapes?.[step] && (
                 <div className="grid max-w-prose gap-3 text-lg leading-relaxed">
                   {text.notesEtapes[step].map((para) => (
