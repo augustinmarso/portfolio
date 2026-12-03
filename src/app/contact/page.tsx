@@ -3,9 +3,7 @@ import { absolute } from "@/lib/site";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { SiteHeader } from "@/components/site-header";
-import { asset } from "@/lib/projects";
 import { MEET, SOCIALS } from "@/lib/socials";
-import { LazyVideo } from "@/components/lazy-video";
 import contact from "@/data/pages/contact.json";
 
 export const metadata: Metadata = {
@@ -18,8 +16,6 @@ export const metadata: Metadata = {
 // Coordonnées dans pages/contact.json (modifiables depuis l'éditeur en ligne).
 const EMAIL = contact.email;
 const PHONE = { display: contact.telephone.affichage, href: `tel:${contact.telephone.international}` };
-// Ouvre la conversation WhatsApp sur le numéro (on y lance l'appel vidéo).
-const WHATSAPP = `https://wa.me/${contact.telephone.international.replace(/\D/g, "")}`;
 // Identifiant du formulaire Formspree (formspree.io/f/<id>) ; vide, le formulaire ouvre la messagerie du visiteur.
 const FORMSPREE_ID = contact.formspree;
 
@@ -80,31 +76,6 @@ export default function ContactPage() {
           </p>
         </div>
 
-        {/* Téléphone : vidéo verticale, comme un appel vidéo, et appel WhatsApp sur le numéro. */}
-        <a
-          href={WHATSAPP}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Appel vidéo WhatsApp"
-          className="relative mx-auto aspect-[9/16] w-full max-w-60 overflow-hidden rounded-2xl bg-muted lg:hidden"
-        >
-          <LazyVideo
-            src={asset("/contact/augustin-telephone.mp4")}
-            poster={asset("/contact/augustin-telephone.jpg")}
-            className="size-full scale-110 object-cover blur-md"
-          />
-          {/* Indicateur « en ligne », comme dans une fenêtre d'appel vidéo */}
-          <span className="pointer-events-none absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-sm font-semibold text-white backdrop-blur-sm">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-green-500" />
-            </span>
-            en ligne
-          </span>
-          <span className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#25d366] px-5 py-2.5 text-base font-semibold text-white shadow-sm">
-            appel whatsapp
-          </span>
-        </a>
 
       </div>
     </main>
