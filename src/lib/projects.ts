@@ -13,6 +13,9 @@ export type ProjectText = {
   presse?: { media: string; date: string; titre: string; url: string }[]; // articles parus sur le projet
   brief?: string; // PDF du sujet (public/briefs/<slug>.pdf) ou page du concours : bouton « lire le brief »
   demo?: string; // site ou application en ligne à essayer : bouton « tester l’application »
+  // vue de la démo sur ordinateur : téléphone par défaut ; « pc » = écran d'ordinateur ; « fenetre » = l'app refuse
+  // d'être encadrée (frame-ancestors), elle s'ouvre dans une fenêtre au format téléphone
+  demoVue?: string;
   enCours?: boolean; // projet pas fini : badge « en cours » sur la carte de l'index et la page projet
   themes: string[];
   accroche?: string; // la grande phrase du projet, affichée au-dessus de tout sur sa page

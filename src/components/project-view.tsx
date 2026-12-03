@@ -8,6 +8,7 @@ import { EnCours } from "@/components/en-cours";
 import { VideoPlayer } from "@/components/video-player";
 import { BoucleVideo } from "@/components/boucle-video";
 import { YouTubeEmbed } from "@/components/youtube-embed";
+import { AppTelephone } from "@/components/app-telephone";
 import { LudiloveBento } from "@/components/ludilove-bento";
 import { LudiloveUiBento } from "@/components/ludilove-ui-bento";
 import { MemoireBook } from "@/components/memoire-book";
@@ -306,15 +307,16 @@ export function ProjectPageView({ project }: { project: Project }) {
               lire le brief <span aria-hidden>↗</span>
             </a>
           )}
+          {/* Sur ordinateur, l'app s'ouvre dans un cadre de téléphone (ou d'ordinateur : demoVue « pc ») par-dessus la page. */}
           {text?.demo && (
-            <a
-              href={text.demo}
-              target="_blank"
-              rel="noreferrer"
+            <AppTelephone
+              src={text.demo}
+              title={project.title}
+              vue={text.demoVue}
               className="mt-6 inline-flex items-center gap-2 text-lg font-semibold tracking-tight underline-offset-4 hover:underline"
             >
               tester l’application <span aria-hidden>↗</span>
-            </a>
+            </AppTelephone>
           )}
 
           {partners.length > 0 && (
