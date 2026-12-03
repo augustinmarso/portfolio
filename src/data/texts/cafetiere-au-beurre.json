@@ -44,5 +44,9 @@
     "22.webp": 4,
     "recherche-a.webp": 3,
     "rhino.webp": 3
+  },
+  "logiciels": {
+    "3": "Rhino",
+    "4": "Rhino"
   }
 }

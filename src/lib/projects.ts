@@ -32,6 +32,8 @@ export type ProjectText = {
   etapes?: Record<string, number>;
   // textes par étape (« 1 » à « 5 » → paragraphes), écrits dans notes.md de l'atelier
   notesEtapes?: Record<string, string[]>;
+  // logiciel(s) utilisé(s) à chaque étape (« 1 » à « 5 »), affiché en tête de l'étape
+  logiciels?: Record<string, string>;
   // texte long sous les planches, par parties ; dans « blocs » : « ## » et « ### » intertitres,
   // « - » liste, « > » citation, « ? » question en gras, « ![légende](/projects/…) » image, sinon paragraphe
   texte?: { titre: string; blocs: string[] }[];
@@ -75,6 +77,7 @@ export const THEMES = [
   "rituel",
   "cuisine",
   "éducation",
+  "redesign",
 ] as const;
 
 // next/image n'ajoute pas le basePath aux images non optimisées : on le préfixe ici.

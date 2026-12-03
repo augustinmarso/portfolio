@@ -6,7 +6,8 @@
   "themes": [
     "service",
     "objet",
-    "éducation"
+    "éducation",
+    "redesign"
   ],
   "accroche": "Savoir quel jour on est, c'est déjà se sentir chez soi.",
   "intro": "Bec et Croc fabrique de façon artisanale du matériel pédagogique pour les maisons de retraite, dans le Haut-Doubs. Son calendrier d'activités ne permettait ni aux résidents de se repérer dans le temps, ni aux soignants de faire circuler l'information. Le projet le remplace par quatre plaques modulaires : Semainier, Éphéméride, Infos et Activités. Elles se déplacent pour les ateliers de repères temporels.",
@@ -122,6 +123,14 @@
   "masquees": [
     "40.webp",
     "42.webp",
-    "43.webp"
-  ]
+    "43.webp",
+    "44.webp"
+  ],
+  "logiciels": {
+    "1": "Google Forms",
+    "2": "Illustrator",
+    "3": "Rhino",
+    "4": "Rhino · Illustrator",
+    "5": "Illustrator"
+  }
 }

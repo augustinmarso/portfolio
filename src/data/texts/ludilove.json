@@ -33,5 +33,9 @@
     "10.webp": 4,
     "11.webp": 4,
     "presentation.webp": 5
+  },
+  "logiciels": {
+    "3": "Figma",
+    "4": "Supabase"
   }
 }

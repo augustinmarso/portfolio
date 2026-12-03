@@ -346,6 +346,11 @@ export function ProjectPageView({ project }: { project: Project }) {
               puis ses planches regroupées deux par deux (seule ou en trop : la première en pleine largeur). */}
           {groups.map(({ step, plates }) => (
             <section key={step} className="grid gap-6">
+              {step > 0 && text?.logiciels?.[step] && (
+                <p className="font-mono text-[13px] uppercase tracking-wide text-muted-foreground">
+                  logiciel : {text.logiciels[step]}
+                </p>
+              )}
               {step > 0 && text?.notesEtapes?.[step] && (
                 <div className="grid max-w-prose gap-3 text-lg leading-relaxed">
                   {text.notesEtapes[step].map((para) => (
