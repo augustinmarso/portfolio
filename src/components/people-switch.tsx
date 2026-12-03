@@ -89,10 +89,10 @@ export function PeopleSwitch({ people, onChange: set }: { people: boolean; onCha
                 <circle cx="19.4" cy="10" r="2.4" opacity=".7" />
               </svg>
             ) : (
-              // objet : un cube
-              <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round">
-                <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z" />
-                <path d="M4 7.5 12 12l8-4.5M12 12v9" />
+              // objet : un écrou hexagonal vu de dessus (chanfrein + taraudage)
+              <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor">
+                <path fillRule="evenodd" d="M12 2.5 20.23 7.25v9.5L12 21.5l-8.23-4.75v-9.5ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+                <circle cx="12" cy="12" r="7.2" fill="none" stroke="currentColor" strokeWidth={1} opacity=".35" />
               </svg>
             )}
           </span>
