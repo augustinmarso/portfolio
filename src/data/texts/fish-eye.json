@@ -8,7 +8,7 @@
     "jeu"
   ],
   "accroche": "Des lunettes qui regardent le monde avec l'œil d'un poisson.",
-  "intro": "Le projet répond à un concours du salon Silmo : concevoir une paire de lunettes avec de la bakélite et des matériaux naturels. Les formes viennent de l'œil et de la tête du poisson. La monture translucide porte un bord en matière à base d'algues. Les premières images montrent la version finale, redessinée en 2026 : proportions réalistes, charnières rivetées, branches épaisses en queue de poisson et logo dépoli.",
+  "intro": "Le projet répond au Design Challenge 2024 du salon Silmo, mené avec l'école des Meilleurs Ouvriers de France lunetiers : concevoir une monture en matériaux végétaux, que fabrique ensuite un artisan lunetier. Ma réponse associe la bakélite et des matériaux naturels. Les formes viennent de l'œil et de la tête du poisson. La monture translucide porte un bord en matière à base d'algues. Les premières images montrent la version finale, redessinée en 2026 : proportions réalistes, charnières rivetées, branches épaisses en queue de poisson et logo dépoli.",
   "captions": [
     "Mise en scène sur bloc sombre",
     "Logo Fish Eye",
@@ -56,5 +56,6 @@
     "11.webp",
     "04.webp",
     "03.webp"
-  ]
+  ],
+  "brief": "/briefs/fish-eye.pdf"
 }

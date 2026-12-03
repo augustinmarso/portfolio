@@ -296,6 +296,16 @@ export function ProjectPageView({ project }: { project: Project }) {
             )}
           </dl>
 
+          {text?.brief && (
+            <a
+              href={text.brief.startsWith("/") ? asset(text.brief) : text.brief}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 mr-8 inline-flex items-center gap-2 text-lg font-semibold tracking-tight underline-offset-4 hover:underline"
+            >
+              lire le brief <span aria-hidden>↗</span>
+            </a>
+          )}
           {text?.demo && (
             <a
               href={text.demo}

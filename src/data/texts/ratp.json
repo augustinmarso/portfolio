@@ -39,7 +39,8 @@
     "Jaune : bouton",
     "Jaune : stries",
     "La base : un collier serré par deux vis",
-    "Trois prises imprimées sur des barres"
+    "Trois prises imprimées sur des barres",
+    "Exposition : l'affiche et les trois prises sur leurs barres"
   ],
   "processus": [
     0,
@@ -50,7 +51,8 @@
     5,
     6,
     7,
-    8
+    8,
+    28
   ],
   "etapes": {
     "19.webp": 1,
@@ -61,6 +63,7 @@
     "22.webp": 2,
     "20.webp": 3,
     "21.webp": 4,
-    "01.webp": 5
+    "01.webp": 5,
+    "exposition.webp": 5
   }
 }

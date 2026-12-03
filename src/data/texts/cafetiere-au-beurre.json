@@ -25,7 +25,10 @@
     "Croquis : piston et module à émulsion",
     "Modèle 3D sans matière",
     "Recherche de forme, Sablier : cône sur cage ouverte",
-    "Modélisation dans Rhino"
+    "Modélisation dans Rhino",
+    "Maquette d'étude en carton : trépied, cuve et verseuse",
+    "Maquette en carton, de près : la poignée de la verseuse",
+    "Maquette en carton : la verseuse suspendue sous l'anneau"
   ],
   "processus": [
     8,
@@ -34,6 +37,9 @@
     11,
     12,
     13,
+    15,
+    16,
+    17,
     14
   ],
   "etapes": {
@@ -43,7 +49,10 @@
     "20.webp": 2,
     "22.webp": 4,
     "recherche-a.webp": 3,
-    "rhino.webp": 3
+    "rhino.webp": 3,
+    "maquette-carton-a.webp": 3,
+    "maquette-carton-b.webp": 3,
+    "maquette-carton-c.webp": 3
   },
   "logiciels": {
     "22.webp": "Rhino"

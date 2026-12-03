@@ -164,6 +164,24 @@
         "src": "/projects/cafetiere-au-beurre/rhino.webp",
         "width": 373,
         "height": 555
+      },
+      {
+        "src": "/projects/cafetiere-au-beurre/maquette-carton-a.webp",
+        "sm": "/projects/cafetiere-au-beurre/maquette-carton-a-sm.webp",
+        "width": 1500,
+        "height": 2000
+      },
+      {
+        "src": "/projects/cafetiere-au-beurre/maquette-carton-b.webp",
+        "sm": "/projects/cafetiere-au-beurre/maquette-carton-b-sm.webp",
+        "width": 1500,
+        "height": 2000
+      },
+      {
+        "src": "/projects/cafetiere-au-beurre/maquette-carton-c.webp",
+        "sm": "/projects/cafetiere-au-beurre/maquette-carton-c-sm.webp",
+        "width": 1500,
+        "height": 2000
       }
     ]
   },
@@ -2270,6 +2288,12 @@
         "sm": "/projects/ratp/14-sm.webp",
         "width": 1254,
         "height": 1254
+      },
+      {
+        "src": "/projects/ratp/exposition.webp",
+        "sm": "/projects/ratp/exposition-sm.webp",
+        "width": 1480,
+        "height": 1350
       }
     ]
   },
