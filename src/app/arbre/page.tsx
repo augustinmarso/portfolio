@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ArbrePage() {
   return (
-    <main className="relative h-dvh overflow-hidden">
+    <main className="relative h-dvh overflow-hidden [&[data-vue=paysage]_header_.bg-background]:bg-transparent">
       <h1 className="sr-only">Projets d&apos;Augustin Marsollier, pendus à un arbre</h1>
       <TreeHang projects={projects} />
       <SiteHeader active={null} />
