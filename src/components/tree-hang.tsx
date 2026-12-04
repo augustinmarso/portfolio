@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { COLORS, Grain, Landscape } from "@/components/landscape";
 import Link from "next/link";
-import { asset, type Project } from "@/lib/projects";
+import { asset, hidden, type Project } from "@/lib/projects";
 import track from "@/data/arbre.json";
 
 // Les vignettes des projets pendues aux branches d'un arbre filmé (Pexels n° 6962517, boucle aller-retour).
@@ -34,7 +34,15 @@ const ANCHORS: Anchor[] = track.anchors.map((a) => {
   return { x, y, ax };
 });
 
-const THUMB = 0.06; // largeur d'une vignette, en fraction de la largeur de la scène
+const THUMB = 0.06;
+
+// image de survol : la paire « avec la personne », sinon la deuxième planche visible du projet
+// (la première ressemble souvent à la couverture)
+const survol = (p: Project) => {
+  if (p.hover) return p.hover.src;
+  const n = p.images.findIndex((im, k) => k > 0 && !hidden(p, k));
+  return n > 0 ? (p.images[n].sm ?? p.images[n].src) : undefined;
+}; // largeur d'une vignette, en fraction de la largeur de la scène
 
 // vignette de survol : en bas à droite du pointeur, ramenée dans l'écran
 const peekAt = (x: number, y: number) =>
@@ -93,9 +101,10 @@ export function TreeHang({ projects }: { projects: Project[] }) {
         const a = ANCHORS[i];
         if (dt > 0) {
           const L = 0.5 * THUMB * W; // de l'accroche au milieu de la vignette (à peu près)
-          const acc = 3 * a.ax[f] * W; // ×3 : le balancement se lit, tout en suivant le vent de la vidéo
+          const acc = a.ax[f] * W; // poussée réelle de la branche, sans amplification : les vignettes bougent à peine
           for (let s = 0, h = dt / 4; s < 4; s++) {
-            om[i] += (-(g / L) * Math.sin(th[i]) - (acc / L) * Math.cos(th[i]) - 0.9 * om[i]) * h;
+            // amortissement fort : pas de va-et-vient qui dure
+            om[i] += (-(g / L) * Math.sin(th[i]) - (acc / L) * Math.cos(th[i]) - 2.2 * om[i]) * h;
             th[i] += om[i] * h;
           }
         }
@@ -281,7 +290,7 @@ export function TreeHang({ projects }: { projects: Project[] }) {
             ref={(el) => {
               items.current[i] = el;
             }}
-            className="absolute left-0 top-0 origin-top-left will-change-transform"
+            className="absolute left-0 top-0 origin-top-left will-change-transform hover:z-20 has-[:focus-visible]:z-20"
           >
             {/* la vignette pend sous l'accroche, centrée */}
             <Link
@@ -301,17 +310,18 @@ export function TreeHang({ projects }: { projects: Project[] }) {
                 draggable={false}
                 className="block h-auto w-full shadow-[0_2px_6px_rgb(0_0_0/0.18)] transition-[outline-color] duration-200 group-hover:outline-2 group-hover:outline-[#e0709a]"
               />
-              {/* même survol que sur l'index : l'autre image de la paire (la personne avec l'objet) */}
-              {p.hover && (
+              {/* même survol que sur l'index : l'autre image de la paire (la personne avec l'objet) ;
+                  sans paire, une autre planche du projet. Sur écran tactile, elle passe toute seule. */}
+              {survol(p) && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={p.hover.src}
+                  src={survol(p)}
                   alt=""
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className="pointer-events-none absolute inset-x-0 top-0 aspect-[var(--r)] w-full object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
-                  style={{ "--r": `${p.cover.width} / ${p.cover.height}` } as CSSProperties}
+                  className="people-blink pointer-events-none absolute inset-x-0 top-0 aspect-[var(--r)] w-full object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
+                  style={{ "--r": `${p.cover.width} / ${p.cover.height}`, animationDuration: `${9 + ((i * 37) % 8)}s`, animationDelay: `${-((i * 53) % 16)}s` } as CSSProperties}
                 />
               )}
               <span className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap bg-background px-1.5 py-0.5 text-xs font-semibold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
