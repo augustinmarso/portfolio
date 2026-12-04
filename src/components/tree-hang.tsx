@@ -112,6 +112,21 @@ export function TreeHang({ projects }: { projects: Project[] }) {
       const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
       sc.scrollLeft = Math.max(0, Math.min(W - sc.clientWidth, mid - sc.clientWidth / 2));
       place(last < 0 ? 0 : last, 0);
+      // écran large et bas : le bas de la vidéo sort de l'écran avec les vignettes du bas. On remonte la scène
+      // juste assez pour que le titre de chaque vignette (affiché dessous au survol) reste visible, sans
+      // glisser celles du haut sous l'en-tête.
+      const head = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+      const btn = sc.parentElement?.querySelector<HTMLElement>("[data-bouton]")?.getBoundingClientRect();
+      const y = sc.scrollTop;
+      const over = items.current.map((el) => {
+        const r = el?.firstElementChild?.getBoundingClientRect();
+        if (!r) return { top: Infinity, d: -Infinity };
+        const under = btn && r.right > btn.left && r.left < btn.right ? btn.top : sc.clientHeight;
+        return { top: r.top + y, d: r.bottom + y + 34 - under }; // 34 : le titre sous la vignette, et le balancement
+      });
+      sc.scrollTop = Math.max(0, Math.min(Math.max(0, ...over.map((o) => o.d)), Math.min(...over.map((o) => o.top)) - head - 8));
+      // écran trop bas même ainsi : le titre de ces vignettes-là passe au-dessus
+      items.current.forEach((el, i) => el?.toggleAttribute("data-haut", over[i].d > sc.scrollTop));
     };
     frame();
     const ro = new ResizeObserver(frame);
@@ -157,7 +172,7 @@ export function TreeHang({ projects }: { projects: Project[] }) {
             ref={(el) => {
               items.current[i] = el;
             }}
-            className="absolute left-0 top-0 origin-top-left will-change-transform hover:z-20 has-[:focus-visible]:z-20"
+            className="absolute left-0 top-0 origin-top-left will-change-transform hover:z-20 has-[:focus-visible]:z-20 [&[data-haut]_span]:top-auto [&[data-haut]_span]:bottom-full [&[data-haut]_span]:mb-1 [&[data-haut]_span]:mt-0"
           >
             {/* la vignette pend sous l'accroche, centrée */}
             <Link
@@ -203,6 +218,7 @@ export function TreeHang({ projects }: { projects: Project[] }) {
 
       <Link
         href="/arbre/paysage"
+        data-bouton
         className="fixed bottom-[max(env(safe-area-inset-bottom),1rem)] left-1/2 z-40 -translate-x-1/2 bg-white px-3 py-1.5 text-sm font-semibold text-neutral-900 shadow-[0_1px_4px_rgb(0_0_0/0.15)] hover:text-[#1d1bff]"
       >
         voir le paysage
