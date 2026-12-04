@@ -13,17 +13,21 @@ import type { Project } from "@/lib/projects";
 const peekAt = (x: number, y: number) =>
   `translate(${Math.min(x + 18, (typeof window === "undefined" ? 0 : innerWidth) - 240)}px, ${y + 18}px)`;
 
+const HORS = ["mobilier", "packaging"];
+
 export function ArbrePaysage({ projects }: { projects: Project[] }) {
   const router = useRouter();
   const land = useRef<HTMLDivElement>(null);
   // survol des noms : la vignette du projet sous le pointeur
   const [peek, setPeek] = useState<{ p: Project; x: number; y: number } | null>(null);
   const peekImg = useRef<HTMLImageElement>(null);
-  // projets rangés par catégorie (leur premier thème), la plus fournie d'abord
+  // projets rangés par catégorie (leur premier thème), la plus fournie d'abord ; mobilier et packaging ne sont
+  // pas des catégories : ces projets vont dans une autre catégorie qu'ils portent, sinon dans « objet »
   const groups = useMemo(() => {
+    const cats = new Set(projects.map((p) => p.text?.themes?.[0] ?? "objet").filter((c) => !HORS.includes(c)));
     const m = new Map<string, Project[]>();
     for (const p of projects) {
-      const c = p.text?.themes?.[0] ?? "autres";
+      const c = p.text?.themes?.find((t) => cats.has(t)) ?? "objet";
       m.set(c, [...(m.get(c) ?? []), p]);
     }
     return [...m].sort((a, b) => b[1].length - a[1].length);
