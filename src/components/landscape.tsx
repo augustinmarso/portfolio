@@ -1,15 +1,19 @@
-// Paysage en aplats façon impression (risographie) : ciel, nuages crème, l'arbre de la page, haies, champ.
+// Paysage en aplats façon impression (risographie), aux couleurs du site : ciel, nuages, l'arbre de la page,
+// haies, champ.
 // Tout est tiré d'un hasard à graine fixe : le dessin est identique à chaque construction.
-// Repère : viewBox 1600 × 1000, calé en bas à gauche (l'arbre reste visible sur téléphone).
+// Repère : viewBox 1600 × 1000, calé en bas à droite (l'arbre reste visible sur téléphone).
 
 export const VB = { w: 1600, h: 1000 };
+// le dessin déborde du cadre : pendant le dézoom, les bords du paysage passent à l'écran
+const BLEED = 900;
+// couleurs du site : bleu #1d1bff, rose #e0709a (traits, sélection), blanc ; deux encres sur papier blanc
 export const COLORS = {
-  sky: "#6fa4dd",
-  cream: "#f8efe1",
-  tree: "#4f86cc",
-  hedge: "#f07b4f",
-  field: "#9cb26a",
-  furrow: "#f2e8d4",
+  sky: "#1d1bff",
+  cream: "#ffffff",
+  tree: "#e0709a",
+  hedge: "#1d1bff",
+  field: "#e0709a",
+  furrow: "#ffffff",
 };
 
 function rand(seed: number) {
@@ -26,42 +30,66 @@ const f = (n: number) => Math.round(n * 10) / 10;
 const circle = (x: number, y: number, r: number) =>
   `M${f(x - r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0Z`;
 
-// L'arbre : branches nues, comme l'arbre filmé. Chaque branche est un trapèze effilé.
-const TRUNK = { x: 330, y: 842 };
+// L'arbre, sur le côté droit, dessiné d'après l'arbre filmé : tronc au bord, grandes branches qui partent
+// vers la gauche et retombent sous leur poids, une masse de rameaux fins au bout. Les traits sont groupés
+// par épaisseur (un chemin par épaisseur) pour garder le SVG léger.
+export const TRUNK = { x: 1530, y: 880 };
 function tree() {
-  const r = rand(11);
-  let d = "";
+  const r = rand(21);
+  const parts = new Map<number, string>();
   const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-  const branch = (x: number, y: number, a: number, len: number, w: number, depth: number) => {
-    const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
-    const nx = -Math.sin(a), ny = Math.cos(a), w2 = w * 0.62;
-    d += `M${f(x + (nx * w) / 2)} ${f(y + (ny * w) / 2)}L${f(x2 + (nx * w2) / 2)} ${f(y2 + (ny * w2) / 2)}L${f(x2 - (nx * w2) / 2)} ${f(y2 - (ny * w2) / 2)}L${f(x - (nx * w) / 2)} ${f(y - (ny * w) / 2)}Z`;
-    if (w2 > 3) d += circle(x2, y2, w2 / 2);
-    if (depth > 2) {
-      box.x0 = Math.min(box.x0, x2); box.x1 = Math.max(box.x1, x2);
-      box.y0 = Math.min(box.y0, y2); box.y1 = Math.max(box.y1, y2);
+  const line = (x1: number, y1: number, x2: number, y2: number, w: number) => {
+    const k = w >= 4 ? Math.round(w) : Math.max(0.7, Math.round(w * 2) / 2);
+    parts.set(k, (parts.get(k) ?? "") + `M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}`);
+  };
+  const grow = (x: number, y: number, a: number, len: number, w: number, depth: number) => {
+    const n = w > 6 ? 4 : w > 2.5 ? 2 : 1;
+    const bend = (r() - 0.5) * 0.6;
+    for (let i = 0; i < n; i++) {
+      // les branches fines plient vers le bas (angle mesuré depuis +x, y vers le bas)
+      // (on arrête de plier une fois qu'elle pointe nettement vers le bas)
+      if (Math.sin(a) < 0.35) a += 0.07 * (1 - Math.min(1, w / 16)) * Math.sin(Math.PI / 2 - a);
+      a += bend / n;
+      const x2 = x + (Math.cos(a) * len) / n, y2 = y + (Math.sin(a) * len) / n;
+      line(x, y, x2, y2, w * (1 - (0.25 * i) / n));
+      x = x2;
+      y = y2;
     }
-    if (depth === 0 || w2 < 0.9) return;
-    const kids = depth > 6 ? 2 : r() < 0.55 ? 3 : 2;
+    if (depth <= 3) {
+      box.x0 = Math.min(box.x0, x); box.x1 = Math.max(box.x1, x);
+      box.y0 = Math.min(box.y0, y); box.y1 = Math.max(box.y1, y);
+    }
+    if (depth === 0) return;
+    const kids = r() < 0.35 ? 3 : 2;
     for (let k = 0; k < kids; k++) {
-      const spread = (k / (kids - 1) - 0.5) * (0.85 + r() * 0.5);
-      // les branches basses s'ouvrent vers l'horizontale, comme un arbre en plein champ
-      const na = a + spread + (r() - 0.5) * 0.35 + (a < -Math.PI / 2 ? -0.06 : 0.06);
-      branch(x2, y2, na, len * (0.7 + r() * 0.16), w2 * (0.85 + r() * 0.2), depth - 1);
+      const na = a + (k / (kids - 1) - 0.5) * (0.6 + r() * 0.6) + (r() - 0.5) * 0.3;
+      grow(x, y, na, len * (0.56 + r() * 0.14), w * (0.6 + r() * 0.12), depth - 1);
     }
   };
-  branch(TRUNK.x, TRUNK.y + 10, -Math.PI / 2 - 0.04, 110, 30, 9);
-  return { d, box };
+  // tronc, légèrement penché vers la gauche
+  const T = [[TRUNK.x, TRUNK.y], [1524, 820], [1514, 760], [1504, 700], [1498, 640]];
+  for (let i = 0; i < T.length - 1; i++) line(T[i][0], T[i][1], T[i + 1][0], T[i + 1][1], 30 - i * 4);
+  // grandes branches : [hauteur sur le tronc, angle, longueur, épaisseur, profondeur]
+  const limbs: [number, number, number, number, number][] = [
+    [1, Math.PI - 0.3, 185, 14, 6], // la basse, qui part presque à l'horizontale et retombe
+    [2, -2.6, 175, 13, 6],
+    [2, -0.75, 90, 8, 5], // vers la droite, coupée par le bord
+    [3, -2.2, 160, 12, 6],
+    [4, -1.9, 140, 14, 6],
+    [4, -1.3, 115, 10, 5],
+  ];
+  for (const [i, a, len, w, d] of limbs) grow(T[i][0], T[i][1], a, len, w, d);
+  return { parts: [...parts].sort((p, q) => q[0] - p[0]), box };
 }
 export const TREE = tree();
 
 function clouds() {
   const r = rand(5);
   // un seul banc plein : un contour de bosses (arcs) posé sur une ligne de base qui ondule, fermé en bas
-  const base = (x: number) => 700 - Math.sin(x / 300 + 1) * 30 - (x < 600 ? 70 * (1 - x / 600) : 0);
-  let x = -60;
-  let d = `M-60 900L-60 ${f(base(-60))}`;
-  while (x < VB.w + 60) {
+  const base = (x: number) => 700 - Math.sin(x / 300 + 1) * 30 - (x < 600 ? 70 * (1 - Math.max(0, x) / 600) : 0);
+  let x = -BLEED;
+  let d = `M${-BLEED} 900L${-BLEED} ${f(base(-BLEED))}`;
+  while (x < VB.w + BLEED) {
     const w = 110 + r() * 170;
     const x2 = x + w, y2 = base(x2) - (r() - 0.5) * 30;
     const rad = w / 2 + 8 + r() * 30;
@@ -97,18 +125,16 @@ function hedges() {
   const r = rand(9);
   let d = "";
   // haie basse à gauche, qui monte vers la droite
-  for (let x = -20; x < VB.w + 20; x += 9 + r() * 9) {
+  for (let x = -20 - BLEED; x < VB.w + BLEED; x += 9 + r() * 9) {
     const rise = x < 420 ? 4 : x < 760 ? 10 : 18 + ((x - 760) / 840) * 52;
-    const gap = x > 420 && x < 520; // une trouée près de l'arbre
-    if (gap) continue;
     d += circle(x, 846 - rise * (0.7 + r() * 0.6), 9 + r() * (x > 760 ? 16 : 9));
   }
-  d += `M-20 846H${VB.w + 20}V880H-20Z`;
+  d += `M${-20 - BLEED} 846H${VB.w + BLEED}V880H${-20 - BLEED}Z`;
   return d;
 }
 export const HEDGES = hedges();
 
-const FIELD = "M-20 858C300 836 700 850 1000 846S1450 834 1620 840V1020H-20Z";
+const FIELD = "M-920 858C300 836 700 850 1000 846S1450 834 2500 840V1900H-920Z";
 function furrows() {
   const r = rand(3);
   // bandes crème en éventail, larges au premier plan, fines vers l'horizon (point de fuite à droite)
@@ -131,9 +157,10 @@ export function Landscape({ className }: { className?: string }) {
   return (
     <svg
       viewBox={`0 0 ${VB.w} ${VB.h}`}
-      preserveAspectRatio="xMinYMax slice"
+      preserveAspectRatio="xMaxYMax slice"
       className={className}
       aria-hidden
+      overflow="visible"
     >
       <defs>
         {/* bords irréguliers d'un tampon */}
@@ -145,13 +172,17 @@ export function Landscape({ className }: { className?: string }) {
           <path d={FIELD} />
         </clipPath>
       </defs>
-      <rect width={VB.w} height={VB.h} fill={COLORS.sky} />
+      <rect x={-BLEED} y={-VB.h} width={VB.w + 2 * BLEED} height={2 * VB.h} fill={COLORS.sky} />
       <g filter="url(#pays-bord)">
         <path d={CLOUDS} fill={COLORS.cream} />
         {STREAKS.map((d) => (
           <path key={d} d={d} fill={COLORS.sky} />
         ))}
-        <path d={TREE.d} fill={COLORS.tree} />
+        <g stroke={COLORS.tree} fill="none" strokeLinecap="round">
+          {TREE.parts.map(([w, d]) => (
+            <path key={w} d={d} strokeWidth={w} />
+          ))}
+        </g>
         <path d={HEDGES} fill={COLORS.hedge} />
         <path d={FIELD} fill={COLORS.field} />
         <path d={FURROWS} fill={COLORS.furrow} clipPath="url(#pays-champ)" />
@@ -162,7 +193,7 @@ export function Landscape({ className }: { className?: string }) {
         x={TREE.box.x0}
         y={TREE.box.y0}
         width={TREE.box.x1 - TREE.box.x0}
-        height={TREE.box.y1 - TREE.box.y0}
+        height={Math.min(TREE.box.y1, 840) - TREE.box.y0} // ce qui retombe sous la haie est caché
         fill="none"
       />
     </svg>

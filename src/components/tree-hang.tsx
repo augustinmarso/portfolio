@@ -36,6 +36,10 @@ const ANCHORS: Anchor[] = track.anchors.map((a) => {
 
 const THUMB = 0.06; // largeur d'une vignette, en fraction de la largeur de la scène
 
+// vignette de survol : en bas à droite du pointeur, ramenée dans l'écran
+const peekAt = (x: number, y: number) =>
+  `translate(${Math.min(x + 18, (typeof window === "undefined" ? 0 : innerWidth) - 240)}px, ${y + 18}px)`;
+
 export function TreeHang({ projects }: { projects: Project[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -47,6 +51,9 @@ export function TreeHang({ projects }: { projects: Project[] }) {
   // dézoom : 0 = l'arbre filmé plein écran, 1 = le paysage dessiné où il n'est plus qu'un arbre parmi les champs
   const [vue, setVue] = useState<"arbre" | "paysage">("arbre");
   const go = useRef<(to: 0 | 1) => void>(() => {});
+  // survol des noms dans le paysage : la vignette du projet sous le pointeur
+  const [peek, setPeek] = useState<{ p: Project; x: number; y: number } | null>(null);
+  const peekImg = useRef<HTMLImageElement>(null);
   // projets rangés par catégorie (leur premier thème), la plus fournie d'abord
   const groups = useMemo(() => {
     const m = new Map<string, Project[]>();
@@ -139,6 +146,8 @@ export function TreeHang({ projects }: { projects: Project[] }) {
     // Caméra : écran = f + (monde − f) × Z, avec monde = le paysage à sa taille finale. Au départ, la couronne
     // de l'arbre dessiné remplit l'écran et la vidéo la recouvre exactement ; Z descend jusqu'à 1.
     const L = land.current!, nm = names.current!, pn = pins.current!;
+    // l'en-tête passe en blanc sur le ciel bleu (règle CSS de la page /arbre), seulement quand le ciel est là
+    const main = document.querySelector("main");
     let z = 0, anim = 0;
     let cam = { cx: 0, cy: 0, k0: 1 };
     const measure = () => {
@@ -175,6 +184,7 @@ export function TreeHang({ projects }: { projects: Project[] }) {
       const from = z, t0 = performance.now(), dur = reduce ? 1 : 1900;
       if (to === 0 && !reduce) v.play().catch(() => {});
       setVue(to ? "paysage" : "arbre");
+      if (to === 0) main?.setAttribute("data-vue", "arbre");
       window.history.replaceState(null, "", to ? "?vue=paysage" : window.location.pathname);
       const tick = (now: number) => {
         const p = Math.min(1, (now - t0) / dur);
@@ -183,7 +193,10 @@ export function TreeHang({ projects }: { projects: Project[] }) {
         if (p < 1) anim = requestAnimationFrame(tick);
         else {
           anim = 0;
-          if (to === 1) v.pause(); // plus rien à suivre : on laisse le processeur tranquille
+          if (to === 1) {
+            v.pause(); // plus rien à suivre : on laisse le processeur tranquille
+            main?.setAttribute("data-vue", "paysage");
+          }
         }
       };
       anim = requestAnimationFrame(tick);
@@ -193,6 +206,7 @@ export function TreeHang({ projects }: { projects: Project[] }) {
       z = 1;
       v.pause();
       setVue("paysage"); // eslint-disable-line react-hooks/set-state-in-effect
+      main?.setAttribute("data-vue", "paysage");
     }
     apply(z);
     const onResize = () => {
@@ -220,11 +234,6 @@ export function TreeHang({ projects }: { projects: Project[] }) {
     };
   }, [shown]);
 
-  // l'en-tête devient transparent au-dessus du ciel dessiné (règle CSS de la page /arbre)
-  useEffect(() => {
-    document.querySelector("main")?.setAttribute("data-vue", vue);
-  }, [vue]);
-
   const paysage = vue === "paysage";
   return (
     <>
@@ -239,7 +248,7 @@ export function TreeHang({ projects }: { projects: Project[] }) {
         }}
       >
         {/* écran en hauteur (téléphone) : le paysage reste en bas, le ciel monte pour laisser la place aux noms */}
-        <Landscape className="absolute inset-x-0 bottom-0 h-[min(100%,125vw)] w-full" />
+        <Landscape className="absolute inset-x-0 bottom-0 h-[min(100%,115vw)] w-full" />
         <Grain className="pointer-events-none absolute inset-0 size-full mix-blend-multiply" />
       </div>
     <div
@@ -292,6 +301,19 @@ export function TreeHang({ projects }: { projects: Project[] }) {
                 draggable={false}
                 className="block h-auto w-full shadow-[0_2px_6px_rgb(0_0_0/0.18)] transition-[outline-color] duration-200 group-hover:outline-2 group-hover:outline-[#e0709a]"
               />
+              {/* même survol que sur l'index : l'autre image de la paire (la personne avec l'objet) */}
+              {p.hover && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={p.hover.src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  className="pointer-events-none absolute inset-x-0 top-0 aspect-[var(--r)] w-full object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
+                  style={{ "--r": `${p.cover.width} / ${p.cover.height}` } as CSSProperties}
+                />
+              )}
               <span className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap bg-background px-1.5 py-0.5 text-xs font-semibold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                 {p.title}
               </span>
@@ -305,26 +327,36 @@ export function TreeHang({ projects }: { projects: Project[] }) {
       {/* les noms des projets, par catégorie, dans le ciel du paysage */}
       <div
         ref={names}
-        className={`pointer-events-none fixed inset-x-0 top-0 px-4 pt-[7.5rem] text-[#27303d] opacity-0 sm:px-10 sm:pt-28 ${paysage ? "[&_a]:pointer-events-auto" : ""}`}
+        className={`pointer-events-none fixed inset-x-0 top-0 px-4 pt-[7.5rem] text-white opacity-0 sm:px-10 sm:pt-28 ${paysage ? "[&_a]:pointer-events-auto" : ""}`}
         aria-hidden={!paysage}
+        onPointerMove={(e) => {
+          if (peekImg.current) peekImg.current.style.transform = peekAt(e.clientX, e.clientY);
+        }}
       >
-        <div className="flex flex-col gap-6 sm:flex-row sm:justify-between sm:gap-10">
+        <div className="flex flex-col gap-6 sm:flex-row sm:gap-12">
           <p className="hidden max-w-64 text-sm font-semibold leading-snug sm:block sm:text-base">
             Les projets, rangés par catégorie. Cliquer sur un nom pour l&apos;ouvrir, sur l&apos;arbre pour y revenir.
           </p>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:flex sm:gap-x-10">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:flex sm:gap-x-10">
             {cols.map((col, k) => (
-              <div key={k} className="space-y-5">
+              <div key={k} className="space-y-3 sm:space-y-5">
             {col.map(([cat, ps]) => (
               <section key={cat}>
-                <h2 className="mb-1.5 text-[15px] font-bold sm:text-base">{cat}</h2>
-                <ul className="space-y-0.5 text-[12.5px] leading-snug sm:whitespace-nowrap sm:text-sm">
+                <h2 className="mb-1 text-sm font-bold sm:mb-1.5 sm:text-base">{cat}</h2>
+                <ul className="text-[12px] leading-[1.3] sm:space-y-0.5 sm:whitespace-nowrap sm:text-sm sm:leading-snug">
                   {ps.map((p) => (
                     <li key={p.slug}>
                       <Link
                         href={`/projets/${p.slug}`}
                         tabIndex={paysage ? 0 : -1}
                         className="decoration-[#e0709a] decoration-2 underline-offset-4 hover:underline focus-visible:underline"
+                        onPointerEnter={(e) => setPeek({ p, x: e.clientX, y: e.clientY })}
+                        onPointerLeave={() => setPeek(null)}
+                        onFocus={(e) => {
+                          const r = e.currentTarget.getBoundingClientRect();
+                          setPeek({ p, x: r.right, y: r.top });
+                        }}
+                        onBlur={() => setPeek(null)}
                       >
                         {p.title}
                       </Link>
@@ -339,10 +371,22 @@ export function TreeHang({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
+      {/* survol d'un nom : la vignette du projet suit le pointeur, comme une carte qu'on tient */}
+      {paysage && peek && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          ref={peekImg}
+          src={peek.p.cover.src}
+          alt=""
+          className="pointer-events-none fixed left-0 top-0 z-30 w-44 shadow-[0_2px_10px_rgb(0_0_0/0.25)] sm:w-56"
+          style={{ transform: peekAt(peek.x, peek.y) }}
+        />
+      )}
+
       <button
         type="button"
         onClick={() => go.current(paysage ? 0 : 1)}
-        className="fixed bottom-[max(env(safe-area-inset-bottom),1rem)] left-1/2 z-40 -translate-x-1/2 bg-background px-3 py-1.5 text-sm font-semibold text-foreground shadow-[0_1px_4px_rgb(0_0_0/0.15)] hover:text-[#1d1bff]"
+        className="fixed bottom-[max(env(safe-area-inset-bottom),1rem)] left-1/2 z-40 -translate-x-1/2 bg-white px-3 py-1.5 text-sm font-semibold text-neutral-900 shadow-[0_1px_4px_rgb(0_0_0/0.15)] hover:text-[#1d1bff]"
       >
         {paysage ? "revenir dans l'arbre" : "dézoomer"}
       </button>
