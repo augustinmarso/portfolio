@@ -5,6 +5,8 @@ import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import { SITE_DESCRIPTION } from "@/lib/site";
 import { cn } from "@/lib/utils";
+// recadrage carré de chaque couverture sur son objet (scripts/cadrage-carre.py)
+import cadrage from "@/data/cadrage.json";
 
 // Anneau des couvertures : une image par projet, posée sur un cercle et tournée dans son sens,
 // le texte du site au milieu ; au survol d'une image, le milieu montre le titre du projet.
@@ -42,6 +44,7 @@ export function Cercle({ projects, className }: { projects: Project[]; className
                 loading="lazy"
                 decoding="async"
                 draggable={false}
+                style={{ objectPosition: (cadrage as Record<string, string>)[p.slug] }}
                 className="block size-full object-cover shadow-sm transition-transform duration-300 ease-out hover:scale-125"
               />
             </Link>
