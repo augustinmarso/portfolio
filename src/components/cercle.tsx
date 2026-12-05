@@ -11,16 +11,13 @@ import { cn } from "@/lib/utils";
 export function Cercle({ projects, className }: { projects: Project[]; className?: string }) {
   const [vu, setVu] = useState<Project | null>(null);
   const n = projects.length;
-  // côté maximal d'une image, en fraction du diamètre : les images se touchent presque sur le cercle
+  // côté de chaque image (toutes carrées, recadrées), en fraction du diamètre : les images se touchent presque sur le cercle
   const cote = Math.min(0.13, ((2 * Math.PI * 0.42) / Math.max(n, 1)) * 0.9);
 
   return (
     <div className={cn("grid place-items-center overflow-hidden [container-type:size]", className)}>
       <div className="relative aspect-square [--d:min(92cqw,92cqh)]" style={{ width: "var(--d)" }}>
         {projects.map((p, i) => {
-          const r = p.cover.height / p.cover.width;
-          const w = r > 1 ? cote / r : cote;
-          const h = r > 1 ? cote : cote * r;
           return (
             <Link
               key={p.slug}
@@ -32,8 +29,8 @@ export function Cercle({ projects, className }: { projects: Project[]; className
               onBlur={() => setVu(null)}
               className="absolute left-1/2 top-1/2 block"
               style={{
-                width: `calc(var(--d) * ${w})`,
-                height: `calc(var(--d) * ${h})`,
+                width: `calc(var(--d) * ${cote})`,
+                height: `calc(var(--d) * ${cote})`,
                 // haut de l'image tourné vers l'extérieur, comme sur un cadran
                 transform: `translate(-50%, -50%) rotate(${(i / n) * 360}deg) translateY(calc(var(--d) * -0.42))`,
               }}
