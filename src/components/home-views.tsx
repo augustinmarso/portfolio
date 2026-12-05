@@ -59,7 +59,7 @@ export function HomeViews({ projects }: { projects: Project[] }) {
         <InfiniteCanvas projects={projects} people={people} />
       ) : view === "cercle" ? (
         // Cercle : les couvertures en anneau, le texte du site au milieu
-        <Cercle projects={mapProjects} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
+        <Cercle projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
       ) : (
         <div className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24">
           <MindMap projects={mapProjects} className="h-full" />
@@ -88,6 +88,7 @@ export function HomeViews({ projects }: { projects: Project[] }) {
             </>
           ) : (
             <>
+              {view === "cercle" && <PeopleSwitch people={people} onChange={setPeople} />}
             <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
               ← retour à l&apos;index
             </button>
