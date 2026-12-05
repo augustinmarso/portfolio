@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import { SITE_DESCRIPTION } from "@/lib/site";
@@ -12,6 +12,10 @@ import cadrage from "@/data/cadrage.json";
 // le texte du site au milieu ; au survol d'une image, le milieu montre le titre du projet.
 export function Cercle({ projects, people = false, className }: { projects: Project[]; people?: boolean; className?: string }) {
   const [vu, setVu] = useState<Project | null>(null);
+  // le titre reste un court instant après la sortie : pas de clignotement en glissant d'une image à sa voisine
+  const sortie = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const entre = (p: Project) => { clearTimeout(sortie.current); setVu(p); };
+  const sort = () => { clearTimeout(sortie.current); sortie.current = setTimeout(() => setVu(null), 250); };
   const n = projects.length;
   // côté de chaque image (toutes carrées, recadrées), en fraction du diamètre : un vide entre chaque image
   const cote = Math.min(0.1, ((2 * Math.PI * 0.42) / Math.max(n, 1)) * 0.6);
@@ -26,19 +30,19 @@ export function Cercle({ projects, people = false, className }: { projects: Proj
               key={p.slug}
               href={`/projets/${p.slug}`}
               title={p.title}
-              onMouseEnter={() => setVu(p)}
-              onMouseLeave={() => setVu(null)}
-              onFocus={() => setVu(p)}
-              onBlur={() => setVu(null)}
-              className="group absolute left-1/2 top-1/2 block hover:z-10 focus-visible:z-10"
+              onMouseEnter={() => entre(p)}
+              onMouseLeave={sort}
+              onFocus={() => entre(p)}
+              onBlur={sort}
+              // place sur le cercle et zoom au survol : .cercle-tuile dans globals.css
+              className="cercle-tuile group absolute left-1/2 top-1/2 block"
               style={{
                 width: `calc(var(--d) * ${cote})`,
                 height: `calc(var(--d) * ${cote})`,
-                // haut de l'image tourné vers l'extérieur, comme sur un cadran
-                transform: `translate(-50%, -50%) rotate(${(i / n) * 360}deg) translateY(calc(var(--d) * -0.42))`,
+                ["--a" as string]: `${(i / n) * 360}deg`,
               }}
             >
-              <span className="relative block size-full overflow-hidden shadow-sm transition-transform duration-300 ease-out group-hover:scale-125 group-focus-visible:scale-125">
+              <span className="relative block size-full overflow-hidden shadow-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.cover.sm ?? p.cover.src} alt={p.title} loading="lazy" decoding="async" draggable={false} style={cadre} className="block size-full object-cover" />
                 {/* même survol que sur l'index : l'autre image de la paire (objet seul / avec la personne), même cadrage */}

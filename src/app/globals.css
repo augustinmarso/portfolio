@@ -583,3 +583,41 @@ body::before {
     display: none;
   }
 }
+
+/* Cercle de l'index : chaque image est posée sur l'anneau à son angle (--a), le haut vers l'extérieur.
+   Zoom au survol, comme une loupe : l'image grossit, ses voisines s'écartent (--da) et grossissent un peu. */
+.cercle-tuile {
+  z-index: 0;
+  transform: translate(-50%, -50%) rotate(calc(var(--a) + var(--da, 0deg))) translateY(calc(var(--d) * -0.42));
+  /* l'image qui rétrécit reste devant ses voisines jusqu'à la fin */
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1), z-index 0s 300ms;
+}
+.cercle-tuile > span {
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.cercle-tuile:focus-visible { z-index: 10; transition-delay: 0s; }
+.cercle-tuile:focus-visible > span { transform: scale(2.4); }
+@media (hover: hover) and (pointer: fine) {
+  .cercle-tuile:hover { z-index: 10; transition-delay: 0s; }
+  .cercle-tuile:hover > span { transform: scale(2.4); }
+  /* voisines : les deux de chaque côté s'écartent, la plus proche grossit.
+     Les lignes avec :first-child / :last-of-type font le raccord entre la dernière et la première. */
+  .cercle-tuile:hover + .cercle-tuile,
+  :has(> .cercle-tuile:last-of-type:hover) > .cercle-tuile:first-child { --da: 6deg; }
+  .cercle-tuile:has(+ .cercle-tuile:hover),
+  :has(> .cercle-tuile:first-child:hover) > .cercle-tuile:last-of-type { --da: -6deg; }
+  .cercle-tuile:hover + .cercle-tuile + .cercle-tuile,
+  :has(> .cercle-tuile:last-of-type:hover) > .cercle-tuile:first-child + .cercle-tuile,
+  :has(> .cercle-tuile:hover + .cercle-tuile:last-of-type) > .cercle-tuile:first-child { --da: 3.5deg; }
+  .cercle-tuile:has(+ .cercle-tuile + .cercle-tuile:hover),
+  :has(> .cercle-tuile:first-child:hover) > .cercle-tuile:has(+ .cercle-tuile:last-of-type),
+  :has(> .cercle-tuile:first-child + .cercle-tuile:hover) > .cercle-tuile:last-of-type { --da: -3.5deg; }
+  .cercle-tuile:hover + .cercle-tuile > span,
+  .cercle-tuile:has(+ .cercle-tuile:hover) > span,
+  :has(> .cercle-tuile:last-of-type:hover) > .cercle-tuile:first-child > span,
+  :has(> .cercle-tuile:first-child:hover) > .cercle-tuile:last-of-type > span { transform: scale(1.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cercle-tuile, .cercle-tuile > span { transition: none; }
+  .cercle-tuile { --da: 0deg !important; }
+}
