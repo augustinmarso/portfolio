@@ -1,0 +1,67 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import type { Project } from "@/lib/projects";
+import { SITE_DESCRIPTION } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+// Anneau des couvertures : une image par projet, posée sur un cercle et tournée dans son sens,
+// le texte du site au milieu ; au survol d'une image, le milieu montre le titre du projet.
+export function Cercle({ projects, className }: { projects: Project[]; className?: string }) {
+  const [vu, setVu] = useState<Project | null>(null);
+  const n = projects.length;
+  // côté maximal d'une image, en fraction du diamètre : les images se touchent presque sur le cercle
+  const cote = Math.min(0.13, ((2 * Math.PI * 0.42) / Math.max(n, 1)) * 0.9);
+
+  return (
+    <div className={cn("grid place-items-center overflow-hidden [container-type:size]", className)}>
+      <div className="relative aspect-square [--d:min(92cqw,92cqh)]" style={{ width: "var(--d)" }}>
+        {projects.map((p, i) => {
+          const r = p.cover.height / p.cover.width;
+          const w = r > 1 ? cote / r : cote;
+          const h = r > 1 ? cote : cote * r;
+          return (
+            <Link
+              key={p.slug}
+              href={`/projets/${p.slug}`}
+              title={p.title}
+              onMouseEnter={() => setVu(p)}
+              onMouseLeave={() => setVu(null)}
+              onFocus={() => setVu(p)}
+              onBlur={() => setVu(null)}
+              className="absolute left-1/2 top-1/2 block"
+              style={{
+                width: `calc(var(--d) * ${w})`,
+                height: `calc(var(--d) * ${h})`,
+                // haut de l'image tourné vers l'extérieur, comme sur un cadran
+                transform: `translate(-50%, -50%) rotate(${(i / n) * 360}deg) translateY(calc(var(--d) * -0.42))`,
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.cover.sm ?? p.cover.src}
+                alt={p.title}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="block size-full object-cover shadow-sm transition-transform duration-300 ease-out hover:scale-125"
+              />
+            </Link>
+          );
+        })}
+
+        <div className="pointer-events-none absolute inset-[22%] grid place-items-center text-center">
+          {vu ? (
+            <p className="text-balance text-[clamp(14px,calc(var(--d)*0.035),22px)] font-semibold">
+              {vu.title}
+              {vu.text?.year && <span className="block text-sm font-normal text-muted-foreground">{vu.text.year}</span>}
+            </p>
+          ) : (
+            <p className="text-balance text-[clamp(11px,calc(var(--d)*0.022),16px)] text-muted-foreground">{SITE_DESCRIPTION}</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

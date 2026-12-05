@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { InfiniteCanvas, type PeopleMode } from "@/components/infinite-canvas";
 import { PeopleSwitch } from "@/components/people-switch";
 import { YearRange } from "@/components/year-range";
@@ -10,9 +9,9 @@ import { YearRange } from "@/components/year-range";
 // Arborescence chargée seulement quand on l'ouvre (le canvas s'affiche seul au départ).
 const MindMap = dynamic(() => import("@/components/mind-map").then((m) => m.MindMap), { ssr: false });
 import type { Project } from "@/lib/projects";
-import { Moodboard } from "@/components/moodboard";
+import { Cercle } from "@/components/cercle";
 
-type View = "canvas" | "arborescence" | "moodboard";
+type View = "canvas" | "arborescence" | "cercle";
 
 // L'index est le canvas infini. L'arborescence des thèmes ne s'ouvre que par les liens
 // des thèmes (/?vue=arborescence) ; un bouton y ramène au canvas.
@@ -58,9 +57,9 @@ export function HomeViews({ projects }: { projects: Project[] }) {
       {hideCss && <style>{hideCss}</style>}
       {view === "canvas" ? (
         <InfiniteCanvas projects={projects} people={people} />
-      ) : view === "moodboard" ? (
-        // Moodboard : seulement l'agglomérat des couvertures, en grand
-        <Moodboard projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
+      ) : view === "cercle" ? (
+        // Cercle : les couvertures en anneau, le texte du site au milieu
+        <Cercle projects={mapProjects} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
       ) : (
         <div className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24">
           <MindMap projects={mapProjects} className="h-full" />
@@ -75,24 +74,20 @@ export function HomeViews({ projects }: { projects: Project[] }) {
         <p className="pointer-events-none hidden text-sm text-muted-foreground sm:block">
           {view === "canvas"
             ? "glisser pour explorer, cliquer pour ouvrir"
-            : view === "moodboard"
-            ? "molette ou pincer pour zoomer, cliquer pour ouvrir"
+            : view === "cercle"
+            ? "survoler une image pour son titre, cliquer pour ouvrir"
             : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
         </p>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
           {view === "canvas" ? (
             <>
-              <button type="button" onClick={() => setView("moodboard")} className="text-muted-foreground hover:text-foreground">
-                moodboard
+              <button type="button" onClick={() => setView("cercle")} className="text-muted-foreground hover:text-foreground">
+                cercle
               </button>
-              <Link href="/arbre" className="text-muted-foreground hover:text-foreground">
-                arbre
-              </Link>
               <PeopleSwitch people={people} onChange={setPeople} />
             </>
           ) : (
             <>
-              {view === "moodboard" && <PeopleSwitch people={people} onChange={setPeople} />}
             <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
               ← retour à l&apos;index
             </button>
