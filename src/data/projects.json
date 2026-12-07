@@ -2817,18 +2817,6 @@
         "height": 1200
       },
       {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-ref-3.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-ref-3-sm.webp",
-        "width": 1600,
-        "height": 1200
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-ref-4.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-ref-4-sm.webp",
-        "width": 1600,
-        "height": 1200
-      },
-      {
         "src": "/projects/montre-aiguilles-en-chaine/pendule-1.webp",
         "sm": "/projects/montre-aiguilles-en-chaine/pendule-1-sm.webp",
         "width": 1600,
@@ -2851,12 +2839,6 @@
         "sm": "/projects/montre-aiguilles-en-chaine/pendule-4-sm.webp",
         "width": 1600,
         "height": 560
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-5.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-5-sm.webp",
-        "width": 1600,
-        "height": 420
       }
     ]
   },

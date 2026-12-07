@@ -18,13 +18,10 @@
     "Fiche technique",
     "Une lampe au bout d'un pendule à deux bras, en pose longue. Photo Cristian V., CC BY-SA 4.0",
     "Même pendule, autre lâcher. Photo Cristian V., CC BY-SA 4.0",
-    "Même pendule, autre lâcher. Photo Cristian V., CC BY-SA 4.0",
-    "Même pendule, autre lâcher. Photo Cristian V., CC BY-SA 4.0",
     "Un, deux, trois puis six bras : le chemin du bout",
     "En noir 90°, en orange 90,1° : ensemble au départ, séparés après 8 secondes",
     "À gauche le pendule à trois bras, à droite la montre pendant une heure",
-    "Le chemin de la trotteuse en une minute, une heure, douze heures",
-    "La distance du bout au centre pendant une heure : de 0 à 16,4 mm"
+    "Le chemin de la trotteuse en une minute, une heure, douze heures"
   ],
   "masquees": [
     "08.webp",
@@ -36,40 +33,20 @@
     10,
     11,
     12,
-    13,
-    14,
-    15,
-    16
+    13
   ],
   "etapes": {
     "pendule-ref-1.webp": 1,
     "pendule-ref-2.webp": 1,
-    "pendule-ref-3.webp": 1,
-    "pendule-ref-4.webp": 1,
     "pendule-1.webp": 2,
     "pendule-2.webp": 2,
     "pendule-3.webp": 3,
-    "pendule-4.webp": 3,
-    "pendule-5.webp": 3
-  },
-  "notesEtapes": {
-    "1": [
-      "Tout part d'un objet qui me passionne : le pendule infini. Un bras accroché au bout d'un bras, puis encore un autre. On le lâche, et il dessine une figure qu'on ne revoit jamais deux fois.",
-      "Ces photos montrent quatre lâchers du même pendule : quatre dessins différents. C'est ce tracé que je veux retrouver sur un cadran."
-    ],
-    "2": [
-      "Pour comprendre ce qui me retient, je simule le pendule. Avec un seul bras, le bout repasse toujours au même endroit. Dès le deuxième, il ne refait jamais deux fois le même trajet. Avec six, il ressemble à une corde vivante.",
-      "Je lâche ensuite deux pendules presque pareils, avec un dixième de degré d'écart. Ils restent ensemble quelques secondes, puis ils n'ont plus rien à voir."
-    ],
-    "3": [
-      "Une montre ne peut pas être imprévisible. Je garde donc la chaîne de bras, mais je change le moteur : ce n'est plus la gravité qui décide, c'est le mouvement d'horlogerie. Chaque aiguille tourne à sa vitesse, un tour en 12 heures, en 1 heure, en 1 minute.",
-      "Du pendule, il reste la chaîne, la figure qui se déplie et se replie, et le plaisir de suivre le bout des yeux."
-    ]
+    "pendule-4.webp": 3
   },
   "grandes": [
     "pendule-1.webp",
     "pendule-2.webp",
-    "pendule-4.webp",
-    "pendule-5.webp"
+    "pendule-3.webp",
+    "pendule-4.webp"
   ]
 }
