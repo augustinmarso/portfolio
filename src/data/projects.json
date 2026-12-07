@@ -3323,6 +3323,42 @@
         "sm": "/projects/parc-parent-enfant/05-sm.webp",
         "width": 1920,
         "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/06.webp",
+        "sm": "/projects/parc-parent-enfant/06-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/07.webp",
+        "sm": "/projects/parc-parent-enfant/07-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/08.webp",
+        "sm": "/projects/parc-parent-enfant/08-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/09.webp",
+        "sm": "/projects/parc-parent-enfant/09-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/10.webp",
+        "sm": "/projects/parc-parent-enfant/10-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/11.webp",
+        "sm": "/projects/parc-parent-enfant/11-sm.webp",
+        "width": 1920,
+        "height": 1080
       }
     ]
   },
