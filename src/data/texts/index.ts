@@ -19,6 +19,7 @@ import les_mauvais_lundis from "./les-mauvais-lundis.json";
 import ludilove from "./ludilove.json";
 import montre_aiguilles_en_chaine from "./montre-aiguilles-en-chaine.json";
 import open_mind from "./open-mind.json";
+import parc_parent_enfant from "./parc-parent-enfant.json";
 import points_de_vue from "./points-de-vue.json";
 import porte_cle_jeton_de_caddie from "./porte-cle-jeton-de-caddie.json";
 import quatre_pieds_par_terre from "./quatre-pieds-par-terre.json";
@@ -46,6 +47,7 @@ export const texts: Record<string, ProjectText> = {
   "ludilove": ludilove,
   "montre-aiguilles-en-chaine": montre_aiguilles_en_chaine,
   "open-mind": open_mind,
+  "parc-parent-enfant": parc_parent_enfant,
   "points-de-vue": points_de_vue,
   "porte-cle-jeton-de-caddie": porte_cle_jeton_de_caddie,
   "quatre-pieds-par-terre": quatre_pieds_par_terre,

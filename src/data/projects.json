@@ -3284,5 +3284,46 @@
         "height": 1500
       }
     ]
+  },
+  {
+    "slug": "parc-parent-enfant",
+    "title": "Parc parent-enfant",
+    "cover": {
+      "src": "/projects/parc-parent-enfant/thumb.webp",
+      "width": 560,
+      "height": 315
+    },
+    "images": [
+      {
+        "src": "/projects/parc-parent-enfant/01.webp",
+        "sm": "/projects/parc-parent-enfant/01-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/02.webp",
+        "sm": "/projects/parc-parent-enfant/02-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/03.webp",
+        "sm": "/projects/parc-parent-enfant/03-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/04.webp",
+        "sm": "/projects/parc-parent-enfant/04-sm.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/05.webp",
+        "sm": "/projects/parc-parent-enfant/05-sm.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
   }
 ]
