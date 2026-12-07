@@ -87,7 +87,7 @@ export function HomeViews({ projects, initial = "canvas", accueil }: { projects:
             : view === "cercle"
             ? "survoler une image pour son titre, cliquer pour ouvrir"
             : view === "plateau"
-            ? "cliquer un rond pour le choisir, puis une flèche ou le glisser pour le déplacer ; recliquer pour ouvrir"
+            ? "cliquer un rond pour voir son titre, le glisser pour le déplacer ; recliquer pour ouvrir"
             : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
         </p>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">

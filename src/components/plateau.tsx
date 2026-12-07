@@ -14,7 +14,7 @@ const categories = (p: Project) => p.text?.themes?.join(" · ");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // Ordinateur : plateau de jeu, chaque projet est un rond posé sur une grille (placés au hasard à chaque arrivée).
-// Un clic choisit un rond ; une flèche, les flèches du clavier ou un glissé le déplacent d'une case dans cette
+// Un clic choisit un rond : il se pousse de côté et découvre son titre caché dessous ; un glissé ou les flèches du clavier le déplacent d'une case dans cette
 // direction, en poussant ceux qui sont devant lui. Sous le rond choisi : titre et catégorie ; un 2e clic ouvre le projet.
 // Téléphone : une longue bande verticale de ronds qui monte toute seule et défile au pouce ; le titre de chaque projet
 // est caché sous son rond, on le découvre en poussant le rond de côté.
@@ -35,12 +35,6 @@ export function Plateau({ projects, people = false, className }: { projects: Pro
   );
 }
 
-const FLECHES: { dir: Direction; signe: string; place: string }[] = [
-  { dir: "haut", signe: "↑", place: "left-1/2 top-0 -translate-x-1/2" },
-  { dir: "bas", signe: "↓", place: "bottom-0 left-1/2 -translate-x-1/2" },
-  { dir: "gauche", signe: "←", place: "left-0 top-1/2 -translate-y-1/2" },
-  { dir: "droite", signe: "→", place: "right-0 top-1/2 -translate-y-1/2" },
-];
 const TOUCHES: Record<string, Direction> = { ArrowUp: "haut", ArrowDown: "bas", ArrowLeft: "gauche", ArrowRight: "droite" };
 
 function Grille({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
@@ -74,7 +68,6 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
     setChoisie(projects[i].slug);
     setEtat({ ...etat, cases: deplace(etat.cases, etat.cols, etat.rows, i, dir) });
   };
-  const peut = (i: number, dir: Direction) => !!etat && deplace(etat.cases, etat.cols, etat.rows, i, dir) !== etat.cases;
 
   return (
     <div
@@ -95,8 +88,11 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
             const col = c % etat.cols, row = Math.floor(c / etat.cols);
             const sel = choisie === p.slug;
             const t = tire?.i === i ? tire : null;
-            // le rond suit le pointeur, freiné : au plus un tiers de rond
-            const suit = t ? { x: Math.max(-30, Math.min(30, t.dx * 0.4)), y: Math.max(-30, Math.min(30, t.dy * 0.4)) } : null;
+            // le rond suit le pointeur (comme sur téléphone), freiné : il découvre le titre caché dessous
+            const lim = 70;
+            const suit = t ? { x: Math.max(-lim, Math.min(lim, t.dx * 0.6)), y: Math.max(-lim, Math.min(lim, t.dy * 0.6)) } : null;
+            // rond choisi : il se pousse de côté, vers l'intérieur du plateau, et laisse voir son titre
+            const cote = col === etat.cols - 1 ? -1 : 1;
             return (
               <div
                 key={p.slug}
@@ -107,10 +103,26 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                 )}
                 style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
               >
+                {/* le titre et la catégorie, cachés sous le rond (comme sur téléphone) */}
+                <Link
+                  href={`/projets/${p.slug}`}
+                  prefetch={false}
+                  tabIndex={sel ? undefined : -1}
+                  className={cn(
+                    "absolute inset-[13%] flex flex-col justify-center overflow-hidden text-balance text-xs leading-tight hover:underline",
+                    cote > 0 ? "items-start pr-[20%] text-left" : "items-end pl-[20%] text-right",
+                    // un carré dépasse d'un rond dans les coins : le titre n'apparaît que quand le rond s'écarte
+                    "transition-opacity duration-300",
+                    sel || t ? "opacity-100" : "pointer-events-none opacity-0"
+                  )}
+                >
+                  <span className="font-semibold">{p.title}</span>
+                  {categories(p) && <span className="mt-0.5 text-[11px] text-muted-foreground">{categories(p)}</span>}
+                </Link>
                 <button
                   type="button"
                   aria-pressed={sel}
-                  aria-label={sel ? `Ouvrir le projet ${p.title}` : `Choisir le rond ${p.title} (les flèches le déplacent)`}
+                  aria-label={sel ? `Ouvrir le projet ${p.title}` : `Choisir le rond ${p.title} (le glisser ou les flèches du clavier le déplacent)`}
                   onClick={() => {
                     if (aGlisse.current) { aGlisse.current = false; return; }
                     if (sel) router.push(`/projets/${p.slug}`);
@@ -134,12 +146,12 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     bouge(i, Math.abs(t.dx) > Math.abs(t.dy) ? (t.dx > 0 ? "droite" : "gauche") : t.dy > 0 ? "bas" : "haut");
                   }}
                   onPointerCancel={() => setTire(null)}
-                  style={suit ? { translate: `${suit.x}px ${suit.y}px` } : undefined}
+                  style={suit ? { translate: `${suit.x}px ${suit.y}px` } : sel ? { translate: `${cote * 82}% 0` } : undefined}
                   className={cn(
                     "absolute inset-[13%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
                     DOUX,
                     t && "cursor-grabbing transition-none",
-                    sel && "scale-110 shadow-md ring-2 ring-foreground ring-offset-2 ring-offset-background"
+                    sel && "shadow-md"
                   )}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -168,42 +180,6 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   )}
                 </button>
 
-                {/* flèches autour du rond choisi ; grisées quand rien ne peut bouger dans ce sens */}
-                {FLECHES.map(({ dir, signe, place }) => (
-                  <button
-                    key={dir}
-                    type="button"
-                    tabIndex={sel ? 0 : -1}
-                    aria-hidden={!sel}
-                    aria-label={`Déplacer ${p.title} vers ${dir === "haut" ? "le haut" : dir === "bas" ? "le bas" : `la ${dir}`}`}
-                    disabled={!sel || !peut(i, dir)}
-                    onClick={() => bouge(i, dir)}
-                    className={cn(
-                      "absolute grid size-6 place-items-center rounded-full bg-background text-sm font-semibold leading-none shadow-sm transition-[opacity,scale] duration-300 hover:bg-foreground hover:text-background disabled:cursor-default disabled:hover:bg-background disabled:hover:text-foreground",
-                      DOUX,
-                      place,
-                      sel ? "scale-100 opacity-100 disabled:opacity-25" : "pointer-events-none scale-50 opacity-0"
-                    )}
-                  >
-                    {signe}
-                  </button>
-                ))}
-
-                <Link
-                  href={`/projets/${p.slug}`}
-                  prefetch={false}
-                  className={cn(
-                    "pointer-events-none absolute z-10 whitespace-nowrap bg-background px-1.5 py-0.5 text-center text-xs font-semibold opacity-0 transition-[opacity,translate] duration-300 hover:underline group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100",
-                    DOUX,
-                    // le nom reste dans l'écran : calé à gauche ou à droite sur les bords, au-dessus sur la dernière rangée
-                    col === 0 ? "left-0" : col === etat.cols - 1 ? "right-0" : "left-1/2 -translate-x-1/2",
-                    row === etat.rows - 1 ? "bottom-[100%] translate-y-1" : "top-[100%] -translate-y-1",
-                    sel && "pointer-events-auto translate-y-0 opacity-100"
-                  )}
-                >
-                  {p.title} →
-                  {categories(p) && <span className="block font-normal text-muted-foreground">{categories(p)}</span>}
-                </Link>
               </div>
             );
           })}
