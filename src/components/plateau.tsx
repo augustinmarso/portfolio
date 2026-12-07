@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Project } from "@/lib/projects";
-import { deplace, depart, grille, type Direction } from "@/lib/plateau";
+import { DIRECTIONS, deplace, depart, grille, type Direction } from "@/lib/plateau";
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
@@ -66,6 +66,22 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
     return () => ro.disconnect();
   }, [n]);
 
+  // sens du glissé une fois assez loin pour pousser (un tiers de rond), sinon null
+  const sens = (dx: number, dy: number, w: number): Direction | null =>
+    Math.max(Math.abs(dx), Math.abs(dy)) < w * 0.35 ? null : Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "droite" : "gauche") : dy > 0 ? "bas" : "haut";
+
+  // comme aux échecs : pendant qu'on tire un rond, les cases où il peut aller sont grisées (plus foncée : celle visée)
+  const cibles =
+    tire && etat
+      ? (Object.keys(DIRECTIONS) as Direction[]).flatMap((dir) => {
+          if (deplace(etat.cases, etat.cols, etat.rows, tire.i, dir) === etat.cases) return [];
+          const [dx, dy] = DIRECTIONS[dir];
+          const c = etat.cases[tire.i];
+          return [{ dir, col: (c % etat.cols) + dx, row: Math.floor(c / etat.cols) + dy }];
+        })
+      : [];
+  const vise = tire ? sens(tire.dx, tire.dy, tire.w) : null;
+
   const bouge = (i: number, dir: Direction) => {
     if (!etat) return;
     setChoisie(projects[i].slug);
@@ -85,6 +101,16 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
           onClick={(e) => { if (e.target === e.currentTarget) setChoisie(null); }}
           style={{ width: `min(100cqw, calc(100cqh * ${etat.cols / etat.rows}))`, aspectRatio: `${etat.cols} / ${etat.rows}` }}
         >
+          {cibles.map(({ dir, col, row }) => (
+            <span
+              key={dir}
+              aria-hidden
+              className="pointer-events-none absolute left-0 top-0 animate-in fade-in"
+              style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
+            >
+              <span className={cn("absolute inset-[8%] rounded-[22%] transition-colors duration-200", vise === dir ? "bg-foreground/20" : "bg-foreground/[0.07]")} />
+            </span>
+          ))}
           {projects.map((p, i) => {
             const cadre = cadreDe(p);
             const c = etat.cases[i];
@@ -152,8 +178,9 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     // position du lâcher lue sur l'événement (l'état peut avoir une image de retard)
                     const dx = e.clientX - t.x, dy = e.clientY - t.y;
                     // lâché près de sa place (remis sur son titre) : il revient, rien ne s'ouvre
-                    if (Math.max(Math.abs(dx), Math.abs(dy)) < t.w * 0.35) return;
-                    bouge(i, Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "droite" : "gauche") : dy > 0 ? "bas" : "haut");
+                    const dir = sens(dx, dy, t.w);
+                    if (!dir) return;
+                    bouge(i, dir);
                     // une fois le rond arrivé (transition de 500 ms plus haut), on entre dans le projet
                     ouverture.current = setTimeout(() => router.push(`/projets/${p.slug}`), 560);
                   }}
@@ -207,7 +234,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
   // la liste est posée trois fois : on défile dans celle du milieu et on saute d'une longueur aux bords (bande sans fin)
   const tour = [...projects, ...projects, ...projects];
   // rond poussé de côté par le pouce : son titre, caché dessous, apparaît
-  const [pousse, setPousse] = useState<{ k: number; dx: number; tient: boolean } | null>(null);
+  const [pousse, setPousse] = useState<{ k: number; dx: number; tient: boolean; loin?: boolean } | null>(null);
   const depart = useRef<{ k: number; x: number } | null>(null);
   const aGlisse = useRef(false);
   const retour = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -275,6 +302,19 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
         const cache = k < n || k >= 2 * n; // copies de bord : hors du clavier et des lecteurs d'écran
         return (
           <div key={k} aria-hidden={cache} className="relative mx-auto my-5 aspect-square w-[58vw] max-w-72">
+            {/* comme aux échecs : pendant qu'on pousse, la zone grise de chaque côté ; plus foncée quand on y est */}
+            {ici?.tient &&
+              ([-1, 1] as const).map((cote) => (
+                <span
+                  key={cote}
+                  aria-hidden
+                  className={cn(
+                    "pointer-events-none absolute inset-0 rounded-full transition-colors duration-200 animate-in fade-in",
+                    cote < 0 ? "-translate-x-[60%]" : "translate-x-[60%]",
+                    ici.loin && Math.sign(ici.dx) === cote ? "bg-foreground/20" : "bg-foreground/[0.07]"
+                  )}
+                />
+              ))}
             {/* le titre, caché sous le rond */}
             <p className="absolute inset-[14%] grid place-content-center text-balance text-center">
               <span className="text-lg font-semibold leading-tight">{q.title}</span>
@@ -301,7 +341,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 if (Math.abs(dx) > 8) aGlisse.current = true;
                 // suit le pouce librement jusqu'à presque tout son diamètre (titre tout découvert), puis plus durement
                 const w = e.currentTarget.offsetWidth * 0.95, a = Math.abs(dx);
-                setPousse({ k, dx: Math.sign(dx) * (a < w ? a : w + (a - w) * 0.25), tient: true });
+                setPousse({ k, dx: Math.sign(dx) * (a < w ? a : w + (a - w) * 0.25), tient: true, loin: a >= w * (0.35 / 0.95) });
               }}
               onPointerUp={(e) => {
                 const d = depart.current;
