@@ -3267,5 +3267,34 @@
         "height": 1417
       }
     ]
+  },
+  {
+    "slug": "quatre-pieds-par-terre",
+    "title": "Quatre pieds par terre",
+    "cover": {
+      "src": "/projects/quatre-pieds-par-terre/thumb.webp",
+      "width": 560,
+      "height": 448
+    },
+    "images": [
+      {
+        "src": "/projects/quatre-pieds-par-terre/01.webp",
+        "sm": "/projects/quatre-pieds-par-terre/01-sm.webp",
+        "width": 1600,
+        "height": 2000
+      },
+      {
+        "src": "/projects/quatre-pieds-par-terre/02.webp",
+        "sm": "/projects/quatre-pieds-par-terre/02-sm.webp",
+        "width": 2000,
+        "height": 846
+      },
+      {
+        "src": "/projects/quatre-pieds-par-terre/03.webp",
+        "sm": "/projects/quatre-pieds-par-terre/03-sm.webp",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
   }
 ]
