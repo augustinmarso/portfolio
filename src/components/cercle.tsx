@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 // recadrage carré de chaque couverture sur son objet (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
 
-// Anneau des couvertures : une image par projet, posée sur un cercle et tournée dans son sens,
+// Anneau des couvertures : un rond par projet, posé sur un cercle et qui tourne lentement sur lui-même,
 // le texte du site au milieu ; au survol d'une image, le milieu montre le titre du projet.
 export function Cercle({ projects, people = false, className }: { projects: Project[]; people?: boolean; className?: string }) {
   const [vu, setVu] = useState<Project | null>(null);
@@ -17,8 +17,8 @@ export function Cercle({ projects, people = false, className }: { projects: Proj
   const entre = (p: Project) => { clearTimeout(sortie.current); setVu(p); };
   const sort = () => { clearTimeout(sortie.current); sortie.current = setTimeout(() => setVu(null), 250); };
   const n = projects.length;
-  // côté de chaque image (toutes carrées, recadrées), en fraction du diamètre : un vide entre chaque image
-  const cote = Math.min(0.1, ((2 * Math.PI * 0.42) / Math.max(n, 1)) * 0.6);
+  // diamètre de chaque rond (images recadrées sur l'objet), en fraction du diamètre de l'anneau : un petit vide entre chaque rond
+  const cote = Math.min(0.15, ((2 * Math.PI * 0.42) / Math.max(n, 1)) * 0.88);
 
   return (
     <div className={cn("grid place-items-center overflow-hidden [container-type:size]", className)}>
@@ -40,9 +40,11 @@ export function Cercle({ projects, people = false, className }: { projects: Proj
                 width: `calc(var(--d) * ${cote})`,
                 height: `calc(var(--d) * ${cote})`,
                 ["--a" as string]: `${(i / n) * 360}deg`,
+                // chacun tourne sur lui-même, décalé de ses voisins (.cercle-tuile > span dans globals.css)
+                ["--t" as string]: `${-(i * 7.3) % 40}s`,
               }}
             >
-              <span className="relative block size-full overflow-hidden shadow-sm">
+              <span className="relative block size-full overflow-hidden rounded-full shadow-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.cover.sm ?? p.cover.src} alt={p.title} loading="lazy" decoding="async" draggable={false} style={cadre} className="block size-full object-cover" />
                 {/* même survol que sur l'index : l'autre image de la paire (objet seul / avec la personne), même cadrage */}

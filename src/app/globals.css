@@ -584,12 +584,15 @@ body::before {
 }
 .cercle-tuile > span {
   transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  /* rotation à part (propriété rotate) : le zoom du survol (transform) ne l'interrompt pas */
+  animation: cercle-tourne 40s linear var(--t, 0s) infinite;
 }
+@keyframes cercle-tourne { to { rotate: 360deg; } }
 .cercle-tuile:focus-visible { z-index: 10; transition-delay: 0s; }
-.cercle-tuile:focus-visible > span { transform: scale(2.4); }
+.cercle-tuile:focus-visible > span { transform: scale(1.8); animation-play-state: paused; }
 @media (hover: hover) and (pointer: fine) {
   .cercle-tuile:hover { z-index: 10; transition-delay: 0s; }
-  .cercle-tuile:hover > span { transform: scale(2.4); }
+  .cercle-tuile:hover > span { transform: scale(1.8); animation-play-state: paused; }
   /* voisines : les deux de chaque côté s'écartent, la plus proche grossit.
      Les lignes avec :first-child / :last-of-type font le raccord entre la dernière et la première. */
   .cercle-tuile:hover + .cercle-tuile,
@@ -605,9 +608,9 @@ body::before {
   .cercle-tuile:hover + .cercle-tuile > span,
   .cercle-tuile:has(+ .cercle-tuile:hover) > span,
   :has(> .cercle-tuile:last-of-type:hover) > .cercle-tuile:first-child > span,
-  :has(> .cercle-tuile:first-child:hover) > .cercle-tuile:last-of-type > span { transform: scale(1.3); }
+  :has(> .cercle-tuile:first-child:hover) > .cercle-tuile:last-of-type > span { transform: scale(1.2); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cercle-tuile, .cercle-tuile > span { transition: none; }
+  .cercle-tuile, .cercle-tuile > span { transition: none; animation: none; }
   .cercle-tuile { --da: 0deg !important; }
 }

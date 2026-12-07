@@ -1,17 +1,21 @@
 // Vérifie la règle du plateau :  node scripts/plateau-test.mjs
 import assert from "node:assert/strict";
-import { deplace, depart, grille } from "../src/lib/plateau.ts";
+import { DIRECTIONS, deplace, depart, grille } from "../src/lib/plateau.ts";
 
 // grille 3 × 3, pastilles 0, 1, 2 sur la rangée du haut (cases 0, 1, 2)
 const g = [0, 1, 2];
-// le coin en haut à gauche ne peut aller qu'en bas : la droite est pleine jusqu'au bord
-assert.deepEqual(deplace(g, 3, 3, 0, () => 0), [3, 1, 2]);
-assert.deepEqual(deplace(g, 3, 3, 0, () => 0.99), [3, 1, 2]);
+// le coin en haut à gauche : vers la droite la rangée est pleine jusqu'au bord, vers le haut c'est le bord
+assert.equal(deplace(g, 3, 3, 0, "droite"), g);
+assert.equal(deplace(g, 3, 3, 0, "haut"), g);
+assert.equal(deplace(g, 3, 3, 0, "gauche"), g);
+assert.deepEqual(deplace(g, 3, 3, 0, "bas"), [3, 1, 2]);
 // pousser : 0 en case 0, 1 en case 1, la case 2 est vide → vers la droite, les deux avancent
-assert.deepEqual(deplace([0, 1], 3, 3, 0, () => 0.99), [1, 2]);
+assert.deepEqual(deplace([0, 1], 3, 3, 0, "droite"), [1, 2]);
+// pousser vers le bas dans une colonne : 0 pousse 3, la case 6 est vide
+assert.deepEqual(deplace([0, 3], 3, 3, 0, "bas"), [3, 6]);
 // plateau plein : rien ne bouge
 const plein = [0, 1, 2, 3];
-assert.equal(deplace(plein, 2, 2, 0), plein);
+for (const d of Object.keys(DIRECTIONS)) assert.equal(deplace(plein, 2, 2, 0, d), plein);
 // mille coups au hasard : jamais deux pastilles sur la même case, jamais hors de la grille
 const { cols, rows } = grille(24, 16 / 9);
 // départ au hasard : 24 cases différentes, toutes dans la grille, et pas deux fois le même tirage
@@ -24,7 +28,7 @@ assert.deepEqual(depart(3, 5, () => 0), [0, 1, 2]);
 assert.ok(depart(5, 5, () => 0.9999).every((x) => x >= 0 && x < 5));
 for (let n = 0; n < 1000; n++) {
   const avant = c;
-  c = deplace(c, cols, rows, n % 24);
+  c = deplace(c, cols, rows, n % 24, Object.keys(DIRECTIONS)[Math.floor(Math.random() * 4)]);
   assert.equal(new Set(c).size, 24);
   assert.ok(c.every((x) => x >= 0 && x < cols * rows));
   // la pastille cliquée a bougé d'exactement une case (ou rien n'a bougé), sans passer d'un bord à l'autre

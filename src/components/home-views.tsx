@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { InfiniteCanvas, type PeopleMode } from "@/components/infinite-canvas";
 import { PeopleSwitch } from "@/components/people-switch";
 import { YearRange } from "@/components/year-range";
@@ -12,14 +13,17 @@ const MindMap = dynamic(() => import("@/components/mind-map").then((m) => m.Mind
 import type { Project } from "@/lib/projects";
 import { Cercle } from "@/components/cercle";
 import { Plateau } from "@/components/plateau";
+import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
 
 type View = "canvas" | "arborescence" | "cercle" | "plateau";
 
 // L'index est le canvas infini. L'arborescence des thèmes ne s'ouvre que par les liens
 // des thèmes (/?vue=arborescence) ; un bouton y ramène au canvas. La page /plateau ouvre la vue
 // plateau, avec les mêmes outils que l'index (années, personne / les gens, décor).
-export function HomeViews({ projects, initial = "canvas" }: { projects: Project[]; initial?: View }) {
+// accueil (page d'accueil seulement) : vue choisie dans l'éditeur, avec ses périodes ; relue à la date du visiteur.
+export function HomeViews({ projects, initial = "canvas", accueil }: { projects: Project[]; initial?: View; accueil?: Accueil }) {
   const [view, setView] = useState<View>(initial);
+  const surPagePlateau = usePathname().startsWith("/plateau");
   // Vignettes en paire : objet seul (par défaut) ou avec les personnes ; le survol montre l'autre.
   const [people, setPeople] = useState<PeopleMode>(false);
   // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence. Lu après l'hydratation :
@@ -28,7 +32,8 @@ export function HomeViews({ projects, initial = "canvas" }: { projects: Project[
     const v = new URLSearchParams(window.location.search).get("vue");
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (v === "arborescence") setView(v);
-  }, []);
+    else if (accueil) setView(versVue(vueDuJour(accueil, aujourdhui())));
+  }, [accueil]);
 
   // Période choisie sur la ligne des années (toutes au départ).
   const years = useMemo(
@@ -82,7 +87,7 @@ export function HomeViews({ projects, initial = "canvas" }: { projects: Project[
             : view === "cercle"
             ? "survoler une image pour son titre, cliquer pour ouvrir"
             : view === "plateau"
-            ? "cliquer une pastille : elle avance d'une case, puis le projet s'ouvre"
+            ? "cliquer un rond pour le choisir, puis une flèche ou le glisser pour le déplacer ; recliquer pour ouvrir"
             : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
         </p>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
@@ -99,7 +104,7 @@ export function HomeViews({ projects, initial = "canvas" }: { projects: Project[
           ) : (
             <>
               {(view === "cercle" || view === "plateau") && <PeopleSwitch people={people} onChange={setPeople} />}
-              {view === "plateau" ? (
+              {view === "plateau" && surPagePlateau ? (
                 // le plateau est sa propre page (/plateau) : le retour change de page
                 <Link href="/" className="text-muted-foreground hover:text-foreground">
                   ← retour à l&apos;index

@@ -4,7 +4,12 @@ import { HomeDecor } from "@/components/home-decor";
 import { HomeViews } from "@/components/home-views";
 import { SiteHeader } from "@/components/site-header";
 import { projects } from "@/lib/projects";
+import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
+import site from "@/data/site.json";
 import { jsonLd, PERSON, SITE_DESCRIPTION } from "@/lib/site";
+
+// vue d'accueil choisie dans l'éditeur en ligne (index, cercle ou plateau)
+const accueil = (site as { accueil?: Accueil }).accueil;
 
 export default function Home() {
   // Les vignettes de l'index sont dessinées en JavaScript : on précharge dès le HTML celles
@@ -42,7 +47,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PERSON) }} />
 
       <HomeDecor />
-      <HomeViews projects={projects} />
+      <HomeViews projects={projects} initial={versVue(vueDuJour(accueil, aujourdhui()))} accueil={accueil} />
 
       <SiteHeader active="/" />
     </main>

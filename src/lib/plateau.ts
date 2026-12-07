@@ -19,30 +19,27 @@ export function depart(n: number, total: number, hasard: () => number = Math.ran
   return libres.slice(0, n);
 }
 
-// Déplace la pastille i d'une case dans une direction tirée au hasard (haut, bas, gauche, droite).
-// Les pastilles qui se trouvent devant sont poussées d'une case elles aussi. Une direction n'est
-// possible que s'il reste une case vide avant le bord ; si aucune ne l'est, rien ne bouge.
-export function deplace(cases: number[], cols: number, rows: number, i: number, hasard: () => number = Math.random) {
+// Les quatre directions, en pas de colonne et de rangée.
+export const DIRECTIONS = { haut: [0, -1], bas: [0, 1], gauche: [-1, 0], droite: [1, 0] } as const;
+export type Direction = keyof typeof DIRECTIONS;
+
+// Déplace la pastille i d'une case dans la direction choisie. Les pastilles qui se trouvent devant
+// sont poussées d'une case elles aussi. Le déplacement n'est possible que s'il reste une case vide
+// avant le bord ; sinon rien ne bouge (le même tableau est rendu).
+export function deplace(cases: number[], cols: number, rows: number, i: number, dir: Direction) {
+  const [dx, dy] = DIRECTIONS[dir];
   const occupant = new Map(cases.map((c, k) => [c, k]));
-  const possibles: { file: number[]; pas: number }[] = [];
-  for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
-    const file = [i]; // la pastille cliquée, puis celles qu'elle pousse
-    let x = cases[i] % cols, y = Math.floor(cases[i] / cols);
-    for (;;) {
-      x += dx;
-      y += dy;
-      if (x < 0 || y < 0 || x >= cols || y >= rows) break; // le bord : direction impossible
-      const k = occupant.get(x + y * cols);
-      if (k === undefined) {
-        possibles.push({ file, pas: dx + dy * cols });
-        break;
-      }
-      file.push(k);
-    }
+  const file = [i]; // la pastille choisie, puis celles qu'elle pousse
+  let x = cases[i] % cols, y = Math.floor(cases[i] / cols);
+  for (;;) {
+    x += dx;
+    y += dy;
+    if (x < 0 || y < 0 || x >= cols || y >= rows) return cases; // le bord : direction impossible
+    const k = occupant.get(x + y * cols);
+    if (k === undefined) break; // case vide : la file s'arrête là
+    file.push(k);
   }
-  if (!possibles.length) return cases;
-  const { file, pas } = possibles[Math.floor(hasard() * possibles.length)];
   const suite = cases.slice();
-  for (const k of file) suite[k] += pas;
+  for (const k of file) suite[k] += dx + dy * cols;
   return suite;
 }
