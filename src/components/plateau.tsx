@@ -15,7 +15,7 @@ const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // Ordinateur : plateau de jeu, chaque projet est un rond posé sur une grille (placés au hasard à chaque arrivée).
 // On tire un rond : il découvre son titre caché dessous, puis avance d'une case dans ce sens en poussant ceux qui sont
-// devant lui (les flèches du clavier aussi). Un clic le choisit (la main arrive), un 2e clic ouvre le projet.
+// devant lui (les flèches du clavier aussi) ; l'animation finie, le projet s'ouvre. Un clic l'ouvre aussi.
 // Téléphone : une longue bande verticale de ronds qui monte toute seule et défile au pouce ; le titre de chaque projet
 // est caché sous son rond, on le découvre en poussant le rond de côté.
 // people : comme sur l'index, l'image avec la personne par défaut et l'objet seul au survol.
@@ -42,8 +42,10 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
   const [etat, setEtat] = useState<{ cols: number; rows: number; cases: number[] } | null>(null);
   const [choisie, setChoisie] = useState<string | null>(null);
+  const ouverture = useRef<ReturnType<typeof setTimeout>>(undefined); // projet qui va s'ouvrir après le glissé
+  useEffect(() => () => clearTimeout(ouverture.current), []);
   // glissé en cours sur un rond : il suit un peu le pointeur
-  const [tire, setTire] = useState<{ i: number; x: number; y: number; dx: number; dy: number } | null>(null);
+  const [tire, setTire] = useState<{ i: number; x: number; y: number; dx: number; dy: number; w: number } | null>(null);
   const aGlisse = useRef(false); // un glissé vient de déplacer un rond : le clic qui suit ne compte pas
   const n = projects.length;
   const router = useRouter();
@@ -90,8 +92,9 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
             const t = tire?.i === i ? tire : null;
             // le rond tiré suit le pointeur (comme sur téléphone), freiné : il découvre le titre caché dessous ;
             // lâché, il avance d'une case dans ce sens et pousse ceux qui sont devant lui
-            const lim = 80;
-            const suit = t ? { x: Math.max(-lim, Math.min(lim, t.dx * 0.7)), y: Math.max(-lim, Math.min(lim, t.dy * 0.7)) } : null;
+            // il suit le pointeur librement jusqu'à une case (le titre est alors tout découvert), puis plus durement
+            const freine = (d: number, w: number) => Math.sign(d) * (Math.abs(d) < w ? Math.abs(d) : w + (Math.abs(d) - w) * 0.25);
+            const suit = t ? { x: freine(t.dx, t.w), y: freine(t.dy, t.w) } : null;
             return (
               <div
                 key={p.slug}
@@ -108,7 +111,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   prefetch={false}
                   tabIndex={-1}
                   className={cn(
-                    "pointer-events-none absolute inset-[13%] grid place-content-center overflow-hidden text-balance text-center text-xs font-semibold leading-tight",
+                    "pointer-events-none absolute inset-[6%] grid place-content-center text-balance text-center text-sm font-semibold leading-tight",
                     // un carré dépasse d'un rond dans les coins : le titre n'apparaît que quand on tire le rond
                     "transition-opacity duration-300",
                     t ? "opacity-100" : "opacity-0"
@@ -119,20 +122,19 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                 <button
                   type="button"
                   aria-pressed={sel}
-                  aria-label={sel ? `Ouvrir le projet ${p.title}` : `Choisir le rond ${p.title} (le glisser ou les flèches du clavier le déplacent)`}
+                  aria-label={`Ouvrir le projet ${p.title} (le glisser ou les flèches du clavier le déplacent)`}
                   onClick={() => {
                     if (aGlisse.current) { aGlisse.current = false; return; }
-                    if (sel) router.push(`/projets/${p.slug}`);
-                    else setChoisie(p.slug);
+                    router.push(`/projets/${p.slug}`);
                   }}
                   onKeyDown={(e) => {
                     if (TOUCHES[e.key]) { e.preventDefault(); bouge(i, TOUCHES[e.key]); }
                     else if (e.key === "Escape") setChoisie(null);
                   }}
                   onPointerDown={(e) => {
-                    if (e.button !== 0) return;
+                    if (e.button !== 0 || ouverture.current) return;
                     e.currentTarget.setPointerCapture(e.pointerId);
-                    setTire({ i, x: e.clientX, y: e.clientY, dx: 0, dy: 0 });
+                    setTire({ i, x: e.clientX, y: e.clientY, dx: 0, dy: 0, w: e.currentTarget.offsetWidth });
                   }}
                   onPointerMove={(e) => { if (t) setTire({ ...t, dx: e.clientX - t.x, dy: e.clientY - t.y }); }}
                   onPointerUp={() => {
@@ -141,6 +143,8 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     if (Math.max(Math.abs(t.dx), Math.abs(t.dy)) < 18) return; // simple clic
                     aGlisse.current = true;
                     bouge(i, Math.abs(t.dx) > Math.abs(t.dy) ? (t.dx > 0 ? "droite" : "gauche") : t.dy > 0 ? "bas" : "haut");
+                    // une fois le rond arrivé (transition de 500 ms plus haut), on entre dans le projet
+                    ouverture.current = setTimeout(() => router.push(`/projets/${p.slug}`), 560);
                   }}
                   onPointerCancel={() => setTire(null)}
                   style={suit ? { translate: `${suit.x}px ${suit.y}px` } : undefined}
@@ -261,7 +265,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
           <div key={k} aria-hidden={cache} className="relative mx-auto my-5 aspect-square w-[58vw] max-w-72">
             {/* le titre, caché sous le rond */}
             <p className="absolute inset-[14%] grid place-content-center text-balance text-center">
-              <span className="text-base font-semibold leading-tight">{q.title}</span>
+              <span className="text-lg font-semibold leading-tight">{q.title}</span>
               {categories(q) && <span className="mt-1 text-xs text-muted-foreground">{categories(q)}</span>}
             </p>
             <Link
@@ -281,9 +285,9 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 if (!d || d.k !== k) return;
                 const dx = e.clientX - d.x;
                 if (Math.abs(dx) > 8) aGlisse.current = true;
-                // freiné au-delà de la moitié : on voit le titre sans perdre le rond
-                const w = e.currentTarget.offsetWidth, lim = w * 0.85;
-                setPousse({ k, dx: Math.sign(dx) * Math.min(lim, Math.abs(dx) * (Math.abs(dx) > w / 2 ? 0.8 : 1)), tient: true });
+                // suit le pouce librement jusqu'à presque tout son diamètre (titre tout découvert), puis plus durement
+                const w = e.currentTarget.offsetWidth * 0.95, a = Math.abs(dx);
+                setPousse({ k, dx: Math.sign(dx) * (a < w ? a : w + (a - w) * 0.25), tient: true });
               }}
               onPointerUp={() => {
                 depart.current = null;
