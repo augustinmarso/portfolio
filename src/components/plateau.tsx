@@ -9,11 +9,9 @@ import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
 
-const MEMOIRE = "plateau"; // clé sessionStorage des positions
-
 // Plateau de jeu : chaque projet est une pastille ronde posée sur une grille. Un clic sur une pastille la
 // déplace d'une case au hasard (haut, bas, gauche, droite) ; elle pousse celles qui sont devant elle.
-// Une fois le déplacement fini, le projet s'ouvre. Le plateau garde ses positions le temps de la visite.
+// Une fois le déplacement fini, le projet s'ouvre. À chaque arrivée sur la page, les pastilles sont placées au hasard.
 export function Plateau({ projects, className }: { projects: Project[]; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
@@ -33,11 +31,6 @@ export function Plateau({ projects, className }: { projects: Project[]; classNam
       const { cols, rows } = grille(n, z.clientWidth / z.clientHeight);
       setEtat((o) => {
         if (o && o.cols === cols && o.rows === rows) return o;
-        // positions gardées d'une page à l'autre (on revient d'un projet : le plateau n'a pas bougé)
-        try {
-          const garde = JSON.parse(sessionStorage.getItem(MEMOIRE) ?? "null");
-          if (garde && garde.cols === cols && garde.rows === rows && garde.cases.length === n) return garde;
-        } catch {}
         return { cols, rows, cases: depart(n, cols * rows) };
       });
     });
@@ -75,11 +68,7 @@ export function Plateau({ projects, className }: { projects: Project[]; classNam
                   onClick={() => {
                     if (ouverture.current) return;
                     setChoisie(p.slug);
-                    const suite = { ...etat, cases: deplace(etat.cases, etat.cols, etat.rows, i) };
-                    setEtat(suite);
-                    try {
-                      sessionStorage.setItem(MEMOIRE, JSON.stringify(suite));
-                    } catch {}
+                    setEtat({ ...etat, cases: deplace(etat.cases, etat.cols, etat.rows, i) });
                     // le projet s'ouvre quand la pastille a fini de glisser (300 ms, voir la transition plus haut)
                     ouverture.current = setTimeout(() => router.push(`/projets/${p.slug}`), 380);
                   }}

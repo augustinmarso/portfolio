@@ -9,9 +9,14 @@ export function grille(n: number, proportion: number) {
   return { cols, rows: Math.max(2, Math.ceil(cases / cols)) };
 }
 
-// Position de départ : les pastilles réparties sur toute la grille, les vides entre elles.
-export function depart(n: number, total: number) {
-  return Array.from({ length: n }, (_, k) => Math.floor((k * total) / n));
+// Position de départ : chaque pastille sur une case tirée au hasard, deux pastilles jamais sur la même.
+export function depart(n: number, total: number, hasard: () => number = Math.random) {
+  const libres = Array.from({ length: total }, (_, k) => k);
+  for (let k = 0; k < n; k++) {
+    const j = k + Math.floor(hasard() * (total - k)); // mélange de Fisher-Yates, arrêté après n tirages
+    [libres[k], libres[j]] = [libres[j], libres[k]];
+  }
+  return libres.slice(0, n);
 }
 
 // Déplace la pastille i d'une case dans une direction tirée au hasard (haut, bas, gauche, droite).

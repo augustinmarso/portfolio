@@ -14,8 +14,14 @@ const plein = [0, 1, 2, 3];
 assert.equal(deplace(plein, 2, 2, 0), plein);
 // mille coups au hasard : jamais deux pastilles sur la même case, jamais hors de la grille
 const { cols, rows } = grille(24, 16 / 9);
+// départ au hasard : 24 cases différentes, toutes dans la grille, et pas deux fois le même tirage
 let c = depart(24, cols * rows);
 assert.equal(new Set(c).size, 24);
+assert.ok(c.every((x) => Number.isInteger(x) && x >= 0 && x < cols * rows));
+assert.notDeepEqual(depart(24, cols * rows), depart(24, cols * rows));
+// tirage extrême (le hasard rend 0 puis presque 1) : toujours dans la grille
+assert.deepEqual(depart(3, 5, () => 0), [0, 1, 2]);
+assert.ok(depart(5, 5, () => 0.9999).every((x) => x >= 0 && x < 5));
 for (let n = 0; n < 1000; n++) {
   const avant = c;
   c = deplace(c, cols, rows, n % 24);
