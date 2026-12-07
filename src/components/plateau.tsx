@@ -15,7 +15,7 @@ const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // Ordinateur : plateau de jeu, chaque projet est un rond posé sur une grille (placés au hasard à chaque arrivée).
 // On tire un rond : il découvre son titre caché dessous, puis avance d'une case dans ce sens en poussant ceux qui sont
-// devant lui (les flèches du clavier aussi) ; l'animation finie, le projet s'ouvre. Un clic l'ouvre aussi.
+// devant lui (les flèches du clavier aussi) ; l'animation finie, le projet s'ouvre. Remis à sa place ou cliqué : rien.
 // Téléphone : une longue bande verticale de ronds qui monte toute seule et défile au pouce ; le titre de chaque projet
 // est caché sous son rond, on le découvre en poussant le rond de côté.
 // people : comme sur l'index, l'image avec la personne par défaut et l'objet seul au survol.
@@ -46,7 +46,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   useEffect(() => () => clearTimeout(ouverture.current), []);
   // glissé en cours sur un rond : il suit un peu le pointeur
   const [tire, setTire] = useState<{ i: number; x: number; y: number; dx: number; dy: number; w: number } | null>(null);
-  const aGlisse = useRef(false); // un glissé vient de déplacer un rond : le clic qui suit ne compte pas
+  const aGlisse = useRef(false); // un glissé vient de finir : le clic qui suit ne compte pas
   const n = projects.length;
   const router = useRouter();
 
@@ -122,10 +122,11 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                 <button
                   type="button"
                   aria-pressed={sel}
-                  aria-label={`Ouvrir le projet ${p.title} (le glisser ou les flèches du clavier le déplacent)`}
-                  onClick={() => {
+                  aria-label={`${p.title} : le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)`}
+                  onClick={(e) => {
                     if (aGlisse.current) { aGlisse.current = false; return; }
-                    router.push(`/projets/${p.slug}`);
+                    // on n'entre qu'en glissant le rond d'un côté : un clic de souris ne fait rien ; Entrée au clavier ouvre
+                    if (e.detail === 0) router.push(`/projets/${p.slug}`);
                   }}
                   onKeyDown={(e) => {
                     if (TOUCHES[e.key]) { e.preventDefault(); bouge(i, TOUCHES[e.key]); }
@@ -140,8 +141,9 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   onPointerUp={() => {
                     if (!t) return;
                     setTire(null);
-                    if (Math.max(Math.abs(t.dx), Math.abs(t.dy)) < 18) return; // simple clic
                     aGlisse.current = true;
+                    // lâché près de sa place (remis sur son titre) : il revient, rien ne s'ouvre
+                    if (Math.max(Math.abs(t.dx), Math.abs(t.dy)) < t.w * 0.35) return;
                     bouge(i, Math.abs(t.dx) > Math.abs(t.dy) ? (t.dx > 0 ? "droite" : "gauche") : t.dy > 0 ? "bas" : "haut");
                     // une fois le rond arrivé (transition de 500 ms plus haut), on entre dans le projet
                     ouverture.current = setTimeout(() => router.push(`/projets/${p.slug}`), 560);
@@ -200,6 +202,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
   const depart = useRef<{ k: number; x: number } | null>(null);
   const aGlisse = useRef(false);
   const retour = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const router = useRouter();
   useEffect(() => () => clearTimeout(retour.current), []);
 
   useEffect(() => {
@@ -277,6 +280,8 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               // glissé de côté au pouce (le défilement vertical reste au navigateur) : le rond suit, freiné, puis revient
               onPointerDown={(e) => {
                 clearTimeout(retour.current);
+                // le rond garde le pointeur même quand il sort du rond (souris) ; au doigt c'est déjà le cas
+                e.currentTarget.setPointerCapture(e.pointerId);
                 depart.current = { k, x: e.clientX };
                 aGlisse.current = false;
               }}
@@ -289,13 +294,23 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 const w = e.currentTarget.offsetWidth * 0.95, a = Math.abs(dx);
                 setPousse({ k, dx: Math.sign(dx) * (a < w ? a : w + (a - w) * 0.25), tient: true });
               }}
-              onPointerUp={() => {
+              onPointerUp={(e) => {
+                const d = depart.current;
                 depart.current = null;
+                const dx = d?.k === k ? e.clientX - d.x : 0, w = e.currentTarget.offsetWidth;
+                if (Math.abs(dx) >= w * 0.35) {
+                  // glissé assez loin d'un côté : le rond sort de ce côté, puis le projet s'ouvre
+                  setPousse({ k, dx: Math.sign(dx) * w * 1.3, tient: false });
+                  retour.current = setTimeout(() => router.push(`/projets/${q.slug}`), 600);
+                  return;
+                }
+                // lâché près de sa place : il revient sur son titre, rien ne s'ouvre
                 setPousse((o) => (o ? { ...o, tient: false } : o));
                 retour.current = setTimeout(() => setPousse(null), 1400);
               }}
               onPointerCancel={() => { depart.current = null; setPousse(null); }}
-              onClick={(e) => { if (aGlisse.current) e.preventDefault(); }}
+              // on n'entre qu'en glissant d'un côté : un toucher seul ne fait rien ; Entrée au clavier ouvre
+              onClick={(e) => { if (aGlisse.current || e.detail !== 0) e.preventDefault(); }}
               style={ici ? { translate: `${ici.dx}px 0` } : undefined}
               className={cn(
                 "absolute inset-0 block touch-pan-y overflow-hidden rounded-full shadow-sm motion-reduce:transition-none",
