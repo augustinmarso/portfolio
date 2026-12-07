@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { InfiniteCanvas, type PeopleMode } from "@/components/infinite-canvas";
 import { PeopleSwitch } from "@/components/people-switch";
 import { YearRange } from "@/components/year-range";
@@ -84,6 +85,9 @@ export function HomeViews({ projects }: { projects: Project[] }) {
               <button type="button" onClick={() => setView("cercle")} className="text-muted-foreground hover:text-foreground">
                 cercle
               </button>
+              <Link href="/plateau" className="text-muted-foreground hover:text-foreground">
+                plateau
+              </Link>
               <PeopleSwitch people={people} onChange={setPeople} />
             </>
           ) : (
