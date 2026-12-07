@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { Project } from "@/lib/projects";
 import { deplace, depart, grille } from "@/lib/plateau";
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
 
+const MEMOIRE = "plateau"; // clé sessionStorage des positions
+
 // Plateau de jeu : chaque projet est une pastille ronde posée sur une grille. Un clic sur une pastille la
 // déplace d'une case au hasard (haut, bas, gauche, droite) ; elle pousse celles qui sont devant elle.
-// Le nom du projet, affiché au survol, est le lien qui l'ouvre.
+// Une fois le déplacement fini, le projet s'ouvre. Le plateau garde ses positions le temps de la visite.
 export function Plateau({ projects, className }: { projects: Project[]; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
@@ -18,6 +21,9 @@ export function Plateau({ projects, className }: { projects: Project[]; classNam
   // dernière pastille cliquée : son nom reste affiché (écrans tactiles, où il n'y a pas de survol)
   const [choisie, setChoisie] = useState<string | null>(null);
   const n = projects.length;
+  const router = useRouter();
+  const ouverture = useRef<ReturnType<typeof setTimeout>>(undefined); // projet en train de s'ouvrir : plus de clic
+  useEffect(() => () => clearTimeout(ouverture.current), []);
 
   useEffect(() => {
     const z = zone.current;
@@ -25,7 +31,15 @@ export function Plateau({ projects, className }: { projects: Project[]; classNam
     const ro = new ResizeObserver(() => {
       if (!z.clientWidth || !z.clientHeight) return;
       const { cols, rows } = grille(n, z.clientWidth / z.clientHeight);
-      setEtat((o) => (o && o.cols === cols && o.rows === rows ? o : { cols, rows, cases: depart(n, cols * rows) }));
+      setEtat((o) => {
+        if (o && o.cols === cols && o.rows === rows) return o;
+        // positions gardées d'une page à l'autre (on revient d'un projet : le plateau n'a pas bougé)
+        try {
+          const garde = JSON.parse(sessionStorage.getItem(MEMOIRE) ?? "null");
+          if (garde && garde.cols === cols && garde.rows === rows && garde.cases.length === n) return garde;
+        } catch {}
+        return { cols, rows, cases: depart(n, cols * rows) };
+      });
     });
     ro.observe(z);
     return () => ro.disconnect();
@@ -57,10 +71,17 @@ export function Plateau({ projects, className }: { projects: Project[]; classNam
               >
                 <button
                   type="button"
-                  aria-label={`Déplacer la pastille ${p.title}`}
+                  aria-label={`Déplacer la pastille ${p.title} et ouvrir le projet`}
                   onClick={() => {
+                    if (ouverture.current) return;
                     setChoisie(p.slug);
-                    setEtat((o) => o && { ...o, cases: deplace(o.cases, o.cols, o.rows, i) });
+                    const suite = { ...etat, cases: deplace(etat.cases, etat.cols, etat.rows, i) };
+                    setEtat(suite);
+                    try {
+                      sessionStorage.setItem(MEMOIRE, JSON.stringify(suite));
+                    } catch {}
+                    // le projet s'ouvre quand la pastille a fini de glisser (300 ms, voir la transition plus haut)
+                    ouverture.current = setTimeout(() => router.push(`/projets/${p.slug}`), 380);
                   }}
                   className="absolute inset-[9%] cursor-pointer overflow-hidden rounded-full shadow-sm outline-offset-2 transition-transform duration-200 ease-out active:scale-95 group-hover:scale-110 motion-reduce:transition-none"
                 >
