@@ -14,8 +14,8 @@ const categories = (p: Project) => p.text?.themes?.join(" · ");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // Ordinateur : plateau de jeu, chaque projet est un rond posé sur une grille (placés au hasard à chaque arrivée).
-// Un clic choisit un rond : il se pousse de côté et découvre son titre caché dessous ; un glissé ou les flèches du clavier le déplacent d'une case dans cette
-// direction, en poussant ceux qui sont devant lui. Sous le rond choisi : titre et catégorie ; un 2e clic ouvre le projet.
+// On tire un rond : il découvre son titre caché dessous, puis avance d'une case dans ce sens en poussant ceux qui sont
+// devant lui (les flèches du clavier aussi). Un clic le choisit (la main arrive), un 2e clic ouvre le projet.
 // Téléphone : une longue bande verticale de ronds qui monte toute seule et défile au pouce ; le titre de chaque projet
 // est caché sous son rond, on le découvre en poussant le rond de côté.
 // people : comme sur l'index, l'image avec la personne par défaut et l'objet seul au survol.
@@ -88,11 +88,10 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
             const col = c % etat.cols, row = Math.floor(c / etat.cols);
             const sel = choisie === p.slug;
             const t = tire?.i === i ? tire : null;
-            // le rond suit le pointeur (comme sur téléphone), freiné : il découvre le titre caché dessous
-            const lim = 70;
-            const suit = t ? { x: Math.max(-lim, Math.min(lim, t.dx * 0.6)), y: Math.max(-lim, Math.min(lim, t.dy * 0.6)) } : null;
-            // rond choisi : il se pousse de côté, vers l'intérieur du plateau, et laisse voir son titre
-            const cote = col === etat.cols - 1 ? -1 : 1;
+            // le rond tiré suit le pointeur (comme sur téléphone), freiné : il découvre le titre caché dessous ;
+            // lâché, il avance d'une case dans ce sens et pousse ceux qui sont devant lui
+            const lim = 80;
+            const suit = t ? { x: Math.max(-lim, Math.min(lim, t.dx * 0.7)), y: Math.max(-lim, Math.min(lim, t.dy * 0.7)) } : null;
             return (
               <div
                 key={p.slug}
@@ -103,21 +102,19 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                 )}
                 style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
               >
-                {/* le titre et la catégorie, cachés sous le rond (comme sur téléphone) */}
+                {/* le titre seul, au milieu, caché sous le rond (comme sur téléphone) */}
                 <Link
                   href={`/projets/${p.slug}`}
                   prefetch={false}
-                  tabIndex={sel ? undefined : -1}
+                  tabIndex={-1}
                   className={cn(
-                    "absolute inset-[13%] flex flex-col justify-center overflow-hidden text-balance text-xs leading-tight hover:underline",
-                    cote > 0 ? "items-start pr-[20%] text-left" : "items-end pl-[20%] text-right",
-                    // un carré dépasse d'un rond dans les coins : le titre n'apparaît que quand le rond s'écarte
+                    "pointer-events-none absolute inset-[13%] grid place-content-center overflow-hidden text-balance text-center text-xs font-semibold leading-tight",
+                    // un carré dépasse d'un rond dans les coins : le titre n'apparaît que quand on tire le rond
                     "transition-opacity duration-300",
-                    sel || t ? "opacity-100" : "pointer-events-none opacity-0"
+                    t ? "opacity-100" : "opacity-0"
                   )}
                 >
-                  <span className="font-semibold">{p.title}</span>
-                  {categories(p) && <span className="mt-0.5 text-[11px] text-muted-foreground">{categories(p)}</span>}
+                  {p.title}
                 </Link>
                 <button
                   type="button"
@@ -146,7 +143,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     bouge(i, Math.abs(t.dx) > Math.abs(t.dy) ? (t.dx > 0 ? "droite" : "gauche") : t.dy > 0 ? "bas" : "haut");
                   }}
                   onPointerCancel={() => setTire(null)}
-                  style={suit ? { translate: `${suit.x}px ${suit.y}px` } : sel ? { translate: `${cote * 82}% 0` } : undefined}
+                  style={suit ? { translate: `${suit.x}px ${suit.y}px` } : undefined}
                   className={cn(
                     "absolute inset-[13%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
                     DOUX,
