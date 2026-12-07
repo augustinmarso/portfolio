@@ -3325,5 +3325,76 @@
         "height": 1080
       }
     ]
+  },
+  {
+    "slug": "pied-a-terre",
+    "title": "Pied-à-terre",
+    "cover": {
+      "src": "/projects/pied-a-terre/thumb.webp",
+      "width": 560,
+      "height": 373
+    },
+    "images": [
+      {
+        "src": "/projects/pied-a-terre/01.webp",
+        "sm": "/projects/pied-a-terre/01-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/pied-a-terre/02.webp",
+        "sm": "/projects/pied-a-terre/02-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/pied-a-terre/03.webp",
+        "sm": "/projects/pied-a-terre/03-sm.webp",
+        "width": 1600,
+        "height": 2000
+      },
+      {
+        "src": "/projects/pied-a-terre/04.webp",
+        "sm": "/projects/pied-a-terre/04-sm.webp",
+        "width": 1600,
+        "height": 2000
+      },
+      {
+        "src": "/projects/pied-a-terre/05.webp",
+        "sm": "/projects/pied-a-terre/05-sm.webp",
+        "width": 1600,
+        "height": 2000
+      },
+      {
+        "src": "/projects/pied-a-terre/06.webp",
+        "sm": "/projects/pied-a-terre/06-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/pied-a-terre/07.webp",
+        "sm": "/projects/pied-a-terre/07-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/pied-a-terre/08.webp",
+        "sm": "/projects/pied-a-terre/08-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "src": "/projects/pied-a-terre/09.webp",
+        "sm": "/projects/pied-a-terre/09-sm.webp",
+        "width": 1600,
+        "height": 2000
+      },
+      {
+        "src": "/projects/pied-a-terre/10.webp",
+        "sm": "/projects/pied-a-terre/10-sm.webp",
+        "width": 2000,
+        "height": 1333
+      }
+    ]
   }
 ]

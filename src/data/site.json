@@ -25,7 +25,8 @@
     "kit-fables-de-la-fontaine",
     "robinet-chronometre",
     "quatre-pieds-par-terre",
-    "parc-parent-enfant"
+    "parc-parent-enfant",
+    "pied-a-terre"
   ],
   "titles": {
     "compagnons-du-devoir": "Compagnons du Devoir · Habiter et vivre ensemble",
@@ -45,7 +46,8 @@
     "cylinder-chair": "Cylinder chair",
     "points-de-vue": "Points de vue · Granville Terre et Mer",
     "kit-fables-de-la-fontaine": "Kit Fables de La Fontaine",
-    "robinet-chronometre": "Mitigeur-chronomètre"
+    "robinet-chronometre": "Mitigeur-chronomètre",
+    "pied-a-terre": "Pied-à-terre"
   },
   "covers": {
     "kai": "11",
