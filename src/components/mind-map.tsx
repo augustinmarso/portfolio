@@ -15,11 +15,13 @@ import {
   type SimulationNodeDatum,
 } from "d3-force";
 import { THEMES, type Project } from "@/lib/projects";
+// même recadrage carré que le cercle et le plateau (scripts/cadrage-carre.py)
+import cadrage from "@/data/cadrage.json";
 
-// Style planche : petits cercles creux reliés par des traits fins, vignettes rectangulaires
+// Style planche : petits cercles creux reliés par des traits fins, vignettes rondes
 // posées à l'extérieur de leur point. Rayon un peu plus grand pour la racine et les thèmes.
 const dotRadius = (kind: Kind) => (kind === "root" ? 6 : kind === "theme" ? 5 : 4);
-// Largeur d'une vignette de projet (la hauteur suit les proportions de la couverture).
+// Diamètre d'une vignette de projet.
 const thumbW = (w: number, k: number) => (w < 600 ? 60 : 96 * k);
 
 // Couleur de la catégorie choisie : son point, son nom, ses liens et le contour de ses projets.
@@ -359,37 +361,45 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
         </g>
       </svg>
 
-      {/* Vignettes en noir et blanc, au format de leur image, posées à l'extérieur de leur point (couleur au survol). */}
+      {/* Vignettes rondes en noir et blanc, posées à l'extérieur de leur point ; en couleur au survol
+          et quand leur catégorie est choisie. */}
       {frame.nodes
         .filter((n) => n.kind === "project")
         .map((n) => {
           const c = n.project!.cover;
-          // format d'origine de l'image (pas de recadrage), à surface égale pour toutes les vignettes
-          const r = c.height / c.width;
-          const tw = thumbW(size.w, k) * Math.sqrt(0.6 / r);
-          const th = tw * r;
+          // rond de même surface que l'ancienne vignette rectangulaire (proportion 0,6)
+          const d = thumbW(size.w, k) * Math.sqrt(0.6);
+          const choisi = !!focus && !!n.project!.text?.themes.includes(focus);
           const ox = n.x - size.w / 2;
           const oy = n.y - size.h / 2;
           const len = Math.hypot(ox, oy) || 1;
-          const dist = Math.hypot(tw / 2, th / 2) + 14;
+          const dist = d / 2 + 14;
           return (
             <span
               key={`img:${n.id}`}
               aria-hidden
               className={cn(
-                "pointer-events-none absolute overflow-hidden grayscale transition-[filter,transform] duration-500",
-                hover === n.id && "scale-110 grayscale-0"
+                "pointer-events-none absolute overflow-hidden rounded-full grayscale transition-[filter,transform] duration-500",
+                (choisi || hover === n.id) && "grayscale-0",
+                hover === n.id && "scale-110"
               )}
               style={{
-                width: tw,
-                height: th,
-                left: n.x + (ox / len) * dist - tw / 2,
-                top: n.y + (oy / len) * dist - th / 2,
+                width: d,
+                height: d,
+                left: n.x + (ox / len) * dist - d / 2,
+                top: n.y + (oy / len) * dist - d / 2,
                 opacity: dim(n.id),
-                boxShadow: focus && n.theme === focus ? `0 0 0 1px ${ACCENT}` : undefined,
+                boxShadow: choisi ? `0 0 0 1.5px ${ACCENT}` : undefined,
               }}
             >
-              <Image src={c.src} alt="" fill sizes="120px" className="object-cover" />
+              <Image
+                src={c.src}
+                alt=""
+                fill
+                sizes="120px"
+                className="object-cover"
+                style={{ objectPosition: (cadrage as Record<string, string>)[n.project!.slug] }}
+              />
             </span>
           );
         })}
