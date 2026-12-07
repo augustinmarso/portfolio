@@ -47,6 +47,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   // glissé en cours sur un rond : il suit un peu le pointeur
   const [tire, setTire] = useState<{ i: number; x: number; y: number; dx: number; dy: number; w: number } | null>(null);
   const aGlisse = useRef(false); // un glissé vient de finir : le clic qui suit ne compte pas
+  const prise = useRef<{ i: number; x: number; y: number; w: number } | null>(null); // départ du glissé, lu sans attendre l'affichage
   const n = projects.length;
   const router = useRouter();
 
@@ -135,20 +136,28 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   onPointerDown={(e) => {
                     if (e.button !== 0 || ouverture.current) return;
                     e.currentTarget.setPointerCapture(e.pointerId);
-                    setTire({ i, x: e.clientX, y: e.clientY, dx: 0, dy: 0, w: e.currentTarget.offsetWidth });
+                    prise.current = { i, x: e.clientX, y: e.clientY, w: e.currentTarget.offsetWidth };
+                    setTire({ ...prise.current, dx: 0, dy: 0 });
                   }}
-                  onPointerMove={(e) => { if (t) setTire({ ...t, dx: e.clientX - t.x, dy: e.clientY - t.y }); }}
-                  onPointerUp={() => {
-                    if (!t) return;
+                  onPointerMove={(e) => {
+                    const t = prise.current;
+                    if (t?.i === i) setTire({ ...t, dx: e.clientX - t.x, dy: e.clientY - t.y });
+                  }}
+                  onPointerUp={(e) => {
+                    const t = prise.current;
+                    if (t?.i !== i) return;
+                    prise.current = null;
                     setTire(null);
                     aGlisse.current = true;
+                    // position du lâcher lue sur l'événement (l'état peut avoir une image de retard)
+                    const dx = e.clientX - t.x, dy = e.clientY - t.y;
                     // lâché près de sa place (remis sur son titre) : il revient, rien ne s'ouvre
-                    if (Math.max(Math.abs(t.dx), Math.abs(t.dy)) < t.w * 0.35) return;
-                    bouge(i, Math.abs(t.dx) > Math.abs(t.dy) ? (t.dx > 0 ? "droite" : "gauche") : t.dy > 0 ? "bas" : "haut");
+                    if (Math.max(Math.abs(dx), Math.abs(dy)) < t.w * 0.35) return;
+                    bouge(i, Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "droite" : "gauche") : dy > 0 ? "bas" : "haut");
                     // une fois le rond arrivé (transition de 500 ms plus haut), on entre dans le projet
                     ouverture.current = setTimeout(() => router.push(`/projets/${p.slug}`), 560);
                   }}
-                  onPointerCancel={() => setTire(null)}
+                  onPointerCancel={() => { prise.current = null; setTire(null); }}
                   style={suit ? { translate: `${suit.x}px ${suit.y}px` } : undefined}
                   className={cn(
                     "absolute inset-[13%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
