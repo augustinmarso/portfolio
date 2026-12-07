@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 // Écran de chargement, seulement à l'arrivée sur le site (il fait partie du HTML de départ,
-// donc il s'affiche avant même le JavaScript). Logo : huit carrés sur une grille de 3 × 3 avec une
-// case vide ; tour à tour, un carré avance d'une case et pousse celui qui est devant lui, comme les
+// donc il s'affiche avant même le JavaScript). Logo : huit ronds sur une grille de 3 × 3 avec une
+// case vide ; tour à tour, un rond avance d'une case et pousse celui qui est devant lui, comme les
 // pastilles du plateau. Animation en CSS pur (calculée ici, écrite dans le HTML de départ).
 // Disparaît en fondu dès que la page est chargée (au moins 0,6 s, au plus 3 s) ; sans JavaScript,
 // un fondu CSS le retire.
@@ -94,7 +94,7 @@ export function LoadingScreen() {
         {DEPART.map((c, i) => (
           <span
             key={i}
-            className={`pousse-${i} absolute left-0 top-0 rounded-[2px] bg-muted-foreground/45`}
+            className={`pousse-${i} absolute left-0 top-0 rounded-full bg-muted-foreground/45`}
             style={{ width: COTE, height: COTE, transform: pos(c) }}
           />
         ))}
