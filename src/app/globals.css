@@ -346,17 +346,7 @@
   to { opacity: 1; filter: blur(0); }
 }
 
-/* Écran de chargement : la grille du logo glisse par élans, comme le canevas de l'index
-   (trois poussées qui ralentissent, puis la boucle reprend sans couture). */
-.loading-logo {
-  animation: loading-pan 3.6s infinite;
-}
-@keyframes loading-pan {
-  0% { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
-  33% { transform: translate(calc(var(--tw) * -0.33), calc(var(--th) * -0.33)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
-  66% { transform: translate(calc(var(--tw) * -0.66), calc(var(--th) * -0.66)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
-  100% { transform: translate(calc(var(--tw) * -1), calc(var(--th) * -1)); }
-}
+/* Écran de chargement : les carrés qui se poussent sont animés par loading-screen.tsx. */
 /* sans JavaScript, l'écran s'efface seul */
 .loading-screen {
   animation: loading-out 0.6s ease-out 4s forwards;
@@ -365,7 +355,7 @@
   to { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .loading-logo { animation: none; }
+  .loading-pousse > span { animation: none; }
 }
 
 /* Bento de la charte LudiLove (page projet) : Quicksand, police de l'app, hébergée ici.

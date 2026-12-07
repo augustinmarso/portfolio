@@ -12,7 +12,8 @@ import cadrage from "@/data/cadrage.json";
 // Plateau de jeu : chaque projet est une pastille ronde posée sur une grille. Un clic sur une pastille la
 // déplace d'une case au hasard (haut, bas, gauche, droite) ; elle pousse celles qui sont devant elle.
 // Une fois le déplacement fini, le projet s'ouvre. À chaque arrivée sur la page, les pastilles sont placées au hasard.
-export function Plateau({ projects, className }: { projects: Project[]; className?: string }) {
+// people : comme sur l'index, l'image avec la personne par défaut et l'objet seul au survol.
+export function Plateau({ projects, people = false, className }: { projects: Project[]; people?: boolean; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
   const [etat, setEtat] = useState<{ cols: number; rows: number; cases: number[] } | null>(null);
@@ -30,7 +31,7 @@ export function Plateau({ projects, className }: { projects: Project[]; classNam
       if (!z.clientWidth || !z.clientHeight) return;
       const { cols, rows } = grille(n, z.clientWidth / z.clientHeight);
       setEtat((o) => {
-        if (o && o.cols === cols && o.rows === rows) return o;
+        if (o && o.cols === cols && o.rows === rows && o.cases.length === n) return o;
         return { cols, rows, cases: depart(n, cols * rows) };
       });
     });
@@ -76,7 +77,7 @@ export function Plateau({ projects, className }: { projects: Project[]; classNam
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.cover.sm ?? p.cover.src} alt="" decoding="async" draggable={false} style={cadre} className="block size-full object-cover" />
-                  {/* même survol que sur l'index : l'image avec la personne */}
+                  {/* même survol que sur l'index : l'autre image de la paire (avec ou sans la personne) */}
                   {p.hover && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -86,7 +87,12 @@ export function Plateau({ projects, className }: { projects: Project[]; classNam
                       decoding="async"
                       draggable={false}
                       style={cadre}
-                      className="pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+                      className={cn(
+                        "pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out",
+                        people
+                          ? "opacity-100 group-hover:opacity-0 group-focus-within:opacity-0"
+                          : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+                      )}
                     />
                   )}
                 </button>

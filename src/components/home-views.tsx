@@ -11,13 +11,15 @@ import { YearRange } from "@/components/year-range";
 const MindMap = dynamic(() => import("@/components/mind-map").then((m) => m.MindMap), { ssr: false });
 import type { Project } from "@/lib/projects";
 import { Cercle } from "@/components/cercle";
+import { Plateau } from "@/components/plateau";
 
-type View = "canvas" | "arborescence" | "cercle";
+type View = "canvas" | "arborescence" | "cercle" | "plateau";
 
 // L'index est le canvas infini. L'arborescence des thèmes ne s'ouvre que par les liens
-// des thèmes (/?vue=arborescence) ; un bouton y ramène au canvas.
-export function HomeViews({ projects }: { projects: Project[] }) {
-  const [view, setView] = useState<View>("canvas");
+// des thèmes (/?vue=arborescence) ; un bouton y ramène au canvas. La page /plateau ouvre la vue
+// plateau, avec les mêmes outils que l'index (années, personne / les gens, décor).
+export function HomeViews({ projects, initial = "canvas" }: { projects: Project[]; initial?: View }) {
+  const [view, setView] = useState<View>(initial);
   // Vignettes en paire : objet seul (par défaut) ou avec les personnes ; le survol montre l'autre.
   const [people, setPeople] = useState<PeopleMode>(false);
   // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence. Lu après l'hydratation :
@@ -61,6 +63,8 @@ export function HomeViews({ projects }: { projects: Project[] }) {
       ) : view === "cercle" ? (
         // Cercle : les couvertures en anneau, le texte du site au milieu
         <Cercle projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
+      ) : view === "plateau" ? (
+        <Plateau projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
       ) : (
         <div className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24">
           <MindMap projects={mapProjects} className="h-full" />
@@ -77,6 +81,8 @@ export function HomeViews({ projects }: { projects: Project[] }) {
             ? "glisser pour explorer, cliquer pour ouvrir"
             : view === "cercle"
             ? "survoler une image pour son titre, cliquer pour ouvrir"
+            : view === "plateau"
+            ? "cliquer une pastille : elle avance d'une case, puis le projet s'ouvre"
             : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
         </p>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
@@ -92,10 +98,17 @@ export function HomeViews({ projects }: { projects: Project[] }) {
             </>
           ) : (
             <>
-              {view === "cercle" && <PeopleSwitch people={people} onChange={setPeople} />}
-            <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
-              ← retour à l&apos;index
-            </button>
+              {(view === "cercle" || view === "plateau") && <PeopleSwitch people={people} onChange={setPeople} />}
+              {view === "plateau" ? (
+                // le plateau est sa propre page (/plateau) : le retour change de page
+                <Link href="/" className="text-muted-foreground hover:text-foreground">
+                  ← retour à l&apos;index
+                </Link>
+              ) : (
+                <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
+                  ← retour à l&apos;index
+                </button>
+              )}
             </>
           )}
         </div>
