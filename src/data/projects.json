@@ -3448,76 +3448,38 @@
         "src": "/projects/pied-a-terre/14.webp",
         "sm": "/projects/pied-a-terre/14-sm.webp",
         "width": 1800,
-        "height": 600
+        "height": 1200
       },
       {
         "src": "/projects/pied-a-terre/15.webp",
         "sm": "/projects/pied-a-terre/15-sm.webp",
-        "width": 1800,
-        "height": 1800
+        "width": 1600,
+        "height": 900
       },
       {
         "src": "/projects/pied-a-terre/16.webp",
-        "sm": "/projects/pied-a-terre/16-sm.webp",
-        "width": 1800,
-        "height": 1200
+        "width": 1200,
+        "height": 800
       },
       {
         "src": "/projects/pied-a-terre/17.webp",
-        "width": 900,
-        "height": 600
+        "width": 1200,
+        "height": 800
       },
       {
         "src": "/projects/pied-a-terre/18.webp",
-        "width": 900,
-        "height": 600
+        "width": 1200,
+        "height": 800
       },
       {
         "src": "/projects/pied-a-terre/19.webp",
-        "width": 900,
-        "height": 600
-      },
-      {
-        "src": "/projects/pied-a-terre/20.webp",
-        "sm": "/projects/pied-a-terre/20-sm.webp",
-        "width": 1600,
-        "height": 900
-      },
-      {
-        "src": "/projects/pied-a-terre/21.webp",
-        "sm": "/projects/pied-a-terre/21-sm.webp",
-        "width": 1600,
-        "height": 900
-      },
-      {
-        "src": "/projects/pied-a-terre/22.webp",
-        "width": 1200,
-        "height": 800
-      },
-      {
-        "src": "/projects/pied-a-terre/23.webp",
-        "width": 1200,
-        "height": 800
-      },
-      {
-        "src": "/projects/pied-a-terre/24.webp",
-        "width": 1200,
-        "height": 800
-      },
-      {
-        "src": "/projects/pied-a-terre/25.webp",
-        "width": 1200,
-        "height": 800
-      },
-      {
-        "src": "/projects/pied-a-terre/26.webp",
-        "sm": "/projects/pied-a-terre/26-sm.webp",
+        "sm": "/projects/pied-a-terre/19-sm.webp",
         "width": 2000,
         "height": 1335
       },
       {
-        "src": "/projects/pied-a-terre/27.webp",
-        "sm": "/projects/pied-a-terre/27-sm.webp",
+        "src": "/projects/pied-a-terre/20.webp",
+        "sm": "/projects/pied-a-terre/20-sm.webp",
         "width": 2000,
         "height": 1335
       }
