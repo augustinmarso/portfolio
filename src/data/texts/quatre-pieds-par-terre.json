@@ -14,14 +14,17 @@
     "Le patin finit en bec de canard",
     "Vue éclatée : tenons ronds et mortaises",
     "Toutes les pièces, à la manière de la Thonet n° 14",
-    "L'atelier de cintrage Thonet, vers 1920 (photo du domaine public)"
+    "L'atelier de cintrage Thonet, vers 1920 (photo du domaine public)",
+    "Le même geste aujourd'hui, chez TON, héritier de Thonet (photo TON design, CC BY-SA 4.0)"
   ],
   "processus": [
     5,
-    6
+    6,
+    7
   ],
   "etapes": {
     "07.webp": 1,
-    "06.webp": 2
+    "06.webp": 2,
+    "08.webp": 1
   }
 }
