@@ -20,7 +20,8 @@
     "Modèle 3D sans matière",
     "Étude sous Grasshopper : les vagues de l'onde",
     "Recherche de forme, Spirale : un seul fil enroulé",
-    "Recherche de forme, Excentriques : l'onde part d'un point"
+    "Recherche de forme, Excentriques : l'onde part d'un point",
+    ""
   ],
   "processus": [
     2,
@@ -30,7 +31,8 @@
     8,
     9,
     10,
-    11
+    11,
+    12
   ],
   "etapes": {
     "03.webp": 2,
