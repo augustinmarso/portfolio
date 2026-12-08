@@ -70,7 +70,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   const sens = (dx: number, dy: number, w: number): Direction | null =>
     Math.max(Math.abs(dx), Math.abs(dy)) < w * 0.35 ? null : Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "droite" : "gauche") : dy > 0 ? "bas" : "haut";
 
-  // comme aux échecs : pendant qu'on tire un rond, les cases où il peut aller sont grisées (plus foncée : celle visée)
+  // comme aux échecs : pendant qu'on tire un rond, un rond gris fin marque chaque case où il peut aller (plus foncé : celle visée)
   const cibles =
     tire && etat
       ? (Object.keys(DIRECTIONS) as Direction[]).flatMap((dir) => {
@@ -108,7 +108,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
               className="pointer-events-none absolute left-0 top-0 animate-in fade-in"
               style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
             >
-              <span className={cn("absolute inset-[8%] rounded-[22%] transition-colors duration-200", vise === dir ? "bg-foreground/20" : "bg-foreground/[0.07]")} />
+              <span className={cn("absolute inset-[7%] rounded-full border transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")} />
             </span>
           ))}
           {projects.map((p, i) => {
@@ -302,16 +302,16 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
         const cache = k < n || k >= 2 * n; // copies de bord : hors du clavier et des lecteurs d'écran
         return (
           <div key={k} aria-hidden={cache} className="relative mx-auto my-5 aspect-square w-[58vw] max-w-72">
-            {/* comme aux échecs : pendant qu'on pousse, la zone grise de chaque côté ; plus foncée quand on y est */}
+            {/* comme aux échecs : pendant qu'on pousse, un rond gris fin de chaque côté ; plus foncé quand on y est */}
             {ici?.tient &&
               ([-1, 1] as const).map((cote) => (
                 <span
                   key={cote}
                   aria-hidden
                   className={cn(
-                    "pointer-events-none absolute inset-0 rounded-full transition-colors duration-200 animate-in fade-in",
+                    "pointer-events-none absolute inset-0 rounded-full border transition-colors duration-200 animate-in fade-in",
                     cote < 0 ? "-translate-x-[60%]" : "translate-x-[60%]",
-                    ici.loin && Math.sign(ici.dx) === cote ? "bg-foreground/20" : "bg-foreground/[0.07]"
+                    ici.loin && Math.sign(ici.dx) === cote ? "border-foreground/60" : "border-foreground/25"
                   )}
                 />
               ))}
