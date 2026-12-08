@@ -423,6 +423,20 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     />
                   )}
                 </button>
+                {/* le premier tag du projet, petit, en haut du rond (caché quand le rond bouge) ; il mène à l'arborescence, ce tag choisi */}
+                {p?.text?.themes[0] && (
+                  <Link
+                    href={`/?vue=arborescence&theme=${encodeURIComponent(p.text.themes[0])}`}
+                    prefetch={false}
+                    tabIndex={-1}
+                    className={cn(
+                      "absolute left-1/2 top-[13%] z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-background/90 px-1.5 py-px text-[10px] leading-tight text-muted-foreground shadow-sm transition-opacity duration-300 hover:text-foreground",
+                      t || montre === i ? "pointer-events-none opacity-0" : "opacity-100"
+                    )}
+                  >
+                    {p.text.themes[0]}
+                  </Link>
+                )}
                 {/* au survol : de toutes petites flèches très fines et grises, dehors, juste au bord du rond, du côté de chaque case où il peut aller ;
                     elles arrivent en glissant vers l'extérieur (même boîte que le rond, qui grossit de 10 % au survol) */}
                 {!t && sansFleches !== i && (
@@ -700,6 +714,20 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 />
               )}
             </Link>
+            {/* le premier tag du projet, petit, en haut du rond (caché quand le rond bouge) */}
+            {p?.text?.themes[0] && (
+              <Link
+                href={`/?vue=arborescence&theme=${encodeURIComponent(p.text.themes[0])}`}
+                prefetch={false}
+                tabIndex={-1}
+                className={cn(
+                  "absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-background/90 px-2 py-px text-xs leading-tight text-muted-foreground shadow-sm transition-opacity duration-300",
+                  ici || montre === k ? "pointer-events-none opacity-0" : "opacity-100"
+                )}
+              >
+                {p.text.themes[0]}
+              </Link>
+            )}
           </div>
         );
       })}
