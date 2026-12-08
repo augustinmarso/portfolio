@@ -25,9 +25,12 @@
     8
   ],
   "etapes": {
-    "07.webp": 1,
+    "09.webp": 1,
     "06.webp": 2,
-    "08.webp": 1,
-    "09.webp": 1
-  }
+    "07.webp": 1,
+    "08.webp": 1
+  },
+  "petites": [
+    "09.webp"
+  ]
 }

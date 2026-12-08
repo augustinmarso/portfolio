@@ -22,9 +22,9 @@
     "Mise en situation sur un mur de zellige",
     "Sous la douche, en contre-plongée",
     "Le sablier minuteur, grains et « 5 min » gravés",
+    "Le mouvement de minuterie dans le sablier",
     "Le pommeau de douche, l'eau qui sort",
     "Le mécanisme du mitigeur, eau chaude, froide et mélangée",
-    "Le mouvement de minuterie dans le sablier",
     "La navette à mi-course, l'eau tiédit"
   ],
   "processus": [
@@ -42,7 +42,9 @@
     "rhino-5min.webp": 3
   },
   "masquees": [
-    "12.webp"
+    "12.webp",
+    "15.webp",
+    "06.webp"
   ],
   "grandes": [
     "07.webp"
