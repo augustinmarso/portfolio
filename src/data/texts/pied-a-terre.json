@@ -9,17 +9,17 @@
   "accroche": "Une chaussure qui a tout d'une chaussure, sauf la semelle.",
   "intro": "Depuis cinquante ans, la chaussure de sport ajoute de la mousse sous le pied. On marche sur un matelas : le pied est protégé, mais il ne sent plus le sol, on attaque par le talon et l'équilibre se règle moins bien. Pied-à-terre retire la semelle et garde tout le reste. De côté, c'est une chaussure de trail : coque blanche moulée d’un seul bloc, maille 3D, aucun lacet. Dessous, la tige revient sous le pied comme une chaussette, avec un grand trou bordé d'orange : la plante touche vraiment la terre, l'herbe, la roche. On est pieds nus sans en avoir l'air.",
   "captions": [
-    "Profil de la version à lacets",
-    "Profil de la version finale",
     "Profil, version à lacets 4",
-    "Profil final",
-    "Premier profil moulé",
-    "Profil, version moulée 4",
-    "Profil, version moulée 5",
     "Profil, version moulée 7",
     "Version à lacets, de face et de profil",
     "Version finale, de face et de profil",
     "Sur le sentier, en situation",
+    "Profil de la version finale",
+    "Profil final",
+    "Profil, version moulée 4",
+    "Premier profil moulé",
+    "Profil, version moulée 5",
+    "Profil de la version à lacets",
     "Vue éclatée des pièces",
     "Le pied se lève, la plante est nue",
     "Dans un rai de soleil",
@@ -27,7 +27,8 @@
     "Profil externe",
     "Profil interne, la coque suit la voûte",
     "Le grand trou sous le pied",
-    "La paire vue de dessus"
+    "La paire vue de dessus",
+    ""
   ],
   "processus": [
     0,
@@ -39,18 +40,23 @@
     6,
     7,
     8,
-    9
+    9,
+    10
   ],
   "etapes": {
     "16.webp": 4,
-    "27.webp": 4,
-    "13.webp": 4,
     "26.webp": 4,
+    "27.webp": 4,
+    "28.webp": 4,
+    "29.webp": 4,
+    "14.webp": 5,
     "18.webp": 5,
     "22.webp": 5,
-    "23.webp": 5,
-    "25.webp": 5,
-    "28.webp": 4,
-    "29.webp": 4
-  }
+    "21.webp": 5,
+    "25.webp": 5
+  },
+  "masquees": [
+    "12.webp",
+    "26.webp"
+  ]
 }

@@ -2824,18 +2824,6 @@
         "height": 1200
       },
       {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-ref-3.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-ref-3-sm.webp",
-        "width": 1600,
-        "height": 1200
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-ref-4.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-ref-4-sm.webp",
-        "width": 1600,
-        "height": 1200
-      },
-      {
         "src": "/projects/montre-aiguilles-en-chaine/pendule-1.webp",
         "sm": "/projects/montre-aiguilles-en-chaine/pendule-1-sm.webp",
         "width": 1600,
@@ -2846,24 +2834,6 @@
         "sm": "/projects/montre-aiguilles-en-chaine/pendule-2-sm.webp",
         "width": 1600,
         "height": 1500
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-3.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-3-sm.webp",
-        "width": 1600,
-        "height": 800
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-4.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-4-sm.webp",
-        "width": 1600,
-        "height": 560
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-5.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-5-sm.webp",
-        "width": 1600,
-        "height": 420
       }
     ]
   },
@@ -3427,39 +3397,9 @@
     },
     "images": [
       {
-        "src": "/projects/pied-a-terre/12.webp",
-        "width": 900,
-        "height": 600
-      },
-      {
-        "src": "/projects/pied-a-terre/14.webp",
-        "width": 900,
-        "height": 600
-      },
-      {
         "src": "/projects/pied-a-terre/16.webp",
         "width": 1200,
         "height": 800
-      },
-      {
-        "src": "/projects/pied-a-terre/18.webp",
-        "width": 1200,
-        "height": 800
-      },
-      {
-        "src": "/projects/pied-a-terre/21.webp",
-        "width": 900,
-        "height": 600
-      },
-      {
-        "src": "/projects/pied-a-terre/22.webp",
-        "width": 900,
-        "height": 600
-      },
-      {
-        "src": "/projects/pied-a-terre/25.webp",
-        "width": 900,
-        "height": 600
       },
       {
         "src": "/projects/pied-a-terre/26.webp",
@@ -3482,6 +3422,36 @@
         "sm": "/projects/pied-a-terre/29-sm.webp",
         "width": 2000,
         "height": 1335
+      },
+      {
+        "src": "/projects/pied-a-terre/14.webp",
+        "width": 900,
+        "height": 600
+      },
+      {
+        "src": "/projects/pied-a-terre/18.webp",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "/projects/pied-a-terre/22.webp",
+        "width": 900,
+        "height": 600
+      },
+      {
+        "src": "/projects/pied-a-terre/21.webp",
+        "width": 900,
+        "height": 600
+      },
+      {
+        "src": "/projects/pied-a-terre/25.webp",
+        "width": 900,
+        "height": 600
+      },
+      {
+        "src": "/projects/pied-a-terre/12.webp",
+        "width": 900,
+        "height": 600
       },
       {
         "src": "/projects/pied-a-terre/04.webp",
