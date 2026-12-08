@@ -13,13 +13,21 @@ const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, st
 const categories = (p: Project) => p.text?.themes?.join(" · ");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-// sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, grisé et inversé, avec « open » bien lisible
+// sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, gris très pâle, en trame de petits ronds (pas inversé : en négatif, le fond blanc des photos se couvrait de points et cachait l'objet) ; « open » sur une pastille
+// trame : l'image floutée + une grille de points en dégradé, fondues en « screen » puis seuillées par un fort contraste ;
+// plus l'endroit est sombre, plus le point est gros. multiply : le blanc disparaît sur le fond du site, il ne reste que des points gris pâles
+const TRAME = { backgroundImage: "radial-gradient(circle, #000 0, #fff 4px)", backgroundSize: "4px 4px" };
 function Apercu({ p }: { p: Project }) {
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={p.cover.sm ?? p.cover.src} alt="" decoding="async" draggable={false} style={cadreDe(p)} className="absolute inset-0 size-full rounded-full object-cover opacity-35 grayscale invert" />
-      <span className="absolute inset-0 grid place-content-center text-base font-semibold tracking-wide text-foreground/80">open</span>
+      <span className="absolute inset-0 overflow-hidden rounded-full opacity-30 mix-blend-multiply">
+        <span className="relative block size-full bg-white [filter:contrast(20)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.cover.sm ?? p.cover.src} alt="" decoding="async" draggable={false} style={cadreDe(p)} className="absolute inset-0 size-full object-cover blur-[1px] brightness-60 grayscale" />
+          <span className="absolute inset-0 mix-blend-screen" style={TRAME} />
+        </span>
+      </span>
+      <span className="absolute inset-0 grid place-content-center"><span className="rounded-full bg-foreground px-2 py-px text-xs font-semibold tracking-wide text-background">open</span></span>
     </>
   );
 }
@@ -362,7 +370,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
 
   if (!n) return null;
   return (
-    <div ref={bande} className={cn("no-scrollbar overflow-y-auto overflow-x-hidden", className)}>
+    <div ref={bande} className={cn("no-scrollbar overflow-hidden", className)}>
       {tour.map((q, k) => {
         const ici = pousse?.k === k ? pousse : null;
         const cache = k < n || k >= 2 * n; // copies de bord : hors du clavier et des lecteurs d'écran
@@ -395,7 +403,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               aria-label={q.title}
               tabIndex={cache ? -1 : undefined}
               draggable={false}
-              // glissé de côté au pouce (le défilement vertical reste au navigateur) : le rond suit, freiné, puis revient
+              // glissé de côté au pouce, seul geste possible (la bande défile toute seule, pas au pouce : demande d'Augustin) : le rond suit, freiné, puis revient
               onPointerDown={(e) => {
                 clearTimeout(retour.current);
                 // le rond garde le pointeur même quand il sort du rond (souris) ; au doigt c'est déjà le cas
@@ -431,7 +439,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               onClick={(e) => { if (aGlisse.current || e.detail !== 0) e.preventDefault(); }}
               style={ici ? { translate: `${ici.dx}px 0` } : undefined}
               className={cn(
-                "absolute inset-0 block touch-pan-y overflow-hidden rounded-full shadow-sm motion-reduce:transition-none",
+                "absolute inset-0 block touch-none overflow-hidden rounded-full shadow-sm motion-reduce:transition-none",
                 ici?.tient ? "transition-none" : "transition-[translate] duration-700",
                 DOUX
               )}
