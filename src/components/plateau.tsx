@@ -14,12 +14,13 @@ const categories = (p: Project) => p.text?.themes?.join(" · ");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, gris très pâle, en trame de petits ronds (pas inversé : en négatif, le fond blanc des photos se couvrait de points et cachait l'objet) ;
-// l'image est la première planche « produit » de la page projet (pas la miniature) ; « open » fin, sur une pastille claire
+// images de l'intérieur de la page projet, une par case libre, à partir de la 2e planche « produit » (la 1re ressemble à la miniature) ; « open » fin, sur une pastille claire
 // trame : l'image floutée + une grille de points en dégradé, fondues en « screen » puis seuillées par un fort contraste ;
 // plus l'endroit est sombre, plus le point est gros. multiply : le blanc disparaît sur le fond du site, il ne reste que des points gris pâles
 const TRAME = { backgroundImage: "radial-gradient(circle, #000 0, #fff 4px)", backgroundSize: "4px 4px" };
-function Apercu({ p }: { p: Project }) {
-  const n = viewIndices(p, "produit")[0];
+function Apercu({ p, k }: { p: Project; k: number }) {
+  const produit = viewIndices(p, "produit");
+  const n = produit.length ? produit[(1 + k) % produit.length] : undefined;
   const im = n === undefined ? p.cover : p.images[n];
   return (
     <>
@@ -143,7 +144,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
           onClick={(e) => { if (e.target === e.currentTarget) setChoisie(null); }}
           style={{ width: `min(100cqw, calc(100cqh * ${etat.cols / etat.rows}))`, aspectRatio: `${etat.cols} / ${etat.rows}` }}
         >
-          {cibles.map(({ dir, col, row, libre }) => (
+          {cibles.map(({ dir, col, row, libre }, k) => (
             <span
               key={dir}
               aria-hidden
@@ -153,7 +154,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
               {libre && tire ? (
                 // case libre : aperçu du projet tiré, à la taille du rond
                 <span className={cn("absolute inset-[13%] rounded-full border transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
-                  <Apercu p={projects[tire.i]} />
+                  <Apercu p={projects[tire.i]} k={k} />
                 </span>
               ) : (
                 <span className={cn("absolute inset-[7%] grid place-content-center rounded-full border text-sm font-light tracking-wide text-foreground/30 transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
@@ -392,7 +393,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                   )}
                 >
                   {/* aperçu grisé et inversé du projet, « open » au centre */}
-                  <Apercu p={q} />
+                  <Apercu p={q} k={cote < 0 ? 0 : 1} />
                 </span>
               ))}
             {/* le titre, caché sous le rond */}
