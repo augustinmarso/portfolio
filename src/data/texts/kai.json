@@ -16,6 +16,7 @@
     "La poignée et le logo marqué au fer",
     "Vue en coupe du KAI",
     "Vue éclatée du KAI",
+    "On sort la cuve par son anse",
     "Ouvert : le lait fermenté, la louche, un bol",
     "Coupe légendée",
     "Le lait cru : au chaud, puis caillé",
@@ -40,7 +41,6 @@
     "Trois vues : face, côté, dessus"
   ],
   "processus": [
-    7,
     8,
     9,
     10,
@@ -59,7 +59,8 @@
     23,
     24,
     25,
-    26
+    26,
+    27
   ],
   "etapes": {
     "17.webp": 3,
