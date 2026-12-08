@@ -2142,22 +2142,10 @@
         "height": 1420
       },
       {
-        "src": "/projects/ratp/17.webp",
-        "sm": "/projects/ratp/17-sm.webp",
-        "width": 2000,
-        "height": 1069
-      },
-      {
         "src": "/projects/ratp/18.webp",
         "sm": "/projects/ratp/18-sm.webp",
         "width": 1475,
         "height": 1066
-      },
-      {
-        "src": "/projects/ratp/23.webp",
-        "sm": "/projects/ratp/23-sm.webp",
-        "width": 2000,
-        "height": 1300
       },
       {
         "src": "/projects/ratp/22.webp",
@@ -2166,10 +2154,22 @@
         "height": 366
       },
       {
+        "src": "/projects/ratp/17.webp",
+        "sm": "/projects/ratp/17-sm.webp",
+        "width": 2000,
+        "height": 1069
+      },
+      {
         "src": "/projects/ratp/20.webp",
         "sm": "/projects/ratp/20-sm.webp",
         "width": 1462,
         "height": 2000
+      },
+      {
+        "src": "/projects/ratp/23.webp",
+        "sm": "/projects/ratp/23-sm.webp",
+        "width": 2000,
+        "height": 1300
       },
       {
         "src": "/projects/ratp/21.webp",
@@ -2181,6 +2181,12 @@
         "sm": "/projects/ratp/01-sm.webp",
         "width": 1254,
         "height": 1254
+      },
+      {
+        "src": "/projects/ratp/exposition.webp",
+        "sm": "/projects/ratp/exposition-sm.webp",
+        "width": 1480,
+        "height": 1350
       },
       {
         "src": "/projects/ratp/v2-01.webp",
@@ -2205,6 +2211,12 @@
         "sm": "/projects/ratp/v2-04-sm.webp",
         "width": 2000,
         "height": 929
+      },
+      {
+        "src": "/projects/ratp/v2-20.webp",
+        "sm": "/projects/ratp/v2-20-sm.webp",
+        "width": 2000,
+        "height": 1333
       },
       {
         "src": "/projects/ratp/v2-05.webp",
@@ -2285,22 +2297,10 @@
         "height": 1333
       },
       {
-        "src": "/projects/ratp/v2-20.webp",
-        "sm": "/projects/ratp/v2-20-sm.webp",
-        "width": 2000,
-        "height": 1333
-      },
-      {
         "src": "/projects/ratp/14.webp",
         "sm": "/projects/ratp/14-sm.webp",
         "width": 1254,
         "height": 1254
-      },
-      {
-        "src": "/projects/ratp/exposition.webp",
-        "sm": "/projects/ratp/exposition-sm.webp",
-        "width": 1480,
-        "height": 1350
       }
     ]
   },
