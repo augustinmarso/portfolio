@@ -1241,9 +1241,10 @@
         "height": 1850
       },
       {
-        "src": "/projects/kai/22.webp",
-        "width": 714,
-        "height": 2000
+        "src": "/projects/kai/22-v2.webp",
+        "sm": "/projects/kai/22-v2-sm.webp",
+        "width": 1200,
+        "height": 3429
       },
       {
         "src": "/projects/kai/23.webp",
