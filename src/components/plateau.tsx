@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { viewIndices, type Project } from "@/lib/projects";
+import { asset, viewIndices, type Project } from "@/lib/projects";
 import { DIRECTIONS, deplace, depart, grille, type Direction } from "@/lib/plateau";
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
-// aperçus des cases libres : 2 images choisies à la main par projet, avec leur lumière (script : C:/claude/3d/_captures-portfolio/scripts/apercus_trame.py)
+// aperçus des cases libres : 4 petits GIF par projet (public/projects/<slug>/apercu-k.gif), avec leur lumière ;
+// extraits des vidéos du projet en priorité, sinon générés depuis une image choisie (scripts : C:/claude/3d/_captures-portfolio/scripts/apercus_trame.py puis apercus_gifs.py)
 import apercus from "@/data/apercus.json";
 
 const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
@@ -16,19 +17,18 @@ const categories = (p: Project) => p.text?.themes?.join(" · ");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, gris très pâle, en trame de petits ronds (pas inversé : en négatif, le fond blanc des photos se couvrait de points et cachait l'objet) ;
-// images de l'intérieur de la page projet, choisies une à une pour bien rendre en points (apercus.json : fichier, brightness b, contrast c
-// qui gardent le fond clair et font sortir l'objet) ; une par case libre ; « open » fin, sur une pastille claire
+// GIF de l'intérieur du projet, choisis un à un pour bien rendre en points (apercus.json : fichier, brightness b, contrast c
+// qui gardent le fond clair et font sortir l'objet) ; un par case libre ; « open » fin, sur une pastille claire
 // trame : l'image floutée + une grille de points en dégradé, fondues en « screen » puis seuillées par un fort contraste ;
 // plus l'endroit est sombre, plus le point est gros. multiply : le blanc disparaît sur le fond du site, il ne reste que des points gris pâles
 const TRAME = { backgroundImage: "radial-gradient(circle, #000 0, #fff 4px)", backgroundSize: "4px 4px" };
 function Apercu({ p, k }: { p: Project; k: number }) {
   const choix = (apercus as Record<string, { f: string; b: number; c: number }[]>)[p.slug];
   const ch = choix?.[k % choix.length];
-  const trouvee = ch && p.images.find((i) => i.src.endsWith("/" + ch.f));
   // projet ajouté depuis le choix : 2e planche « produit » et lumière par défaut
   const produit = viewIndices(p, "produit");
-  const im = trouvee || (produit.length ? p.images[produit[(1 + k) % produit.length]] : p.cover);
-  const filtre = `blur(1px) brightness(${trouvee ? ch.b : 0.6}) contrast(${trouvee ? ch.c : 1}) grayscale(1)`;
+  const im = ch ? { src: asset(`/projects/${p.slug}/${ch.f}`), sm: undefined } : produit.length ? p.images[produit[(1 + k) % produit.length]] : p.cover;
+  const filtre = `blur(1px) brightness(${ch ? ch.b : 0.6}) contrast(${ch ? ch.c : 1}) grayscale(1)`;
   return (
     <>
       <span className="absolute inset-0 overflow-hidden rounded-full opacity-30 mix-blend-multiply">
