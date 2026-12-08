@@ -13,6 +13,17 @@ const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, st
 const categories = (p: Project) => p.text?.themes?.join(" · ");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
+// sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, grisé et inversé, avec « open » bien lisible
+function Apercu({ p }: { p: Project }) {
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={p.cover.sm ?? p.cover.src} alt="" decoding="async" draggable={false} style={cadreDe(p)} className="absolute inset-0 size-full rounded-full object-cover opacity-35 grayscale invert" />
+      <span className="absolute inset-0 grid place-content-center text-base font-semibold tracking-wide text-foreground/80">open</span>
+    </>
+  );
+}
+
 // Ordinateur : plateau de jeu, chaque projet est un rond posé sur une grille (placés au hasard à la première arrivée,
 // puis gardés tels quels, poussées comprises, tant que l'onglet reste ouvert : en revenant, rien n'a bougé).
 // On tire un rond : il découvre son titre caché dessous, puis avance d'une case dans ce sens en poussant ceux qui sont
@@ -96,7 +107,8 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
           if (deplace(etat.cases, etat.cols, etat.rows, tire.i, dir) === etat.cases) return [];
           const [dx, dy] = DIRECTIONS[dir];
           const c = etat.cases[tire.i];
-          return [{ dir, col: (c % etat.cols) + dx, row: Math.floor(c / etat.cols) + dy }];
+          const col = (c % etat.cols) + dx, row = Math.floor(c / etat.cols) + dy;
+          return [{ dir, col, row, libre: !etat.cases.includes(row * etat.cols + col) }];
         })
       : [];
   const vise = tire ? sens(tire.dx, tire.dy, tire.w) : null;
@@ -120,16 +132,23 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
           onClick={(e) => { if (e.target === e.currentTarget) setChoisie(null); }}
           style={{ width: `min(100cqw, calc(100cqh * ${etat.cols / etat.rows}))`, aspectRatio: `${etat.cols} / ${etat.rows}` }}
         >
-          {cibles.map(({ dir, col, row }) => (
+          {cibles.map(({ dir, col, row, libre }) => (
             <span
               key={dir}
               aria-hidden
               className="pointer-events-none absolute left-0 top-0 animate-in fade-in"
               style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
             >
-              <span className={cn("absolute inset-[7%] grid place-content-center rounded-full border text-sm font-light tracking-wide text-foreground/30 transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
-                open
-              </span>
+              {libre && tire ? (
+                // case libre : aperçu du projet tiré, à la taille du rond
+                <span className={cn("absolute inset-[13%] rounded-full border transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
+                  <Apercu p={projects[tire.i]} />
+                </span>
+              ) : (
+                <span className={cn("absolute inset-[7%] grid place-content-center rounded-full border text-sm font-light tracking-wide text-foreground/30 transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
+                  open
+                </span>
+              )}
             </span>
           ))}
           {projects.map((p, i) => {
@@ -361,8 +380,8 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                     ici.loin && Math.sign(ici.dx) === cote ? "border-foreground/60" : "border-foreground/25"
                   )}
                 >
-                  {/* « open » au centre du rond fin (qui reste dans l'écran) */}
-                  <span className="absolute inset-0 grid place-content-center text-sm font-light tracking-wide text-foreground/30">open</span>
+                  {/* aperçu grisé et inversé du projet, « open » au centre */}
+                  <Apercu p={q} />
                 </span>
               ))}
             {/* le titre, caché sous le rond */}
