@@ -23,7 +23,7 @@ const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 // trame : l'image floutée + une grille de points en dégradé, fondues en « screen » puis seuillées par un fort contraste ;
 // plus l'endroit est sombre, plus le point est gros. multiply : le blanc disparaît sur le fond du site, il ne reste que des points gris pâles
 const TRAME = { backgroundImage: "radial-gradient(circle, #000 0, #fff 4px)", backgroundSize: "4px 4px" };
-function Apercu({ p, k }: { p: Project; k: number }) {
+function Apercu({ p, k, decale = 0 }: { p: Project; k: number; decale?: number }) {
   const choix = (apercus as Record<string, { f: string; b: number; c: number }[]>)[p.slug];
   const ch = choix?.[k % choix.length];
   // projet ajouté depuis le choix : 2e planche « produit » et lumière par défaut
@@ -39,7 +39,7 @@ function Apercu({ p, k }: { p: Project; k: number }) {
           <span className="absolute inset-0 mix-blend-screen" style={TRAME} />
         </span>
       </span>
-      <span className="absolute inset-0 grid place-content-center"><span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">open</span></span>
+      <span className="absolute inset-0 grid place-content-center" style={decale ? { translate: `${decale}% 0` } : undefined}><span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">open</span></span>
     </>
   );
 }
@@ -79,6 +79,21 @@ const relu = (cols: number, rows: number, n: number): number[] | null => {
     return null;
   }
 };
+
+// indice après un clic : le rond glisse un peu vers chaque rond « open », puis revient, en boucle (le titre se découvre dessous) :
+// on comprend qu'il faut le glisser pour entrer
+// depuis : où le rond se tient (en fraction de sa largeur ; sur téléphone il s'est écarté à gauche)
+function indice(el: HTMLElement | null | undefined, dirs: Direction[], depuis: [number, number] = [0, 0]) {
+  if (!el || !dirs.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const w = el.offsetWidth, a = w * 0.28, [bx, by] = [depuis[0] * w, depuis[1] * w];
+  const doux = "cubic-bezier(0.45,0,0.55,1)";
+  const repos = { translate: `${bx}px ${by}px`, easing: doux };
+  const frames = dirs.flatMap((d) => {
+    const [x, y] = DIRECTIONS[d];
+    return [repos, { translate: `${bx + x * a}px ${by + y * a}px`, easing: doux }, repos];
+  });
+  return el.animate(frames, { duration: dirs.length * 1500, iterations: Infinity, delay: 300 });
+}
 
 const TOUCHES: Record<string, Direction> = { ArrowUp: "haut", ArrowDown: "bas", ArrowLeft: "gauche", ArrowRight: "droite" };
 
@@ -137,6 +152,14 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   const prise = useRef<{ i: number; x: number; y: number; w: number } | null>(null); // départ du glissé, lu sans attendre l'affichage
   // petites flèches du survol : cachées dès qu'on clique le rond, elles reviennent au survol suivant
   const [sansFleches, setSansFleches] = useState<number | null>(null);
+  // rond cliqué sans être tiré : ses ronds « open » restent autour (on clique l'un d'eux pour y aller) ; un clic ailleurs les efface
+  const [montre, setMontre] = useState<number | null>(null);
+  useEffect(() => {
+    if (montre === null) return;
+    const efface = (e: PointerEvent) => { if (!(e.target as Element).closest?.("[data-cible]")) setMontre(null); };
+    document.addEventListener("pointerdown", efface);
+    return () => document.removeEventListener("pointerdown", efface);
+  }, [montre]);
   const n = projects.length;
   const AM = n; // les projets d'abord, puis « am » et « cercle »
   const pieces: Piece[] = [
@@ -180,22 +203,38 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
     Math.max(Math.abs(dx), Math.abs(dy)) < w * 0.35 ? null : Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "droite" : "gauche") : dy > 0 ? "bas" : "haut";
 
   // comme aux échecs : pendant qu'on tire un rond, un rond gris fin avec « open » marque chaque case où il peut aller (plus foncé : celle visée)
+  const source = tire ?? (montre !== null ? { i: montre } : null); // le rond tiré, sinon le rond cliqué
+  const fixe = !tire && montre !== null; // ronds « open » laissés après un clic : au-dessus des voisins, cliquables
   const cibles =
-    tire && etat
+    source && etat
       ? (Object.keys(DIRECTIONS) as Direction[]).flatMap((dir) => {
-          if (!peut(tire.i, dir)) return [];
+          if (!peut(source.i, dir)) return [];
           const [dx, dy] = DIRECTIONS[dir];
-          const c = etat.cases[tire.i];
+          const c = etat.cases[source.i];
           const col = (c % etat.cols) + dx, row = Math.floor(c / etat.cols) + dy;
           return [{ dir, col, row, libre: !etat.cases.includes(row * etat.cols + col) }];
         })
       : [];
   const vise = tire ? sens(tire.dx, tire.dy, tire.w) : null;
+  // le rond cliqué glisse un peu, tout seul, vers ses ronds « open »
+  const versOpen = fixe ? cibles.map((c) => c.dir).join(",") : "";
+  useEffect(() => {
+    if (montre === null || !versOpen) return;
+    const an = indice(zone.current?.querySelector<HTMLElement>(`[data-piece="${montre}"]`), versOpen.split(",") as Direction[]);
+    return () => an?.cancel();
+  }, [montre, versOpen]);
 
   const bouge = (i: number, dir: Direction) => {
     if (!etat) return;
     setChoisie(pieces[i].cle);
     setEtat({ ...etat, cases: deplace(etat.cases, etat.cols, etat.rows, i, dir) });
+  };
+  // aller dans une direction : le rond avance (en poussant), puis le projet ou la page s'ouvre une fois arrivé (transition de 500 ms)
+  const va = (i: number, dir: Direction) => {
+    if (i === AM && !peut(i, dir)) return;
+    setMontre(null);
+    bouge(i, dir);
+    ouverture.current = setTimeout(() => router.push(pieces[i].href(dir)), 560);
   };
 
   return (
@@ -208,30 +247,49 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
       {etat && (
         <div
           className="relative"
-          onClick={(e) => { if (e.target === e.currentTarget) setChoisie(null); }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setChoisie(null);
+            // clic sur un rond « open » laissé après un clic : le rond y va
+            const d = (e.target as Element).closest("[data-cible]")?.getAttribute("data-cible") as Direction | undefined;
+            if (d && montre !== null) va(montre, d);
+          }}
           style={{ width: `min(100cqw, calc(100cqh * ${etat.cols / etat.rows}))`, aspectRatio: `${etat.cols} / ${etat.rows}` }}
         >
-          {cibles.map(({ dir, col, row, libre }, k) => (
-            <span
-              key={dir}
-              aria-hidden
-              // « am » : le nom de la page passe au-dessus du rond voisin, pour qu'on le lise même sur une case prise
-              className={cn("pointer-events-none absolute left-0 top-0 animate-in fade-in", tire?.i === AM && "z-30")}
-              style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
-            >
-              {libre && tire && pieces[tire.i].p ? (
-                // case libre : aperçu du projet tiré, à la taille du rond
-                <span className={cn("absolute inset-[13%] rounded-full border transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
-                  <Apercu p={pieces[tire.i].p!} k={k} />
-                </span>
-              ) : (
-                // « am » : le nom de la page à la place de « open »
-                <span className={cn("absolute inset-[7%] grid place-content-center rounded-full border text-sm font-light tracking-wide text-foreground/30 transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
-                  {tire?.i === AM ? <span className="rounded-full bg-background/85 px-2 py-px text-foreground/80">{PAGES[dir].label}</span> : "open"}
-                </span>
-              )}
-            </span>
-          ))}
+          {source && cibles.map(({ dir, col, row, libre }, k) => {
+            const [ux, uy] = DIRECTIONS[dir];
+            const dessus = fixe || source.i === AM; // au-dessus du rond voisin, pour qu'on lise « open » ou la page même sur une case prise
+            const bord = cn(
+              "absolute rounded-full border transition-colors duration-200",
+              // ils arrivent du rond cliqué, en grandissant
+              "animate-in fade-in zoom-in-50 duration-300 ease-out",
+              vise === dir ? "border-foreground/60" : "border-foreground/25",
+              fixe && "pointer-events-auto cursor-pointer hover:border-foreground/60"
+            );
+            return (
+              <span
+                key={dir}
+                aria-hidden
+                className={cn("pointer-events-none absolute left-0 top-0", dessus && "z-30")}
+                style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
+              >
+                {libre && pieces[source.i].p ? (
+                  // case libre : aperçu du projet, à la taille du rond
+                  <span data-cible={fixe ? dir : undefined} className={cn(bord, "inset-[13%]")} style={{ "--tw-enter-translate-x": `${-ux * 100}%`, "--tw-enter-translate-y": `${-uy * 100}%` } as React.CSSProperties}>
+                    <Apercu p={pieces[source.i].p!} k={k} />
+                  </span>
+                ) : (
+                  // « am » : le nom de la page à la place de « open »
+                  <span
+                    data-cible={fixe ? dir : undefined}
+                    className={cn(bord, "inset-[7%] grid place-content-center text-sm font-light tracking-wide text-foreground/30")}
+                    style={{ "--tw-enter-translate-x": `${-ux * 100}%`, "--tw-enter-translate-y": `${-uy * 100}%` } as React.CSSProperties}
+                  >
+                    {dessus ? <span className="rounded-full bg-background/85 px-2 py-px text-foreground/80">{source.i === AM ? PAGES[dir].label : "open"}</span> : "open"}
+                  </span>
+                )}
+              </span>
+            );
+          })}
           {pieces.map((piece, i) => {
             const p = piece.p;
             const cadre = p ? cadreDe(p) : undefined;
@@ -265,13 +323,14 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     "pointer-events-none absolute inset-[6%] grid place-content-center text-balance text-center text-sm font-semibold leading-tight",
                     // un carré dépasse d'un rond dans les coins : le titre n'apparaît que quand on tire le rond
                     "transition-opacity duration-300",
-                    t ? "opacity-100" : "opacity-0"
+                    t || montre === i ? "opacity-100" : "opacity-0"
                   )}
                 >
                   {piece.titre}
                 </Link>
                 <button
                   type="button"
+                  data-piece={i}
                   aria-pressed={sel}
                   aria-label={
                     i === AM
@@ -291,7 +350,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     const d = TOUCHES[e.key];
                     if (d && i === AM) { e.preventDefault(); if (peut(i, d)) { bouge(i, d); ouverture.current = setTimeout(() => router.push(PAGES[d].href), 560); } }
                     else if (d) { e.preventDefault(); bouge(i, d); }
-                    else if (e.key === "Escape") setChoisie(null);
+                    else if (e.key === "Escape") { setChoisie(null); setMontre(null); }
                   }}
                   onPointerDown={(e) => {
                     if (e.button !== 0 || ouverture.current) return;
@@ -316,10 +375,9 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     const dir = sens(dx, dy, t.w);
                     // « cercle » : un simple clic (lâché sur place) ouvre la vue cercle
                     if (!dir && !p && i !== AM) router.push(VERS_CERCLE);
-                    if (!dir || (i === AM && !peut(i, dir))) return;
-                    bouge(i, dir);
-                    // une fois le rond arrivé (transition de 500 ms plus haut), on entre dans le projet
-                    ouverture.current = setTimeout(() => router.push(piece.href(dir)), 560);
+                    // simple clic : ses ronds « open » restent autour
+                    else if (!dir) setMontre(i);
+                    else va(i, dir);
                   }}
                   onPointerCancel={() => { prise.current = null; setTire(null); }}
                   onPointerLeave={() => setSansFleches((k) => (k === i ? null : k))}
@@ -397,6 +455,9 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   );
 }
 
+// téléphone : écart du rond touché (fraction de sa largeur), pour qu'on voie le rond « open » de droite, sinon coupé par le bord de l'écran
+const ECART = 0.38;
+
 function Bande({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const bande = useRef<HTMLDivElement>(null);
   // les projets, avec « am » en tête (on le voit en arrivant) et « cercle » au milieu
@@ -418,6 +479,19 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
   const retour = useRef<ReturnType<typeof setTimeout>>(undefined);
   const router = useRouter();
   useEffect(() => () => clearTimeout(retour.current), []);
+  // rond touché sans être glissé : son rond « open » reste à côté (on le touche pour y aller) ; toucher ailleurs l'efface
+  const [montre, setMontre] = useState<number | null>(null);
+  useEffect(() => {
+    if (montre === null) return;
+    const efface = (e: PointerEvent) => {
+      if ((e.target as Element).closest?.("[data-cible]")) return;
+      setMontre(null);
+      setPousse((o) => (o && !o.tient ? null : o)); // le rond écarté revient sur son titre
+    };
+    document.addEventListener("pointerdown", efface);
+    const an = indice(bande.current?.querySelector<HTMLElement>(`[data-piece="${montre}"]`), tour[montre].cle === "am" ? ["droite", "haut", "bas"] : ["droite"], [-ECART, 0]);
+    return () => { document.removeEventListener("pointerdown", efface); an?.cancel(); };
+  }, [montre]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const el = bande.current;
@@ -479,31 +553,48 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
       ? Math.abs(dy) < w * 0.35 ? null : dy > 0 ? "bas" : "haut"
       : Math.abs(dx) < w * 0.35 ? null : dx > 0 ? "droite" : "gauche";
   return (
-    <div ref={bande} className={cn("no-scrollbar overflow-hidden", className)}>
+    <div
+      ref={bande}
+      className={cn("no-scrollbar overflow-hidden", className)}
+      // toucher le rond « open » laissé à côté : le rond sort de ce côté, puis le projet (ou la page) s'ouvre
+      onClick={(e) => {
+        const c = (e.target as Element).closest("[data-cible]") as HTMLElement | null;
+        if (!c || montre === null) return;
+        const dir = c.dataset.cible as Direction, [ux, uy] = DIRECTIONS[dir], w = c.offsetWidth;
+        setMontre(null);
+        setPousse({ k: montre, dx: ux * w * 1.3, dy: uy * w * 1.3, tient: false });
+        retour.current = setTimeout(() => router.push(tour[montre].href(dir)), 600);
+      }}
+    >
       {tour.map((q, k) => {
         const ici = pousse?.k === k ? pousse : null;
+        const fixe = montre === k && !ici?.tient; // rond « open » laissé après un toucher
         const cache = k < n || k >= 2 * n; // copies de bord : hors du clavier et des lecteurs d'écran
         const am = q.cle === "am";
         const p = q.p;
         return (
-          <div key={k} aria-hidden={cache} className={cn("relative mx-auto my-5 aspect-square w-[58vw] max-w-72", ici && "z-10")}>
-            {/* comme aux échecs : pendant qu'on pousse, un rond gris fin de chaque côté (et dessus, dessous pour « am ») ; plus foncé quand on y est */}
-            {ici?.tient &&
-              (am ? (Object.keys(PAGES) as Direction[]) : (["gauche", "droite"] as Direction[])).map((dir, j) => {
+          <div key={k} aria-hidden={cache} className={cn("relative mx-auto my-5 aspect-square w-[58vw] max-w-72", (ici || montre === k) && "z-10")}>
+            {/* comme aux échecs : pendant qu'on pousse ou après un toucher, un seul rond « open », du côté où l'on glisse (à droite après un toucher) ;
+                « am » : ses quatre pages, de chaque côté, dessus et dessous ; plus foncé quand on y est */}
+            {(ici?.tient || fixe) &&
+              // (après un toucher, le rond s'est écarté à gauche : « am » montre alors pourquoi, processus et contact ; cv reste sous le rond)
+              (am ? (fixe ? (["droite", "haut", "bas"] as Direction[]) : (Object.keys(PAGES) as Direction[])) : ([ici?.tient && ici.dx < 0 ? "gauche" : "droite"] as Direction[])).map((dir) => {
                 const [ux, uy] = DIRECTIONS[dir];
                 return (
                   <span
                     key={dir}
                     aria-hidden
-                    style={{ translate: `${ux * 60}% ${uy * 60}%` }}
+                    data-cible={fixe ? dir : undefined}
+                    style={{ translate: `${ux * 60}% ${uy * 60}%`, "--tw-enter-translate-x": `${-ux * 60}%`, "--tw-enter-translate-y": `${-uy * 60}%` } as React.CSSProperties}
                     className={cn(
-                      "pointer-events-none absolute inset-0 rounded-full border transition-colors duration-200 animate-in fade-in",
-                      ici.vise === dir ? "border-foreground/60" : "border-foreground/25"
+                      "pointer-events-none absolute inset-0 rounded-full border transition-colors duration-200 animate-in fade-in zoom-in-75 ease-out",
+                      ici?.vise === dir ? "border-foreground/60" : "border-foreground/25",
+                      fixe && "pointer-events-auto cursor-pointer"
                     )}
                   >
                     {p ? (
-                      // aperçu du projet en trame, « open » au centre
-                      <Apercu p={p} k={j} />
+                      // aperçu du projet en trame, « open » rapproché du rond (sinon coupé au bord de l'écran)
+                      <Apercu p={p} k={dir === "gauche" ? 0 : 1} decale={-ux * 30} />
                     ) : (
                       // « am » : le nom de la page ; « cercle » : open (rapproché du rond, pour ne pas être coupé au bord de l'écran)
                       <span className="absolute inset-0 grid place-content-center" style={{ translate: `${-ux * 30}% ${-uy * 30}%` }}>
@@ -529,6 +620,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                   : "cercle : toucher pour voir tous les projets en cercle"
               }
               tabIndex={cache ? -1 : undefined}
+              data-piece={k}
               draggable={false}
               // glissé au pouce, seul geste possible (la bande défile toute seule, pas au pouce : demande d'Augustin) : le rond suit, freiné, puis revient
               onPointerDown={(e) => {
@@ -563,6 +655,8 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 }
                 // « cercle » : un simple toucher ouvre la vue cercle
                 if (q.cle === "cercle" && !aGlisse.current) { router.push(VERS_CERCLE); return; }
+                // simple toucher : le rond s'écarte à gauche et y reste, son titre et le rond « open » de droite apparaissent
+                if (!aGlisse.current) { setMontre(k); setPousse({ k, dx: -ECART * w, dy: 0, tient: false }); return; }
                 // lâché près de sa place : il revient sur son titre, rien ne s'ouvre
                 setPousse((o) => (o ? { ...o, tient: false } : o));
                 retour.current = setTimeout(() => setPousse(null), 1400);
