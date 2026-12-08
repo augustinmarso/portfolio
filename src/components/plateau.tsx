@@ -70,7 +70,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   const sens = (dx: number, dy: number, w: number): Direction | null =>
     Math.max(Math.abs(dx), Math.abs(dy)) < w * 0.35 ? null : Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "droite" : "gauche") : dy > 0 ? "bas" : "haut";
 
-  // comme aux échecs : pendant qu'on tire un rond, un rond gris fin marque chaque case où il peut aller (plus foncé : celle visée)
+  // comme aux échecs : pendant qu'on tire un rond, un rond gris fin avec « open » marque chaque case où il peut aller (plus foncé : celle visée)
   const cibles =
     tire && etat
       ? (Object.keys(DIRECTIONS) as Direction[]).flatMap((dir) => {
@@ -108,7 +108,9 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
               className="pointer-events-none absolute left-0 top-0 animate-in fade-in"
               style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
             >
-              <span className={cn("absolute inset-[7%] rounded-full border transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")} />
+              <span className={cn("absolute inset-[7%] grid place-content-center rounded-full border text-sm font-light tracking-wide text-foreground/30 transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
+                open
+              </span>
             </span>
           ))}
           {projects.map((p, i) => {
@@ -313,7 +315,10 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                     cote < 0 ? "-translate-x-[60%]" : "translate-x-[60%]",
                     ici.loin && Math.sign(ici.dx) === cote ? "border-foreground/60" : "border-foreground/25"
                   )}
-                />
+                >
+                  {/* « open » au centre du rond fin (qui reste dans l'écran) */}
+                  <span className="absolute inset-0 grid place-content-center text-sm font-light tracking-wide text-foreground/30">open</span>
+                </span>
               ))}
             {/* le titre, caché sous le rond */}
             <p className="absolute inset-[14%] grid place-content-center text-balance text-center">
