@@ -37,7 +37,6 @@
     "Première version, vue en coupe",
     "Première version, vue éclatée",
     "Première version sur un évier",
-    "Modèle 3D sans matière",
     "Trois vues : face, côté, dessus"
   ],
   "processus": [
@@ -59,44 +58,43 @@
     23,
     24,
     25,
-    26,
-    27
+    26
   ],
   "etapes": {
-    "17.webp": 3,
-    "18.webp": 4,
-    "19.webp": 5,
-    "08.webp": 2,
-    "07.webp": 2,
-    "06.webp": 5,
-    "04.webp": 4,
-    "05.webp": 4,
-    "10.webp": 4,
-    "11.webp": 4,
-    "28.webp": 5,
-    "31.webp": 2,
     "02-v2.webp": 1,
-    "33.webp": 3,
-    "25-v3.webp": 4,
     "03-v2.webp": 2,
+    "31.webp": 2,
+    "07.webp": 2,
+    "08.webp": 2,
+    "33.webp": 3,
     "34.webp": 3,
     "35.webp": 3,
     "32-v2.webp": 3,
-    "36.webp": 3
+    "36.webp": 3,
+    "11.webp": 4,
+    "25-v3.webp": 4,
+    "06.webp": 5,
+    "28.webp": 5,
+    "17.webp": 3,
+    "04.webp": 4,
+    "05.webp": 4,
+    "10.webp": 4,
+    "19.webp": 5
   },
   "masquees": [
     "04.webp",
     "05.webp",
     "10.webp",
     "17.webp",
-    "18.webp",
-    "19.webp"
+    "19.webp",
+    "07.webp"
   ],
   "petites": [
     "25-v3.webp",
     "34.webp",
     "35.webp",
-    "36.webp"
+    "36.webp",
+    "33.webp"
   ],
   "logiciels": {
     "25-v3.webp": "Blender · Python"
