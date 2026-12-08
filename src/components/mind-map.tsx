@@ -42,7 +42,11 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
   );
   // Catégorie choisie : ouverte avec tous ses projets, et les catégories qui la croisent
   // s'ouvrent aussi ; le reste passe en retrait.
-  const [focus, setFocus] = useState<string | null>(null);
+  // venu d'un tag d'une page projet (?theme=…) : ce tag arrive déjà choisi
+  const [focus, setFocus] = useState<string | null>(() => {
+    const t = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("theme") : null;
+    return t && (THEMES as readonly string[]).includes(t) ? t : null;
+  });
   const shown = useMemo(() => {
     if (!focus) return open;
     const s = new Set([focus]);

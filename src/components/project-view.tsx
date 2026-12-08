@@ -281,7 +281,8 @@ export function ProjectPageView({ project }: { project: Project }) {
                 <dd>
                   {text.themes.map((t, n) => (
                     <span key={t}>
-                      <Link href="/?vue=arborescence" className="underline-offset-4 hover:underline">
+                      {/* le tag s'ouvre choisi dans l'arborescence, avec les tags qui le croisent */}
+                      <Link href={`/?vue=arborescence&theme=${encodeURIComponent(t)}`} className="underline-offset-4 hover:underline">
                         {t}
                       </Link>
                       {n < text.themes.length - 1 && ", "}
