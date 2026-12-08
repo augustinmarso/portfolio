@@ -39,5 +39,11 @@
     "11.webp": 5,
     "12.webp": 5,
     "traces-decoupe.webp": 3
-  }
+  },
+  "petites": [
+    "06.webp"
+  ],
+  "masquees": [
+    "09.webp"
+  ]
 }
