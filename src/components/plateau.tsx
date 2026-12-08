@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
 // aperçus des cases libres : 4 petits GIF par projet (public/projects/<slug>/apercu-k.gif), avec leur lumière ;
-// extraits des vidéos du projet en priorité, sinon générés depuis une image choisie (scripts : C:/claude/3d/_captures-portfolio/scripts/apercus_trame.py puis apercus_gifs.py)
+// un extrait par vidéo du projet, puis un tour de l'objet rendu dans Blender, sinon une photo dont le cadre tourne ; jamais deux fois la même image
+// (scripts : C:/claude/3d/_captures-portfolio/scripts/apercus_trame.py, apercus_tours_lot.py puis apercus_gifs.py)
 import apercus from "@/data/apercus.json";
 
 const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
