@@ -18,34 +18,21 @@
     "Profil interne, la coque suit la voûte",
     "Le grand trou sous le pied",
     "La paire vue de dessus",
-    "Maille 3D et gomme blanche",
-    "Sur le granit",
-    "Le matériel à plat",
-    "Tenue à la main",
-    "Version à lacets, étape 2",
-    "Coque en gris, étape 5",
-    "Profil à lacets",
-    "Premier profil moulé",
-    "Profil final",
-    "Version à lacets, de face et de profil",
-    "Version finale, de face et de profil"
+    "Profil de la version à lacets",
+    "Coque moulée, avec anse au talon",
+    "Coque moulée, sans anse",
+    "Profil de la version finale"
   ],
   "processus": [
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19
+    9,
+    10,
+    11,
+    12
   ],
   "etapes": {
-    "14.webp": 2,
-    "15.webp": 3,
-    "16.webp": 4,
-    "17.webp": 4,
-    "18.webp": 4,
-    "19.webp": 4,
-    "20.webp": 4
+    "10.webp": 2,
+    "11.webp": 3,
+    "12.webp": 3,
+    "13.webp": 4
   }
 }
