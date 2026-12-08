@@ -2,8 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { InfiniteCanvas, type PeopleMode } from "@/components/infinite-canvas";
 import { PeopleSwitch } from "@/components/people-switch";
 import { YearRange } from "@/components/year-range";
@@ -13,33 +11,24 @@ const MindMap = dynamic(() => import("@/components/mind-map").then((m) => m.Mind
 import type { Project } from "@/lib/projects";
 import { Cercle } from "@/components/cercle";
 import { Plateau } from "@/components/plateau";
-import { CLE_VUE } from "@/components/lien-accueil";
 import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
 
 type View = "canvas" | "arborescence" | "cercle" | "plateau";
 
-// L'index est le canvas infini. L'arborescence des thèmes ne s'ouvre que par les liens
-// des thèmes (/?vue=arborescence) ; un bouton y ramène au canvas. La page /plateau ouvre la vue
-// plateau, avec les mêmes outils que l'index (années, personne / les gens, décor).
-// accueil (page d'accueil seulement) : vue choisie dans l'éditeur, avec ses périodes ; relue à la date du visiteur.
-export function HomeViews({ projects, initial = "canvas", accueil }: { projects: Project[]; initial?: View; accueil?: Accueil }) {
+// Une seule vue d'index sur l'accueil : celle choisie dans l'éditeur en ligne (accueil, avec ses périodes,
+// relue à la date du visiteur), sans bouton pour en changer (demande d'Augustin). L'arborescence des thèmes
+// ne s'ouvre que par les liens des thèmes (/?vue=arborescence) ; un bouton y ramène à la vue choisie.
+export function HomeViews({ projects, initial, accueil }: { projects: Project[]; initial: View; accueil?: Accueil }) {
   const [view, setView] = useState<View>(initial);
-  const surPagePlateau = usePathname().startsWith("/plateau");
   // Vignettes en paire : objet seul (par défaut) ou avec les personnes ; le survol montre l'autre.
   const [people, setPeople] = useState<PeopleMode>(false);
   // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence. Lu après l'hydratation :
   // la page est exportée en statique, l'adresse n'est connue que dans le navigateur.
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get("vue");
-    // ?vue=cercle : le rond « cercle » du plateau
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (v === "arborescence" || v === "cercle") setView(v);
-    else if (accueil) setView(versVue(vueDuJour(accueil, aujourdhui())));
+    setView(v === "arborescence" ? v : versVue(vueDuJour(accueil, aujourdhui())));
   }, [accueil]);
-  // la vue où l'on est : le nom du site et « index » y ramènent (lien-accueil.tsx)
-  useEffect(() => {
-    try { sessionStorage.setItem(CLE_VUE, view === "plateau" ? "plateau" : "index"); } catch {}
-  }, [view]);
 
   // Période choisie sur la ligne des années (toutes au départ).
   const years = useMemo(
@@ -60,9 +49,9 @@ export function HomeViews({ projects, initial = "canvas", accueil }: { projects:
     : "";
   const mapProjects = useMemo(() => projects.filter(inRange), [projects, range]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Retour au canvas : on retire aussi ?vue=arborescence de l'adresse.
+  // Retour à la vue choisie : on retire aussi ?vue=arborescence de l'adresse.
   const backToCanvas = () => {
-    setView("canvas");
+    setView(versVue(vueDuJour(accueil, aujourdhui())));
     window.history.replaceState(null, "", window.location.pathname);
   };
 
@@ -97,30 +86,12 @@ export function HomeViews({ projects, initial = "canvas", accueil }: { projects:
             : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
         </p>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
-          {view === "canvas" ? (
-            <>
-              <button type="button" onClick={() => setView("cercle")} className="text-muted-foreground hover:text-foreground">
-                cercle
-              </button>
-              <Link href="/plateau" className="text-muted-foreground hover:text-foreground">
-                plateau
-              </Link>
-              <PeopleSwitch people={people} onChange={setPeople} />
-            </>
+          {view === "arborescence" ? (
+            <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
+              ← retour à l&apos;index
+            </button>
           ) : (
-            <>
-              {(view === "cercle" || view === "plateau") && <PeopleSwitch people={people} onChange={setPeople} />}
-              {view === "plateau" && surPagePlateau ? (
-                // le plateau est sa propre page (/plateau) : le retour change de page
-                <Link href="/" className="text-muted-foreground hover:text-foreground">
-                  ← retour à l&apos;index
-                </Link>
-              ) : (
-                <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
-                  ← retour à l&apos;index
-                </button>
-              )}
-            </>
+            <PeopleSwitch people={people} onChange={setPeople} />
           )}
         </div>
       </div>

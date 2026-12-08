@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { LienAccueil } from "@/components/lien-accueil";
 
 const LINKS = [
   { href: "/", label: "index" },
@@ -22,8 +21,7 @@ export function SiteNav({ active }: { active: NavHref }) {
           className: cn("transition-colors", l.href === active ? "text-foreground" : "text-muted-foreground hover:text-foreground"),
           children: l.label,
         };
-        // « index » ramène au plateau quand c'est de là qu'on vient
-        return l.href === "/" ? <LienAccueil key={l.href} {...props} /> : <Link key={l.href} href={l.href} {...props} />;
+        return <Link key={l.href} href={l.href} {...props} />;
       })}
     </nav>
   );

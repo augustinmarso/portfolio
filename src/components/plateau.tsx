@@ -99,44 +99,14 @@ function indice(el: HTMLElement | null | undefined, dirs: Direction[], depuis: [
 
 const TOUCHES: Record<string, Direction> = { ArrowUp: "haut", ArrowDown: "bas", ArrowLeft: "gauche", ArrowRight: "droite" };
 
-// deux ronds de plus que les projets : « am » (le logo du site), qu'on tire vers une page du site, une par direction,
-// et « cercle », les couvertures en miniature qui tournent, qui mène à la vue cercle (un clic suffit)
+// un rond de plus que les projets : « am » (le logo du site), qu'on tire vers une page du site, une par direction
 const PAGES: Record<Direction, { href: string; label: string }> = {
   gauche: { href: "/cv", label: "cv" },
   droite: { href: "/pourquoi", label: "pourquoi" },
   haut: { href: "/processus", label: "processus" },
   bas: { href: "/contact", label: "contact" },
 };
-const VERS_CERCLE = "/?vue=cercle";
 type Piece = { cle: string; titre: string; p?: Project; href: (d: Direction) => string };
-
-// le cercle en miniature : un petit rond par projet sur un anneau qui tourne lentement
-function MiniCercle({ projects }: { projects: Project[] }) {
-  const n = projects.length;
-  const cote = Math.min(15, ((2 * Math.PI * 38) / Math.max(n, 1)) * 0.85);
-  return (
-    <span className="absolute inset-0 bg-background">
-      <span className="absolute inset-0 [animation:cercle-tourne_60s_linear_infinite] motion-reduce:[animation:none]">
-        {projects.map((p, i) => {
-          const a = (i / n) * 2 * Math.PI - Math.PI / 2;
-          return (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={p.slug}
-              src={p.cover.sm ?? p.cover.src}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              style={{ ...cadreDe(p), width: `${cote}%`, left: `${50 + 38 * Math.cos(a)}%`, top: `${50 + 38 * Math.sin(a)}%` }}
-              className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full object-cover"
-            />
-          );
-        })}
-      </span>
-    </span>
-  );
-}
 
 function Grille({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
@@ -163,11 +133,10 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
     return () => document.removeEventListener("pointerdown", efface);
   }, [montre]);
   const n = projects.length;
-  const AM = n; // les projets d'abord, puis « am » et « cercle »
+  const AM = n; // les projets d'abord, puis « am »
   const pieces: Piece[] = [
     ...projects.map((p) => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` })),
     { cle: "am", titre: "augustin marsollier", href: (d: Direction) => PAGES[d].href },
-    { cle: "cercle", titre: "cercle", href: () => VERS_CERCLE },
   ];
   const m = pieces.length;
   const router = useRouter();
@@ -335,18 +304,15 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   data-piece={i}
                   aria-pressed={sel}
                   aria-label={
-                    i === AM
+                    !p
                       ? "augustin marsollier : le glisser à gauche pour le cv, à droite pour pourquoi, en haut pour processus, en bas pour contact (au clavier : les flèches)"
-                      : p
-                      ? `${p.title} : le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)`
-                      : "cercle : cliquer pour voir tous les projets en cercle"
+                      : `${p.title} : le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)`
                   }
                   onClick={(e) => {
                     if (aGlisse.current) { aGlisse.current = false; return; }
                     // on n'entre qu'en glissant le rond d'un côté : un clic de souris ne fait rien ; Entrée au clavier ouvre
-                    // (« cercle » : un clic suffit ; « am » : seulement en glissant, une page par direction)
-                    if (!p && i !== AM) router.push(VERS_CERCLE);
-                    else if (p && e.detail === 0) router.push(piece.href("droite"));
+                    // (« am » : seulement en glissant, une page par direction)
+                    if (p && e.detail === 0) router.push(piece.href("droite"));
                   }}
                   onKeyDown={(e) => {
                     const d = TOUCHES[e.key];
@@ -375,10 +341,8 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     const dx = e.clientX - t.x, dy = e.clientY - t.y;
                     // lâché près de sa place (remis sur son titre) : il revient, rien ne s'ouvre
                     const dir = sens(dx, dy, t.w);
-                    // « cercle » : un simple clic (lâché sur place) ouvre la vue cercle
-                    if (!dir && !p && i !== AM) router.push(VERS_CERCLE);
                     // simple clic : ses ronds « open » restent autour
-                    else if (!dir) setMontre(i);
+                    if (!dir) setMontre(i);
                     else va(i, dir);
                   }}
                   onPointerCancel={() => { prise.current = null; setTire(null); }}
@@ -392,12 +356,8 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   )}
                 >
                   {!p ? (
-                    i === AM ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
-                    ) : (
-                      <MiniCercle projects={projects} />
-                    )
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={p.cover.sm ?? p.cover.src} alt="" decoding="async" draggable={false} style={cadre} className="block size-full object-cover" />
@@ -476,14 +436,10 @@ const ECART = 0.38;
 
 function Bande({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const bande = useRef<HTMLDivElement>(null);
-  // les projets, avec « am » en tête (on le voit en arrivant) et « cercle » au milieu
-  const moitie = Math.ceil(projects.length / 2);
-  const versProjet = (p: Project): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` });
+  // les projets, avec « am » en tête (on le voit en arrivant)
   const liste: Piece[] = [
     { cle: "am", titre: "augustin marsollier", href: (d) => PAGES[d].href },
-    ...projects.slice(0, moitie).map(versProjet),
-    { cle: "cercle", titre: "cercle", href: () => VERS_CERCLE },
-    ...projects.slice(moitie).map(versProjet),
+    ...projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` })),
   ];
   const n = liste.length;
   // la liste est posée trois fois : on défile dans celle du milieu et on saute d'une longueur aux bords (bande sans fin)
@@ -612,9 +568,9 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                       // aperçu du projet en trame, « open » rapproché du rond (sinon coupé au bord de l'écran)
                       <Apercu p={p} k={dir === "gauche" ? 0 : 1} decale={-ux * 30} />
                     ) : (
-                      // « am » : le nom de la page ; « cercle » : open (rapproché du rond, pour ne pas être coupé au bord de l'écran)
+                      // « am » : le nom de la page (rapproché du rond, pour ne pas être coupé au bord de l'écran)
                       <span className="absolute inset-0 grid place-content-center" style={{ translate: `${-ux * 30}% ${-uy * 30}%` }}>
-                        <span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">{am ? PAGES[dir].label : "open"}</span>
+                        <span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">{PAGES[dir].label}</span>
                       </span>
                     )}
                   </span>
@@ -631,9 +587,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               aria-label={
                 am
                   ? "augustin marsollier : le glisser à gauche pour le cv, à droite pour pourquoi, en haut pour processus, en bas pour contact"
-                  : p
-                  ? q.titre
-                  : "cercle : toucher pour voir tous les projets en cercle"
+                  : q.titre
               }
               tabIndex={cache ? -1 : undefined}
               data-piece={k}
@@ -669,8 +623,6 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                   retour.current = setTimeout(() => router.push(q.href(dir)), 600);
                   return;
                 }
-                // « cercle » : un simple toucher ouvre la vue cercle
-                if (q.cle === "cercle" && !aGlisse.current) { router.push(VERS_CERCLE); return; }
                 // simple toucher : le rond s'écarte à gauche et y reste, son titre et le rond « open » de droite apparaissent
                 if (!aGlisse.current) { setMontre(k); setPousse({ k, dx: -ECART * w, dy: 0, tient: false }); return; }
                 // lâché près de sa place : il revient sur son titre, rien ne s'ouvre
@@ -678,7 +630,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 retour.current = setTimeout(() => setPousse(null), 1400);
               }}
               onPointerCancel={() => { depart.current = null; setPousse(null); }}
-              // on n'entre qu'en glissant : un toucher seul ne fait rien (sauf « cercle », plus haut) ; Entrée au clavier ouvre
+              // on n'entre qu'en glissant : un toucher seul ne fait rien ; Entrée au clavier ouvre
               onClick={(e) => { if (aGlisse.current || e.detail !== 0) e.preventDefault(); }}
               style={ici ? { translate: `${ici.dx}px ${ici.dy}px` } : undefined}
               className={cn(
@@ -688,12 +640,8 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               )}
             >
               {!p ? (
-                am ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
-                ) : (
-                  <MiniCercle projects={projects} />
-                )
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.cover.sm ?? p.cover.src} alt="" loading="lazy" decoding="async" draggable={false} style={cadreDe(p)} className="block size-full object-cover" />
