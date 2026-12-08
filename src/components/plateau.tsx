@@ -65,6 +65,8 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   const [tire, setTire] = useState<{ i: number; x: number; y: number; dx: number; dy: number; w: number } | null>(null);
   const aGlisse = useRef(false); // un glissé vient de finir : le clic qui suit ne compte pas
   const prise = useRef<{ i: number; x: number; y: number; w: number } | null>(null); // départ du glissé, lu sans attendre l'affichage
+  // petites flèches du survol : cachées dès qu'on clique le rond, elles reviennent au survol suivant
+  const [sansFleches, setSansFleches] = useState<number | null>(null);
   const n = projects.length;
   const router = useRouter();
 
@@ -141,6 +143,8 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
             // il suit le pointeur librement jusqu'à une case (le titre est alors tout découvert), puis plus durement
             const freine = (d: number, w: number) => Math.sign(d) * (Math.abs(d) < w ? Math.abs(d) : w + (Math.abs(d) - w) * 0.25);
             const suit = t ? { x: freine(t.dx, t.w), y: freine(t.dy, t.w) } : null;
+            // les directions où ce rond peut être poussé (case vide avant le bord)
+            const possibles = (Object.keys(DIRECTIONS) as Direction[]).filter((d) => deplace(etat.cases, etat.cols, etat.rows, i, d) !== etat.cases);
             return (
               <div
                 key={p.slug}
@@ -180,6 +184,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   }}
                   onPointerDown={(e) => {
                     if (e.button !== 0 || ouverture.current) return;
+                    setSansFleches(i);
                     e.currentTarget.setPointerCapture(e.pointerId);
                     prise.current = { i, x: e.clientX, y: e.clientY, w: e.currentTarget.offsetWidth };
                     setTire({ ...prise.current, dx: 0, dy: 0 });
@@ -204,6 +209,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     ouverture.current = setTimeout(() => router.push(`/projets/${p.slug}`), 560);
                   }}
                   onPointerCancel={() => { prise.current = null; setTire(null); }}
+                  onPointerLeave={() => setSansFleches((k) => (k === i ? null : k))}
                   style={suit ? { translate: `${suit.x}px ${suit.y}px` } : undefined}
                   className={cn(
                     "absolute inset-[13%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
@@ -236,6 +242,25 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                       )}
                     />
                   )}
+                  {/* au survol : de toutes petites flèches très fines et grises partent du centre vers chaque côté où le rond peut aller */}
+                  {!t && sansFleches !== i && possibles.map((d) => {
+                    const [dx, dy] = DIRECTIONS[d];
+                    return (
+                      <svg
+                        key={d}
+                        aria-hidden
+                        viewBox="0 0 10 10"
+                        style={{ "--dx": dx, "--dy": dy } as React.CSSProperties}
+                        className={cn(
+                          "pointer-events-none absolute left-1/2 top-1/2 size-2.5 text-neutral-300 opacity-0 [filter:drop-shadow(0_0_1px_rgb(0_0_0/0.35))] transition-[opacity,translate] duration-500 motion-reduce:transition-none",
+                          "[translate:calc(-50%+var(--dx)*80%)_calc(-50%+var(--dy)*80%)] group-hover:opacity-100 group-hover:[translate:calc(-50%+var(--dx)*230%)_calc(-50%+var(--dy)*230%)]",
+                          DOUX
+                        )}
+                      >
+                        <path d="M3.5 2 6.5 5 3.5 8" transform={`rotate(${Math.atan2(dy, dx) * 57.2958} 5 5)`} fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    );
+                  })}
                 </button>
 
               </div>
