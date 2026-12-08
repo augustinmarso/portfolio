@@ -18,7 +18,6 @@
     "L'ostensoir posé sur un rocher",
     "Modèle 3D en fil de fer",
     "Modèle 3D sans matière",
-    "Trois vues : face, côté, dessus",
     "Étude sous Grasshopper : les vagues de l'onde",
     "Recherche de forme, Spirale : un seul fil enroulé",
     "Recherche de forme, Excentriques : l'onde part d'un point"
@@ -31,8 +30,7 @@
     8,
     9,
     10,
-    11,
-    12
+    11
   ],
   "etapes": {
     "03.webp": 2,
@@ -40,15 +38,14 @@
     "05.webp": 4,
     "08.webp": 3,
     "09.webp": 4,
-    "10.webp": 5,
+    "11.gif": 3,
     "recherche-a.webp": 3,
-    "recherche-d.webp": 3,
-    "11.gif": 3
+    "recherche-d.webp": 3
   },
   "masquees": [
     "08.webp",
     "09.webp",
-    "10.webp"
+    "07.webp"
   ],
   "petites": [
     "03.webp"
