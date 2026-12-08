@@ -2834,18 +2834,6 @@
         "sm": "/projects/montre-aiguilles-en-chaine/pendule-2-sm.webp",
         "width": 1600,
         "height": 1500
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-3.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-3-sm.webp",
-        "width": 1600,
-        "height": 800
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/pendule-4.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/pendule-4-sm.webp",
-        "width": 1600,
-        "height": 560
       }
     ]
   },
@@ -3296,74 +3284,74 @@
     "slug": "parc-parent-enfant",
     "title": "Parc parent-enfant",
     "cover": {
-      "src": "/projects/parc-parent-enfant/thumb.webp",
+      "src": "/projects/parc-parent-enfant/thumb-v2.webp",
       "width": 560,
       "height": 315
     },
     "images": [
       {
-        "src": "/projects/parc-parent-enfant/01.webp",
-        "sm": "/projects/parc-parent-enfant/01-sm.webp",
+        "src": "/projects/parc-parent-enfant/01-v2.webp",
+        "sm": "/projects/parc-parent-enfant/01-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/02.webp",
-        "sm": "/projects/parc-parent-enfant/02-sm.webp",
+        "src": "/projects/parc-parent-enfant/02-v2.webp",
+        "sm": "/projects/parc-parent-enfant/02-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/03.webp",
-        "sm": "/projects/parc-parent-enfant/03-sm.webp",
+        "src": "/projects/parc-parent-enfant/03-v2.webp",
+        "sm": "/projects/parc-parent-enfant/03-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/04.webp",
-        "sm": "/projects/parc-parent-enfant/04-sm.webp",
+        "src": "/projects/parc-parent-enfant/04-v2.webp",
+        "sm": "/projects/parc-parent-enfant/04-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/05.webp",
-        "sm": "/projects/parc-parent-enfant/05-sm.webp",
+        "src": "/projects/parc-parent-enfant/05-v2.webp",
+        "sm": "/projects/parc-parent-enfant/05-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/06.webp",
-        "sm": "/projects/parc-parent-enfant/06-sm.webp",
+        "src": "/projects/parc-parent-enfant/06-v2.webp",
+        "sm": "/projects/parc-parent-enfant/06-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/07.webp",
-        "sm": "/projects/parc-parent-enfant/07-sm.webp",
+        "src": "/projects/parc-parent-enfant/07-v2.webp",
+        "sm": "/projects/parc-parent-enfant/07-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/08.webp",
-        "sm": "/projects/parc-parent-enfant/08-sm.webp",
+        "src": "/projects/parc-parent-enfant/08-v2.webp",
+        "sm": "/projects/parc-parent-enfant/08-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/09.webp",
-        "sm": "/projects/parc-parent-enfant/09-sm.webp",
+        "src": "/projects/parc-parent-enfant/09-v2.webp",
+        "sm": "/projects/parc-parent-enfant/09-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/10.webp",
-        "sm": "/projects/parc-parent-enfant/10-sm.webp",
+        "src": "/projects/parc-parent-enfant/10-v2.webp",
+        "sm": "/projects/parc-parent-enfant/10-v2-sm.webp",
         "width": 1920,
         "height": 1080
       },
       {
-        "src": "/projects/parc-parent-enfant/11.webp",
-        "sm": "/projects/parc-parent-enfant/11-sm.webp",
+        "src": "/projects/parc-parent-enfant/11-v2.webp",
+        "sm": "/projects/parc-parent-enfant/11-v2-sm.webp",
         "width": 1920,
         "height": 1080
       }
