@@ -3289,6 +3289,12 @@
         "sm": "/projects/quatre-pieds-par-terre/06-sm.webp",
         "width": 2000,
         "height": 1429
+      },
+      {
+        "src": "/projects/quatre-pieds-par-terre/07.webp",
+        "sm": "/projects/quatre-pieds-par-terre/07-sm.webp",
+        "width": 704,
+        "height": 435
       }
     ]
   },
