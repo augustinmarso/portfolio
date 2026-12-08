@@ -15,6 +15,8 @@ import apercus from "@/data/apercus.json";
 
 const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
 const categories = (p: Project) => p.text?.themes?.join(" · ");
+// petit tag en haut à droite des ronds du plateau : le premier thème, sauf « objet » (presque tous l'ont) : alors celui d'après
+const petitTag = (p?: Project) => p?.text?.themes.find((t) => t !== "objet");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, gris très pâle, en trame de petits ronds (pas inversé : en négatif, le fond blanc des photos se couvrait de points et cachait l'objet) ;
@@ -423,10 +425,10 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     />
                   )}
                 </button>
-                {/* le premier tag du projet, petit, en haut à droite sur le bord du rond (caché quand le rond bouge) ; il mène à l'arborescence, ce tag choisi */}
-                {p?.text?.themes[0] && (
+                {/* le tag du projet (petitTag), petit, en haut à droite sur le bord du rond (caché quand le rond bouge) ; il mène à l'arborescence, ce tag choisi */}
+                {petitTag(p) && (
                   <Link
-                    href={`/?vue=arborescence&theme=${encodeURIComponent(p.text.themes[0])}`}
+                    href={`/?vue=arborescence&theme=${encodeURIComponent(petitTag(p)!)}`}
                     prefetch={false}
                     tabIndex={-1}
                     className={cn(
@@ -434,7 +436,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                       t || montre === i ? "pointer-events-none opacity-0" : "opacity-100"
                     )}
                   >
-                    {p.text.themes[0]}
+                    {petitTag(p)}
                   </Link>
                 )}
                 {/* au survol : de toutes petites flèches très fines et grises, dehors, juste au bord du rond, du côté de chaque case où il peut aller ;
@@ -714,10 +716,10 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 />
               )}
             </Link>
-            {/* le premier tag du projet, petit, en haut à droite sur le bord du rond (caché quand le rond bouge) */}
-            {p?.text?.themes[0] && (
+            {/* le tag du projet (petitTag), petit, en haut à droite sur le bord du rond (caché quand le rond bouge) */}
+            {petitTag(p) && (
               <Link
-                href={`/?vue=arborescence&theme=${encodeURIComponent(p.text.themes[0])}`}
+                href={`/?vue=arborescence&theme=${encodeURIComponent(petitTag(p)!)}`}
                 prefetch={false}
                 tabIndex={-1}
                 className={cn(
@@ -725,7 +727,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                   ici || montre === k ? "pointer-events-none opacity-0" : "opacity-100"
                 )}
               >
-                {p.text.themes[0]}
+                {petitTag(p)}
               </Link>
             )}
           </div>
