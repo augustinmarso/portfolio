@@ -8,27 +8,27 @@
   "accroche": "La chaise sur laquelle on a enfin le droit de se balancer.",
   "intro": "Je me suis toujours balancé sur ma chaise : en classe, à table, et surtout en terrasse, sur les chaises de café en bois courbé. Et on m'a toujours dit d'arrêter : « les quatre pieds par terre ! ». Ne pas avoir le droit de le faire est resté une frustration. Cette chaise y répond un peu. Elle part de la chaise de café, la Thonet n° 14 : quelques pièces de bois courbé, assemblées simplement. Mais le pied arrière se prolonge en patin : on bascule pour de vrai, on trouve le point d'équilibre, et si on va trop loin, le patin rattrape. Chêne savonné et assise en corde de papier, dans l'esprit du mobilier danois.",
   "captions": [
+    "La référence : la chaise de café Thonet n° 14, 1859 (photo Henry Townsend, Licence Art Libre)",
+    "L'atelier de cintrage Thonet, vers 1920 (photo du domaine public)",
+    "Le même geste aujourd'hui, chez TON, héritier de Thonet (photo TON design, CC BY-SA 4.0)",
+    "Toutes les pièces, à la manière de la Thonet n° 14",
     "À table, les quatre pieds par terre",
-    "En équilibre sur les patins",
+    "Vue éclatée : tenons ronds et mortaises",
     "Droite, penchée, en équilibre, rattrapée",
     "Le patin finit en bec de canard",
-    "Vue éclatée : tenons ronds et mortaises",
-    "La référence : la chaise de café Thonet n° 14, 1859 (photo Henry Townsend, Licence Art Libre)",
-    "Toutes les pièces, à la manière de la Thonet n° 14",
-    "L'atelier de cintrage Thonet, vers 1920 (photo du domaine public)",
-    "Le même geste aujourd'hui, chez TON, héritier de Thonet (photo TON design, CC BY-SA 4.0)"
+    "En équilibre sur les patins"
   ],
   "processus": [
-    5,
-    6,
-    7,
-    8
+    0,
+    1,
+    2,
+    3
   ],
   "etapes": {
     "09.webp": 1,
-    "06.webp": 2,
     "07.webp": 1,
-    "08.webp": 1
+    "08.webp": 1,
+    "06.webp": 2
   },
   "petites": [
     "09.webp"

@@ -11,50 +11,54 @@
   "accroche": "Vingt secondes de poignet, une noix de beurre, et le café se passe de prise électrique.",
   "intro": "Le sujet demandait une cafetière manuelle dans un esprit low-tech : simple, sobre, maîtrisable localement. L'enquête part du café au beurre, présent en Éthiopie avec le ghee, au Tibet avec le po cha baratté dans le chandong, puis électrifié aux États-Unis avec le Bulletproof. La cafetière retrouve ce geste sans électricité : le café est préparé, puis émulsionné avec une noix de beurre par barâtage manuel, 15 à 20 secondes pour une à deux tasses. Un outil simple, réparable et transmissible. La version finale sépare deux gestes sur un même axe : la manivelle presse le café par une vis creuse, et la poignée en T, qui traverse cette vis, baratte le beurre au fouet.",
   "captions": [
+    "Enquête : Éthiopie, Tibet et café Bulletproof",
+    "Croquis de recherche, premières silhouettes",
+    "Croquis : piston et module à émulsion",
+    "Recherche de forme, Sablier : cône sur cage ouverte",
+    "Modélisation dans Rhino",
+    "Maquette d'étude en carton : trépied, cuve et verseuse",
+    "Maquette en carton, de près : la poignée de la verseuse",
+    "Maquette en carton : la verseuse suspendue sous l'anneau",
+    "Première version : le fouet d'émulsion",
+    "Modèle 3D sans matière",
     "La cafetière au beurre (tasse : senorp3dro, Sketchfab, CC BY 4.0)",
     "Verser, presser, baratter",
     "Engrenages coniques : la manivelle entraîne la vis",
     "Le mécanisme sorti du cône, au-dessus de la tasse",
     "L'entonnoir à trois ailettes",
     "Vue arrière : la poignée du cône",
-    "Vue éclatée dans l'ordre de montage",
     "Éclaté au trait",
-    "Première version : le fouet d'émulsion",
-    "Enquête : Éthiopie, Tibet et café Bulletproof",
-    "Croquis de recherche, premières silhouettes",
-    "Croquis : piston et module à émulsion",
-    "Modèle 3D sans matière",
-    "Recherche de forme, Sablier : cône sur cage ouverte",
-    "Modélisation dans Rhino",
-    "Maquette d'étude en carton : trépied, cuve et verseuse",
-    "Maquette en carton, de près : la poignée de la verseuse",
-    "Maquette en carton : la verseuse suspendue sous l'anneau"
+    "Vue éclatée dans l'ordre de montage"
   ],
   "processus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
     8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    15,
-    16,
-    17,
-    14
+    9
   ],
   "etapes": {
-    "15.webp": 4,
     "18.webp": 1,
     "19.webp": 2,
     "20.webp": 2,
-    "22.webp": 4,
     "recherche-a.webp": 3,
     "rhino.webp": 3,
     "maquette-carton-a.webp": 3,
     "maquette-carton-b.webp": 3,
-    "maquette-carton-c.webp": 3
+    "maquette-carton-c.webp": 3,
+    "15.webp": 4,
+    "22.webp": 4
   },
   "logiciels": {
     "22.webp": "Rhino"
-  }
+  },
+  "petites": [
+    "18.webp",
+    "recherche-a.webp"
+  ]
 }
