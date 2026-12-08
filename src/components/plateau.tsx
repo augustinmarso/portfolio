@@ -13,7 +13,8 @@ const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, st
 const categories = (p: Project) => p.text?.themes?.join(" · ");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-// Ordinateur : plateau de jeu, chaque projet est un rond posé sur une grille (placés au hasard à chaque arrivée).
+// Ordinateur : plateau de jeu, chaque projet est un rond posé sur une grille (placés au hasard à la première arrivée,
+// puis gardés tels quels, poussées comprises, tant que l'onglet reste ouvert : en revenant, rien n'a bougé).
 // On tire un rond : il découvre son titre caché dessous, puis avance d'une case dans ce sens en poussant ceux qui sont
 // devant lui (les flèches du clavier aussi) ; l'animation finie, le projet s'ouvre. Remis à sa place ou cliqué : rien.
 // Téléphone : une longue bande verticale de ronds qui monte toute seule et défile au pouce ; le titre de chaque projet
@@ -35,12 +36,28 @@ export function Plateau({ projects, people = false, className }: { projects: Pro
   );
 }
 
+// place des ronds gardée pendant la visite (sessionStorage), une par taille de grille :
+// une fenêtre un moment plus petite n'efface pas l'ordre de la grande
+type Etat = { cols: number; rows: number; cases: number[] };
+const cle = (cols: number, rows: number) => `plateau-cases-${cols}x${rows}`;
+const relu = (cols: number, rows: number, n: number): number[] | null => {
+  try {
+    const cases = JSON.parse(sessionStorage.getItem(cle(cols, rows)) ?? "null") as number[] | null;
+    return cases?.length === n ? cases : null;
+  } catch {
+    return null;
+  }
+};
+
 const TOUCHES: Record<string, Direction> = { ArrowUp: "haut", ArrowDown: "bas", ArrowLeft: "gauche", ArrowRight: "droite" };
 
 function Grille({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
-  const [etat, setEtat] = useState<{ cols: number; rows: number; cases: number[] } | null>(null);
+  const [etat, setEtat] = useState<Etat | null>(null);
+  useEffect(() => {
+    if (etat) try { sessionStorage.setItem(cle(etat.cols, etat.rows), JSON.stringify(etat.cases)); } catch {}
+  }, [etat]);
   const [choisie, setChoisie] = useState<string | null>(null);
   const ouverture = useRef<ReturnType<typeof setTimeout>>(undefined); // projet qui va s'ouvrir après le glissé
   useEffect(() => () => clearTimeout(ouverture.current), []);
@@ -59,7 +76,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
       const { cols, rows } = grille(n, z.clientWidth / z.clientHeight);
       setEtat((o) => {
         if (o && o.cols === cols && o.rows === rows && o.cases.length === n) return o;
-        return { cols, rows, cases: depart(n, cols * rows) };
+        return { cols, rows, cases: relu(cols, rows, n) ?? depart(n, cols * rows) };
       });
     });
     ro.observe(z);
