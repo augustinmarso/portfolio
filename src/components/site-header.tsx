@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LienAccueil } from "@/components/lien-accueil";
 import { cn } from "@/lib/utils";
 import { SiteNav, type NavHref } from "@/components/site-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -6,9 +6,9 @@ import { ThemeToggle } from "@/components/theme-toggle";
 function Bar({ active }: { active: NavHref }) {
   return (
     <>
-      <Link href="/" className="text-lg font-bold tracking-tight">
+      <LienAccueil className="text-lg font-bold tracking-tight">
         augustin marsollier
-      </Link>
+      </LienAccueil>
       <div className="flex items-baseline gap-x-4 sm:gap-x-5">
         <SiteNav active={active} />
         <ThemeToggle />

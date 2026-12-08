@@ -13,6 +13,7 @@ const MindMap = dynamic(() => import("@/components/mind-map").then((m) => m.Mind
 import type { Project } from "@/lib/projects";
 import { Cercle } from "@/components/cercle";
 import { Plateau } from "@/components/plateau";
+import { CLE_VUE } from "@/components/lien-accueil";
 import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
 
 type View = "canvas" | "arborescence" | "cercle" | "plateau";
@@ -34,6 +35,10 @@ export function HomeViews({ projects, initial = "canvas", accueil }: { projects:
     if (v === "arborescence") setView(v);
     else if (accueil) setView(versVue(vueDuJour(accueil, aujourdhui())));
   }, [accueil]);
+  // la vue où l'on est : le nom du site et « index » y ramènent (lien-accueil.tsx)
+  useEffect(() => {
+    try { sessionStorage.setItem(CLE_VUE, view === "plateau" ? "plateau" : "index"); } catch {}
+  }, [view]);
 
   // Période choisie sur la ligne des années (toutes au départ).
   const years = useMemo(
