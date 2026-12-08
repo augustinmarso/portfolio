@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { Project } from "@/lib/projects";
+import { viewIndices, type Project } from "@/lib/projects";
 import { DIRECTIONS, deplace, depart, grille, type Direction } from "@/lib/plateau";
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
@@ -13,21 +13,24 @@ const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, st
 const categories = (p: Project) => p.text?.themes?.join(" · ");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-// sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, gris très pâle, en trame de petits ronds (pas inversé : en négatif, le fond blanc des photos se couvrait de points et cachait l'objet) ; « open » sur une pastille
+// sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, gris très pâle, en trame de petits ronds (pas inversé : en négatif, le fond blanc des photos se couvrait de points et cachait l'objet) ;
+// l'image est la première planche « produit » de la page projet (pas la miniature) ; « open » fin, sur une pastille claire
 // trame : l'image floutée + une grille de points en dégradé, fondues en « screen » puis seuillées par un fort contraste ;
 // plus l'endroit est sombre, plus le point est gros. multiply : le blanc disparaît sur le fond du site, il ne reste que des points gris pâles
 const TRAME = { backgroundImage: "radial-gradient(circle, #000 0, #fff 4px)", backgroundSize: "4px 4px" };
 function Apercu({ p }: { p: Project }) {
+  const n = viewIndices(p, "produit")[0];
+  const im = n === undefined ? p.cover : p.images[n];
   return (
     <>
       <span className="absolute inset-0 overflow-hidden rounded-full opacity-30 mix-blend-multiply">
         <span className="relative block size-full bg-white [filter:contrast(20)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.cover.sm ?? p.cover.src} alt="" decoding="async" draggable={false} style={cadreDe(p)} className="absolute inset-0 size-full object-cover blur-[1px] brightness-60 grayscale" />
+          <img src={im.sm ?? im.src} alt="" decoding="async" draggable={false} style={n === undefined ? cadreDe(p) : undefined} className="absolute inset-0 size-full object-cover blur-[1px] brightness-60 grayscale" />
           <span className="absolute inset-0 mix-blend-screen" style={TRAME} />
         </span>
       </span>
-      <span className="absolute inset-0 grid place-content-center"><span className="rounded-full bg-foreground px-2 py-px text-xs font-semibold tracking-wide text-background">open</span></span>
+      <span className="absolute inset-0 grid place-content-center"><span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">open</span></span>
     </>
   );
 }
