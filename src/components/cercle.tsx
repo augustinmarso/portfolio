@@ -72,10 +72,16 @@ export function Cercle({ projects, people = false, className }: { projects: Proj
 
         <div className="pointer-events-none absolute inset-[22%] grid place-items-center text-center">
           {vu ? (
-            <p className="text-balance text-[clamp(14px,calc(var(--d)*0.035),22px)] font-semibold">
-              {vu.title}
-              {vu.text?.year && <span className="block text-sm font-normal text-muted-foreground">{vu.text.year}</span>}
-            </p>
+            // le projet survolé : titre et année, sa grande phrase, puis le contexte et les thèmes
+            <div className="flex max-w-full flex-col items-center gap-[clamp(4px,calc(var(--d)*0.012),10px)] text-balance">
+              <p className="text-[clamp(14px,calc(var(--d)*0.035),22px)] font-semibold leading-tight">
+                {vu.title}
+                {vu.text?.year && <span className="block text-sm font-normal text-muted-foreground">{vu.text.year}</span>}
+              </p>
+              {vu.text?.accroche && <p className="text-[clamp(11px,calc(var(--d)*0.022),16px)] leading-snug">{vu.text.accroche}</p>}
+              {vu.text?.context && <p className="text-[clamp(10px,calc(var(--d)*0.018),13px)] leading-snug text-muted-foreground">{vu.text.context}</p>}
+              {!!vu.text?.themes?.length && <p className="text-[clamp(10px,calc(var(--d)*0.018),13px)] text-muted-foreground">{vu.text.themes.join(" · ")}</p>}
+            </div>
           ) : (
             <p className="text-balance text-[clamp(11px,calc(var(--d)*0.022),16px)] text-muted-foreground">{SITE_DESCRIPTION}</p>
           )}

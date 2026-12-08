@@ -31,8 +31,9 @@ export function HomeViews({ projects, initial = "canvas", accueil }: { projects:
   // la page est exportée en statique, l'adresse n'est connue que dans le navigateur.
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get("vue");
+    // ?vue=cercle : le rond « cercle » du plateau
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (v === "arborescence") setView(v);
+    if (v === "arborescence" || v === "cercle") setView(v);
     else if (accueil) setView(versVue(vueDuJour(accueil, aujourdhui())));
   }, [accueil]);
   // la vue où l'on est : le nom du site et « index » y ramènent (lien-accueil.tsx)

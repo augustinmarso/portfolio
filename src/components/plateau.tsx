@@ -82,6 +82,45 @@ const relu = (cols: number, rows: number, n: number): number[] | null => {
 
 const TOUCHES: Record<string, Direction> = { ArrowUp: "haut", ArrowDown: "bas", ArrowLeft: "gauche", ArrowRight: "droite" };
 
+// deux ronds de plus que les projets : « am » (le logo du site), qu'on tire vers une page du site, une par direction,
+// et « cercle », les couvertures en miniature qui tournent, qui mène à la vue cercle (un clic suffit)
+const PAGES: Record<Direction, { href: string; label: string }> = {
+  gauche: { href: "/cv", label: "cv" },
+  droite: { href: "/pourquoi", label: "pourquoi" },
+  haut: { href: "/processus", label: "processus" },
+  bas: { href: "/contact", label: "contact" },
+};
+const VERS_CERCLE = "/?vue=cercle";
+type Piece = { cle: string; titre: string; p?: Project; href: (d: Direction) => string };
+
+// le cercle en miniature : un petit rond par projet sur un anneau qui tourne lentement
+function MiniCercle({ projects }: { projects: Project[] }) {
+  const n = projects.length;
+  const cote = Math.min(15, ((2 * Math.PI * 38) / Math.max(n, 1)) * 0.85);
+  return (
+    <span className="absolute inset-0 bg-background">
+      <span className="absolute inset-0 [animation:cercle-tourne_60s_linear_infinite] motion-reduce:[animation:none]">
+        {projects.map((p, i) => {
+          const a = (i / n) * 2 * Math.PI - Math.PI / 2;
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={p.slug}
+              src={p.cover.sm ?? p.cover.src}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              style={{ ...cadreDe(p), width: `${cote}%`, left: `${50 + 38 * Math.cos(a)}%`, top: `${50 + 38 * Math.sin(a)}%` }}
+              className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full object-cover"
+            />
+          );
+        })}
+      </span>
+    </span>
+  );
+}
+
 function Grille({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
@@ -99,6 +138,13 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   // petites flèches du survol : cachées dès qu'on clique le rond, elles reviennent au survol suivant
   const [sansFleches, setSansFleches] = useState<number | null>(null);
   const n = projects.length;
+  const AM = n; // les projets d'abord, puis « am » et « cercle »
+  const pieces: Piece[] = [
+    ...projects.map((p) => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` })),
+    { cle: "am", titre: "augustin marsollier", href: (d: Direction) => PAGES[d].href },
+    { cle: "cercle", titre: "cercle", href: () => VERS_CERCLE },
+  ];
+  const m = pieces.length;
   const router = useRouter();
 
   useEffect(() => {
@@ -106,15 +152,28 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
     if (!z) return;
     const ro = new ResizeObserver(() => {
       if (!z.clientWidth || !z.clientHeight) return;
-      const { cols, rows } = grille(n, z.clientWidth / z.clientHeight);
+      const { cols, rows } = grille(m, z.clientWidth / z.clientHeight);
       setEtat((o) => {
-        if (o && o.cols === cols && o.rows === rows && o.cases.length === n) return o;
-        return { cols, rows, cases: relu(cols, rows, n) ?? depart(n, cols * rows) };
+        if (o && o.cols === cols && o.rows === rows && o.cases.length === m) return o;
+        // « am » part du milieu (ses quatre pages à portée), les autres au hasard sur les cases restantes
+        const centre = Math.floor(rows / 2) * cols + Math.floor(cols / 2);
+        const autres = depart(m - 1, cols * rows - 1).map((c) => (c >= centre ? c + 1 : c));
+        return { cols, rows, cases: relu(cols, rows, m) ?? [...autres.slice(0, AM), centre, ...autres.slice(AM)] };
       });
     });
     ro.observe(z);
     return () => ro.disconnect();
-  }, [n]);
+  }, [m, AM]);
+
+  // où ce rond peut aller : « am » vers toute case voisine dans la grille (même si la file devant est pleine : la page s'ouvre sans pousser),
+  // les autres seulement s'il reste une case vide avant le bord
+  const peut = (i: number, d: Direction) => {
+    if (!etat) return false;
+    if (i !== AM) return deplace(etat.cases, etat.cols, etat.rows, i, d) !== etat.cases;
+    const [dx, dy] = DIRECTIONS[d];
+    const col = (etat.cases[i] % etat.cols) + dx, row = Math.floor(etat.cases[i] / etat.cols) + dy;
+    return col >= 0 && row >= 0 && col < etat.cols && row < etat.rows;
+  };
 
   // sens du glissé une fois assez loin pour pousser (un tiers de rond), sinon null
   const sens = (dx: number, dy: number, w: number): Direction | null =>
@@ -124,7 +183,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   const cibles =
     tire && etat
       ? (Object.keys(DIRECTIONS) as Direction[]).flatMap((dir) => {
-          if (deplace(etat.cases, etat.cols, etat.rows, tire.i, dir) === etat.cases) return [];
+          if (!peut(tire.i, dir)) return [];
           const [dx, dy] = DIRECTIONS[dir];
           const c = etat.cases[tire.i];
           const col = (c % etat.cols) + dx, row = Math.floor(c / etat.cols) + dy;
@@ -135,7 +194,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
 
   const bouge = (i: number, dir: Direction) => {
     if (!etat) return;
-    setChoisie(projects[i].slug);
+    setChoisie(pieces[i].cle);
     setEtat({ ...etat, cases: deplace(etat.cases, etat.cols, etat.rows, i, dir) });
   };
 
@@ -156,26 +215,29 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
             <span
               key={dir}
               aria-hidden
-              className="pointer-events-none absolute left-0 top-0 animate-in fade-in"
+              // « am » : le nom de la page passe au-dessus du rond voisin, pour qu'on le lise même sur une case prise
+              className={cn("pointer-events-none absolute left-0 top-0 animate-in fade-in", tire?.i === AM && "z-30")}
               style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
             >
-              {libre && tire ? (
+              {libre && tire && pieces[tire.i].p ? (
                 // case libre : aperçu du projet tiré, à la taille du rond
                 <span className={cn("absolute inset-[13%] rounded-full border transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
-                  <Apercu p={projects[tire.i]} k={k} />
+                  <Apercu p={pieces[tire.i].p!} k={k} />
                 </span>
               ) : (
+                // « am » : le nom de la page à la place de « open »
                 <span className={cn("absolute inset-[7%] grid place-content-center rounded-full border text-sm font-light tracking-wide text-foreground/30 transition-colors duration-200", vise === dir ? "border-foreground/60" : "border-foreground/25")}>
-                  open
+                  {tire?.i === AM ? <span className="rounded-full bg-background/85 px-2 py-px text-foreground/80">{PAGES[dir].label}</span> : "open"}
                 </span>
               )}
             </span>
           ))}
-          {projects.map((p, i) => {
-            const cadre = cadreDe(p);
+          {pieces.map((piece, i) => {
+            const p = piece.p;
+            const cadre = p ? cadreDe(p) : undefined;
             const c = etat.cases[i];
             const col = c % etat.cols, row = Math.floor(c / etat.cols);
-            const sel = choisie === p.slug;
+            const sel = choisie === piece.cle;
             const t = tire?.i === i ? tire : null;
             // le rond tiré suit le pointeur (comme sur téléphone), freiné : il découvre le titre caché dessous ;
             // lâché, il avance d'une case dans ce sens et pousse ceux qui sont devant lui
@@ -183,10 +245,10 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
             const freine = (d: number, w: number) => Math.sign(d) * (Math.abs(d) < w ? Math.abs(d) : w + (Math.abs(d) - w) * 0.25);
             const suit = t ? { x: freine(t.dx, t.w), y: freine(t.dy, t.w) } : null;
             // les directions où ce rond peut être poussé (case vide avant le bord)
-            const possibles = (Object.keys(DIRECTIONS) as Direction[]).filter((d) => deplace(etat.cases, etat.cols, etat.rows, i, d) !== etat.cases);
+            const possibles = (Object.keys(DIRECTIONS) as Direction[]).filter((d) => peut(i, d));
             return (
               <div
-                key={p.slug}
+                key={piece.cle}
                 className={cn(
                   "group absolute left-0 top-0 transition-transform duration-500 hover:z-10 focus-within:z-10 motion-reduce:transition-none",
                   DOUX,
@@ -196,7 +258,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
               >
                 {/* le titre seul, au milieu, caché sous le rond (comme sur téléphone) */}
                 <Link
-                  href={`/projets/${p.slug}`}
+                  href={piece.href("gauche")}
                   prefetch={false}
                   tabIndex={-1}
                   className={cn(
@@ -206,19 +268,29 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     t ? "opacity-100" : "opacity-0"
                   )}
                 >
-                  {p.title}
+                  {piece.titre}
                 </Link>
                 <button
                   type="button"
                   aria-pressed={sel}
-                  aria-label={`${p.title} : le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)`}
+                  aria-label={
+                    i === AM
+                      ? "augustin marsollier : le glisser à gauche pour le cv, à droite pour pourquoi, en haut pour processus, en bas pour contact (au clavier : les flèches)"
+                      : p
+                      ? `${p.title} : le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)`
+                      : "cercle : cliquer pour voir tous les projets en cercle"
+                  }
                   onClick={(e) => {
                     if (aGlisse.current) { aGlisse.current = false; return; }
                     // on n'entre qu'en glissant le rond d'un côté : un clic de souris ne fait rien ; Entrée au clavier ouvre
-                    if (e.detail === 0) router.push(`/projets/${p.slug}`);
+                    // (« cercle » : un clic suffit ; « am » : seulement en glissant, une page par direction)
+                    if (!p && i !== AM) router.push(VERS_CERCLE);
+                    else if (p && e.detail === 0) router.push(piece.href("droite"));
                   }}
                   onKeyDown={(e) => {
-                    if (TOUCHES[e.key]) { e.preventDefault(); bouge(i, TOUCHES[e.key]); }
+                    const d = TOUCHES[e.key];
+                    if (d && i === AM) { e.preventDefault(); if (peut(i, d)) { bouge(i, d); ouverture.current = setTimeout(() => router.push(PAGES[d].href), 560); } }
+                    else if (d) { e.preventDefault(); bouge(i, d); }
                     else if (e.key === "Escape") setChoisie(null);
                   }}
                   onPointerDown={(e) => {
@@ -242,10 +314,12 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     const dx = e.clientX - t.x, dy = e.clientY - t.y;
                     // lâché près de sa place (remis sur son titre) : il revient, rien ne s'ouvre
                     const dir = sens(dx, dy, t.w);
-                    if (!dir) return;
+                    // « cercle » : un simple clic (lâché sur place) ouvre la vue cercle
+                    if (!dir && !p && i !== AM) router.push(VERS_CERCLE);
+                    if (!dir || (i === AM && !peut(i, dir))) return;
                     bouge(i, dir);
                     // une fois le rond arrivé (transition de 500 ms plus haut), on entre dans le projet
-                    ouverture.current = setTimeout(() => router.push(`/projets/${p.slug}`), 560);
+                    ouverture.current = setTimeout(() => router.push(piece.href(dir)), 560);
                   }}
                   onPointerCancel={() => { prise.current = null; setTire(null); }}
                   onPointerLeave={() => setSansFleches((k) => (k === i ? null : k))}
@@ -257,10 +331,19 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                     sel && "shadow-md"
                   )}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.cover.sm ?? p.cover.src} alt="" decoding="async" draggable={false} style={cadre} className="block size-full object-cover" />
+                  {!p ? (
+                    i === AM ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
+                    ) : (
+                      <MiniCercle projects={projects} />
+                    )
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={p.cover.sm ?? p.cover.src} alt="" decoding="async" draggable={false} style={cadre} className="block size-full object-cover" />
+                  )}
                   {/* même survol que sur l'index : l'autre image de la paire (avec ou sans la personne) */}
-                  {p.hover && (
+                  {p?.hover && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={p.hover.sm ?? p.hover.src}
