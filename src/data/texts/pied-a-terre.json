@@ -19,20 +19,29 @@
     "Le grand trou sous le pied",
     "La paire vue de dessus",
     "Profil de la version à lacets",
-    "Coque moulée, avec anse au talon",
-    "Coque moulée, sans anse",
-    "Profil de la version finale"
+    "Profil à lacets",
+    "Premier profil moulé",
+    "Profil final",
+    "Profil de la version finale",
+    "Version à lacets, de face et de profil",
+    "Version finale, de face et de profil"
   ],
   "processus": [
     9,
     10,
     11,
-    12
+    12,
+    13,
+    14,
+    15
   ],
   "etapes": {
     "10.webp": 2,
-    "11.webp": 3,
+    "11.webp": 2,
     "12.webp": 3,
-    "13.webp": 4
+    "13.webp": 4,
+    "14.webp": 4,
+    "15.webp": 4,
+    "16.webp": 4
   }
 }
