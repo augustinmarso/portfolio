@@ -242,27 +242,30 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                       )}
                     />
                   )}
-                  {/* au survol : de toutes petites flèches très fines et grises partent du centre vers chaque côté où le rond peut aller */}
-                  {!t && sansFleches !== i && possibles.map((d) => {
-                    const [dx, dy] = DIRECTIONS[d];
-                    return (
-                      <svg
-                        key={d}
-                        aria-hidden
-                        viewBox="0 0 10 10"
-                        style={{ "--dx": dx, "--dy": dy } as React.CSSProperties}
-                        className={cn(
-                          "pointer-events-none absolute left-1/2 top-1/2 size-2.5 text-neutral-300 opacity-0 [filter:drop-shadow(0_0_1px_rgb(0_0_0/0.35))] transition-[opacity,translate] duration-500 motion-reduce:transition-none",
-                          "[translate:calc(-50%+var(--dx)*80%)_calc(-50%+var(--dy)*80%)] group-hover:opacity-100 group-hover:[translate:calc(-50%+var(--dx)*230%)_calc(-50%+var(--dy)*230%)]",
-                          DOUX
-                        )}
-                      >
-                        <path d="M3.5 2 6.5 5 3.5 8" transform={`rotate(${Math.atan2(dy, dx) * 57.2958} 5 5)`} fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    );
-                  })}
                 </button>
-
+                {/* au survol : de toutes petites flèches très fines et grises, dehors, juste au bord du rond, du côté de chaque case où il peut aller ;
+                    elles arrivent en glissant vers l'extérieur (même boîte que le rond, qui grossit de 10 % au survol) */}
+                {!t && sansFleches !== i && (
+                  <span aria-hidden className="pointer-events-none absolute inset-[13%]">
+                    {possibles.map((d) => {
+                      const [dx, dy] = DIRECTIONS[d];
+                      return (
+                        <svg
+                          key={d}
+                          viewBox="0 0 10 10"
+                          style={{ "--dx": dx, "--dy": dy, left: `calc(50% + ${dx} * (55% + 9px))`, top: `calc(50% + ${dy} * (55% + 9px))` } as React.CSSProperties}
+                          className={cn(
+                            "absolute size-2.5 text-neutral-400 opacity-0 transition-[opacity,translate] duration-500 motion-reduce:transition-none",
+                            "[translate:calc(-50%-var(--dx)*7px)_calc(-50%-var(--dy)*7px)] group-hover:opacity-100 group-hover:[translate:-50%_-50%]",
+                            DOUX
+                          )}
+                        >
+                          <path d="M3.5 2 6.5 5 3.5 8" transform={`rotate(${Math.atan2(dy, dx) * 57.2958} 5 5)`} fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      );
+                    })}
+                  </span>
+                )}
               </div>
             );
           })}
