@@ -399,12 +399,21 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
 
 function Bande({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const bande = useRef<HTMLDivElement>(null);
-  const n = projects.length;
+  // les projets, avec « am » en tête (on le voit en arrivant) et « cercle » au milieu
+  const moitie = Math.ceil(projects.length / 2);
+  const versProjet = (p: Project): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` });
+  const liste: Piece[] = [
+    { cle: "am", titre: "augustin marsollier", href: (d) => PAGES[d].href },
+    ...projects.slice(0, moitie).map(versProjet),
+    { cle: "cercle", titre: "cercle", href: () => VERS_CERCLE },
+    ...projects.slice(moitie).map(versProjet),
+  ];
+  const n = liste.length;
   // la liste est posée trois fois : on défile dans celle du milieu et on saute d'une longueur aux bords (bande sans fin)
-  const tour = [...projects, ...projects, ...projects];
-  // rond poussé de côté par le pouce : son titre, caché dessous, apparaît
-  const [pousse, setPousse] = useState<{ k: number; dx: number; tient: boolean; loin?: boolean } | null>(null);
-  const depart = useRef<{ k: number; x: number } | null>(null);
+  const tour = [...liste, ...liste, ...liste];
+  // rond poussé par le pouce (de côté ; « am » aussi vers le haut ou le bas) : son titre, caché dessous, apparaît
+  const [pousse, setPousse] = useState<{ k: number; dx: number; dy: number; tient: boolean; vise?: Direction | null } | null>(null);
+  const depart = useRef<{ k: number; x: number; y: number } | null>(null);
   const aGlisse = useRef(false);
   const retour = useRef<ReturnType<typeof setTimeout>>(undefined);
   const router = useRouter();
@@ -463,94 +472,132 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
     };
   }, [n]);
 
-  if (!n) return null;
+  if (!projects.length) return null;
+  // sens du glissé une fois assez loin (un tiers de rond) : de côté pour tous ; « am » aussi en haut ou en bas, ses quatre pages
+  const sensBande = (dx: number, dy: number, w: number, quatre: boolean): Direction | null =>
+    quatre && Math.abs(dy) > Math.abs(dx)
+      ? Math.abs(dy) < w * 0.35 ? null : dy > 0 ? "bas" : "haut"
+      : Math.abs(dx) < w * 0.35 ? null : dx > 0 ? "droite" : "gauche";
   return (
     <div ref={bande} className={cn("no-scrollbar overflow-hidden", className)}>
       {tour.map((q, k) => {
         const ici = pousse?.k === k ? pousse : null;
         const cache = k < n || k >= 2 * n; // copies de bord : hors du clavier et des lecteurs d'écran
+        const am = q.cle === "am";
+        const p = q.p;
         return (
-          <div key={k} aria-hidden={cache} className="relative mx-auto my-5 aspect-square w-[58vw] max-w-72">
-            {/* comme aux échecs : pendant qu'on pousse, un rond gris fin de chaque côté ; plus foncé quand on y est */}
+          <div key={k} aria-hidden={cache} className={cn("relative mx-auto my-5 aspect-square w-[58vw] max-w-72", ici && "z-10")}>
+            {/* comme aux échecs : pendant qu'on pousse, un rond gris fin de chaque côté (et dessus, dessous pour « am ») ; plus foncé quand on y est */}
             {ici?.tient &&
-              ([-1, 1] as const).map((cote) => (
-                <span
-                  key={cote}
-                  aria-hidden
-                  className={cn(
-                    "pointer-events-none absolute inset-0 rounded-full border transition-colors duration-200 animate-in fade-in",
-                    cote < 0 ? "-translate-x-[60%]" : "translate-x-[60%]",
-                    ici.loin && Math.sign(ici.dx) === cote ? "border-foreground/60" : "border-foreground/25"
-                  )}
-                >
-                  {/* aperçu grisé et inversé du projet, « open » au centre */}
-                  <Apercu p={q} k={cote < 0 ? 0 : 1} />
-                </span>
-              ))}
+              (am ? (Object.keys(PAGES) as Direction[]) : (["gauche", "droite"] as Direction[])).map((dir, j) => {
+                const [ux, uy] = DIRECTIONS[dir];
+                return (
+                  <span
+                    key={dir}
+                    aria-hidden
+                    style={{ translate: `${ux * 60}% ${uy * 60}%` }}
+                    className={cn(
+                      "pointer-events-none absolute inset-0 rounded-full border transition-colors duration-200 animate-in fade-in",
+                      ici.vise === dir ? "border-foreground/60" : "border-foreground/25"
+                    )}
+                  >
+                    {p ? (
+                      // aperçu du projet en trame, « open » au centre
+                      <Apercu p={p} k={j} />
+                    ) : (
+                      // « am » : le nom de la page ; « cercle » : open (rapproché du rond, pour ne pas être coupé au bord de l'écran)
+                      <span className="absolute inset-0 grid place-content-center" style={{ translate: `${-ux * 30}% ${-uy * 30}%` }}>
+                        <span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">{am ? PAGES[dir].label : "open"}</span>
+                      </span>
+                    )}
+                  </span>
+                );
+              })}
             {/* le titre, caché sous le rond */}
             <p className="absolute inset-[14%] grid place-content-center text-balance text-center">
-              <span className="text-lg font-semibold leading-tight">{q.title}</span>
-              {categories(q) && <span className="mt-1 text-xs text-muted-foreground">{categories(q)}</span>}
+              <span className="text-lg font-semibold leading-tight">{q.titre}</span>
+              {p && categories(p) && <span className="mt-1 text-xs text-muted-foreground">{categories(p)}</span>}
             </p>
             <Link
-              href={`/projets/${q.slug}`}
+              href={q.href("gauche")}
               prefetch={false}
-              aria-label={q.title}
+              aria-label={
+                am
+                  ? "augustin marsollier : le glisser à gauche pour le cv, à droite pour pourquoi, en haut pour processus, en bas pour contact"
+                  : p
+                  ? q.titre
+                  : "cercle : toucher pour voir tous les projets en cercle"
+              }
               tabIndex={cache ? -1 : undefined}
               draggable={false}
-              // glissé de côté au pouce, seul geste possible (la bande défile toute seule, pas au pouce : demande d'Augustin) : le rond suit, freiné, puis revient
+              // glissé au pouce, seul geste possible (la bande défile toute seule, pas au pouce : demande d'Augustin) : le rond suit, freiné, puis revient
               onPointerDown={(e) => {
                 clearTimeout(retour.current);
                 // le rond garde le pointeur même quand il sort du rond (souris) ; au doigt c'est déjà le cas
                 e.currentTarget.setPointerCapture(e.pointerId);
-                depart.current = { k, x: e.clientX };
+                depart.current = { k, x: e.clientX, y: e.clientY };
                 aGlisse.current = false;
               }}
               onPointerMove={(e) => {
                 const d = depart.current;
                 if (!d || d.k !== k) return;
-                const dx = e.clientX - d.x;
-                if (Math.abs(dx) > 8) aGlisse.current = true;
+                let dx = e.clientX - d.x, dy = am ? e.clientY - d.y : 0;
+                if (Math.abs(dy) > Math.abs(dx)) dx = 0; else dy = 0; // un seul sens à la fois
+                if (Math.max(Math.abs(dx), Math.abs(dy)) > 8) aGlisse.current = true;
                 // suit le pouce librement jusqu'à presque tout son diamètre (titre tout découvert), puis plus durement
-                const w = e.currentTarget.offsetWidth * 0.95, a = Math.abs(dx);
-                setPousse({ k, dx: Math.sign(dx) * (a < w ? a : w + (a - w) * 0.25), tient: true, loin: a >= w * (0.35 / 0.95) });
+                const w = e.currentTarget.offsetWidth, l = w * 0.95;
+                const freine = (v: number) => Math.sign(v) * (Math.abs(v) < l ? Math.abs(v) : l + (Math.abs(v) - l) * 0.25);
+                setPousse({ k, dx: freine(dx), dy: freine(dy), tient: true, vise: sensBande(dx, dy, w, am) });
               }}
               onPointerUp={(e) => {
                 const d = depart.current;
                 depart.current = null;
-                const dx = d?.k === k ? e.clientX - d.x : 0, w = e.currentTarget.offsetWidth;
-                if (Math.abs(dx) >= w * 0.35) {
-                  // glissé assez loin d'un côté : le rond sort de ce côté, puis le projet s'ouvre
-                  setPousse({ k, dx: Math.sign(dx) * w * 1.3, tient: false });
-                  retour.current = setTimeout(() => router.push(`/projets/${q.slug}`), 600);
+                const w = e.currentTarget.offsetWidth;
+                const dir = d?.k === k ? sensBande(e.clientX - d.x, am ? e.clientY - d.y : 0, w, am) : null;
+                if (dir) {
+                  // glissé assez loin : le rond sort de ce côté, puis le projet (ou la page) s'ouvre
+                  const [ux, uy] = DIRECTIONS[dir];
+                  setPousse({ k, dx: ux * w * 1.3, dy: uy * w * 1.3, tient: false });
+                  retour.current = setTimeout(() => router.push(q.href(dir)), 600);
                   return;
                 }
+                // « cercle » : un simple toucher ouvre la vue cercle
+                if (q.cle === "cercle" && !aGlisse.current) { router.push(VERS_CERCLE); return; }
                 // lâché près de sa place : il revient sur son titre, rien ne s'ouvre
                 setPousse((o) => (o ? { ...o, tient: false } : o));
                 retour.current = setTimeout(() => setPousse(null), 1400);
               }}
               onPointerCancel={() => { depart.current = null; setPousse(null); }}
-              // on n'entre qu'en glissant d'un côté : un toucher seul ne fait rien ; Entrée au clavier ouvre
+              // on n'entre qu'en glissant : un toucher seul ne fait rien (sauf « cercle », plus haut) ; Entrée au clavier ouvre
               onClick={(e) => { if (aGlisse.current || e.detail !== 0) e.preventDefault(); }}
-              style={ici ? { translate: `${ici.dx}px 0` } : undefined}
+              style={ici ? { translate: `${ici.dx}px ${ici.dy}px` } : undefined}
               className={cn(
                 "absolute inset-0 block touch-none overflow-hidden rounded-full shadow-sm motion-reduce:transition-none",
                 ici?.tient ? "transition-none" : "transition-[translate] duration-700",
                 DOUX
               )}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={q.cover.sm ?? q.cover.src} alt="" loading="lazy" decoding="async" draggable={false} style={cadreDe(q)} className="block size-full object-cover" />
+              {!p ? (
+                am ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
+                ) : (
+                  <MiniCercle projects={projects} />
+                )
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.cover.sm ?? p.cover.src} alt="" loading="lazy" decoding="async" draggable={false} style={cadreDe(p)} className="block size-full object-cover" />
+              )}
               {/* rond poussé : l'image avec la main arrive depuis le bas (ou reste, en mode « les gens ») */}
-              {q.hover && (
+              {p?.hover && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={q.hover.sm ?? q.hover.src}
+                  src={p.hover.sm ?? p.hover.src}
                   alt=""
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  style={cadreDe(q)}
+                  style={cadreDe(p)}
                   className={cn(
                     "pointer-events-none absolute inset-0 size-full object-cover transition-[clip-path] duration-500",
                     DOUX,
