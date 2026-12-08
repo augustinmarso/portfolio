@@ -8,26 +8,33 @@ import { DIRECTIONS, deplace, depart, grille, type Direction } from "@/lib/plate
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
+// aperçus des cases libres : 2 images choisies à la main par projet, avec leur lumière (script : C:/claude/3d/_captures-portfolio/scripts/apercus_trame.py)
+import apercus from "@/data/apercus.json";
 
 const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
 const categories = (p: Project) => p.text?.themes?.join(" · ");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, gris très pâle, en trame de petits ronds (pas inversé : en négatif, le fond blanc des photos se couvrait de points et cachait l'objet) ;
-// images de l'intérieur de la page projet, une par case libre, à partir de la 2e planche « produit » (la 1re ressemble à la miniature) ; « open » fin, sur une pastille claire
+// images de l'intérieur de la page projet, choisies une à une pour bien rendre en points (apercus.json : fichier, brightness b, contrast c
+// qui gardent le fond clair et font sortir l'objet) ; une par case libre ; « open » fin, sur une pastille claire
 // trame : l'image floutée + une grille de points en dégradé, fondues en « screen » puis seuillées par un fort contraste ;
 // plus l'endroit est sombre, plus le point est gros. multiply : le blanc disparaît sur le fond du site, il ne reste que des points gris pâles
 const TRAME = { backgroundImage: "radial-gradient(circle, #000 0, #fff 4px)", backgroundSize: "4px 4px" };
 function Apercu({ p, k }: { p: Project; k: number }) {
+  const choix = (apercus as Record<string, { f: string; b: number; c: number }[]>)[p.slug];
+  const ch = choix?.[k % choix.length];
+  const trouvee = ch && p.images.find((i) => i.src.endsWith("/" + ch.f));
+  // projet ajouté depuis le choix : 2e planche « produit » et lumière par défaut
   const produit = viewIndices(p, "produit");
-  const n = produit.length ? produit[(1 + k) % produit.length] : undefined;
-  const im = n === undefined ? p.cover : p.images[n];
+  const im = trouvee || (produit.length ? p.images[produit[(1 + k) % produit.length]] : p.cover);
+  const filtre = `blur(1px) brightness(${trouvee ? ch.b : 0.6}) contrast(${trouvee ? ch.c : 1}) grayscale(1)`;
   return (
     <>
       <span className="absolute inset-0 overflow-hidden rounded-full opacity-30 mix-blend-multiply">
         <span className="relative block size-full bg-white [filter:contrast(20)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={im.sm ?? im.src} alt="" decoding="async" draggable={false} style={n === undefined ? cadreDe(p) : undefined} className="absolute inset-0 size-full object-cover blur-[1px] brightness-60 grayscale" />
+          <img src={im.sm ?? im.src} alt="" decoding="async" draggable={false} style={{ filter: filtre, ...(im === p.cover ? cadreDe(p) : {}) }} className="absolute inset-0 size-full object-cover" />
           <span className="absolute inset-0 mix-blend-screen" style={TRAME} />
         </span>
       </span>
