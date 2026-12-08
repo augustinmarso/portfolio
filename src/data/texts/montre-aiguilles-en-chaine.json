@@ -57,8 +57,9 @@
     "pendule-4.webp": 3,
     "pendule-5.webp": 3
   },
-  "grandes": [
+  "petites": [
+    "pendule-2.webp",
     "pendule-1.webp",
-    "pendule-2.webp"
+    "pendule-ref-4.webp"
   ]
 }
