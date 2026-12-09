@@ -3591,6 +3591,12 @@
         "sm": "/projects/pied-a-terre/09-sm.webp",
         "width": 1600,
         "height": 2000
+      },
+      {
+        "src": "/projects/pied-a-terre/30.webp",
+        "sm": "/projects/pied-a-terre/30-sm.webp",
+        "width": 1650,
+        "height": 2000
       }
     ]
   }
