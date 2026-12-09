@@ -40,7 +40,8 @@
     "Jaune : bec",
     "Jaune : bouton",
     "Jaune : stries",
-    "Trois prises imprimées sur des barres"
+    "Trois prises imprimées sur des barres",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     0,
@@ -52,7 +53,8 @@
     6,
     7,
     8,
-    9
+    9,
+    29
   ],
   "etapes": {
     "19.webp": 1,
@@ -64,6 +66,7 @@
     "23.webp": 4,
     "21.webp": 4,
     "01.webp": 5,
-    "exposition.webp": 5
+    "exposition.webp": 5,
+    "moodboard.webp": 1
   }
 }

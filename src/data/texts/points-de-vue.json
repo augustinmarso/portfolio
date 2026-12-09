@@ -42,7 +42,8 @@
     "Les réponses des deux séances, question par question, à côté de l'affiche testée",
     "Le kit de l'animateur",
     "Une séance type",
-    "Le fonctionnement d'ensemble"
+    "Le fonctionnement d'ensemble",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "masquees": [
     "27.webp"
@@ -55,5 +56,11 @@
       "url": "https://www.ouest-france.fr/normandie/granville-50400/48-heures-dobservation-512-photos-23-entretiens-a-granville-de-futurs-designers-repensent-des-cadres-de-vie-6f922fbe-ea82-11f1-9369-66ef1b7e4135"
     }
   ],
-  "brief": "/briefs/points-de-vue.pdf"
+  "brief": "/briefs/points-de-vue.pdf",
+  "processus": [
+    28
+  ],
+  "etapes": {
+    "moodboard.webp": 1
+  }
 }

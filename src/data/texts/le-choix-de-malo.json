@@ -22,18 +22,21 @@
     "Storyboard : de la journée à la nuit",
     "Modèle filaire Rhino avec cotes",
     "Impression 3D de la coque",
-    "Coque, panneau solaire et électronique"
+    "Coque, panneau solaire et électronique",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
   "etapes": {
     "10.webp": 3,
     "11.webp": 4,
     "12.webp": 4,
-    "13.webp": 4
+    "13.webp": 4,
+    "moodboard.webp": 1
   }
 }

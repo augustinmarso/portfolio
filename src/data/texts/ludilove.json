@@ -21,18 +21,21 @@
     "Maquettes sur Figma",
     "L'app codée",
     "Coulisses : Supabase et le serveur",
-    "Présentation : l'application projetée et les écrans imprimés"
+    "Présentation : l'application projetée et les écrans imprimés",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     5,
     6,
     7,
-    8
+    8,
+    9
   ],
   "etapes": {
     "09.webp": 3,
     "10.webp": 4,
     "11.webp": 4,
-    "presentation.webp": 5
+    "presentation.webp": 5,
+    "moodboard.webp": 1
   }
 }

@@ -1592,6 +1592,12 @@
         "sm": "/projects/la-societe-de-jeux/21-sm.webp",
         "width": 2000,
         "height": 1125
+      },
+      {
+        "src": "/projects/la-societe-de-jeux/moodboard.webp",
+        "sm": "/projects/la-societe-de-jeux/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -1684,6 +1690,12 @@
         "sm": "/projects/le-choix-de-malo/13-sm.webp",
         "width": 2000,
         "height": 692
+      },
+      {
+        "src": "/projects/le-choix-de-malo/moodboard.webp",
+        "sm": "/projects/le-choix-de-malo/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -1975,6 +1987,12 @@
         "src": "/projects/ludilove/presentation.webp",
         "width": 683,
         "height": 911
+      },
+      {
+        "src": "/projects/ludilove/moodboard.webp",
+        "sm": "/projects/ludilove/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -2395,6 +2413,12 @@
         "sm": "/projects/ratp/exposition-sm.webp",
         "width": 1480,
         "height": 1350
+      },
+      {
+        "src": "/projects/ratp/moodboard.webp",
+        "sm": "/projects/ratp/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -2879,6 +2903,12 @@
         "sm": "/projects/points-de-vue/21-sm.webp",
         "width": 2000,
         "height": 1415
+      },
+      {
+        "src": "/projects/points-de-vue/moodboard.webp",
+        "sm": "/projects/points-de-vue/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -3055,6 +3085,12 @@
         "sm": "/projects/compagnons-du-devoir/06-sm.webp",
         "width": 1500,
         "height": 2000
+      },
+      {
+        "src": "/projects/compagnons-du-devoir/moodboard.webp",
+        "sm": "/projects/compagnons-du-devoir/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },

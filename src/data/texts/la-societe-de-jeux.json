@@ -30,17 +30,20 @@
     "Brochure du mémoire, couverture La société de jeux",
     "Croquis du plateau de tric-trac",
     "Croquis de la table de tric-trac",
-    "Carte mentale du mémoire"
+    "Carte mentale du mémoire",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     18,
     19,
-    20
+    20,
+    21
   ],
   "etapes": {
     "19.webp": 3,
     "20.webp": 3,
-    "21.webp": 2
+    "21.webp": 2,
+    "moodboard.webp": 1
   },
   "masquees": [
     "19.webp",
