@@ -10,14 +10,14 @@
   "accroche": "Un siège qu'on a le droit de faire rouler, et qui se range dans le suivant.",
   "intro": "Le projet vise une série de sièges faciles à ranger pour une école primaire. Les pièces sont des cylindres qui s'emboîtent. Les enfants peuvent s'asseoir, tourner, rouler ou empiler les sièges, pour un usage à la fois fonctionnel et imaginatif.",
   "captions": [
-    "Moodboard (images de référence : Pinterest)",
-    "Recherche de forme, Demi-tube : tôle roulée et pied central",
-    "Recherche de forme, Biseau : cylindre tranché en biais",
-    "Croquis des trois éléments du siège",
-    "Maquette imprimée en 3D, pièces séparées",
-    "Trois pièces cylindriques, rendu 3D orange",
-    "Sièges empilés en classe",
-    "Sièges déployés dans une salle de jeu"
+    "Moodboard. Images de référence.",
+    "Recherche de forme « Demi-tube » : tôle roulée et pied central. Capture de la vue 3D de Blender.",
+    "Recherche de forme « Biseau » : cylindre tranché en biais. Capture de la vue 3D de Blender.",
+    "Les trois éléments du siège. Croquis à la main, crayon graphite sur papier.",
+    "Maquette d'étude, pièces séparées. Impression 3D FDM en PLA, échelle 1:8.",
+    "Les trois pièces cylindriques. Rendu 3D, Blender.",
+    "Le siège rangé se déploie en trois pièces, en classe. Animation 3D, Blender (moteur Cycles).",
+    "Les sièges dans une salle de jeu. Rendu 3D, Blender ; personnages dessinés à la main."
   ],
   "processus": [
     0,

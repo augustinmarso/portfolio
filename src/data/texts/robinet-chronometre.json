@@ -10,21 +10,21 @@
   "accroche": "La douche qui refroidit quand il est temps de sortir.",
   "intro": "Sous la douche, on perd vite la notion du temps, et l'eau chaude avec. Ce mitigeur la mesure à votre place : on tourne le sablier de droite sur le nombre de minutes voulu, comme un minuteur de cuisine, et le mouvement mécanique logé dedans fait glisser, minute après minute, le mélange du chaud vers le froid. À zéro, il ne reste que l'eau froide : la douche s'arrête d'elle-même, sans pile ni capteur. Le sablier de gauche ouvre et ferme l'eau.",
   "captions": [
-    "Moodboard (images de référence : Pinterest)",
-    "Page de carnet : le mitigeur à descente de température par minute écoulée",
-    "Référence : minuteur à ressort spiral, brevet US 4 035 793 (1977)",
-    "Référence : mitigeur thermostatique de douche, la température d’un côté, le débit de l’autre (Hansgrohe Ecostat 1001 CL)",
-    "Le modèle 3D de janvier 2026",
-    "Détail du modèle Rhino : « 5 min » sur la poignée du minuteur",
-    "La douche coule, le mitigeur-chronomètre au mur",
+    "Moodboard. Images de référence.",
+    "Page de carnet : le mitigeur à descente de température. Croquis à la main, crayons de couleur sur papier, annotations retapées.",
+    "Minuteur à ressort spiral. Planche de brevet de référence (US 4 035 793, 1977).",
+    "Mitigeur thermostatique Hansgrohe Ecostat 1001 CL, la température d'un côté, le débit de l'autre. Vue éclatée de référence (source : fiche technique Hansgrohe).",
+    "Le modèle 3D de janvier 2026. Modèle Rhino sans matière, rendu sous Blender (Workbench).",
+    "Détail du modèle Rhino : « 5 min » sur le sablier du minuteur. Capture d'écran de Rhino.",
+    "La douche coule, le mitigeur-chronomètre au mur. Rendu 3D en situation, Blender (moteur Cycles).",
     "Le bulbe du sablier, en contre-plongée",
-    "Sur fond noir, le flexible en serpent",
-    "La gravure du sablier dans la buée",
-    "Mise en situation sur un mur de zellige",
-    "Sous la douche, en contre-plongée",
-    "Le sablier minuteur, grains et « 5 min » gravés",
-    "Le mécanisme du mitigeur, eau chaude, froide et mélangée",
-    "Le mouvement de minuterie dans le sablier",
+    "Sur fond noir, le flexible en serpent. Rendu 3D, Blender (moteur Cycles).",
+    "La gravure du sablier dans la buée. Rendu 3D en situation, Blender (moteur Cycles).",
+    "Mise en situation sur un mur de zellige. Rendu 3D en situation, Blender (moteur Cycles).",
+    "Sous la douche, en contre-plongée. Rendu 3D en situation, Blender (moteur Cycles).",
+    "Le sablier minuteur, grains et « 5 min » gravés. Rendu 3D en situation, Blender (moteur Cycles).",
+    "Le mouvement de minuterie dans le sablier. Rendu 3D en coupe, Blender (moteur Cycles).",
+    "Le pommeau de douche, l'eau qui sort. Rendu 3D en situation, Blender (moteur Cycles).",
     "Le pommeau de douche, l'eau qui sort",
     "La navette à mi-course, l'eau tiédit"
   ],
@@ -54,8 +54,5 @@
   ],
   "petites": [
     "carnet.webp"
-  ],
-  "logiciels": {
-    "origine.webp": "Rhino"
-  }
+  ]
 }
