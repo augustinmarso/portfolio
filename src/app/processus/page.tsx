@@ -8,7 +8,7 @@ import data from "@/data/pages/processus.json";
 export const metadata: Metadata = {
   title: "Processus",
   description:
-    "Processus de design d'Augustin Marsollier : observer, chercher, maquetter, prototyper et transmettre, de l'usage au prototype, racontés étape par étape.",
+    "Processus de design d'Augustin Marsollier : observer, chercher, maquetter, prototyper et transmettre, racontés étape par étape.",
   alternates: { canonical: absolute("/processus/") },
   openGraph: { url: absolute("/processus/"), title: "Processus · Augustin Marsollier" },
 };
@@ -27,7 +27,7 @@ type Etape = {
   exemples?: string[];
 };
 // Champs facultatifs : l'éditeur en ligne peut les retirer du JSON sans casser la construction.
-const page: { surtitre: string; titre: string; allersRetours?: string; intro?: string; inspirations?: string; etapes: Etape[] } = data;
+const page: { surtitre: string; titre?: string; allersRetours?: string; intro?: string; inspirations?: string; etapes: Etape[] } = data;
 const ETAPES = page.etapes;
 
 // Page volontairement nue, comme « pourquoi » : un seul bloc de texte, sans image ;
@@ -39,7 +39,8 @@ export default function ProcessusPage() {
 
       <div className="max-w-[62ch] pt-10 text-lg leading-relaxed sm:pt-16 sm:text-xl">
         <p className="font-mono text-sm uppercase tracking-[0.12em] text-muted-foreground">{page.surtitre}</p>
-        <h1 className="mt-4 text-4xl font-bold leading-[1] tracking-tight sm:text-6xl">{page.titre}</h1>
+        {/* sans titre affiché, le h1 reste pour les lecteurs d'écran */}
+        {page.titre ? <h1 className="mt-4 text-4xl font-bold leading-[1] tracking-tight sm:text-6xl">{page.titre}</h1> : <h1 className="sr-only">processus</h1>}
         {page.allersRetours && <p className="mt-5 text-muted-foreground">{page.allersRetours}</p>}
         {page.intro && <p className="mt-12">{page.intro}</p>}
 
