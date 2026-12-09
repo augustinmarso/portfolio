@@ -21,15 +21,15 @@
     "Profil, version moulée 5",
     "Profil de la version à lacets",
     "Vue éclatée des pièces",
+    "Sur fond blanc, en mouvement",
     "Le pied se lève, la plante est nue",
     "Dans un rai de soleil",
-    "Sur fond blanc, en mouvement",
     "Profil externe",
+    "Planche des pièces, façon page de magazine",
     "Profil interne, la coque suit la voûte",
     "Le grand trou sous le pied",
     "La paire vue de dessus",
-    "",
-    "Planche des pièces, façon page de magazine"
+    ""
   ],
   "processus": [
     0,
@@ -58,6 +58,7 @@
   },
   "masquees": [
     "12.webp",
-    "26.webp"
+    "26.webp",
+    "01.webp"
   ]
 }
