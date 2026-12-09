@@ -11,15 +11,6 @@
   "accroche": "La yaourtière qu'on ne branche pas : une bouilloire d'eau chaude, et dix heures de chaleur douce pour bien plus que des yaourts.",
   "intro": "Le concours Zéro Déchet du Syctom demandait de faire durer les petits appareils du quotidien et d'en consommer moins. Une yaourtière se branche pendant des heures et ne sert qu'à une chose. KAI la remplace et multiplie les usages : c'est un cuiseur à chauffe douce sans aucun composant électrique, pour le yaourt, le lait fermenté, le lait caillé et les préparations qui demandent une chaleur douce et longue. Il tient 2 litres de préparation à température stable pendant plus de 10 heures à partir d'une simple bouilloire d'eau chaude, selon le principe du vase Dewar. Le geste s'inspire du kaïku basque. La version finale garde les trois pièces à simple paroi et remplace la lame d'air par un manchon de liège : d'après le calcul, la préparation est encore à 37 °C dix heures après avoir versé l'eau, contre 31 °C pour la première version.",
   "captions": [
-    "Identité du projet",
-    "Le KAI sur la table, au soleil du matin",
-    "La poignée et le logo marqué au fer",
-    "Vue en coupe du KAI",
-    "Vue éclatée du KAI",
-    "On sort la cuve par son anse",
-    "Ouvert : le lait fermenté, la louche, un bol",
-    "Coupe légendée",
-    "Les usages et leur durée",
     "Le lait cru : au chaud, puis caillé",
     "Kaïku basques, références de forme",
     "Yaourtière SEB, l'usage à remplacer (photo : Pinpin, Wikimedia, CC BY-SA 3.0)",
@@ -30,17 +21,36 @@
     "Croquis : le KAI en forme de kaïku",
     "Schémas de principe",
     "Mode d'emploi en quatre gestes",
+    "Modèle 3D en fil de fer",
     "Première version, fermée",
     "Les versions de recherche et leurs résultats",
-    "Les pièces reliées à l'assemblage, au trait",
-    "Les pièces du KAI final, au trait",
-    "Modèle 3D en fil de fer",
     "Première version, vue en coupe",
     "Première version, vue éclatée",
     "Première version sur un évier",
-    "Trois vues : face, côté, dessus"
+    "Les pièces reliées à l'assemblage, au trait",
+    "Les pièces du KAI final, au trait",
+    "Trois vues : face, côté, dessus",
+    "Identité du projet",
+    "Le KAI sur la table, au soleil du matin",
+    "La poignée et le logo marqué au fer",
+    "Vue en coupe du KAI",
+    "Coupe légendée",
+    "Vue éclatée du KAI",
+    "Les usages et leur durée",
+    "On sort la cuve par son anse",
+    "Ouvert : le lait fermenté, la louche, un bol",
+    ""
   ],
   "processus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
     9,
     10,
     11,
@@ -51,15 +61,7 @@
     16,
     17,
     18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27
+    22
   ],
   "etapes": {
     "02-v2.webp": 1,
@@ -72,15 +74,14 @@
     "35.webp": 3,
     "32-v2.webp": 3,
     "36.webp": 3,
+    "17.webp": 3,
     "11.webp": 4,
     "25-v3.webp": 4,
-    "06.webp": 5,
-    "28.webp": 5,
-    "17.webp": 3,
     "04.webp": 4,
     "05.webp": 4,
     "10.webp": 4,
-    "19.webp": 5
+    "06.webp": 5,
+    "28.webp": 5
   },
   "masquees": [
     "04.webp",
@@ -95,11 +96,13 @@
     "34.webp",
     "35.webp",
     "36.webp",
-    "33.webp",
-    "38.webp"
+    "33.webp"
   ],
   "logiciels": {
     "25-v3.webp": "Blender · Python"
   },
-  "brief": "/briefs/kai.pdf"
+  "brief": "/briefs/kai.pdf",
+  "grandes": [
+    "38.webp"
+  ]
 }
