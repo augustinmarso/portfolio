@@ -275,6 +275,18 @@ export function ProjectPageView({ project }: { project: Project }) {
                 </dd>
               </div>
             ) : null}
+            {text?.etudes?.length ? (
+              <div className="flex gap-2">
+                <dt className={cn(dtCls, "shrink-0")}>études</dt>
+                <dd className="grid gap-1 lowercase">
+                  {text.etudes.map((e) => (
+                    <a key={e.url} href={e.url} title={e.titre} target="_blank" rel="noreferrer" className="hover:text-muted-foreground">
+                      <span className="underline decoration-1 underline-offset-4">{e.auteurs}, {e.annee}</span> : {e.sujet}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            ) : null}
             {text?.themes.length ? (
               <div className="flex gap-2">
                 <dt className={dtCls}>thèmes</dt>

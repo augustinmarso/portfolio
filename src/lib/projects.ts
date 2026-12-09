@@ -11,6 +11,7 @@ export type ProjectText = {
   team?: string; // projet d'équipe : les membres, affichés à part pour garder le contexte court
   ensaama?: string; // page du site de l'ENSAAMA sur ce projet (ou sa formation) : lien sur « ensaama »
   presse?: { media: string; date: string; titre: string; url: string }[]; // articles parus sur le projet
+  etudes?: { auteurs: string; annee: string; sujet: string; titre: string; url: string }[]; // études scientifiques sur le matériau ou le principe
   brief?: string; // PDF du sujet (public/briefs/<slug>.pdf) ou page du concours : bouton « lire le brief »
   demo?: string; // site ou application en ligne à essayer : bouton « tester l’application »
   // vue de la démo sur ordinateur : téléphone par défaut ; « pc » = écran d'ordinateur ; « fenetre » = l'app refuse
