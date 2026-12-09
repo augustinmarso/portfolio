@@ -1,0 +1,51 @@
+{
+  "slug": "abracadabra",
+  "year": "2023",
+  "context": "Concours de l'ENSCI, 2023 : « Que feraient nos objets s'ils pouvaient se révolter ? »",
+  "themes": [
+    "objet",
+    "enfance",
+    "jeu"
+  ],
+  "accroche": "Il surveille les jouets.",
+  "intro": "Pour le concours de l'ENSCI, chaque objet devait se révolter. Celui-ci, c'est le coffre à jouets : il en a assez de ne servir à rien et d'être vu comme un ennemi, parce que les enfants ne veulent pas ranger. Abracadabra est un boîtier en étoile qu'on accroche dans n'importe quelle caisse. Un capteur de mouvement repère chaque jouet qui y tombe et joue un son au hasard : ranger devient un tour de magie. Coque imprimée en PLA, étoile en jean de récupération, carte Arduino, lecteur MP3 et batterie rechargeable par USB-C.",
+  "captions": [
+    "Contre la paroi de la caisse, sous un rai de soleil, en situation. Rendu 3D, Blender",
+    "Un cube tombe dans le coffre, en situation. Rendu 3D, Blender",
+    "Accroché dans une caisse en plastique, en situation. Rendu 3D, Blender",
+    "Accroché dans un coffre en bois, en situation. Rendu 3D, Blender",
+    "Vue éclatée, batterie, haut-parleur, capteur et port USB-C. Rendu 3D, Blender",
+    "Abracadabra, sur fond clair. Rendu 3D, Blender",
+    "Le dos et son clip, choisi selon l'épaisseur du bord. Rendu 3D, Blender",
+    "Le capteur de mouvement, cerclé de rouge. Rendu 3D, Blender",
+    "Ouvert, l'électronique dans la coque. Rendu 3D, Blender",
+    "Avant, après, la chambre se range toute seule. Croquis à la main, 2023",
+    "Le boîtier en étoile. Croquis à la main, 2023",
+    "Clipsé sur le coffre à jouets. Croquis à la main, 2023",
+    "Carré étoilé, la forme retenue. Modèle 3D, Blender",
+    "Étoile pleine. Modèle 3D, Blender",
+    "Galet. Modèle 3D, Blender",
+    "Chapeau. Modèle 3D, Blender",
+    "Baguette. Modèle 3D, Blender"
+  ],
+  "processus": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "etapes": {
+    "10.webp": 1,
+    "11.webp": 2,
+    "12.webp": 2,
+    "13.webp": 3,
+    "14.webp": 3,
+    "15.webp": 3,
+    "16.webp": 3,
+    "17.webp": 3
+  }
+}

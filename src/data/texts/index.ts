@@ -1,5 +1,6 @@
 // Généré par scripts/optimize-images.mjs : un fichier JSON par projet, même slug que les images.
 import type { ProjectText } from "@/lib/projects";
+import abracadabra from "./abracadabra.json";
 import banc_tapis_petite_voiture from "./banc-tapis-petite-voiture.json";
 import cafetiere_au_beurre from "./cafetiere-au-beurre.json";
 import collection_d_objets_liturgiques from "./collection-d-objets-liturgiques.json";
@@ -29,6 +30,7 @@ import robinet_chronometre from "./robinet-chronometre.json";
 import recolteur_pomme_de_pin from "./recolteur-pomme-de-pin.json";
 
 export const texts: Record<string, ProjectText> = {
+  "abracadabra": abracadabra,
   "banc-tapis-petite-voiture": banc_tapis_petite_voiture,
   "cafetiere-au-beurre": cafetiere_au_beurre,
   "collection-d-objets-liturgiques": collection_d_objets_liturgiques,

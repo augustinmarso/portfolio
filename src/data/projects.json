@@ -3780,5 +3780,113 @@
         "height": 1400
       }
     ]
+  },
+  {
+    "slug": "abracadabra",
+    "title": "Abracadabra",
+    "cover": {
+      "src": "/projects/abracadabra/thumb.webp",
+      "width": 560,
+      "height": 373
+    },
+    "images": [
+      {
+        "src": "/projects/abracadabra/01.webp",
+        "sm": "/projects/abracadabra/01-sm.webp",
+        "width": 1600,
+        "height": 2000
+      },
+      {
+        "src": "/projects/abracadabra/02.webp",
+        "sm": "/projects/abracadabra/02-sm.webp",
+        "width": 1600,
+        "height": 2000
+      },
+      {
+        "src": "/projects/abracadabra/03.webp",
+        "sm": "/projects/abracadabra/03-sm.webp",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/04.webp",
+        "sm": "/projects/abracadabra/04-sm.webp",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/05.webp",
+        "sm": "/projects/abracadabra/05-sm.webp",
+        "width": 1364,
+        "height": 776
+      },
+      {
+        "src": "/projects/abracadabra/06.webp",
+        "sm": "/projects/abracadabra/06-sm.webp",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/07.webp",
+        "sm": "/projects/abracadabra/07-sm.webp",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/08.webp",
+        "sm": "/projects/abracadabra/08-sm.webp",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/09.webp",
+        "sm": "/projects/abracadabra/09-sm.webp",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/10.webp",
+        "sm": "/projects/abracadabra/10-sm.webp",
+        "width": 1536,
+        "height": 653
+      },
+      {
+        "src": "/projects/abracadabra/11.webp",
+        "sm": "/projects/abracadabra/11-sm.webp",
+        "width": 1301,
+        "height": 1334
+      },
+      {
+        "src": "/projects/abracadabra/12.webp",
+        "sm": "/projects/abracadabra/12-sm.webp",
+        "width": 1257,
+        "height": 999
+      },
+      {
+        "src": "/projects/abracadabra/13.webp",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/14.webp",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/15.webp",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/16.webp",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/17.webp",
+        "width": 1200,
+        "height": 1200
+      }
+    ]
   }
 ]

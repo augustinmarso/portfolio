@@ -26,7 +26,8 @@
     "robinet-chronometre",
     "quatre-pieds-par-terre",
     "parc-parent-enfant",
-    "pied-a-terre"
+    "pied-a-terre",
+    "abracadabra"
   ],
   "titles": {
     "compagnons-du-devoir": "Compagnons du Devoir · Habiter et vivre ensemble",
@@ -47,7 +48,8 @@
     "points-de-vue": "Points de vue · Granville Terre et Mer",
     "kit-fables-de-la-fontaine": "Kit Fables de La Fontaine",
     "robinet-chronometre": "Mitigeur-chronomètre",
-    "pied-a-terre": "Pied-à-terre"
+    "pied-a-terre": "Pied-à-terre",
+    "abracadabra": "Abracadabra"
   },
   "covers": {
     "kai": "11",
@@ -77,8 +79,8 @@
   "boucles": [
     "cylinder-chair",
     "de-passager-a-equipier",
-    "porte-cle-jeton-de-caddie",
     "points-de-vue",
+    "porte-cle-jeton-de-caddie",
     "robinet-chronometre"
   ],
   "sons": [
