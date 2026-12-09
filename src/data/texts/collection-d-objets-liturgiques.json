@@ -22,7 +22,8 @@
     "Étude sous Grasshopper : les vagues de l'onde. Animation, Rhino 7 et Grasshopper.",
     "Recherche de forme, Spirale : un seul fil enroulé. Wireframe, Blender.",
     "Recherche de forme, Excentriques : l'onde part d'un point. Wireframe, Blender.",
-    "Moodboard. Images de référence."
+    "Moodboard. Images de référence.",
+    "Recherches d'ostensoirs : trinité, lumière, onde. Croquis de recherche, stylo bille."
   ],
   "processus": [
     2,
@@ -34,7 +35,8 @@
     10,
     11,
     12,
-    13
+    13,
+    14
   ],
   "etapes": {
     "03.webp": 2,
@@ -45,7 +47,8 @@
     "11.gif": 3,
     "recherche-a.webp": 3,
     "recherche-d.webp": 3,
-    "moodboard.webp": 1
+    "moodboard.webp": 1,
+    "croquis-ostensoirs.webp": 2
   },
   "masquees": [
     "08.webp",
