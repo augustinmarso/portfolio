@@ -37,7 +37,8 @@
     "pendule-5.webp",
     "pendule-4.webp",
     "pendule-2.webp",
-    "pendule-1.webp"
+    "pendule-1.webp",
+    "pendule-ref-4.webp"
   ],
   "processus": [
     0,
@@ -68,7 +69,9 @@
     "pendule-2.webp",
     "pendule-1.webp",
     "pendule-ref-4.webp",
-    "02-v2.webp",
+    "02-v2.webp"
+  ],
+  "grandes": [
     "moodboard.webp"
   ]
 }
