@@ -431,9 +431,6 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   );
 }
 
-// téléphone : écart du rond touché (fraction de sa largeur), pour qu'on voie le rond « open » de droite, sinon coupé par le bord de l'écran
-const ECART = 0.38;
-
 function Bande({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const bande = useRef<HTMLDivElement>(null);
   // les projets, avec « am » en tête (on le voit en arrivant)
@@ -461,7 +458,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
       setPousse((o) => (o && !o.tient ? null : o)); // le rond écarté revient sur son titre
     };
     document.addEventListener("pointerdown", efface);
-    const an = indice(bande.current?.querySelector<HTMLElement>(`[data-piece="${montre}"]`), tour[montre].cle === "am" ? ["droite", "haut", "bas"] : ["droite"], [-ECART, 0]);
+    const an = indice(bande.current?.querySelector<HTMLElement>(`[data-piece="${montre}"]`), tour[montre].cle === "am" ? ["droite", "haut", "bas"] : ["droite"]);
     return () => { document.removeEventListener("pointerdown", efface); an?.cancel(); };
   }, [montre]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -482,11 +479,12 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
   }, [n]);
 
   if (!projects.length) return null;
-  // sens du glissé une fois assez loin (un tiers de rond) : de côté pour tous ; « am » aussi en haut ou en bas, ses quatre pages
+  // sens du glissé une fois assez loin (un tiers de rond) : vers la droite seulement (ronds calés à gauche : demande d'Augustin) ;
+  // « am » aussi en haut ou en bas
   const sensBande = (dx: number, dy: number, w: number, quatre: boolean): Direction | null =>
     quatre && Math.abs(dy) > Math.abs(dx)
       ? Math.abs(dy) < w * 0.35 ? null : dy > 0 ? "bas" : "haut"
-      : Math.abs(dx) < w * 0.35 ? null : dx > 0 ? "droite" : "gauche";
+      : dx < w * 0.35 ? null : "droite";
   return (
     <div
       ref={bande}
@@ -508,19 +506,18 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
         const am = q.cle === "am";
         const p = q.p;
         return (
-          <div key={k} aria-hidden={cache} className={cn("relative mx-auto my-5 aspect-square w-[58vw] max-w-72", (ici || montre === k) && "z-10")}>
-            {/* comme aux échecs : pendant qu'on pousse ou après un toucher, un seul rond « open », du côté où l'on glisse (à droite après un toucher) ;
-                « am » : ses quatre pages, de chaque côté, dessus et dessous ; plus foncé quand on y est */}
+          <div key={k} aria-hidden={cache} className={cn("relative my-5 aspect-square w-[40vw] max-w-56", (ici || montre === k) && "z-10")}>
+            {/* comme aux échecs : pendant qu'on pousse ou après un toucher, un seul rond « open », à droite, juste à côté du rond ;
+                « am » : pourquoi à droite, processus dessus, contact dessous (cv est dans l'en-tête) ; plus foncé quand on y est */}
             {(ici?.tient || fixe) &&
-              // (après un toucher, le rond s'est écarté à gauche : « am » montre alors pourquoi, processus et contact ; cv reste sous le rond)
-              (am ? (fixe ? (["droite", "haut", "bas"] as Direction[]) : (Object.keys(PAGES) as Direction[])) : ([ici?.tient && ici.dx < 0 ? "gauche" : "droite"] as Direction[])).map((dir) => {
+              ((am ? ["droite", "haut", "bas"] : ["droite"]) as Direction[]).map((dir) => {
                 const [ux, uy] = DIRECTIONS[dir];
                 return (
                   <span
                     key={dir}
                     aria-hidden
                     data-cible={fixe ? dir : undefined}
-                    style={{ translate: `${ux * 60}% ${uy * 60}%`, "--tw-enter-translate-x": `${-ux * 60}%`, "--tw-enter-translate-y": `${-uy * 60}%` } as React.CSSProperties}
+                    style={{ translate: `${ux * 90}% ${uy * 60}%`, "--tw-enter-translate-x": `${-ux * 90}%`, "--tw-enter-translate-y": `${-uy * 60}%` } as React.CSSProperties}
                     className={cn(
                       "pointer-events-none absolute inset-0 rounded-full border transition-colors duration-200 animate-in fade-in zoom-in-75 ease-out",
                       ici?.vise === dir ? "border-foreground/60" : "border-foreground/25",
@@ -528,11 +525,11 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                     )}
                   >
                     {p ? (
-                      // aperçu du projet en trame, « open » rapproché du rond (sinon coupé au bord de l'écran)
-                      <Apercu p={p} k={dir === "gauche" ? 0 : 1} decale={-ux * 30} />
+                      // aperçu du projet en trame, « open » au milieu (le rond « open » tient dans l'écran, à côté du rond)
+                      <Apercu p={p} k={1} />
                     ) : (
-                      // « am » : le nom de la page (rapproché du rond, pour ne pas être coupé au bord de l'écran)
-                      <span className="absolute inset-0 grid place-content-center" style={{ translate: `${-ux * 30}% ${-uy * 30}%` }}>
+                      // « am » : le nom de la page (rapproché du rond en haut et en bas, pour ne pas être coupé au bord de l'écran)
+                      <span className="absolute inset-0 grid place-content-center" style={{ translate: `0 ${-uy * 30}%` }}>
                         <span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">{PAGES[dir].label}</span>
                       </span>
                     )}
@@ -549,7 +546,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               prefetch={false}
               aria-label={
                 am
-                  ? "augustin marsollier : le glisser à gauche pour le cv, à droite pour pourquoi, en haut pour processus, en bas pour contact"
+                  ? "augustin marsollier : le glisser à droite pour pourquoi, en haut pour processus, en bas pour contact"
                   : q.titre
               }
               tabIndex={cache ? -1 : undefined}
@@ -568,6 +565,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 if (!d || d.k !== k) return;
                 let dx = e.clientX - d.x, dy = am ? e.clientY - d.y : 0;
                 if (Math.abs(dy) > Math.abs(dx)) dx = 0; else dy = 0; // un seul sens à la fois
+                dx = Math.max(0, dx); // vers la droite seulement
                 if (Math.max(Math.abs(dx), Math.abs(dy)) > 8) aGlisse.current = true;
                 // suit le pouce librement jusqu'à presque tout son diamètre (titre tout découvert), puis plus durement
                 const w = e.currentTarget.offsetWidth, l = w * 0.95;
@@ -586,8 +584,8 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                   retour.current = setTimeout(() => router.push(q.href(dir)), 600);
                   return;
                 }
-                // simple toucher : le rond s'écarte à gauche et y reste, son titre et le rond « open » de droite apparaissent
-                if (!aGlisse.current) { setMontre(k); setPousse({ k, dx: -ECART * w, dy: 0, tient: false }); return; }
+                // simple toucher : le rond « open » apparaît à droite, le rond y glisse un peu en boucle et découvre son titre
+                if (!aGlisse.current) { setMontre(k); setPousse({ k, dx: 0, dy: 0, tient: false }); return; }
                 // lâché près de sa place : il revient sur son titre, rien ne s'ouvre
                 setPousse((o) => (o ? { ...o, tient: false } : o));
                 retour.current = setTimeout(() => setPousse(null), 1400);
