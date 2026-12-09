@@ -1704,6 +1704,12 @@
         "sm": "/projects/le-choix-de-malo/moodboard-sm.webp",
         "width": 1980,
         "height": 1400
+      },
+      {
+        "src": "/projects/le-choix-de-malo/croquis-preparatoire.webp",
+        "sm": "/projects/le-choix-de-malo/croquis-preparatoire-sm.webp",
+        "width": 1160,
+        "height": 1158
       }
     ]
   },
