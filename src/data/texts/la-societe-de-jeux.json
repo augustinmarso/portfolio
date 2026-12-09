@@ -42,11 +42,14 @@
   "etapes": {
     "19.webp": 3,
     "20.webp": 3,
-    "21.webp": 2,
+    "21.webp": 1,
     "moodboard.webp": 1
   },
   "masquees": [
     "19.webp",
     "20.webp"
+  ],
+  "petites": [
+    "moodboard.webp"
   ]
 }
