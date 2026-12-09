@@ -47,5 +47,16 @@
     "15.webp": 3,
     "16.webp": 3,
     "17.webp": 3
+  },
+  "notesEtapes": {
+    "1": [
+      "Le coffre à jouets ne sert qu'en fin de journée, et toujours sous la contrainte : pour l'enfant, ranger ressemble à une punition. Le concours demandait d'imaginer la révolte d'un objet. Celle du coffre sera de rendre le rangement amusant."
+    ],
+    "2": [
+      "Plutôt que dessiner un nouveau coffre, je cherche un petit boîtier qu'on accroche au bord de n'importe quelle caisse. Il voit passer le jouet et répond par un son, comme un tour de magie."
+    ],
+    "3": [
+      "J'essaie cinq formes en 3D : carré étoilé, étoile pleine, galet, chapeau de magicien et baguette. Je garde le carré étoilé. Il se plaque contre la paroi, loge la batterie et le haut-parleur, et l'étoile en jean suffit à dire « magie »."
+    ]
   }
 }
