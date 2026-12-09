@@ -29,9 +29,9 @@
     "Le mécanisme sorti du cône, au-dessus de la tasse",
     "L'entonnoir à trois ailettes",
     "Vue arrière : la poignée du cône",
+    "Vue éclatée, façon notice",
     "Éclaté au trait",
-    "Vue éclatée dans l'ordre de montage",
-    "Vue éclatée, façon notice"
+    "Vue éclatée dans l'ordre de montage"
   ],
   "processus": [
     0,
@@ -62,7 +62,12 @@
   },
   "petites": [
     "18.webp",
-    "recherche-a.webp",
+    "recherche-a.webp"
+  ],
+  "grandes": [
     "24.webp"
+  ],
+  "masquees": [
+    "08.webp"
   ]
 }
