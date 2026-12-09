@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { absolute } from "@/lib/site";
 import { AppLogos } from "@/components/app-logos";
 import { PartnerLogos } from "@/components/partner-logos";
-import { PrintButton } from "@/components/print-button";
+import { Download } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { asset } from "@/lib/projects";
 import { SOCIALS } from "@/lib/socials";
@@ -53,6 +53,7 @@ export default function CvPage() {
               </span>
             ))}
           </p>
+          <p className="font-normal text-muted-foreground print:col-start-2">{cv.profil}</p>
           <p className="font-normal print:col-start-2 print:flex print:flex-wrap print:gap-x-5">
             {/* Tout est cliquable, aussi dans le PDF imprimé. */}
             <a href={`mailto:${contact.email}`} className="block hover:underline">{contact.email}</a>
@@ -67,7 +68,15 @@ export default function CvPage() {
             ))}
           </p>
           <div>
-            <PrintButton />
+            {/* Le même PDF que celui joint aux candidatures, fait depuis ce cv.json (cours/stage-2027/cv/faire_cv.py). */}
+            <a
+              href={asset("/CV-Augustin-Marsollier.pdf")}
+              download
+              className="inline-flex items-center gap-2 text-lg font-semibold underline-offset-4 hover:underline print:hidden"
+            >
+              <Download className="size-4" />
+              télécharger le cv (pdf)
+            </a>
           </div>
         </div>
 

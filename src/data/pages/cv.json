@@ -1,12 +1,48 @@
 {
+  "profil": "De l'observation de l'usage au prototype, avec un goût pour les objets simples, durables et faciles à fabriquer.",
   "sections": [
     {
       "title": "stage recherché",
       "items": [
         {
-          "when": "dès mi-mars 2027",
+          "when": "avril à juin 2027",
           "what": "Stage en design produit",
-          "detail": "Dans le cadre du DSAA Design Produit, ENSAAMA, Paris"
+          "detail": "Convention de stage du DSAA Design Produit, ENSAAMA, Paris"
+        }
+      ]
+    },
+    {
+      "title": "projets",
+      "items": [
+        {
+          "when": "mobilier",
+          "what": "Les mauvais lundis",
+          "detail": "Assise pour le concours du Mobilier national 2026.",
+          "href": "https://augustinmarso.github.io/portfolio/projets/les-mauvais-lundis/"
+        },
+        {
+          "when": "transport",
+          "what": "Du bout des doigts",
+          "detail": "Prises pour le métro parisien, avec la RATP.",
+          "href": "https://augustinmarso.github.io/portfolio/projets/ratp/"
+        },
+        {
+          "when": "nautisme",
+          "what": "De passager à équipier",
+          "detail": "Rendre la voile plus facile à prendre en main, avec Bénéteau et le Tribord Sailing Lab.",
+          "href": "https://augustinmarso.github.io/portfolio/projets/de-passager-a-equipier/"
+        },
+        {
+          "when": "low-tech",
+          "what": "KAI",
+          "detail": "Cuiseur à chauffe douce sans composant électrique, concours Design Zéro Déchet.",
+          "href": "https://augustinmarso.github.io/portfolio/projets/kai/"
+        },
+        {
+          "when": "jeu",
+          "what": "Le Jeu de la Grenouille",
+          "detail": "Jeu flamand traditionnel refait en bois découpé au laser, concours Bois français & Design.",
+          "href": "https://augustinmarso.github.io/portfolio/projets/le-jeu-de-la-grenouille/"
         }
       ]
     },
