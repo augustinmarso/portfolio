@@ -16,7 +16,8 @@ from PIL import Image
 
 RACINE = Path(__file__).resolve().parent.parent
 MOTS = re.compile(r"croquis|dessins? à la main|dessins? au crayon|storyboard|carnet", re.I)  # dessins faits à la main
-MARGE = 0.16      # marge de chaque côté, en part du plus grand côté du dessin
+MARGE = 0.28      # marge de chaque côté, en part du plus grand côté du dessin
+EXCLUS = {"de-passager-a-equipier", "points-de-vue"}   # Bénéteau et Granville Terre et Mer : laissés tels quels
 LARGEUR = 2000
 
 
@@ -63,6 +64,8 @@ def main():
     projets = json.loads(brut)
     paires = []
     for p in projets:
+        if p["slug"] in EXCLUS:
+            continue
         tf = RACINE / f"src/data/texts/{p['slug']}.json"
         if not tf.exists():
             continue
@@ -70,7 +73,7 @@ def main():
         gardees = {p.get("cover", {}).get("src"), p.get("hover", {}).get("src")}
         for i, im in enumerate(p["images"]):
             # les planches de mise en page (titre, paragraphes) gardent leur composition
-            if i >= len(legendes) or not MOTS.search(legendes[i]) or "mise en page" in legendes[i] or im["src"] in gardees:
+            if i >= len(legendes) or not MOTS.search(legendes[i]) or "mise en page" in legendes[i] or im["src"] in gardees or "/croquis-" in im["src"]:  # feuilles A4 déjà composées à la main
                 continue
             f = RACINE / "public" / im["src"].lstrip("/")
             img = Image.open(f)

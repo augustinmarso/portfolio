@@ -89,13 +89,8 @@
       },
       {
         "src": "/projects/cafetiere-au-beurre/19.webp",
-        "width": 840,
-        "height": 1188
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/20.webp",
-        "width": 865,
-        "height": 1112
+        "width": 2000,
+        "height": 1418
       },
       {
         "src": "/projects/cafetiere-au-beurre/recherche-a.webp",
@@ -972,6 +967,24 @@
         "sm": "/projects/ephemeride/moodboard-sm.webp",
         "width": 1980,
         "height": 1400
+      },
+      {
+        "src": "/projects/ephemeride/croquis-calendrier.webp",
+        "sm": "/projects/ephemeride/croquis-calendrier-sm.webp",
+        "width": 2400,
+        "height": 1697
+      },
+      {
+        "src": "/projects/ephemeride/croquis-activites-saisons.webp",
+        "sm": "/projects/ephemeride/croquis-activites-saisons-sm.webp",
+        "width": 2400,
+        "height": 1697
+      },
+      {
+        "src": "/projects/ephemeride/croquis-meteo-mois.webp",
+        "sm": "/projects/ephemeride/croquis-meteo-mois-sm.webp",
+        "width": 2400,
+        "height": 1697
       }
     ]
   },
@@ -1080,7 +1093,7 @@
         "src": "/projects/fish-eye/07.webp",
         "sm": "/projects/fish-eye/07-sm.webp",
         "width": 2000,
-        "height": 1507
+        "height": 1578
       },
       {
         "src": "/projects/fish-eye/08.webp",
@@ -1314,8 +1327,8 @@
       {
         "src": "/projects/kai/33.webp",
         "sm": "/projects/kai/33-sm.webp",
-        "width": 1500,
-        "height": 1313
+        "width": 1772,
+        "height": 1585
       },
       {
         "src": "/projects/kai/34.webp",
@@ -1579,13 +1592,8 @@
       },
       {
         "src": "/projects/la-societe-de-jeux/19.webp",
-        "width": 1351,
-        "height": 937
-      },
-      {
-        "src": "/projects/la-societe-de-jeux/20.webp",
-        "width": 1196,
-        "height": 1070
+        "width": 2000,
+        "height": 1100
       },
       {
         "src": "/projects/la-societe-de-jeux/21.webp",
@@ -1852,8 +1860,8 @@
       {
         "src": "/projects/le-jeu-de-la-grenouille/14.webp",
         "sm": "/projects/le-jeu-de-la-grenouille/14-sm.webp",
-        "width": 1917,
-        "height": 1445
+        "width": 2000,
+        "height": 1584
       },
       {
         "src": "/projects/le-jeu-de-la-grenouille/15.webp",
@@ -2026,8 +2034,8 @@
       {
         "src": "/projects/open-mind/12-v2.webp",
         "sm": "/projects/open-mind/12-v2-sm.webp",
-        "width": 1867,
-        "height": 1105
+        "width": 2000,
+        "height": 1309
       },
       {
         "src": "/projects/open-mind/13-v2.webp",
@@ -2063,7 +2071,7 @@
         "src": "/projects/open-mind/18-v2.webp",
         "sm": "/projects/open-mind/18-v2-sm.webp",
         "width": 2000,
-        "height": 892
+        "height": 1063
       },
       {
         "src": "/projects/open-mind/19.webp",
@@ -2668,13 +2676,13 @@
         "src": "/projects/les-mauvais-lundis/11.webp",
         "sm": "/projects/les-mauvais-lundis/11-sm.webp",
         "width": 2000,
-        "height": 1166
+        "height": 1294
       },
       {
         "src": "/projects/les-mauvais-lundis/12.webp",
         "sm": "/projects/les-mauvais-lundis/12-sm.webp",
         "width": 2000,
-        "height": 1185
+        "height": 1314
       },
       {
         "src": "/projects/les-mauvais-lundis/13.webp",
@@ -3072,7 +3080,7 @@
         "src": "/projects/compagnons-du-devoir/03.webp",
         "sm": "/projects/compagnons-du-devoir/03-sm.webp",
         "width": 2000,
-        "height": 1318
+        "height": 1422
       },
       {
         "src": "/projects/compagnons-du-devoir/04.webp",
@@ -3378,8 +3386,8 @@
       },
       {
         "src": "/projects/robinet-chronometre/carnet.webp",
-        "width": 1682,
-        "height": 2482,
+        "width": 2000,
+        "height": 2750,
         "sm": "/projects/robinet-chronometre/carnet-sm.webp"
       },
       {
