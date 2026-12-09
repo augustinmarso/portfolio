@@ -39,7 +39,8 @@
     "Les usages et leur durée",
     "On sort la cuve par son anse",
     "Ouvert : le lait fermenté, la louche, un bol",
-    ""
+    "",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     0,
@@ -61,7 +62,8 @@
     16,
     17,
     18,
-    22
+    22,
+    29
   ],
   "etapes": {
     "02-v2.webp": 1,
@@ -81,7 +83,8 @@
     "05.webp": 4,
     "10.webp": 4,
     "06.webp": 5,
-    "28.webp": 5
+    "28.webp": 5,
+    "moodboard.webp": 1
   },
   "masquees": [
     "04.webp",

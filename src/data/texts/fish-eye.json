@@ -29,7 +29,8 @@
     "Formes et matériaux : poissons et algues",
     "Fiche produit, vues cotées",
     "Modèle 3D sans matière",
-    "Trois vues : face, côté, dessus"
+    "Trois vues : face, côté, dessus",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     11,
@@ -40,7 +41,8 @@
     16,
     17,
     18,
-    19
+    19,
+    20
   ],
   "etapes": {
     "03.webp": 4,
@@ -51,7 +53,8 @@
     "08.webp": 2,
     "09.webp": 5,
     "11.webp": 4,
-    "12.webp": 5
+    "12.webp": 5,
+    "moodboard.webp": 1
   },
   "masquees": [
     "11.webp",

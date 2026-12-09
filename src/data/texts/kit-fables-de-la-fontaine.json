@@ -50,7 +50,8 @@
     "Au dos des poissons, leur valeur : 1, 2, 4, 8",
     "Le nid vide de celui qui a trop attendu",
     "Le héron de Rabier",
-    "La rivière et le héron couché, sur leur plaque"
+    "La rivière et le héron couché, sur leur plaque",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     8,
@@ -60,7 +61,8 @@
     12,
     20,
     29,
-    30
+    30,
+    39
   ],
   "etapes": {
     "09.webp": 1,
@@ -70,7 +72,8 @@
     "13.webp": 5,
     "20.webp": 5,
     "29.webp": 5,
-    "30.webp": 4
+    "30.webp": 4,
+    "moodboard.webp": 1
   },
   "lire": {
     "13.webp": "/projects/kit-fables-de-la-fontaine/depliant.pdf"

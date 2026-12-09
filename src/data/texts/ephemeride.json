@@ -50,7 +50,8 @@
     "Toutes les pièces à plat",
     "Vue éclatée de la plaque Éphéméride",
     "La caisse sans vide, en trois couches",
-    "Cartes en contreplaqué, chants brûlés au laser"
+    "Cartes en contreplaqué, chants brûlés au laser",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     0,
@@ -80,7 +81,8 @@
     24,
     25,
     26,
-    27
+    27,
+    39
   ],
   "etapes": {
     "14.webp": 1,
@@ -110,7 +112,8 @@
     "40.webp": 5,
     "42.webp": 5,
     "47.webp": 5,
-    "49.webp": 5
+    "49.webp": 5,
+    "moodboard.webp": 1
   },
   "notesEtapes": {
     "4": [

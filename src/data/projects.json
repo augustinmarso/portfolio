@@ -293,6 +293,12 @@
         "sm": "/projects/collection-d-objets-liturgiques/recherche-d-sm.webp",
         "width": 1200,
         "height": 1200
+      },
+      {
+        "src": "/projects/collection-d-objets-liturgiques/moodboard.webp",
+        "sm": "/projects/collection-d-objets-liturgiques/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -350,6 +356,12 @@
         "sm": "/projects/cylinder-chair/recherche-c-sm.webp",
         "width": 1200,
         "height": 1200
+      },
+      {
+        "src": "/projects/cylinder-chair/moodboard.webp",
+        "sm": "/projects/cylinder-chair/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -573,8 +585,8 @@
       {
         "src": "/projects/echappee/moodboard.webp",
         "sm": "/projects/echappee/moodboard-sm.webp",
-        "width": 1400,
-        "height": 1980
+        "width": 1980,
+        "height": 1400
       },
       {
         "src": "/projects/echappee/22.webp",
@@ -948,6 +960,12 @@
         "sm": "/projects/ephemeride/38-sm.webp",
         "width": 2000,
         "height": 1333
+      },
+      {
+        "src": "/projects/ephemeride/moodboard.webp",
+        "sm": "/projects/ephemeride/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -1081,6 +1099,12 @@
         "sm": "/projects/fish-eye/12-sm.webp",
         "width": 2000,
         "height": 546
+      },
+      {
+        "src": "/projects/fish-eye/moodboard.webp",
+        "sm": "/projects/fish-eye/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -1228,6 +1252,12 @@
         "sm": "/projects/gorillachoc/22-sm.webp",
         "width": 1600,
         "height": 1000
+      },
+      {
+        "src": "/projects/gorillachoc/moodboard.webp",
+        "sm": "/projects/gorillachoc/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -1416,6 +1446,12 @@
         "sm": "/projects/kai/19-sm.webp",
         "width": 2000,
         "height": 546
+      },
+      {
+        "src": "/projects/kai/moodboard.webp",
+        "sm": "/projects/kai/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -1864,6 +1900,12 @@
         "src": "/projects/le-jeu-de-la-grenouille/bandeau.webp",
         "width": 683,
         "height": 911
+      },
+      {
+        "src": "/projects/le-jeu-de-la-grenouille/moodboard.webp",
+        "sm": "/projects/le-jeu-de-la-grenouille/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -2070,6 +2112,12 @@
         "sm": "/projects/open-mind/21-sm.webp",
         "width": 2000,
         "height": 1426
+      },
+      {
+        "src": "/projects/open-mind/moodboard.webp",
+        "sm": "/projects/open-mind/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -2504,6 +2552,12 @@
         "src": "/projects/recolteur-pomme-de-pin/etude-coque-lin-pla.webp",
         "width": 515,
         "height": 637
+      },
+      {
+        "src": "/projects/recolteur-pomme-de-pin/moodboard.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -2948,6 +3002,12 @@
         "sm": "/projects/montre-aiguilles-en-chaine/09-sm.webp",
         "width": 1600,
         "height": 2000
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/moodboard.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -3245,6 +3305,12 @@
         "sm": "/projects/kit-fables-de-la-fontaine/39-sm.webp",
         "width": 2000,
         "height": 1333
+      },
+      {
+        "src": "/projects/kit-fables-de-la-fontaine/moodboard.webp",
+        "sm": "/projects/kit-fables-de-la-fontaine/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -3356,6 +3422,12 @@
         "sm": "/projects/robinet-chronometre/15-sm.webp",
         "width": 2000,
         "height": 1417
+      },
+      {
+        "src": "/projects/robinet-chronometre/moodboard.webp",
+        "sm": "/projects/robinet-chronometre/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -3421,6 +3493,12 @@
         "sm": "/projects/quatre-pieds-par-terre/04-sm.webp",
         "width": 1400,
         "height": 1120
+      },
+      {
+        "src": "/projects/quatre-pieds-par-terre/moodboard.webp",
+        "sm": "/projects/quatre-pieds-par-terre/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -3498,6 +3576,12 @@
         "sm": "/projects/parc-parent-enfant/11-v3-sm.webp",
         "width": 1920,
         "height": 1080
+      },
+      {
+        "src": "/projects/parc-parent-enfant/moodboard.webp",
+        "sm": "/projects/parc-parent-enfant/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   },
@@ -3626,6 +3710,12 @@
         "sm": "/projects/pied-a-terre/09-sm.webp",
         "width": 1600,
         "height": 2000
+      },
+      {
+        "src": "/projects/pied-a-terre/moodboard.webp",
+        "sm": "/projects/pied-a-terre/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
       }
     ]
   }

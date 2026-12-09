@@ -29,7 +29,8 @@
     "Profil interne, la coque suit la voûte",
     "Le grand trou sous le pied",
     "La paire vue de dessus",
-    ""
+    "",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     0,
@@ -42,7 +43,8 @@
     7,
     8,
     9,
-    10
+    10,
+    21
   ],
   "etapes": {
     "16.webp": 4,
@@ -54,7 +56,8 @@
     "18.webp": 5,
     "22.webp": 5,
     "21.webp": 5,
-    "25.webp": 5
+    "25.webp": 5,
+    "moodboard.webp": 1
   },
   "masquees": [
     "12.webp",

@@ -25,7 +25,8 @@
     "10 h 12",
     "Titane sablé, bracelet en cuir",
     "Profil : 7,6 mm d'épaisseur",
-    "Fiche technique"
+    "Fiche technique",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "masquees": [
     "08.webp",
@@ -47,7 +48,8 @@
     6,
     7,
     8,
-    9
+    9,
+    18
   ],
   "etapes": {
     "pendule-ref-1.webp": 1,
@@ -58,7 +60,8 @@
     "pendule-2.webp": 2,
     "pendule-3.webp": 3,
     "pendule-4.webp": 3,
-    "pendule-5.webp": 3
+    "pendule-5.webp": 3,
+    "moodboard.webp": 1
   },
   "petites": [
     "pendule-2.webp",

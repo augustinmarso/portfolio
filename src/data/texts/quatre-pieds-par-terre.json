@@ -16,19 +16,22 @@
     "Vue éclatée : tenons ronds et mortaises",
     "Droite, penchée, en équilibre, rattrapée",
     "Le patin finit en bec de canard",
-    "En équilibre sur les patins"
+    "En équilibre sur les patins",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     0,
     1,
     2,
-    3
+    3,
+    9
   ],
   "etapes": {
     "09.webp": 1,
     "07.webp": 1,
     "08.webp": 1,
-    "06.webp": 2
+    "06.webp": 2,
+    "moodboard.webp": 1
   },
   "petites": [
     "09.webp"

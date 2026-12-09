@@ -25,21 +25,24 @@
     "Le mécanisme du mitigeur, eau chaude, froide et mélangée",
     "Le mouvement de minuterie dans le sablier",
     "Le pommeau de douche, l'eau qui sort",
-    "La navette à mi-course, l'eau tiédit"
+    "La navette à mi-course, l'eau tiédit",
+    "Moodboard (images de référence : Pinterest)"
   ],
   "processus": [
     0,
     1,
     2,
     3,
-    4
+    4,
+    16
   ],
   "etapes": {
     "carnet.webp": 2,
     "ref-minuteur.webp": 2,
     "ref-mitigeur.webp": 2,
     "origine.webp": 3,
-    "rhino-5min.webp": 3
+    "rhino-5min.webp": 3,
+    "moodboard.webp": 1
   },
   "masquees": [
     "12.webp",
