@@ -17,6 +17,7 @@
     "La vague d'algues, gros plan",
     "Vue de face",
     "Dans une boîte de sardines",
+    "L'étui, façon boîte de sardines",
     "Portées, essai sur une tête 3D",
     "Charnière rivetée à cinq charnons",
     "Logo dépoli sur la branche",
@@ -31,7 +32,6 @@
     "Trois vues : face, côté, dessus"
   ],
   "processus": [
-    10,
     11,
     12,
     13,
@@ -39,7 +39,8 @@
     15,
     16,
     17,
-    18
+    18,
+    19
   ],
   "etapes": {
     "03.webp": 4,

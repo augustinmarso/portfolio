@@ -1002,6 +1002,12 @@
         "height": 2000
       },
       {
+        "src": "/projects/fish-eye/23.webp",
+        "sm": "/projects/fish-eye/23-sm.webp",
+        "width": 2000,
+        "height": 1011
+      },
+      {
         "src": "/projects/fish-eye/17.webp",
         "sm": "/projects/fish-eye/17-sm.webp",
         "width": 2000,
