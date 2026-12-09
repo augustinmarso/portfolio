@@ -9,7 +9,7 @@
         "enquête de terrain et entretiens",
         "parcours usager"
       ],
-      "texte": "Je pars du brief, que je lis et questionne. Puis je vais sur le terrain observer les gestes du quotidien et écouter les usagers, et je reconstitue leur parcours autour de l’objet.",
+      "texte": "Je pars du brief, que je lis et questionne. Puis je vais sur le terrain observer les gestes du quotidien et écouter les usagers, et je reconstitue leur parcours pour voir où se trouve vraiment le problème.",
       "outils": "entretiens, questionnaires, photographies, croquis d’usage",
       "livrables": "analyse du terrain, parcours usager",
       "exemples": [
@@ -23,7 +23,7 @@
         "références croisées entre domaines",
         "problématique et cahier des charges"
       ],
-      "texte": "J’analyse l’existant, objets anciens et solutions voisines, qui ont souvent résolu le problème simplement et avec peu de matière. Je regarde aussi les services qui existent déjà autour. Je croise ces références, même éloignées du sujet, et j’en tire une problématique et des critères de choix. Puis je dessine rapidement beaucoup d’idées.",
+      "texte": "J’analyse l’existant, objets anciens et solutions voisines, qui ont souvent résolu le problème simplement et avec peu de matière. Je regarde aussi les services qui existent déjà autour. J’en tire une problématique et des critères de choix. Puis je dessine vite et beaucoup, sans trier. Je rapproche des idées qui n’ont rien à voir entre elles et je détourne des solutions venues d’autres domaines, pour sortir des réponses évidentes. Le tri vient ensuite, avec les critères.",
       "outils": "carnet de croquis, archives, bibliothèques",
       "livrables": "moodboard, planches de recherche, problématique et cahier des charges",
       "exemples": [
@@ -49,12 +49,12 @@
       "titre": "éprouver",
       "sousEtapes": [
         "choix des matériaux et procédés",
-        "prototypage et essais techniques",
+        "test du service",
         "tests avec les usagers"
       ],
-      "texte": "Pour la piste retenue, je choisis des matériaux simples et disponibles localement, pour un objet qu’on peut réparer. Je fabrique un prototype à l’atelier et je regarde ce qui ne tient pas. Puis je le fais essayer aux usagers et j’observe ce que l’objet change dans leurs habitudes.",
-      "outils": "atelier, fiches matériaux",
-      "livrables": "prototype testé, synthèse des tests, matériaux et procédés retenus",
+      "texte": "Pour la piste retenue, je choisis des matériaux simples et disponibles localement, pour un objet qu’on peut réparer. Un prototype rapide suffit pour le mettre entre les mains des usagers. Je teste aussi le service en le jouant avec eux, étape par étape, pour voir où le parcours coince. J’observe ensuite ce que l’objet et le service changent dans leurs habitudes.",
+      "outils": "prototype rapide, fiches matériaux, mise en situation du service",
+      "livrables": "objet et service testés, synthèse des tests, matériaux retenus",
       "exemples": [
         "open-mind 14"
       ]
