@@ -1450,8 +1450,8 @@
       {
         "src": "/projects/kai/moodboard.webp",
         "sm": "/projects/kai/moodboard-sm.webp",
-        "width": 1980,
-        "height": 1400
+        "width": 1400,
+        "height": 1980
       }
     ]
   },
@@ -2244,8 +2244,8 @@
       {
         "src": "/projects/ratp/moodboard.webp",
         "sm": "/projects/ratp/moodboard-sm.webp",
-        "width": 1980,
-        "height": 1400
+        "width": 1400,
+        "height": 1980
       },
       {
         "src": "/projects/ratp/19.webp",
@@ -3367,8 +3367,8 @@
       {
         "src": "/projects/robinet-chronometre/moodboard.webp",
         "sm": "/projects/robinet-chronometre/moodboard-sm.webp",
-        "width": 1980,
-        "height": 1400
+        "width": 1400,
+        "height": 1980
       },
       {
         "src": "/projects/robinet-chronometre/carnet.webp",
@@ -3533,8 +3533,8 @@
       {
         "src": "/projects/quatre-pieds-par-terre/moodboard.webp",
         "sm": "/projects/quatre-pieds-par-terre/moodboard-sm.webp",
-        "width": 1980,
-        "height": 1400
+        "width": 1400,
+        "height": 1980
       }
     ]
   },
