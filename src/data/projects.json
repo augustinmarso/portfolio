@@ -1199,6 +1199,12 @@
         "sm": "/projects/gorillachoc/21-sm.webp",
         "width": 2000,
         "height": 1333
+      },
+      {
+        "src": "/projects/gorillachoc/22.webp",
+        "sm": "/projects/gorillachoc/22-sm.webp",
+        "width": 1600,
+        "height": 1000
       }
     ]
   },

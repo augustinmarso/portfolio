@@ -31,7 +31,8 @@
     "Chocolat versé dans le moule",
     "Remplissage du moule au-dessus du bol",
     "Démoulage de la pièce en chocolat",
-    "Gravure du logo sur le carton kraft"
+    "Gravure du logo sur le carton kraft",
+    "Version 1 du projet Rhino"
   ],
   "processus": [
     13,
@@ -41,7 +42,8 @@
     17,
     18,
     19,
-    20
+    20,
+    21
   ],
   "etapes": {
     "14.webp": 4,
@@ -51,10 +53,12 @@
     "18.webp": 4,
     "19.webp": 4,
     "20.webp": 4,
-    "21.webp": 4
+    "21.webp": 4,
+    "22.webp": 3
   },
   "brief": "/briefs/gorillachoc.pdf",
   "petites": [
-    "21.webp"
+    "21.webp",
+    "22.webp"
   ]
 }
