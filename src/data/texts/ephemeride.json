@@ -21,7 +21,11 @@
     "Questionnaire : le graphisme le plus lisible. Résultats, Google Forms.",
     "Questionnaire : combien de jours afficher. Résultats, Google Forms.",
     "Questionnaire : les dimensions du support. Résultats, Google Forms.",
+    "Moodboard. Images de référence.",
     "Concurrence : calendriers et horloges existants. Images de référence trouvées en ligne.",
+    "La météo en éléments aimantés, les mois en cercles. Croquis de recherche, crayons de couleur.",
+    "Le calendrier suspendu et le marquage du jour. Croquis de recherche, crayons de couleur.",
+    "Activités, heures, saisons et sachets odorants. Croquis de recherche, crayons de couleur.",
     "Lamelles en carton. Maquette d'étude en carton, découpe laser, échelle 1:1.",
     "Système suspendu à une tringle. Rendu 3D, Blender.",
     "Trois plaques sur un support à rainure. Rendu 3D, Blender.",
@@ -50,11 +54,7 @@
     "Toutes les pièces à plat. Rendu 3D, Blender (moteur Cycles).",
     "Vue éclatée de la plaque Éphéméride. Rendu 3D, Blender (moteur Cycles).",
     "La caisse sans vide, en trois couches. Vue éclatée, rendu 3D, Blender (moteur Cycles).",
-    "Cartes en contreplaqué, chants brûlés au laser. Rendu 3D, Blender (moteur Cycles).",
-    "Moodboard. Images de référence.",
-    "Le calendrier suspendu et le marquage du jour. Croquis de recherche, crayons de couleur.",
-    "Activités, heures, saisons et sachets odorants. Croquis de recherche, crayons de couleur.",
-    "La météo en éléments aimantés, les mois en cercles. Croquis de recherche, crayons de couleur."
+    "Cartes en contreplaqué, chants brûlés au laser. Rendu 3D, Blender (moteur Cycles)."
   ],
   "processus": [
     0,
@@ -85,10 +85,10 @@
     25,
     26,
     27,
-    39,
-    40,
-    41,
-    42
+    28,
+    29,
+    30,
+    31
   ],
   "etapes": {
     "14.webp": 1,
@@ -100,7 +100,11 @@
     "19.webp": 1,
     "20.webp": 1,
     "21.webp": 1,
+    "moodboard.webp": 1,
     "51.webp": 2,
+    "croquis-meteo-mois.webp": 2,
+    "croquis-calendrier.webp": 2,
+    "croquis-activites-saisons.webp": 2,
     "24.webp": 3,
     "25.webp": 3,
     "26.webp": 3,
@@ -118,11 +122,7 @@
     "40.webp": 5,
     "42.webp": 5,
     "47.webp": 5,
-    "49.webp": 5,
-    "moodboard.webp": 1,
-    "croquis-calendrier.webp": 2,
-    "croquis-activites-saisons.webp": 2,
-    "croquis-meteo-mois.webp": 2
+    "49.webp": 5
   },
   "notesEtapes": {
     "4": [
