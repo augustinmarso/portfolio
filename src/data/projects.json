@@ -1714,6 +1714,12 @@
         "sm": "/projects/le-jeu-de-la-grenouille/v3-07-sm.webp"
       },
       {
+        "src": "/projects/le-jeu-de-la-grenouille/v3-10.webp",
+        "width": 1500,
+        "height": 2000,
+        "sm": "/projects/le-jeu-de-la-grenouille/v3-10-sm.webp"
+      },
+      {
         "src": "/projects/le-jeu-de-la-grenouille/v3-08.webp",
         "width": 2000,
         "height": 1417,
@@ -1721,8 +1727,8 @@
       },
       {
         "src": "/projects/le-jeu-de-la-grenouille/v3-09.webp",
-        "width": 1636,
-        "height": 2000,
+        "width": 2000,
+        "height": 1455,
         "sm": "/projects/le-jeu-de-la-grenouille/v3-09-sm.webp"
       },
       {
