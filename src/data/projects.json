@@ -2814,59 +2814,6 @@
     },
     "images": [
       {
-        "src": "/projects/montre-aiguilles-en-chaine/01.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/01-sm.webp",
-        "width": 1600,
-        "height": 1600
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/02-v2.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/02-v2-sm.webp",
-        "width": 1600,
-        "height": 1376
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/eclate-aiguilles.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/eclate-aiguilles-sm.webp",
-        "width": 2000,
-        "height": 848
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/03.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/03-sm.webp",
-        "width": 1538,
-        "height": 2000
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/04.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/04-sm.webp",
-        "width": 1600,
-        "height": 1600
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/06.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/06-sm.webp",
-        "width": 1600,
-        "height": 1600
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/07.webp",
-        "width": 1053,
-        "height": 2000
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/08.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/08-sm.webp",
-        "width": 1600,
-        "height": 800
-      },
-      {
-        "src": "/projects/montre-aiguilles-en-chaine/09.webp",
-        "sm": "/projects/montre-aiguilles-en-chaine/09-sm.webp",
-        "width": 1600,
-        "height": 2000
-      },
-      {
         "src": "/projects/montre-aiguilles-en-chaine/pendule-ref-1.webp",
         "sm": "/projects/montre-aiguilles-en-chaine/pendule-ref-1-sm.webp",
         "width": 1600,
@@ -2919,6 +2866,59 @@
         "sm": "/projects/montre-aiguilles-en-chaine/pendule-5-sm.webp",
         "width": 1600,
         "height": 420
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/02-v2.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/02-v2-sm.webp",
+        "width": 1600,
+        "height": 1376
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/eclate-aiguilles.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/eclate-aiguilles-sm.webp",
+        "width": 2000,
+        "height": 848
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/01.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/01-sm.webp",
+        "width": 1600,
+        "height": 1600
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/03.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/03-sm.webp",
+        "width": 1538,
+        "height": 2000
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/04.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/04-sm.webp",
+        "width": 1600,
+        "height": 1600
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/06.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/06-sm.webp",
+        "width": 1600,
+        "height": 1600
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/07.webp",
+        "width": 1053,
+        "height": 2000
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/08.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/08-sm.webp",
+        "width": 1600,
+        "height": 800
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/09.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/09-sm.webp",
+        "width": 1600,
+        "height": 2000
       }
     ]
   },

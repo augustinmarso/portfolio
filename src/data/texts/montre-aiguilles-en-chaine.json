@@ -8,15 +8,6 @@
   "accroche": "Trois aiguilles qui se tiennent bout à bout, et l'heure se déplie sous vos yeux.",
   "intro": "Une montre où l'aiguille des minutes est fixée au bout de l'aiguille des heures, et celle des secondes au bout de celle des minutes. Les trois tournent ensemble, comme un pendule articulé qui se déplie et se replie au fil de l'heure. Chaque aiguille est un petit bras qui renferme un train de roues miniatures : il transmet la rotation du centre jusqu'à son extrémité, si bien qu'un mouvement classique suffit à entraîner l'ensemble. Le cadran reste nu, sans aucun repère. Le mécanisme interne est un modèle 3D trouvé sur internet, réadapté pour la montre.",
   "captions": [
-    "Trois aiguilles accrochées l'une au bout de l'autre",
-    "Le principe : chaque bras porte le suivant",
-    "Les trois aiguilles, l'une après l'autre",
-    "Vue éclatée : le mécanisme interne est une 3D trouvée sur internet, réadaptée",
-    "Un train de cinq roues par bras",
-    "10 h 12",
-    "Titane sablé, bracelet en cuir",
-    "Profil : 7,6 mm d'épaisseur",
-    "Fiche technique",
     "Une lampe au bout d'un pendule à deux bras, en pose longue. Photo Cristian V., CC BY-SA 4.0",
     "Même pendule, autre lâcher. Photo Cristian V., CC BY-SA 4.0",
     "Même pendule, autre lâcher. Photo Cristian V., CC BY-SA 4.0",
@@ -25,7 +16,16 @@
     "En noir 90°, en orange 90,1° : ensemble au départ, séparés après 8 secondes",
     "À gauche le pendule à trois bras, à droite la montre pendant une heure",
     "Le chemin de la trotteuse en une minute, une heure, douze heures",
-    "La distance du bout au centre pendant une heure : de 0 à 16,4 mm"
+    "La distance du bout au centre pendant une heure : de 0 à 16,4 mm",
+    "Le principe : chaque bras porte le suivant",
+    "Les trois aiguilles, l'une après l'autre",
+    "Trois aiguilles accrochées l'une au bout de l'autre",
+    "Vue éclatée : le mécanisme interne est une 3D trouvée sur internet, réadaptée",
+    "Un train de cinq roues par bras",
+    "10 h 12",
+    "Titane sablé, bracelet en cuir",
+    "Profil : 7,6 mm d'épaisseur",
+    "Fiche technique"
   ],
   "masquees": [
     "08.webp",
@@ -33,19 +33,21 @@
     "pendule-ref-2.webp",
     "pendule-ref-3.webp",
     "pendule-ref-1.webp",
-    "pendule-5.webp"
+    "pendule-5.webp",
+    "pendule-4.webp",
+    "pendule-2.webp"
   ],
   "processus": [
+    0,
     1,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
   ],
   "etapes": {
     "pendule-ref-1.webp": 1,
@@ -61,6 +63,7 @@
   "petites": [
     "pendule-2.webp",
     "pendule-1.webp",
-    "pendule-ref-4.webp"
+    "pendule-ref-4.webp",
+    "02-v2.webp"
   ]
 }
