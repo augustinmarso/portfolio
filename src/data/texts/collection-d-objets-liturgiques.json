@@ -19,9 +19,9 @@
     "Modèle 3D en fil de fer",
     "Modèle 3D sans matière",
     "Trois vues : face, côté, dessus. Rendu 3D, Blender (moteur Cycles), d'après le modèle Rhino.",
-    "Étude sous Grasshopper : les vagues de l'onde. Capture d'écran animée de Rhino 7 et de Grasshopper.",
-    "Recherche de forme, Spirale : un seul fil enroulé. Capture de la vue 3D de Blender.",
-    "Recherche de forme, Excentriques : l'onde part d'un point. Capture de la vue 3D de Blender.",
+    "Étude sous Grasshopper : les vagues de l'onde. Animation, Rhino 7 et Grasshopper.",
+    "Recherche de forme, Spirale : un seul fil enroulé. Wireframe, Blender.",
+    "Recherche de forme, Excentriques : l'onde part d'un point. Wireframe, Blender.",
     "Moodboard. Images de référence."
   ],
   "processus": [

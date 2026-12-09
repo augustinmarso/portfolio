@@ -385,7 +385,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                 <figure>
                   <VideoPlayer src={video.src} poster={video.poster} label={`Essais de chaleur : ${project.title}`} />
                   <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                    la chaleur dans cinq versions, simulée en python
+                    la chaleur dans cinq versions, simulée
                   </figcaption>
                 </figure>
               )}
