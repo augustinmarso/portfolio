@@ -50,7 +50,7 @@ function Apercu({ p, k, decale = 0 }: { p: Project; k: number; decale?: number }
 // puis gardés tels quels, poussées comprises, tant que l'onglet reste ouvert : en revenant, rien n'a bougé).
 // On tire un rond : il découvre son titre caché dessous, puis avance d'une case dans ce sens en poussant ceux qui sont
 // devant lui (les flèches du clavier aussi) ; l'animation finie, le projet s'ouvre. Remis à sa place ou cliqué : rien.
-// Téléphone : une longue bande verticale de ronds qui monte toute seule et défile au pouce ; le titre de chaque projet
+// Téléphone : une longue bande verticale de ronds qu'on fait défiler au pouce ; le titre de chaque projet
 // est caché sous son rond, on le découvre en poussant le rond de côté.
 // people : comme sur l'index, l'image avec la personne par défaut et l'objet seul au survol.
 export function Plateau({ projects, people = false, className }: { projects: Project[]; people?: boolean; className?: string }) {
@@ -470,52 +470,15 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
     if (!el || n < 2) return;
     const pas = () => (el.children[1] as HTMLElement).offsetTop - (el.children[0] as HTMLElement).offsetTop;
     el.scrollTop = n * pas(); // au début de la liste du milieu
-    let pos = el.scrollTop;
-    let vitesse = 0;
-    let touche = false;
-    let repos = 0; // instant où la montée automatique peut reprendre
-    const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let avant = performance.now();
-    let image = 0;
-
+    // la bande ne bouge qu'au pouce (plus de montée automatique : demande d'Augustin)
     const surDefile = () => {
       const longueur = n * pas();
       // shortcut: le saut d'une longueur peut faire un petit à-coup pendant l'élan du pouce sur iOS ; à revoir si ça se voit
       if (el.scrollTop < longueur * 0.5) el.scrollTop += longueur;
       else if (el.scrollTop > longueur * 1.5) el.scrollTop -= longueur;
     };
-    const tick = (t: number) => {
-      const dt = Math.min(0.05, (t - avant) / 1000);
-      avant = t;
-      const libre = !touche && t > repos && !calme;
-      // la vitesse monte et descend en douceur (22 px/s, les ronds montent)
-      vitesse += ((libre ? 22 : 0) - vitesse) * Math.min(1, dt * 2.5);
-      if (libre || vitesse > 0.5) {
-        if (Math.abs(el.scrollTop - pos) > 2) pos = el.scrollTop; // le pouce ou un saut l'a déplacée
-        pos += vitesse * dt;
-        el.scrollTop = pos;
-      } else pos = el.scrollTop;
-      image = requestAnimationFrame(tick);
-    };
-    const prend = () => { touche = true; vitesse = 0; };
-    const lache = () => { touche = false; repos = performance.now() + 1800; };
-    const roule = () => { repos = performance.now() + 1800; vitesse = 0; };
     el.addEventListener("scroll", surDefile, { passive: true });
-    el.addEventListener("pointerdown", prend);
-    el.addEventListener("touchstart", prend, { passive: true });
-    el.addEventListener("touchend", lache);
-    el.addEventListener("pointerup", lache);
-    el.addEventListener("wheel", roule, { passive: true });
-    image = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(image);
-      el.removeEventListener("scroll", surDefile);
-      el.removeEventListener("pointerdown", prend);
-      el.removeEventListener("touchstart", prend);
-      el.removeEventListener("touchend", lache);
-      el.removeEventListener("pointerup", lache);
-      el.removeEventListener("wheel", roule);
-    };
+    return () => el.removeEventListener("scroll", surDefile);
   }, [n]);
 
   if (!projects.length) return null;
@@ -527,7 +490,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
   return (
     <div
       ref={bande}
-      className={cn("no-scrollbar overflow-hidden", className)}
+      className={cn("no-scrollbar overflow-y-auto overscroll-contain", className)}
       // toucher le rond « open » laissé à côté : le rond sort de ce côté, puis le projet (ou la page) s'ouvre
       onClick={(e) => {
         const c = (e.target as Element).closest("[data-cible]") as HTMLElement | null;
@@ -592,7 +555,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               tabIndex={cache ? -1 : undefined}
               data-piece={k}
               draggable={false}
-              // glissé au pouce, seul geste possible (la bande défile toute seule, pas au pouce : demande d'Augustin) : le rond suit, freiné, puis revient
+              // glissé de côté au pouce : le rond suit, freiné, puis revient ; glissé vers le haut ou le bas, la bande défile (sauf sur « am », qui a ses pages en haut et en bas)
               onPointerDown={(e) => {
                 clearTimeout(retour.current);
                 // le rond garde le pointeur même quand il sort du rond (souris) ; au doigt c'est déjà le cas
@@ -634,7 +597,8 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               onClick={(e) => { if (aGlisse.current || e.detail !== 0) e.preventDefault(); }}
               style={ici ? { translate: `${ici.dx}px ${ici.dy}px` } : undefined}
               className={cn(
-                "absolute inset-0 block touch-none overflow-hidden rounded-full shadow-sm motion-reduce:transition-none",
+                "absolute inset-0 block overflow-hidden rounded-full shadow-sm motion-reduce:transition-none",
+                am ? "touch-none" : "touch-pan-y",
                 ici?.tient ? "transition-none" : "transition-[translate] duration-700",
                 DOUX
               )}
