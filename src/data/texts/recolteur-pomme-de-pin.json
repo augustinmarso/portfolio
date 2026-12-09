@@ -29,10 +29,9 @@
     "Sous Grasshopper : un curseur fait pivoter tous les volets",
     "Inspiration : HygroSkin, pavillon sensible à l’humidité (ICD Stuttgart, 2013)",
     "Inspiration : HygroSkin, ouverture qui réagit à l’humidité (ICD Stuttgart)",
-    "Étude : fibres de l’écaille de pin en spirale, au microscope (Quan et al., 2021, CC BY)",
-    "Étude : une écaille plongée dans l’eau se redresse (Quan et al., 2021, CC BY)",
-    "Étude : le tissu de l’écaille scanné en 3D (Quan et al., 2021, CC BY)",
-    "Étude : coque en lin et PLA imprimée en 4D, courbée par l’humidité (de Kergariou et al., 2023, CC BY)"
+    "Dans l’eau, une écaille de pin se redresse peu à peu (image Quan et al., 2021, CC BY)",
+    "Au microscope : l’écaille est faite de fibres enroulées qui gonflent avec l’eau et la font plier (image Quan et al., 2021, CC BY)",
+    "Même idée avec du lin et du PLA imprimés : l’humidité courbe la pièce (image de Kergariou et al., 2023, CC BY)"
   ],
   "processus": [
     0,
@@ -41,7 +40,6 @@
     19,
     20,
     21,
-    22,
     3,
     4,
     5,
@@ -71,7 +69,6 @@
     "inspi-hygroskin-ouverture.webp": 2,
     "etude-fibres-spirale.webp": 2,
     "etude-ecaille-eau.webp": 2,
-    "etude-tissu-ecaille.webp": 2,
     "etude-coque-lin-pla.webp": 2
   },
   "masquees": [
@@ -90,7 +87,7 @@
     {
       "auteurs": "de Kergariou et al.",
       "annee": "2023",
-      "sujet": "régler la courbure du lin-PLA",
+      "sujet": "le lin et le PLA qui se plient avec l'humidité",
       "titre": "Design space and manufacturing of programmable 4D printed continuous flax fibre polylactic acid composite hygromorphs, Materials & Design",
       "url": "https://doi.org/10.1016/j.matdes.2022.111472"
     }
