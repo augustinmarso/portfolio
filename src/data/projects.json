@@ -89,8 +89,13 @@
       },
       {
         "src": "/projects/cafetiere-au-beurre/19.webp",
-        "width": 2075,
-        "height": 1467
+        "width": 1724,
+        "height": 1219
+      },
+      {
+        "src": "/projects/cafetiere-au-beurre/19-b.webp",
+        "width": 1076,
+        "height": 1521
       },
       {
         "src": "/projects/cafetiere-au-beurre/recherche-a.webp",
@@ -1872,8 +1877,8 @@
       {
         "src": "/projects/le-jeu-de-la-grenouille/14.webp",
         "sm": "/projects/le-jeu-de-la-grenouille/14-sm.webp",
-        "width": 2966,
-        "height": 2097
+        "width": 2816,
+        "height": 1991
       },
       {
         "src": "/projects/le-jeu-de-la-grenouille/15.webp",

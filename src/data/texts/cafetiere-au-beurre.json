@@ -12,7 +12,8 @@
   "intro": "Le sujet demandait une cafetière manuelle dans un esprit low-tech : simple, sobre, maîtrisable localement. L'enquête part du café au beurre, présent en Éthiopie avec le ghee, au Tibet avec le po cha baratté dans le chandong, puis électrifié aux États-Unis avec le Bulletproof. La cafetière retrouve ce geste sans électricité : le café est préparé, puis émulsionné avec une noix de beurre par barâtage manuel, 15 à 20 secondes pour une à deux tasses. Un outil simple, réparable et transmissible. La version finale sépare deux gestes sur un même axe : la manivelle presse le café par une vis creuse, et la poignée en T, qui traverse cette vis, baratte le beurre au fouet.",
   "captions": [
     "Enquête : Éthiopie, Tibet et café Bulletproof. Photographies de référence.",
-    "Premières silhouettes, puis piston et module à émulsion. Croquis de recherche.",
+    "Premières silhouettes au crayon. Croquis de recherche.",
+    "Piston, manivelle et vue éclatée. Croquis de recherche.",
     "Recherche de forme, Sablier : cône sur cage ouverte. Wireframe, Blender.",
     "Modélisation dans Rhino. Wireframe.",
     "Trépied, cuve et verseuse. Maquette d'étude en carton gris, découpe au cutter, échelle 1:1.",
@@ -41,7 +42,8 @@
     5,
     6,
     7,
-    8
+    8,
+    9
   ],
   "etapes": {
     "18.webp": 1,
@@ -52,7 +54,8 @@
     "maquette-carton-b.webp": 3,
     "maquette-carton-c.webp": 3,
     "15.webp": 4,
-    "22.webp": 4
+    "22.webp": 4,
+    "19-b.webp": 2
   },
   "petites": [
     "18.webp",
