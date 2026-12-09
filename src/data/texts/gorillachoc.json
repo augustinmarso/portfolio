@@ -58,7 +58,9 @@
   },
   "brief": "/briefs/gorillachoc.pdf",
   "petites": [
-    "21.webp",
+    "21.webp"
+  ],
+  "grandes": [
     "22.webp"
   ]
 }
