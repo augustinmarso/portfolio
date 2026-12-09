@@ -30,7 +30,8 @@
     "L'entonnoir à trois ailettes",
     "Vue arrière : la poignée du cône",
     "Éclaté au trait",
-    "Vue éclatée dans l'ordre de montage"
+    "Vue éclatée dans l'ordre de montage",
+    "Vue éclatée, façon notice"
   ],
   "processus": [
     0,
@@ -61,6 +62,7 @@
   },
   "petites": [
     "18.webp",
-    "recherche-a.webp"
+    "recherche-a.webp",
+    "24.webp"
   ]
 }
