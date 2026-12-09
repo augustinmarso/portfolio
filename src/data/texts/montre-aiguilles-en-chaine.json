@@ -10,6 +10,7 @@
   "captions": [
     "Trois aiguilles accrochées l'une au bout de l'autre",
     "Le principe : chaque bras porte le suivant",
+    "Les trois aiguilles, l'une après l'autre",
     "Vue éclatée : le mécanisme interne est une 3D trouvée sur internet, réadaptée",
     "Un train de cinq roues par bras",
     "10 h 12",
@@ -36,7 +37,6 @@
   ],
   "processus": [
     1,
-    8,
     9,
     10,
     11,
@@ -44,7 +44,8 @@
     13,
     14,
     15,
-    16
+    16,
+    17
   ],
   "etapes": {
     "pendule-ref-1.webp": 1,
