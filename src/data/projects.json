@@ -155,6 +155,18 @@
         "height": 1200
       },
       {
+        "src": "/projects/cafetiere-au-beurre/palier.webp",
+        "sm": "/projects/cafetiere-au-beurre/palier-sm.webp",
+        "width": 1500,
+        "height": 1200
+      },
+      {
+        "src": "/projects/cafetiere-au-beurre/ailette.webp",
+        "sm": "/projects/cafetiere-au-beurre/ailette-sm.webp",
+        "width": 1500,
+        "height": 1200
+      },
+      {
         "src": "/projects/cafetiere-au-beurre/04.webp",
         "sm": "/projects/cafetiere-au-beurre/04-sm.webp",
         "width": 1500,
