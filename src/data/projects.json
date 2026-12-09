@@ -317,6 +317,36 @@
     },
     "images": [
       {
+        "src": "/projects/cylinder-chair/moodboard.webp",
+        "sm": "/projects/cylinder-chair/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
+      },
+      {
+        "src": "/projects/cylinder-chair/recherche-b.webp",
+        "sm": "/projects/cylinder-chair/recherche-b-sm.webp",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "src": "/projects/cylinder-chair/recherche-c.webp",
+        "sm": "/projects/cylinder-chair/recherche-c-sm.webp",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "src": "/projects/cylinder-chair/04.webp",
+        "sm": "/projects/cylinder-chair/04-sm.webp",
+        "width": 2000,
+        "height": 1998
+      },
+      {
+        "src": "/projects/cylinder-chair/05.webp",
+        "sm": "/projects/cylinder-chair/05-sm.webp",
+        "width": 2000,
+        "height": 1333
+      },
+      {
         "src": "/projects/cylinder-chair/01.webp",
         "sm": "/projects/cylinder-chair/01-sm.webp",
         "width": 1570,
@@ -332,36 +362,6 @@
         "sm": "/projects/cylinder-chair/03-sm.webp",
         "width": 1654,
         "height": 2000
-      },
-      {
-        "src": "/projects/cylinder-chair/04.webp",
-        "sm": "/projects/cylinder-chair/04-sm.webp",
-        "width": 2000,
-        "height": 1998
-      },
-      {
-        "src": "/projects/cylinder-chair/05.webp",
-        "sm": "/projects/cylinder-chair/05-sm.webp",
-        "width": 2000,
-        "height": 1333
-      },
-      {
-        "src": "/projects/cylinder-chair/recherche-b.webp",
-        "sm": "/projects/cylinder-chair/recherche-b-sm.webp",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "src": "/projects/cylinder-chair/recherche-c.webp",
-        "sm": "/projects/cylinder-chair/recherche-c-sm.webp",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "src": "/projects/cylinder-chair/moodboard.webp",
-        "sm": "/projects/cylinder-chair/moodboard-sm.webp",
-        "width": 1980,
-        "height": 1400
       }
     ]
   },
@@ -3365,6 +3365,12 @@
     },
     "images": [
       {
+        "src": "/projects/robinet-chronometre/moodboard.webp",
+        "sm": "/projects/robinet-chronometre/moodboard-sm.webp",
+        "width": 1980,
+        "height": 1400
+      },
+      {
         "src": "/projects/robinet-chronometre/carnet.webp",
         "width": 1243,
         "height": 2000,
@@ -3458,12 +3464,6 @@
         "sm": "/projects/robinet-chronometre/15-sm.webp",
         "width": 2000,
         "height": 1417
-      },
-      {
-        "src": "/projects/robinet-chronometre/moodboard.webp",
-        "sm": "/projects/robinet-chronometre/moodboard-sm.webp",
-        "width": 1980,
-        "height": 1400
       }
     ]
   },

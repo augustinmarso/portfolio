@@ -10,27 +10,30 @@
   "accroche": "Un siège qu'on a le droit de faire rouler, et qui se range dans le suivant.",
   "intro": "Le projet vise une série de sièges faciles à ranger pour une école primaire. Les pièces sont des cylindres qui s'emboîtent. Les enfants peuvent s'asseoir, tourner, rouler ou empiler les sièges, pour un usage à la fois fonctionnel et imaginatif.",
   "captions": [
-    "Trois pièces cylindriques, rendu 3D orange",
-    "Sièges empilés en classe",
-    "Sièges déployés dans une salle de jeu",
-    "Croquis des trois éléments du siège",
-    "Maquette imprimée en 3D, pièces séparées",
+    "Moodboard (images de référence : Pinterest)",
     "Recherche de forme, Demi-tube : tôle roulée et pied central",
     "Recherche de forme, Biseau : cylindre tranché en biais",
-    "Moodboard (images de référence : Pinterest)"
+    "Croquis des trois éléments du siège",
+    "Maquette imprimée en 3D, pièces séparées",
+    "Trois pièces cylindriques, rendu 3D orange",
+    "Sièges empilés en classe",
+    "Sièges déployés dans une salle de jeu"
   ],
   "processus": [
+    0,
+    1,
+    2,
     3,
-    4,
-    5,
-    6,
-    7
+    4
   ],
   "etapes": {
-    "04.webp": 3,
-    "05.webp": 3,
+    "moodboard.webp": 2,
     "recherche-b.webp": 2,
     "recherche-c.webp": 2,
-    "moodboard.webp": 1
-  }
+    "04.webp": 3,
+    "05.webp": 3
+  },
+  "petites": [
+    "recherche-b.webp"
+  ]
 }
