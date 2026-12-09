@@ -75,14 +75,6 @@
     35
   ],
   "etapes": {
-    "12.webp": 2,
-    "13.webp": 2,
-    "14.webp": 3,
-    "15.webp": 3,
-    "16.webp": 4,
-    "17.webp": 5,
-    "18.webp": 5,
-    "20.webp": 4,
     "01.webp": 4,
     "02.webp": 4,
     "03.webp": 4,
@@ -90,16 +82,24 @@
     "05.webp": 4,
     "06.webp": 4,
     "07.webp": 4,
-    "11.webp": 4,
-    "recherche-c.webp": 3,
-    "recherche-d.webp": 3,
+    "12.webp": 2,
+    "13.webp": 2,
     "08.webp": 4,
+    "11.webp": 4,
     "09.webp": 4,
     "10.webp": 4,
+    "14.webp": 3,
+    "15.webp": 3,
+    "16.webp": 4,
+    "17.webp": 5,
+    "18.webp": 5,
+    "20.webp": 4,
+    "recherche-c.webp": 3,
+    "recherche-d.webp": 3,
     "planche-bois-v2.webp": 5,
     "planche-feutre-v2.webp": 5,
     "bandeau.webp": 4,
-    "moodboard.webp": 1
+    "moodboard.webp": 2
   },
   "masquees": [
     "v3-01.webp",
@@ -114,5 +114,11 @@
     "11.webp",
     "planche-bois-v2.webp"
   ],
-  "brief": "/briefs/le-jeu-de-la-grenouille.pdf"
+  "brief": "/briefs/le-jeu-de-la-grenouille.pdf",
+  "grandes": [
+    "moodboard.webp"
+  ],
+  "petites": [
+    "12.webp"
+  ]
 }

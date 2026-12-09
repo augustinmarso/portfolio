@@ -13,16 +13,7 @@
   "accroche": "Vous tendez le cordon en sortant, il se détend derrière vous : la porte se referme sans claquer.",
   "intro": "Projet pour le Muuto Design Contest 2026, sur le thème « Grounded in Nature ». Une porte est le lieu exact où l'on passe du dedans au dehors, mais rien ne marque ce passage. Open Mind est un ferme-porte à poids rendu visible. Un cordon de billes, cinq en argile rouge puis trois en chêne clair, glisse dans une gorge de chêne à trois boucles à chaque ouverture, puis ramène la porte sans qu'elle claque. Le geste invite à sortir au jardin. L'objet est livré en kit plat, avec sa notice de pose.",
   "captions": [
-    "Dans l'entrée",
-    "Vue éclatée",
-    "La porte équipée, vue de face",
-    "Le bloc d'accroche en chêne",
-    "Les billes dans la gorge à trois boucles",
-    "Le tube-guide en inox, à fente",
-    "Le cordon : billes d'argile et de chêne",
-    "La porte grande ouverte",
-    "Le kit dans sa boîte plate",
-    "Chaque pièce dans son calage",
+    "Moodboard (images de référence : Pinterest)",
     "Références : tracés du vivant, ferme-porte à poids",
     "Croquis de recherche",
     "Version 1 : cinq tracés génératifs",
@@ -34,38 +25,51 @@
     "Notice de pose, 12 pages",
     "Plan : ensemble et nomenclature",
     "Plan : la planche à méandre",
-    "Moodboard (images de référence : Pinterest)"
+    "Dans l'entrée",
+    "Vue éclatée",
+    "La porte équipée, vue de face",
+    "Le bloc d'accroche en chêne",
+    "Les billes dans la gorge à trois boucles",
+    "Le tube-guide en inox, à fente",
+    "Le cordon : billes d'argile et de chêne",
+    "La porte grande ouverte",
+    "Le kit dans sa boîte plate",
+    "Chaque pièce dans son calage"
   ],
   "processus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
     10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21
+    11
   ],
   "etapes": {
+    "moodboard.webp": 2,
     "11-v2.webp": 2,
     "12-v2.webp": 3,
     "13-v2.webp": 3,
     "14-v2.webp": 3,
+    "15.gif": 3,
     "16.webp": 4,
     "17.webp": 4,
     "18-v2.webp": 4,
     "19.webp": 5,
     "20.webp": 5,
-    "21.webp": 5,
-    "15.gif": 3,
-    "moodboard.webp": 1
+    "21.webp": 5
   },
   "logiciels": {
     "13-v2.webp": "Rhino · Grasshopper"
   },
-  "brief": "/briefs/open-mind.pdf"
+  "brief": "/briefs/open-mind.pdf",
+  "grandes": [
+    "moodboard.webp",
+    "11-v2.webp"
+  ]
 }
