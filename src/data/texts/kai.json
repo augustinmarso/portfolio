@@ -19,6 +19,7 @@
     "On sort la cuve par son anse",
     "Ouvert : le lait fermenté, la louche, un bol",
     "Coupe légendée",
+    "Les usages et leur durée",
     "Le lait cru : au chaud, puis caillé",
     "Kaïku basques, références de forme",
     "Yaourtière SEB, l'usage à remplacer (photo : Pinpin, Wikimedia, CC BY-SA 3.0)",
@@ -40,7 +41,6 @@
     "Trois vues : face, côté, dessus"
   ],
   "processus": [
-    8,
     9,
     10,
     11,
@@ -58,7 +58,8 @@
     23,
     24,
     25,
-    26
+    26,
+    27
   ],
   "etapes": {
     "02-v2.webp": 1,
@@ -94,7 +95,8 @@
     "34.webp",
     "35.webp",
     "36.webp",
-    "33.webp"
+    "33.webp",
+    "38.webp"
   ],
   "logiciels": {
     "25-v3.webp": "Blender · Python"
