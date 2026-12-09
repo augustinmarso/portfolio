@@ -37,6 +37,7 @@
     "Le voilier : vocabulaire, voiles et allures. Planche de mise en page, InDesign, dessins annotés et schéma des allures.",
     "Matières et teintes de la palette. Photographies de référence (source : Decathlon / Tribord) et aplats de couleur.",
     "De l'application au sac d'équipements à bord. Croquis de recherche.",
+    "Les écrans de l'application, en storyboard. Croquis de recherche, crayon et crayons de couleur.",
     "Zoning en profil : les couleurs sur le voilier. Recherche de couleurs sur profils vectoriels, Illustrator.",
     "Zoning vu du dessus : recherche de couleurs sur vues de dessus vectorielles, Illustrator.",
     "Cordages repérés par couleur. Croquis de recherche.",
@@ -60,7 +61,8 @@
     28,
     29,
     30,
-    31
+    31,
+    32
   ],
   "etapes": {
     "19.webp": 1,
@@ -76,7 +78,8 @@
     "29.webp": 4,
     "30.webp": 4,
     "31.webp": 4,
-    "32.webp": 5
+    "32.webp": 5,
+    "storyboard-appli.webp": 3
   },
   "masquees": [
     "31.webp",

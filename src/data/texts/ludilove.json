@@ -17,26 +17,29 @@
     "Pilier 1, le jeu. Planche d'écrans de l'application, Figma.",
     "Pilier 2, la communauté. Planche d'écrans de l'application, Figma.",
     "Pilier 3, la découverte et la vente. Planche d'écrans de l'application, Figma.",
-    "La mascotte, née de la silhouette du pion. Illustration vectorielle, Illustrator.",
+    "La mascotte, née de la silhouette du pion : au repos, en jeu et ses émotions. Illustration vectorielle, Illustrator.",
     "Maquettes de l'application. Maquettes d'écrans, Figma.",
     "L'application codée. Écrans de l'application.",
     "Coulisses : la base de jeux et le serveur. Interfaces de Supabase et du tableau de bord du serveur.",
     "Présentation : l'application projetée et les écrans imprimés. Photographie de la présentation.",
-    "Moodboard. Images de référence."
+    "Moodboard. Images de référence.",
+    "Recherches pour la mascotte, du pion au personnage. Croquis de recherche."
   ],
   "processus": [
     5,
     6,
     7,
     8,
-    9
+    9,
+    10
   ],
   "etapes": {
     "09.webp": 3,
     "10.webp": 4,
     "11.webp": 4,
     "presentation.webp": 5,
-    "moodboard.webp": 1
+    "moodboard.webp": 1,
+    "croquis-mascotte.webp": 2
   },
   "masquees": [
     "moodboard.webp"

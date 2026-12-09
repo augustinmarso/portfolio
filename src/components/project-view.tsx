@@ -89,7 +89,7 @@ export function ProjectPageView({ project }: { project: Project }) {
 
   // Bouton en haut : saute directement au produit final.
   const tabs = groups.length > 0 && (
-    <nav aria-label="Sommaire du projet" className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-lg font-semibold tracking-tight">
+    <nav aria-label="Sommaire du projet" className="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-base font-semibold tracking-tight">
       <a href="#produit" className="border-b-2 border-foreground pb-0.5">
         produit final <span aria-hidden>↓</span>
       </a>
@@ -198,7 +198,7 @@ export function ProjectPageView({ project }: { project: Project }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <SiteHeader active={null} />
 
-      <section className={cn("grid gap-x-10 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4", !text?.accroche && "gap-y-10")}>
+      <section className={cn("grid gap-x-16 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4 lg:gap-x-28", !text?.accroche && "gap-y-10")}>
         {/* la grande phrase du projet : juste au-dessus des images, avant tous les textes (en tête sur téléphone) */}
         {text?.accroche && (
           <p className="max-w-4xl text-balance py-14 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl md:col-start-2 md:row-start-1 md:mx-auto md:py-24 md:text-center md:text-5xl">
@@ -231,7 +231,7 @@ export function ProjectPageView({ project }: { project: Project }) {
             </nav>
           ) : null}
 
-          <dl className="mt-8 grid gap-1 text-lg font-semibold leading-snug tracking-tight">
+          <dl className="mt-10 grid gap-2 text-base font-semibold leading-snug tracking-tight">
             {text?.year && (
               <div className="flex gap-2">
                 <dt className={dtCls}>commencé en</dt>
@@ -316,7 +316,7 @@ export function ProjectPageView({ project }: { project: Project }) {
               href={text.brief.startsWith("/") ? asset(text.brief) : text.brief}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 mr-8 inline-flex items-center gap-2 text-lg font-semibold tracking-tight underline-offset-4 hover:underline"
+              className="mt-8 mr-8 inline-flex items-center gap-2 text-base font-semibold tracking-tight underline-offset-4 hover:underline"
             >
               lire le brief {/\.pdf$/i.test(text.brief) ? <FileText aria-hidden className="size-5" /> : <Globe aria-hidden className="size-5" />}
             </a>
@@ -327,7 +327,7 @@ export function ProjectPageView({ project }: { project: Project }) {
               src={text.demo}
               title={project.title}
               vue={text.demoVue}
-              className="mt-6 inline-flex items-center gap-2 text-lg font-semibold tracking-tight underline-offset-4 hover:underline"
+              className="mt-8 inline-flex items-center gap-2 text-base font-semibold tracking-tight underline-offset-4 hover:underline"
             >
               tester l’application <Globe aria-hidden className="size-5" />
             </AppTelephone>
@@ -343,7 +343,7 @@ export function ProjectPageView({ project }: { project: Project }) {
             </div>
           )}
 
-          {text?.intro && <p className="mt-8 max-w-prose text-lg leading-relaxed">{text.intro}</p>}
+          {text?.intro && <p className="mt-10 max-w-prose text-base leading-relaxed">{text.intro}</p>}
 
 
           {/* Exception : le téléphone sous le texte ; une fois apparu, il reste fixe pendant le défilement. */}
@@ -369,11 +369,11 @@ export function ProjectPageView({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className={cn("grid gap-12", text?.accroche && "md:col-start-2 md:row-start-2")}>
+        <div className={cn("grid gap-24 sm:gap-32", text?.accroche && "md:col-start-2 md:row-start-2")}>
           {/* Processus : dans l'ordre des étapes de la méthode, sans intertitre — notes du projet,
               puis ses planches regroupées deux par deux (seule ou en trop : la première en pleine largeur). */}
           {groups.map(({ step, plates }) => (
-            <section key={step} className="grid gap-6">
+            <section key={step} className="grid gap-10">
               {step > 0 && text?.notesEtapes?.[step] && (
                 <div className="grid max-w-prose gap-3 text-lg leading-relaxed">
                   {text.notesEtapes[step].map((para) => (
@@ -389,7 +389,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                   </figcaption>
                 </figure>
               )}
-              <div className="grid items-start gap-x-4 gap-y-8 sm:grid-cols-2">
+              <div className="grid items-start gap-x-10 gap-y-16 sm:grid-cols-2 sm:gap-y-24">
                 {plates.map((n, k) => {
                   const wide = grande(n) || (k === 0 && plates.length % 2 === 1 && !petite(n));
                   return (
@@ -464,7 +464,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                   </figure>
                 )}
                 {serie.length ? (
-                  <div className="grid items-start gap-x-4 gap-y-8 sm:grid-cols-2">
+                  <div className="grid items-start gap-x-10 gap-y-16 sm:grid-cols-2 sm:gap-y-24">
                     {serie.map((m) => figure(m, true))}
                   </div>
                 ) : (
