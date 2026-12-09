@@ -69,7 +69,9 @@
   },
   "brief": "/briefs/open-mind.pdf",
   "grandes": [
-    "moodboard.webp",
     "11-v2.webp"
+  ],
+  "petites": [
+    "moodboard.webp"
   ]
 }
