@@ -11,7 +11,7 @@ import contact from "@/data/pages/contact.json";
 
 export const metadata: Metadata = {
   title: "CV",
-  description: "CV d'Augustin Marsollier : DSAA Design Produit et DN MADE Objet/Service à l'ENSAAMA, stages, engagements et compétences (Rhino, Fusion 360, Blender, prototypage).",
+  description: "CV d'Augustin Marsollier : DSAA Design Produit et DN MADE Objet/Service à l'ENSAAMA, stages, engagements et compétences (Rhino, Blender, prototypage).",
   alternates: { canonical: absolute("/cv/") },
   openGraph: { url: absolute("/cv/"), title: "CV · Augustin Marsollier" },
 };

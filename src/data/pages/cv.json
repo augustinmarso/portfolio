@@ -74,11 +74,11 @@
       "items": [
         {
           "when": "3d",
-          "what": "Rhino 3D et Grasshopper, Fusion 360, Blender"
+          "what": "Rhino 3D et Grasshopper, Blender"
         },
         {
           "when": "rendu",
-          "what": "Blender (Cycles), KeyShot, mises en situation photoréalistes"
+          "what": "Blender (Cycles), mises en situation photoréalistes"
         },
         {
           "when": "prototypage",
@@ -102,8 +102,11 @@
         },
         {
           "when": "numérique",
-          "what": "Prototypes d'applications et de sites web avec l'IA (Claude Code), automatisation avec n8n",
-          "logos": true
+          "what": "Prototypes d'applications et de sites web avec l'IA (Claude Code), automatisation avec n8n"
+        },
+        {
+          "when": "recherche",
+          "what": "Lecture d'études scientifiques avec la méthode Cornell"
         }
       ]
     }
