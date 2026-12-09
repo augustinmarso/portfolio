@@ -43,9 +43,6 @@
     2,
     3,
     4,
-    22,
-    23,
-    24,
     5,
     6,
     7,
@@ -58,13 +55,19 @@
     19,
     20,
     21,
+    22,
+    23,
+    24,
     25
   ],
   "etapes": {
     "01.webp": 1,
     "02.webp": 1,
     "05.webp": 2,
+    "schema-pomme-de-pin.webp": 2,
+    "estampe-pomme-de-pin.webp": 2,
     "06.webp": 2,
+    "schema-scarabee.webp": 2,
     "08.webp": 4,
     "09.webp": 3,
     "recherche-a.webp": 3,
@@ -75,18 +78,17 @@
     "v2-10.webp": 4,
     "inspi-hygroskin.webp": 2,
     "inspi-hygroskin-ouverture.webp": 2,
-    "etude-fibres-spirale.webp": 2,
     "etude-ecaille-eau.webp": 2,
+    "etude-fibres-spirale.webp": 2,
     "etude-coque-lin-pla.webp": 2,
-    "schema-scarabee.webp": 2,
-    "schema-pomme-de-pin.webp": 2,
-    "estampe-pomme-de-pin.webp": 2,
     "moodboard.webp": 1
   },
   "masquees": [
     "01.webp",
     "02.webp",
-    "09.webp"
+    "09.webp",
+    "moodboard.webp",
+    "estampe-pomme-de-pin.webp"
   ],
   "etudes": [
     {
