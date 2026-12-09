@@ -571,6 +571,48 @@
     },
     "images": [
       {
+        "src": "/projects/echappee/moodboard.webp",
+        "sm": "/projects/echappee/moodboard-sm.webp",
+        "width": 1400,
+        "height": 1980
+      },
+      {
+        "src": "/projects/echappee/22.webp",
+        "sm": "/projects/echappee/22-sm.webp",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/projects/echappee/23.webp",
+        "sm": "/projects/echappee/23-sm.webp",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "src": "/projects/echappee/19.webp",
+        "sm": "/projects/echappee/19-sm.webp",
+        "width": 2000,
+        "height": 1500
+      },
+      {
+        "src": "/projects/echappee/20.webp",
+        "sm": "/projects/echappee/20-sm.webp",
+        "width": 2000,
+        "height": 1500
+      },
+      {
+        "src": "/projects/echappee/18.webp",
+        "sm": "/projects/echappee/18-sm.webp",
+        "width": 2000,
+        "height": 1099
+      },
+      {
+        "src": "/projects/echappee/21.webp",
+        "sm": "/projects/echappee/21-sm.webp",
+        "width": 2000,
+        "height": 546
+      },
+      {
         "src": "/projects/echappee/01.webp",
         "sm": "/projects/echappee/01-sm.webp",
         "width": 1600,
@@ -667,48 +709,6 @@
         "width": 1500,
         "height": 2000,
         "sm": "/projects/echappee/17-sm.webp"
-      },
-      {
-        "src": "/projects/echappee/18.webp",
-        "sm": "/projects/echappee/18-sm.webp",
-        "width": 2000,
-        "height": 1099
-      },
-      {
-        "src": "/projects/echappee/19.webp",
-        "sm": "/projects/echappee/19-sm.webp",
-        "width": 2000,
-        "height": 1500
-      },
-      {
-        "src": "/projects/echappee/20.webp",
-        "sm": "/projects/echappee/20-sm.webp",
-        "width": 2000,
-        "height": 1500
-      },
-      {
-        "src": "/projects/echappee/21.webp",
-        "sm": "/projects/echappee/21-sm.webp",
-        "width": 2000,
-        "height": 546
-      },
-      {
-        "src": "/projects/echappee/22.webp",
-        "sm": "/projects/echappee/22-sm.webp",
-        "width": 1600,
-        "height": 1200
-      },
-      {
-        "src": "/projects/echappee/23.webp",
-        "sm": "/projects/echappee/23-sm.webp",
-        "width": 1600,
-        "height": 1200
-      },
-      {
-        "src": "/projects/echappee/moodboard.webp",
-        "sm": "/projects/echappee/moodboard-sm.webp",
-        "width": 1400,
-        "height": 1980
       }
     ]
   },

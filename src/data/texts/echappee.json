@@ -11,6 +11,13 @@
   "accroche": "La poubelle qu'on ne cache plus : deux bacs sous le toit flottant d'un Range Rover.",
   "intro": "Échappée part d’une forme du Range Rover : le toit flottant, ce pavillon noir posé sur la caisse. Deux bacs en trapèze, tête-bêche, forment une seule pièce de mobilier sous un couvercle noir en pente. Le bac sombre, en acier fumé cerclé de joncs, reçoit le sac noir des ordures ; le bac clair, en inox au relief topographique, reçoit le sac jaune du tri. Une pédale par bac ouvre le couvercle, les seaux sortent par le haut. Le projet comprend aussi le packaging et les plans.",
   "captions": [
+    "Moodboard : Range Rover, relief topographique, tri (images de référence)",
+    "Piste A, le toit flottant",
+    "Piste B, le hayon en deux parties",
+    "Modèle 3D en fil de fer",
+    "Modèle 3D sans matière",
+    "Patron du carton à plat",
+    "Trois vues : face, côté, dessus",
     "Dans l'entrée d'une maison de campagne",
     "Éclaté du carton et calages en pulpe moulée",
     "Packaging : le carton fermé, deux aplats",
@@ -27,32 +34,25 @@
     "Couvercle ouvert, le geste du tri",
     "Le tri dans l’entrée",
     "Un meuble avant d'être une poubelle",
-    "Le carton ouvert sur ses calages",
-    "Patron du carton à plat",
-    "Modèle 3D en fil de fer",
-    "Modèle 3D sans matière",
-    "Trois vues : face, côté, dessus",
-    "Piste A, le toit flottant",
-    "Piste B, le hayon en deux parties",
-    "Moodboard : Range Rover, relief topographique, tri (images de référence)"
+    "Le carton ouvert sur ses calages"
   ],
   "processus": [
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
   ],
   "etapes": {
-    "18.webp": 5,
-    "19.webp": 3,
-    "20.webp": 4,
-    "21.webp": 5,
+    "moodboard.webp": 2,
     "22.webp": 2,
     "23.webp": 2,
-    "moodboard.webp": 2
+    "19.webp": 3,
+    "20.webp": 4,
+    "18.webp": 5,
+    "21.webp": 5
   },
   "masquees": [
     "03.webp",
@@ -65,5 +65,8 @@
     "11.webp",
     "16.webp",
     "15.webp"
+  ],
+  "petites": [
+    "22.webp"
   ]
 }
