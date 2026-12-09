@@ -971,20 +971,20 @@
       {
         "src": "/projects/ephemeride/croquis-calendrier.webp",
         "sm": "/projects/ephemeride/croquis-calendrier-sm.webp",
-        "width": 2400,
-        "height": 1697
+        "width": 1637,
+        "height": 2315
       },
       {
         "src": "/projects/ephemeride/croquis-activites-saisons.webp",
         "sm": "/projects/ephemeride/croquis-activites-saisons-sm.webp",
-        "width": 2400,
-        "height": 1697
+        "width": 1556,
+        "height": 2201
       },
       {
         "src": "/projects/ephemeride/croquis-meteo-mois.webp",
         "sm": "/projects/ephemeride/croquis-meteo-mois-sm.webp",
-        "width": 2400,
-        "height": 1697
+        "width": 1598,
+        "height": 2260
       }
     ]
   },
