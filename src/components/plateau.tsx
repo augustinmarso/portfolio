@@ -467,18 +467,16 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
     return () => { document.removeEventListener("pointerdown", efface); an?.cancel(); };
   }, [montre]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // la bande prend toute la hauteur libre, du bas de l'en-tête fixe au haut de la barre du bas, sans passer dessous
-  // (demande d'Augustin) ; leurs hauteurs changent avec la largeur de l'écran, d'où la mesure
+  // la bande prend toute la hauteur libre sous l'en-tête fixe et descend jusqu'en bas de l'écran, sans bande blanche
+  // (demande d'Augustin) ; la hauteur de l'en-tête change avec la largeur de l'écran, d'où la mesure
   const [cadre, setCadre] = useState<{ top: number; bottom: number } | null>(null);
   useEffect(() => {
     const haut = document.querySelector<HTMLElement>("header > .fixed");
-    const bas = document.querySelector<HTMLElement>("[data-barre-bas]");
-    if (!haut || !bas) return;
-    const maj = () => setCadre({ top: haut.getBoundingClientRect().bottom, bottom: window.innerHeight - bas.getBoundingClientRect().top });
+    if (!haut) return;
+    const maj = () => setCadre({ top: haut.getBoundingClientRect().bottom, bottom: 0 });
     maj();
     const ro = new ResizeObserver(maj);
     ro.observe(haut);
-    ro.observe(bas);
     window.addEventListener("resize", maj);
     return () => { ro.disconnect(); window.removeEventListener("resize", maj); };
   }, []);
