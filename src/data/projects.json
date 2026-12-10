@@ -83,12 +83,6 @@
     },
     "images": [
       {
-        "src": "/projects/cafetiere-au-beurre/croquis-fouet.webp",
-        "width": 1986,
-        "height": 1404,
-        "sm": "/projects/cafetiere-au-beurre/croquis-fouet-sm.webp"
-      },
-      {
         "src": "/projects/cafetiere-au-beurre/18.webp",
         "width": 840,
         "height": 1188
@@ -102,6 +96,12 @@
         "src": "/projects/cafetiere-au-beurre/19-b.webp",
         "width": 1076,
         "height": 1521
+      },
+      {
+        "src": "/projects/cafetiere-au-beurre/croquis-fouet.webp",
+        "width": 1986,
+        "height": 1404,
+        "sm": "/projects/cafetiere-au-beurre/croquis-fouet-sm.webp"
       },
       {
         "src": "/projects/cafetiere-au-beurre/recherche-a.webp",
