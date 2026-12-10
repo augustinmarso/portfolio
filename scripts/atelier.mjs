@@ -377,9 +377,9 @@ async function publier() {
     else delete t.processus;
     if (Object.keys(etapes).length) t.etapes = etapes;
     else delete t.etapes;
-    const notes = lireNotes(await fs.readFile(path.join(dir, NOTES), "utf8").catch(() => ""));
-    if (Object.keys(notes).length) t.notesEtapes = notes;
-    else delete t.notesEtapes;
+    // pas de bloc de texte entre les planches, seulement les légendes sous les images (Augustin, 2026-12-10) :
+    // notes.md reste dans l'atelier comme carnet, mais n'est plus publié
+    delete t.notesEtapes;
     await writeJson(tFile, t);
     await writeJson(path.join(dir, "_atelier.json"), { depot: await repoPrints(p), fichiers, legendes, ...(memo.boucle && { boucle: memo.boucle }) });
     done.push(p.slug);
