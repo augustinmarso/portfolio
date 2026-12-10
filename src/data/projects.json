@@ -104,8 +104,8 @@
         "sm": "/projects/cafetiere-au-beurre/croquis-fouet-sm.webp"
       },
       {
-        "src": "/projects/cafetiere-au-beurre/recherche-a.webp",
-        "sm": "/projects/cafetiere-au-beurre/recherche-a-sm.webp",
+        "src": "/projects/cafetiere-au-beurre/recherche-a-v2.webp",
+        "sm": "/projects/cafetiere-au-beurre/recherche-a-v2-sm.webp",
         "width": 1200,
         "height": 1200
       },
@@ -289,14 +289,14 @@
         "height": 693
       },
       {
-        "src": "/projects/collection-d-objets-liturgiques/recherche-a.webp",
-        "sm": "/projects/collection-d-objets-liturgiques/recherche-a-sm.webp",
+        "src": "/projects/collection-d-objets-liturgiques/recherche-a-v2.webp",
+        "sm": "/projects/collection-d-objets-liturgiques/recherche-a-v2-sm.webp",
         "width": 1200,
         "height": 1200
       },
       {
-        "src": "/projects/collection-d-objets-liturgiques/recherche-d.webp",
-        "sm": "/projects/collection-d-objets-liturgiques/recherche-d-sm.webp",
+        "src": "/projects/collection-d-objets-liturgiques/recherche-d-v2.webp",
+        "sm": "/projects/collection-d-objets-liturgiques/recherche-d-v2-sm.webp",
         "width": 1200,
         "height": 1200
       },
@@ -335,14 +335,14 @@
         "height": 1400
       },
       {
-        "src": "/projects/cylinder-chair/recherche-b.webp",
-        "sm": "/projects/cylinder-chair/recherche-b-sm.webp",
+        "src": "/projects/cylinder-chair/recherche-b-v2.webp",
+        "sm": "/projects/cylinder-chair/recherche-b-v2-sm.webp",
         "width": 1200,
         "height": 1200
       },
       {
-        "src": "/projects/cylinder-chair/recherche-c.webp",
-        "sm": "/projects/cylinder-chair/recherche-c-sm.webp",
+        "src": "/projects/cylinder-chair/recherche-c-v2.webp",
+        "sm": "/projects/cylinder-chair/recherche-c-v2-sm.webp",
         "width": 1200,
         "height": 1200
       },
@@ -1919,14 +1919,14 @@
         "height": 2000
       },
       {
-        "src": "/projects/le-jeu-de-la-grenouille/recherche-c.webp",
-        "sm": "/projects/le-jeu-de-la-grenouille/recherche-c-sm.webp",
+        "src": "/projects/le-jeu-de-la-grenouille/recherche-c-v2.webp",
+        "sm": "/projects/le-jeu-de-la-grenouille/recherche-c-v2-sm.webp",
         "width": 1200,
         "height": 1200
       },
       {
-        "src": "/projects/le-jeu-de-la-grenouille/recherche-d.webp",
-        "sm": "/projects/le-jeu-de-la-grenouille/recherche-d-sm.webp",
+        "src": "/projects/le-jeu-de-la-grenouille/recherche-d-v2.webp",
+        "sm": "/projects/le-jeu-de-la-grenouille/recherche-d-v2-sm.webp",
         "width": 1200,
         "height": 1200
       },
@@ -2347,15 +2347,15 @@
         "height": 1254
       },
       {
-        "src": "/projects/ratp/v2-01.webp",
-        "sm": "/projects/ratp/v2-01-sm.webp",
-        "width": 2000,
+        "src": "/projects/ratp/v2-01b.webp",
+        "sm": "/projects/ratp/v2-01b-sm.webp",
+        "width": 1652,
         "height": 688
       },
       {
-        "src": "/projects/ratp/v2-02.webp",
-        "sm": "/projects/ratp/v2-02-sm.webp",
-        "width": 2000,
+        "src": "/projects/ratp/v2-02b.webp",
+        "sm": "/projects/ratp/v2-02b-sm.webp",
+        "width": 1700,
         "height": 929
       },
       {
@@ -2365,9 +2365,9 @@
         "height": 929
       },
       {
-        "src": "/projects/ratp/v2-04.webp",
-        "sm": "/projects/ratp/v2-04-sm.webp",
-        "width": 2000,
+        "src": "/projects/ratp/v2-04b.webp",
+        "sm": "/projects/ratp/v2-04b-sm.webp",
+        "width": 1653,
         "height": 929
       },
       {
@@ -2535,14 +2535,14 @@
         "height": 1500
       },
       {
-        "src": "/projects/recolteur-pomme-de-pin/recherche-a.webp",
-        "sm": "/projects/recolteur-pomme-de-pin/recherche-a-sm.webp",
+        "src": "/projects/recolteur-pomme-de-pin/recherche-a-v2.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/recherche-a-v2-sm.webp",
         "width": 1200,
         "height": 1200
       },
       {
-        "src": "/projects/recolteur-pomme-de-pin/recherche-c.webp",
-        "sm": "/projects/recolteur-pomme-de-pin/recherche-c-sm.webp",
+        "src": "/projects/recolteur-pomme-de-pin/recherche-c-v2.webp",
+        "sm": "/projects/recolteur-pomme-de-pin/recherche-c-v2-sm.webp",
         "width": 1200,
         "height": 1200
       },

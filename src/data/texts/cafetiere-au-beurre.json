@@ -52,7 +52,7 @@
     "19.webp": 2,
     "19-b.webp": 2,
     "croquis-fouet.webp": 2,
-    "recherche-a.webp": 3,
+    "recherche-a-v2.webp": 3,
     "rhino.webp": 3,
     "maquette-carton-a.webp": 3,
     "maquette-carton-b.webp": 3,
@@ -62,7 +62,7 @@
   },
   "petites": [
     "18.webp",
-    "recherche-a.webp"
+    "recherche-a-v2.webp"
   ],
   "masquees": [
     "08.webp"
