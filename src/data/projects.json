@@ -757,12 +757,6 @@
     },
     "images": [
       {
-        "src": "/projects/ephemeride/croquis-plaques.webp",
-        "width": 2121,
-        "height": 3000,
-        "sm": "/projects/ephemeride/croquis-plaques-sm.webp"
-      },
-      {
         "src": "/projects/ephemeride/14.webp",
         "width": 1200,
         "height": 800
@@ -822,6 +816,12 @@
         "height": 2773
       },
       {
+        "src": "/projects/ephemeride/croquis-plaques.webp",
+        "width": 2121,
+        "height": 3000,
+        "sm": "/projects/ephemeride/croquis-plaques-sm.webp"
+      },
+      {
         "src": "/projects/ephemeride/24.webp",
         "width": 1085,
         "height": 1450
@@ -875,6 +875,11 @@
         "src": "/projects/ephemeride/32.webp",
         "width": 725,
         "height": 970
+      },
+      {
+        "src": "/projects/ephemeride/plaque-saisons-meteo.webp",
+        "width": 802,
+        "height": 1843
       },
       {
         "src": "/projects/ephemeride/41.webp",
@@ -989,11 +994,6 @@
         "sm": "/projects/ephemeride/38-sm.webp",
         "width": 2000,
         "height": 1333
-      },
-      {
-        "src": "/projects/ephemeride/plaque-saisons-meteo.webp",
-        "width": 802,
-        "height": 1843
       }
     ]
   },
