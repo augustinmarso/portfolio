@@ -211,7 +211,8 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   return (
     <div
       ref={zone}
-      className={cn("grid place-items-center [container-type:size]", className)}
+      // la grille collée au bord gauche (demande d'Augustin), centrée en hauteur
+      className={cn("grid items-center justify-items-start [container-type:size]", className)}
       // clic dans le vide : plus de rond choisi
       onClick={(e) => { if (e.target === e.currentTarget) setChoisie(null); }}
     >
