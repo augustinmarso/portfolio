@@ -58,5 +58,14 @@
     "3": [
       "J'essaie cinq formes en 3D : carré étoilé, étoile pleine, galet, chapeau de magicien et baguette. Je garde le carré étoilé. Il se plaque contre la paroi, loge la batterie et le haut-parleur, et l'étoile en jean suffit à dire « magie »."
     ]
-  }
+  },
+  "masquees": [
+    "14.webp",
+    "15.webp",
+    "13.webp",
+    "16.webp",
+    "17.webp",
+    "03.webp",
+    "09.webp"
+  ]
 }
