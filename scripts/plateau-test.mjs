@@ -1,6 +1,6 @@
 // Vérifie la règle du plateau :  node scripts/plateau-test.mjs
 import assert from "node:assert/strict";
-import { DIRECTIONS, deplace, depart, grille, resserre } from "../src/lib/plateau.ts";
+import { DIRECTIONS, deplace, depart, grille, resserre, separe } from "../src/lib/plateau.ts";
 
 // grille 3 × 3, pastilles 0, 1, 2 sur la rangée du haut (cases 0, 1, 2)
 const g = [0, 1, 2];
@@ -37,6 +37,20 @@ assert.deepEqual(resserre([1, 2, 3], 4, 3, 2, [0]), [1, 2, 5]);
     assert.equal(new Set(c2).size, c2.length);
     assert.ok(c2.every((x) => x >= 2 && x < nc * nr));
   }
+}
+// séparer : grille 3 × 2 (cases 0 1 2 / 3 4 5) ; pastilles en 1, 4, 5 ; la 1 et la 5 sont « dedans »
+// colonnes : 0,3 | 1,4 | 2,5 → la 1 et la 5 vont en 0 puis 3 (gauche), la 4 va tout à droite (5)
+assert.deepEqual(separe([1, 4, 5], [true, false, true], 3, 2), [0, 5, 3]);
+// un mur en 0 : la gauche commence en 3
+assert.deepEqual(separe([1, 4, 5], [true, false, true], 3, 2, [0]), [3, 5, 1]);
+// toujours des cases différentes, jamais sur un mur
+{
+  const c3 = depart(20, 8 * 5), d3 = c3.map(() => Math.random() < 0.4), s3 = separe(c3, d3, 8, 5, [10, 11]);
+  assert.equal(new Set(s3).size, 20);
+  assert.ok(s3.every((x) => x !== 10 && x !== 11 && x >= 0 && x < 40));
+  // toutes les « dedans » sont à gauche de toutes les autres
+  const gx = Math.max(...s3.filter((_, k) => d3[k]).map((x) => x % 8)), dx = Math.min(...s3.filter((_, k) => !d3[k]).map((x) => x % 8));
+  assert.ok(gx <= dx);
 }
 // plateau plein : rien ne bouge
 const plein = [0, 1, 2, 3];

@@ -80,7 +80,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
 
       {/* Barre du bas, sans bande blanche (demande d'Augustin) : le message à gauche ;
           téléphone : boutons « personne / les gens » à droite. */}
-      <div data-barre-bas className="pointer-events-none fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2 text-[clamp(12px,3.3vw,15px)] font-semibold sm:px-6 sm:pb-3 sm:text-base">
+      <div data-barre-bas className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2 text-[clamp(12px,3.3vw,15px)] font-semibold sm:px-6 sm:pb-3 sm:text-base">
         <div className="pointer-events-none flex min-w-0 items-center gap-3">
         {/* le petit logo Figma, gris très pâle (demande d'Augustin) ; le trait couleur du fond sépare ses cinq formes */}
         <svg aria-hidden viewBox="0 0 16 24" className="h-4 shrink-0 fill-foreground stroke-background opacity-15" strokeWidth={1}>
@@ -118,7 +118,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
                       onClick={() => setTag((v) => (v === t ? null : t))}
                       className={cn(
                         "rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors",
-                        tag === t ? "border-foreground bg-foreground text-background" : "border-foreground/15 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                        tag === t ? "border-foreground bg-foreground text-background" : "border-foreground/15 bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground"
                       )}
                     >
                       {nom}

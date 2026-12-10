@@ -91,3 +91,17 @@ export function resserre(cases: number[], ancienCols: number, cols: number, rows
   for (const [c, k] of place) suite[k] = c;
   return suite;
 }
+
+// Tag choisi : les pastilles « dedans » vont à gauche, colonne après colonne, les autres à droite, dans le même ordre
+// qu'avant (de gauche à droite puis de haut en bas) ; le vide reste au milieu. Les murs (cases du mode d'emploi) restent libres.
+export function separe(cases: number[], dedans: boolean[], cols: number, rows: number, murs: number[] = []) {
+  const parColonne = (a: number, b: number) => (a % cols) - (b % cols) || a - b;
+  const ordre = Array.from({ length: cols * rows }, (_, c) => c).filter((c) => !murs.includes(c)).sort(parColonne);
+  const ids = cases.map((_, k) => k).sort((a, b) => parColonne(cases[a], cases[b]));
+  const gauche = ids.filter((k) => dedans[k]), droite = ids.filter((k) => !dedans[k]);
+  if (gauche.length + droite.length > ordre.length) return cases;
+  const suite = cases.slice();
+  gauche.forEach((k, j) => (suite[k] = ordre[j]));
+  droite.forEach((k, j) => (suite[k] = ordre[ordre.length - droite.length + j]));
+  return suite;
+}

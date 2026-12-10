@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { asset, viewIndices, type Project } from "@/lib/projects";
-import { DIRECTIONS, deplace, depart, grille, resserre, type Direction } from "@/lib/plateau";
+import { DIRECTIONS, deplace, depart, grille, resserre, separe, type Direction } from "@/lib/plateau";
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
@@ -114,7 +114,7 @@ const PAGES: Record<Direction, { href: string; label: string }> = {
 };
 type Piece = { cle: string; titre: string; p?: Project; href: (d: Direction) => string };
 
-// tag : catégorie choisie à côté de l'interrupteur ; ses ronds grossissent, les autres rapetissent et pâlissent (les ronds se séparent)
+// tag : catégorie choisie à côté de l'interrupteur ; ses ronds vont à gauche et grossissent, les autres vont à droite
 function Grille({ projects, people, tag, className }: { projects: Project[]; people: boolean; tag: string | null; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
@@ -147,6 +147,26 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
   ];
   const m = pieces.length;
   const router = useRouter();
+
+  // tag choisi : ses ronds glissent à gauche, les autres à droite, l'un après l'autre ; tag enlevé : chacun retourne à sa place d'avant
+  // (réglé pendant l'affichage, au changement de tag, comme le recommande React pour un état qui suit une prop)
+  const [tagVu, setTagVu] = useState<string | null>(null);
+  const [avant, setAvant] = useState<Etat | null>(null);
+  if (etat && tag !== tagVu) {
+    setTagVu(tag);
+    const vers = (cases: number[]) => {
+      const ordre = cases.map((_, k) => k).filter((k) => cases[k] !== etat.cases[k]);
+      const vague = etat.cases.map((_, k) => Math.max(0, ordre.indexOf(k)) * 25);
+      setEtat({ cols: etat.cols, rows: etat.rows, aide: etat.aide, cases, vague });
+    };
+    if (tag) {
+      if (!avant) setAvant(etat);
+      vers(separe(etat.cases, pieces.map((q) => !!q.p?.text?.themes?.includes(tag)), etat.cols, etat.rows, [etat.aide, etat.aide + 1]));
+    } else if (avant) {
+      setAvant(null);
+      if (avant.cols === etat.cols && avant.rows === etat.rows) vers(avant.cases); // la grille a changé de taille entre-temps : on les laisse
+    }
+  }
 
   useEffect(() => {
     const z = zone.current;
@@ -394,8 +414,8 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
                   onPointerLeave={() => setSansFleches((k) => (k === i ? null : k))}
                   style={{
                     ...(suit && { translate: `${suit.x}px ${suit.y}px` }),
-                    // tag choisi : grossi juste assez pour ne pas toucher son voisin (86 % × 1,15 < une case), sinon petit et pâle
-                    ...(vu !== null && !t && { scale: vu ? 1.15 : 0.55, opacity: vu ? 1 : 0.35 }),
+                    // tag choisi : ses ronds grossissent juste assez pour ne pas toucher leur voisin (86 % × 1,15 < une case) ; les autres ne changent pas
+                    ...(vu && !t && { scale: 1.15 }),
                   }}
                   className={cn(
                     "absolute inset-[7%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow,opacity] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
@@ -442,7 +462,7 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
                     tabIndex={-1}
                     className={cn(
                       "absolute left-[76%] top-[24%] z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-background/90 px-1.5 py-px text-[10px] leading-tight text-muted-foreground shadow-sm transition-opacity duration-300 hover:text-foreground",
-                      t || montre === i || vu === false ? "pointer-events-none opacity-0" : "opacity-100"
+                      t || montre === i ? "pointer-events-none opacity-0" : "opacity-100"
                     )}
                   >
                     {vu ? tag : petitTag(p)}
