@@ -774,29 +774,10 @@
         "height": 1333
       },
       {
-        "src": "/projects/ephemeride/17.webp",
-        "width": 954,
-        "height": 641
-      },
-      {
-        "src": "/projects/ephemeride/18.webp",
-        "width": 952,
-        "height": 507
-      },
-      {
-        "src": "/projects/ephemeride/19.webp",
-        "width": 954,
-        "height": 411
-      },
-      {
-        "src": "/projects/ephemeride/20.webp",
-        "width": 955,
-        "height": 446
-      },
-      {
-        "src": "/projects/ephemeride/21.webp",
-        "width": 955,
-        "height": 468
+        "src": "/projects/ephemeride/questionnaire.webp",
+        "sm": "/projects/ephemeride/questionnaire-sm.webp",
+        "width": 2280,
+        "height": 1606
       },
       {
         "src": "/projects/ephemeride/moodboard.webp",
