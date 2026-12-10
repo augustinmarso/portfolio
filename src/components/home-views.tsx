@@ -14,8 +14,14 @@ import { Cercle } from "@/components/cercle";
 import { Plateau } from "@/components/plateau";
 import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
 
-// les tags du plateau, choisis par Augustin : [texte affiché, catégorie des projets]
-const TAGS = [["jeux", "jeu"], ["service", "service"], ["rituel", "rituel"], ["nature", "nature"]] as const;
+// tags du plateau : toutes les catégories d'au moins 3 projets, de la plus fournie à la moins fournie
+// (« objet », sur presque tout, n'en est pas) ; un projet peut être dans plusieurs
+const NOM_TAG: Record<string, string> = { jeu: "jeux" };
+const tagsDe = (projects: Project[]) => {
+  const n = new Map<string, number>();
+  projects.forEach((p) => p.text?.themes.forEach((t) => n.set(t, (n.get(t) ?? 0) + 1)));
+  return [...n].filter(([t, k]) => t !== "objet" && k >= 3).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr")).map(([t]) => t);
+};
 
 type View = "canvas" | "arborescence" | "cercle" | "plateau";
 
@@ -27,6 +33,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
   // Vignettes en paire : objet seul (par défaut) ou avec les personnes ; le survol montre l'autre.
   const [people, setPeople] = useState<PeopleMode>(false);
   const [tag, setTag] = useState<string | null>(null); // plateau : catégorie mise en avant
+  const tags = useMemo(() => tagsDe(projects), [projects]);
   // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence. Lu après l'hydratation :
   // la page est exportée en statique, l'adresse n'est connue que dans le navigateur.
   useEffect(() => {
@@ -109,8 +116,8 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
             <>
               {/* plateau, sur ordinateur : les catégories principales ; un clic met leurs ronds en avant, un second clic les remet tous pareils */}
               {view === "plateau" && (
-                <div className="hidden items-center gap-1.5 sm:flex">
-                  {TAGS.map(([nom, t]) => (
+                <div className="hidden max-w-[62vw] flex-wrap items-center justify-end gap-1.5 sm:flex">
+                  {tags.map((t) => (
                     <button
                       key={t}
                       type="button"
@@ -121,7 +128,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
                         tag === t ? "border-foreground bg-foreground text-background" : "border-foreground/15 bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground"
                       )}
                     >
-                      {nom}
+                      {NOM_TAG[t] ?? t}
                     </button>
                   ))}
                 </div>

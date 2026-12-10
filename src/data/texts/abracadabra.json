@@ -5,7 +5,8 @@
   "themes": [
     "objet",
     "enfance",
-    "jeu"
+    "jeu",
+    "concours"
   ],
   "accroche": "Chaque jouet rangé déclenche un tour de magie.",
   "intro": "Pour le concours de l'ENSCI, chaque objet devait se révolter. Celui-ci, c'est le coffre à jouets : il en a assez de ne servir à rien et d'être vu comme un ennemi, parce que les enfants ne veulent pas ranger. Abracadabra est un boîtier en étoile qu'on accroche dans n'importe quelle caisse. Un capteur de mouvement repère chaque jouet qui y tombe et joue un cri d'animal au hasard : ranger devient un tour de magie. Coque imprimée en PLA, étoile en jean de récupération, carte Arduino, lecteur MP3 et batterie rechargeable par USB-C.",
