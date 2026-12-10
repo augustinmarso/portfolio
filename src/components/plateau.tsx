@@ -146,7 +146,8 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
     if (!z) return;
     const ro = new ResizeObserver(() => {
       if (!z.clientWidth || !z.clientHeight) return;
-      const { cols, rows } = grille(m, z.clientWidth / z.clientHeight);
+      const g = grille(m, z.clientWidth / z.clientHeight);
+      const cols = g.cols + 1, rows = g.rows; // une colonne de plus, à droite (demande d'Augustin)
       setEtat((o) => {
         if (o && o.cols === cols && o.rows === rows && o.cases.length === m) return o;
         // « am » part du milieu (ses quatre pages à portée), les autres au hasard sur les cases restantes
