@@ -17,8 +17,6 @@
     "À gauche le pendule à trois bras, à droite la montre pendant une heure. Simulation numérique.",
     "Le chemin de la trotteuse en une minute, une heure, douze heures",
     "La distance du bout au centre pendant une heure : de 0 à 16,4 mm",
-    "Le principe : chaque bras porte le suivant. Schéma de principe vectoriel.",
-    "Les trois aiguilles en dessin technique : coupes A-A et B-B, vue de côté, écorché et nomenclature. Dessin d'après le modèle 3D, Blender, échelle 12:1.",
     "Les trois aiguilles, l'une après l'autre. Vue éclatée façon notice, rendu 3D Blender (moteur Cycles), trame de points.",
     "Trois aiguilles accrochées l'une au bout de l'autre. Rendu 3D, Blender (moteur Cycles).",
     "Vue éclatée. Rendu 3D, Blender (moteur Cycles) ; mouvement interne d'après un modèle 3D trouvé en ligne, réadapté.",
@@ -52,9 +50,7 @@
     6,
     7,
     8,
-    9,
-    10,
-    19
+    17
   ],
   "etapes": {
     "pendule-ref-1.webp": 1,
@@ -71,11 +67,9 @@
   "petites": [
     "pendule-2.webp",
     "pendule-1.webp",
-    "pendule-ref-4.webp",
-    "02-v2.webp"
+    "pendule-ref-4.webp"
   ],
   "grandes": [
-    "moodboard.webp",
-    "planche-technique.webp"
+    "moodboard.webp"
   ]
 }
