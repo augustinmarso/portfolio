@@ -55,7 +55,9 @@ export function ProjectPageView({ project }: { project: Project }) {
   const words = project.slug.split("-").filter((w) => w.length > 2);
   const code = (words.length > 1 ? words.map((w) => w[0]).join("") : (words[0] ?? project.slug).slice(0, 3)).toUpperCase().slice(0, 4);
   const ref = ["AM", code, text?.year?.slice(-2)].filter(Boolean).join("-");
-  const serial = `${String(projects.findIndex((p) => p.slug === project.slug) + 1).padStart(2, "0")}/${projects.length}`;
+  // n° de série dans l'ordre de création : le plus ancien projet est le 01 (même année : ordre de projects.json)
+  const parDate = [...projects].sort((a, b) => (a.text?.year ?? "").localeCompare(b.text?.year ?? ""));
+  const serial = `${String(parDate.findIndex((p) => p.slug === project.slug) + 1).padStart(2, "0")}/${projects.length}`;
   const dtCls = "pt-1 font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-muted-foreground";
   const tag = "inline-block border border-current font-mono uppercase tracking-[0.12em]";
   // taille choisie dans l'éditeur : « grande » (pleine largeur) ou « petite » (demi-largeur)
