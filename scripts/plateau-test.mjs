@@ -1,6 +1,6 @@
 // Vérifie la règle du plateau :  node scripts/plateau-test.mjs
 import assert from "node:assert/strict";
-import { DIRECTIONS, deplace, depart, grille, reservees, resserre } from "../src/lib/plateau.ts";
+import { DIRECTIONS, deplace, depart, grille, resserre } from "../src/lib/plateau.ts";
 
 // grille 3 × 3, pastilles 0, 1, 2 sur la rangée du haut (cases 0, 1, 2)
 const g = [0, 1, 2];
@@ -18,7 +18,6 @@ const seul = [0], deux = [0, 1];
 assert.equal(deplace(seul, 3, 3, 0, "droite", [1]), seul);
 assert.equal(deplace(deux, 3, 3, 0, "droite", [2]), deux);
 assert.deepEqual(deplace(seul, 3, 3, 0, "bas", [1]), [3]);
-assert.deepEqual(reservees(), [0, 1]);
 // grille rétrécie de 4 à 3 colonnes : la pastille de la colonne 3 rentre et pousse sa rangée vers la case vide
 // rangée 0 : [a, b, _, d] → d rentre en x=2, la case 2 était vide → [a, b, d]
 assert.deepEqual(resserre([0, 1, 3], 4, 3, 2), [0, 1, 2]);

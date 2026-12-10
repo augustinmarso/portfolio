@@ -23,9 +23,6 @@ export function depart(n: number, total: number, hasard: () => number = Math.ran
 export const DIRECTIONS = { haut: [0, -1], bas: [0, 1], gauche: [-1, 0], droite: [1, 0] } as const;
 export type Direction = keyof typeof DIRECTIONS;
 
-// Les cases du mode d'emploi, gardées vides : les deux premières de la rangée du haut, à gauche.
-export const reservees = () => [0, 1];
-
 // Déplace la pastille i d'une case dans la direction choisie. Les pastilles qui se trouvent devant
 // sont poussées d'une case elles aussi. Le déplacement n'est possible que s'il reste une case vide
 // avant le bord ou une case réservée (murs) ; sinon rien ne bouge (le même tableau est rendu).
