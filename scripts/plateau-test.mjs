@@ -1,6 +1,6 @@
 // Vérifie la règle du plateau :  node scripts/plateau-test.mjs
 import assert from "node:assert/strict";
-import { DIRECTIONS, deplace, depart, grille } from "../src/lib/plateau.ts";
+import { DIRECTIONS, deplace, depart, grille, reservees } from "../src/lib/plateau.ts";
 
 // grille 3 × 3, pastilles 0, 1, 2 sur la rangée du haut (cases 0, 1, 2)
 const g = [0, 1, 2];
@@ -13,6 +13,12 @@ assert.deepEqual(deplace(g, 3, 3, 0, "bas"), [3, 1, 2]);
 assert.deepEqual(deplace([0, 1], 3, 3, 0, "droite"), [1, 2]);
 // pousser vers le bas dans une colonne : 0 pousse 3, la case 6 est vide
 assert.deepEqual(deplace([0, 3], 3, 3, 0, "bas"), [3, 6]);
+// un mur arrête comme le bord : 0 ne peut pas entrer dans la case 1, ni y pousser
+const seul = [0], deux = [0, 1];
+assert.equal(deplace(seul, 3, 3, 0, "droite", [1]), seul);
+assert.equal(deplace(deux, 3, 3, 0, "droite", [2]), deux);
+assert.deepEqual(deplace(seul, 3, 3, 0, "bas", [1]), [3]);
+assert.deepEqual(reservees(4, 3), [0, 1, 10, 11]);
 // plateau plein : rien ne bouge
 const plein = [0, 1, 2, 3];
 for (const d of Object.keys(DIRECTIONS)) assert.equal(deplace(plein, 2, 2, 0, d), plein);

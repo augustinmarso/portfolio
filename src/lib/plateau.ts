@@ -23,10 +23,13 @@ export function depart(n: number, total: number, hasard: () => number = Math.ran
 export const DIRECTIONS = { haut: [0, -1], bas: [0, 1], gauche: [-1, 0], droite: [1, 0] } as const;
 export type Direction = keyof typeof DIRECTIONS;
 
+// Les cases du mode d'emploi, gardées vides : les deux du coin en haut à gauche et les deux du coin en bas à droite.
+export const reservees = (cols: number, rows: number) => [0, 1, cols * rows - 2, cols * rows - 1];
+
 // Déplace la pastille i d'une case dans la direction choisie. Les pastilles qui se trouvent devant
 // sont poussées d'une case elles aussi. Le déplacement n'est possible que s'il reste une case vide
-// avant le bord ; sinon rien ne bouge (le même tableau est rendu).
-export function deplace(cases: number[], cols: number, rows: number, i: number, dir: Direction) {
+// avant le bord ou une case réservée (murs) ; sinon rien ne bouge (le même tableau est rendu).
+export function deplace(cases: number[], cols: number, rows: number, i: number, dir: Direction, murs: number[] = []) {
   const [dx, dy] = DIRECTIONS[dir];
   const occupant = new Map(cases.map((c, k) => [c, k]));
   const file = [i]; // la pastille choisie, puis celles qu'elle pousse
@@ -34,7 +37,7 @@ export function deplace(cases: number[], cols: number, rows: number, i: number, 
   for (;;) {
     x += dx;
     y += dy;
-    if (x < 0 || y < 0 || x >= cols || y >= rows) return cases; // le bord : direction impossible
+    if (x < 0 || y < 0 || x >= cols || y >= rows || murs.includes(x + y * cols)) return cases; // le bord ou un mur : direction impossible
     const k = occupant.get(x + y * cols);
     if (k === undefined) break; // case vide : la file s'arrête là
     file.push(k);

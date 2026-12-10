@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { asset, viewIndices, type Project } from "@/lib/projects";
-import { DIRECTIONS, deplace, depart, grille, type Direction } from "@/lib/plateau";
+import { DIRECTIONS, deplace, depart, grille, reservees, type Direction } from "@/lib/plateau";
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
@@ -72,7 +72,7 @@ export function Plateau({ projects, people = false, className }: { projects: Pro
 // place des ronds gardée pendant la visite (sessionStorage), une par taille de grille :
 // une fenêtre un moment plus petite n'efface pas l'ordre de la grande
 type Etat = { cols: number; rows: number; cases: number[] };
-const cle = (cols: number, rows: number) => `plateau-cases-${cols}x${rows}`;
+const cle = (cols: number, rows: number) => `plateau-cases-v2-${cols}x${rows}`; // v2 : les cases du mode d'emploi sont réservées
 const relu = (cols: number, rows: number, n: number): number[] | null => {
   try {
     const cases = JSON.parse(sessionStorage.getItem(cle(cols, rows)) ?? "null") as number[] | null;
@@ -97,7 +97,7 @@ function indice(el: HTMLElement | null | undefined, dirs: Direction[], depuis: [
   return el.animate(frames, { duration: dirs.length * 1500, iterations: Infinity, delay: 300 });
 }
 
-// le mode d'emploi du plateau, en deux bouts courts posés sur des cases vides
+// le mode d'emploi du plateau, en deux bouts courts posés sur des cases réservées
 const AIDE = ["tire un rond d'un côté", "il pousse les autres, le projet s'ouvre"];
 
 const TOUCHES: Record<string, Direction> = { ArrowUp: "haut", ArrowDown: "bas", ArrowLeft: "gauche", ArrowRight: "droite" };
@@ -155,7 +155,9 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
         if (o && o.cols === cols && o.rows === rows && o.cases.length === m) return o;
         // « am » part du milieu (ses quatre pages à portée), les autres au hasard sur les cases restantes
         const centre = Math.floor(rows / 2) * cols + Math.floor(cols / 2);
-        const autres = depart(m - 1, cols * rows - 1).map((c) => (c >= centre ? c + 1 : c));
+        const murs = reservees(cols, rows);
+        const libres = Array.from({ length: cols * rows }, (_, c) => c).filter((c) => c !== centre && !murs.includes(c));
+        const autres = depart(m - 1, libres.length).map((k) => libres[k]);
         return { cols, rows, cases: relu(cols, rows, m) ?? [...autres.slice(0, AM), centre, ...autres.slice(AM)] };
       });
     });
@@ -167,10 +169,10 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   // les autres seulement s'il reste une case vide avant le bord
   const peut = (i: number, d: Direction) => {
     if (!etat) return false;
-    if (i !== AM) return deplace(etat.cases, etat.cols, etat.rows, i, d) !== etat.cases;
+    if (i !== AM) return deplace(etat.cases, etat.cols, etat.rows, i, d, reservees(etat.cols, etat.rows)) !== etat.cases;
     const [dx, dy] = DIRECTIONS[d];
     const col = (etat.cases[i] % etat.cols) + dx, row = Math.floor(etat.cases[i] / etat.cols) + dy;
-    return col >= 0 && row >= 0 && col < etat.cols && row < etat.rows;
+    return col >= 0 && row >= 0 && col < etat.cols && row < etat.rows && !reservees(etat.cols, etat.rows).includes(row * etat.cols + col);
   };
 
   // sens du glissé une fois assez loin pour pousser (un tiers de rond), sinon null
@@ -202,7 +204,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   const bouge = (i: number, dir: Direction) => {
     if (!etat) return;
     setChoisie(pieces[i].cle);
-    setEtat({ ...etat, cases: deplace(etat.cases, etat.cols, etat.rows, i, dir) });
+    setEtat({ ...etat, cases: deplace(etat.cases, etat.cols, etat.rows, i, dir, reservees(etat.cols, etat.rows)) });
   };
   // aller dans une direction : le rond avance (en poussant), puis le projet ou la page s'ouvre une fois arrivé (transition de 500 ms)
   const va = (i: number, dir: Direction) => {
@@ -231,18 +233,15 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
           }}
           style={{ width: `min(100cqw, calc(100cqh * ${etat.cols / etat.rows}))`, aspectRatio: `${etat.cols} / ${etat.rows}` }}
         >
-          {/* le mode d'emploi, en deux bouts, chacun en long sur deux cases vides côte à côte (la première paire et la dernière) :
-              il change de place quand les ronds bougent */}
+          {/* le mode d'emploi, en deux bouts, chacun en long sur ses deux cases réservées (coin en haut à gauche, coin en bas à droite) :
+              aucun rond n'y entre, il ne bouge jamais */}
           {AIDE.map((txt, k) => {
-            const vide = (c: number) => !etat.cases.includes(c);
-            const paires = Array.from({ length: etat.cols * etat.rows }, (_, c) => c).filter((c) => c % etat.cols < etat.cols - 1 && vide(c) && vide(c + 1));
-            const c = k ? paires[paires.length - 1] : paires[0];
-            if (c === undefined || paires[paires.length - 1] - paires[0] < 2) return null; // il faut deux paires qui ne se chevauchent pas
+            const c = reservees(etat.cols, etat.rows)[k * 2];
             return (
               <span
                 key={k}
                 aria-hidden
-                className="pointer-events-none absolute left-0 top-0 transition-transform duration-500"
+                className="pointer-events-none absolute left-0 top-0"
                 style={{ width: `${200 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${((c % etat.cols) * 100) / 2}%, ${Math.floor(c / etat.cols) * 100}%)` }}
               >
                 <span data-aide className="absolute inset-[5%] grid place-content-center text-balance text-center text-sm font-semibold leading-tight text-muted-foreground">{txt}</span>
