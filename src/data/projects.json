@@ -3400,12 +3400,6 @@
     },
     "images": [
       {
-        "src": "/projects/robinet-chronometre/croquis-sablier.webp",
-        "width": 3000,
-        "height": 1114,
-        "sm": "/projects/robinet-chronometre/croquis-sablier-sm.webp"
-      },
-      {
         "src": "/projects/robinet-chronometre/moodboard.webp",
         "sm": "/projects/robinet-chronometre/moodboard-sm.webp",
         "width": 1400,
@@ -3428,6 +3422,12 @@
         "width": 2000,
         "height": 1186,
         "sm": "/projects/robinet-chronometre/ref-mitigeur-sm.webp"
+      },
+      {
+        "src": "/projects/robinet-chronometre/croquis-sablier.webp",
+        "width": 3000,
+        "height": 1114,
+        "sm": "/projects/robinet-chronometre/croquis-sablier-sm.webp"
       },
       {
         "src": "/projects/robinet-chronometre/origine.webp",

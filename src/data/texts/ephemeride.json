@@ -118,18 +118,13 @@
     "47.webp": 5,
     "49.webp": 5
   },
-  "notesEtapes": {
-    "4": [
-      "Avant de fabriquer, je remonte tout le projet en 3D à partir des fichiers de découpe : chaque plaque, chaque carte et chaque pion à sa cote réelle. Cela permet de vérifier les accrochages, le support à rainure et le rangement."
-    ],
-    "5": [
-      "Les mêmes fichiers Illustrator servent à la découpe laser et à l'impression. La caisse de rangement est dessinée pour la même machine, avec son plan de découpe."
-    ]
-  },
   "masquees": [
     "40.webp",
     "42.webp",
     "43.webp",
     "44.webp"
+  ],
+  "petites": [
+    "33.webp"
   ]
 }
