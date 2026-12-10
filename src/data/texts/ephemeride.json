@@ -16,7 +16,11 @@
     "Le calendrier en bois existant de Bec et Croc. Photographie de l'existant, détourée.",
     "Usage du calendrier existant par une résidente. Photographie de terrain.",
     "Boîte existante : mois, chiffres, pictogrammes. Photographie de l'existant.",
-    "Questionnaire auprès de l'équipe : activités, éléments affichés, graphisme, jours à montrer, dimensions. Résultats, Google Forms.",
+    "Questionnaire : les activités régulières. Résultats, Google Forms.",
+    "Questionnaire : les éléments utilisés. Résultats, Google Forms.",
+    "Questionnaire : le graphisme le plus lisible. Résultats, Google Forms.",
+    "Questionnaire : combien de jours afficher. Résultats, Google Forms.",
+    "Questionnaire : les dimensions du support. Résultats, Google Forms.",
     "Moodboard. Images de référence.",
     "Concurrence : calendriers et horloges existants. Images de référence trouvées en ligne.",
     "La météo en éléments aimantés, les mois en cercles. Croquis de recherche, crayons de couleur.",
@@ -80,13 +84,22 @@
     24,
     25,
     26,
-    27
+    27,
+    28,
+    29,
+    30,
+    31
   ],
   "etapes": {
     "14.webp": 1,
     "15.webp": 1,
     "16.webp": 1,
     "12.webp": 1,
+    "17.webp": 1,
+    "18.webp": 1,
+    "19.webp": 1,
+    "20.webp": 1,
+    "21.webp": 1,
     "moodboard.webp": 1,
     "51.webp": 2,
     "croquis-meteo-mois.webp": 2,
@@ -109,8 +122,7 @@
     "40.webp": 5,
     "42.webp": 5,
     "47.webp": 5,
-    "49.webp": 5,
-    "questionnaire.webp": 1
+    "49.webp": 5
   },
   "notesEtapes": {
     "4": [
@@ -124,7 +136,6 @@
     "40.webp",
     "42.webp",
     "43.webp",
-    "44.webp",
-    "14.webp"
+    "44.webp"
   ]
 }

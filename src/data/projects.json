@@ -774,10 +774,29 @@
         "height": 1333
       },
       {
-        "src": "/projects/ephemeride/questionnaire.webp",
-        "sm": "/projects/ephemeride/questionnaire-sm.webp",
-        "width": 2280,
-        "height": 1606
+        "src": "/projects/ephemeride/17.webp",
+        "width": 954,
+        "height": 641
+      },
+      {
+        "src": "/projects/ephemeride/18.webp",
+        "width": 952,
+        "height": 507
+      },
+      {
+        "src": "/projects/ephemeride/19.webp",
+        "width": 954,
+        "height": 411
+      },
+      {
+        "src": "/projects/ephemeride/20.webp",
+        "width": 955,
+        "height": 446
+      },
+      {
+        "src": "/projects/ephemeride/21.webp",
+        "width": 955,
+        "height": 468
       },
       {
         "src": "/projects/ephemeride/moodboard.webp",
@@ -794,14 +813,14 @@
       {
         "src": "/projects/ephemeride/croquis-meteo-mois.webp",
         "sm": "/projects/ephemeride/croquis-meteo-mois-sm.webp",
-        "width": 1784,
-        "height": 2523
+        "width": 1536,
+        "height": 2172
       },
       {
         "src": "/projects/ephemeride/croquis-calendrier.webp",
         "sm": "/projects/ephemeride/croquis-calendrier-sm.webp",
-        "width": 2374,
-        "height": 3358
+        "width": 1966,
+        "height": 2780
       },
       {
         "src": "/projects/ephemeride/croquis-activites-saisons.webp",
