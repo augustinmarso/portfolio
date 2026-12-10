@@ -11,6 +11,7 @@
     "La chaise de café Thonet n° 14, 1859. Photographie de référence (Henry Townsend, Licence Art Libre).",
     "L'atelier de cintrage Thonet, vers 1920. Photographie d'archive (domaine public, Wikimedia Commons).",
     "Le même geste aujourd'hui, chez TON, héritier de Thonet. Photographie de référence (TON design, CC BY-SA 4.0).",
+    "Chaise à bascule, profils en L et assemblages. Croquis de recherche, stylo bille.",
     "Toutes les pièces, à la manière de la Thonet n° 14. Rendu 3D en noir et blanc, Blender (moteur Cycles).",
     "À table, les quatre pieds par terre. Rendu 3D en situation, Blender (moteur Cycles).",
     "Vue éclatée : tenons ronds et mortaises. Rendu 3D en situation, Blender (moteur Cycles).",
@@ -24,14 +25,16 @@
     1,
     2,
     3,
-    9
+    4,
+    10
   ],
   "etapes": {
     "09.webp": 1,
     "07.webp": 1,
     "08.webp": 1,
     "06.webp": 2,
-    "moodboard.webp": 1
+    "moodboard.webp": 1,
+    "croquis.webp": 2
   },
   "petites": [
     "09.webp"
