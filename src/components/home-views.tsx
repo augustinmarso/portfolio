@@ -76,7 +76,16 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
       {/* Barre du bas, sans bande blanche (demande d'Augustin) : le message à gauche ;
           téléphone : boutons « personne / les gens » à droite. */}
       <div data-barre-bas className="pointer-events-none fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2 text-[clamp(12px,3.3vw,15px)] font-semibold sm:px-6 sm:pb-3 sm:text-base">
-        <p className="pointer-events-none hidden text-sm text-muted-foreground sm:block">
+        <div className="pointer-events-none flex min-w-0 items-center gap-3">
+        {/* le petit logo Figma, gris très pâle (demande d'Augustin) ; le trait couleur du fond sépare ses cinq formes */}
+        <svg aria-hidden viewBox="0 0 16 24" className="h-4 shrink-0 fill-foreground stroke-background opacity-15" strokeWidth={1}>
+          <path d="M8 0H4a4 4 0 0 0 0 8h4z" />
+          <path d="M8 0h4a4 4 0 0 1 0 8H8z" />
+          <path d="M8 8H4a4 4 0 0 0 0 8h4z" />
+          <circle cx="12" cy="12" r="4" />
+          <path d="M8 16H4a4 4 0 1 0 4 4z" />
+        </svg>
+        <p className={view === "plateau" ? "text-sm text-muted-foreground" : "hidden text-sm text-muted-foreground sm:block"}>
           {view === "canvas"
             ? "glisser pour explorer, cliquer pour ouvrir"
             : view === "cercle"
@@ -85,6 +94,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
             ? <span className="sm:hidden">tire un rond d&apos;un côté : il pousse les autres</span> // sur ordinateur, le mode d'emploi est dans deux cases vides de la grille
             : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
         </p>
+        </div>
         <div className="pointer-events-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
           {view === "arborescence" ? (
             <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
