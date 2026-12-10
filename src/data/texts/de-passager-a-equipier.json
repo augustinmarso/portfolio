@@ -31,6 +31,7 @@
     "Circuler en sécurité sur le pont. Vue de dessus, dessin vectoriel d'après le modèle 3D de Bénéteau, mis en couleur, Illustrator.",
     "L'Océanis Équipage. Rendu 3D, Blender, mis en page sous InDesign.",
     "Bienvenue à bord, crédits de l'équipe",
+    "Remise du Prix Beneteau Foundation 2026 à l'équipe lauréate. Photographie, Groupe Beneteau.",
     "Contexte : une croisière côtière. Planche de mise en page, InDesign, dessins à la main rehaussés d'orange.",
     "Persona : une novice et un expérimenté. Planche de mise en page, InDesign, dessins à la main.",
     "Problématique : une voile plus accessible. Planche de mise en page, InDesign ; rendu 3D du voilier, Blender.",
@@ -48,7 +49,6 @@
     "Trois vues : face, côté, dessus"
   ],
   "processus": [
-    18,
     19,
     20,
     21,
@@ -62,7 +62,8 @@
     29,
     30,
     31,
-    32
+    32,
+    33
   ],
   "etapes": {
     "19.webp": 1,
