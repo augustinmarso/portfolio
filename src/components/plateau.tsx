@@ -113,6 +113,18 @@ const PAGES: Record<Direction, { href: string; label: string }> = {
 };
 type Piece = { cle: string; titre: string; p?: Project; href: (d: Direction) => string };
 
+// Placement tiré au hasard : « am » (dernière pastille) au milieu, ses quatre pages à portée ; le mode d'emploi sur deux cases
+// côte à côte, pas celle de « am » ; les autres ronds ailleurs (ils pourront le recouvrir ensuite)
+function tirage(cols: number, rows: number, m: number, AM: number) {
+  const centre = Math.floor(rows / 2) * cols + Math.floor(cols / 2);
+  const toutes = Array.from({ length: cols * rows }, (_, c) => c);
+  const paires = toutes.filter((c) => c % cols < cols - 1 && c !== centre && c + 1 !== centre);
+  const aide = paires[Math.floor(Math.random() * paires.length)];
+  const libres = toutes.filter((c) => c !== centre && c !== aide && c !== aide + 1);
+  const autres = depart(m - 1, libres.length).map((k) => libres[k]);
+  return { aide, cases: [...autres.slice(0, AM), centre, ...autres.slice(AM)] };
+}
+
 // tag : catégorie choisie à côté de l'interrupteur ; ses ronds vont à gauche et grossissent, les autres vont à droite
 function Grille({ projects, people, tag, className }: { projects: Project[]; people: boolean; tag: string | null; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
@@ -167,6 +179,17 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
     }
   }
 
+  // clic sur le nom « augustin marsollier » (en haut) : les ronds repartent au hasard, l'un après l'autre
+  useEffect(() => {
+    const melange = (e: MouseEvent) => {
+      if (!(e.target as Element).closest?.("[data-melange]")) return;
+      setAvant(null); // le tag choisi est enlevé en même temps (accueil) : pas de retour aux places d'avant
+      setEtat((o) => o && { cols: o.cols, rows: o.rows, ...tirage(o.cols, o.rows, o.cases.length, o.cases.length - 1), vague: o.cases.map((_, k) => (k * 37) % 400) });
+    };
+    document.addEventListener("click", melange);
+    return () => document.removeEventListener("click", melange);
+  }, []);
+
   useEffect(() => {
     const z = zone.current;
     if (!z) return;
@@ -185,17 +208,9 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
           const aide = Math.min(Math.floor(o.aide / o.cols), rows - 1) * cols + Math.min(o.aide % o.cols, cols - 2);
           return { cols, rows, cases, aide, vague };
         }
-        // « am » part du milieu (ses quatre pages à portée), les autres au hasard sur les cases restantes
-        const centre = Math.floor(rows / 2) * cols + Math.floor(cols / 2);
         const lu = relu(cols, rows, m);
         if (lu) return { cols, rows, ...lu };
-        // le mode d'emploi sur deux cases côte à côte tirées au hasard (pas celle de « am ») ; les ronds partent ailleurs, ils pourront le recouvrir ensuite
-        const toutes = Array.from({ length: cols * rows }, (_, c) => c);
-        const paires = toutes.filter((c) => c % cols < cols - 1 && c !== centre && c + 1 !== centre);
-        const aide = paires[Math.floor(Math.random() * paires.length)];
-        const libres = toutes.filter((c) => c !== centre && c !== aide && c !== aide + 1);
-        const autres = depart(m - 1, libres.length).map((k) => libres[k]);
-        return { cols, rows, aide, cases: [...autres.slice(0, AM), centre, ...autres.slice(AM)] };
+        return { cols, rows, ...tirage(cols, rows, m, AM) };
       });
     });
     ro.observe(z);

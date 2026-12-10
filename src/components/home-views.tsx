@@ -35,6 +35,12 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
   const [people, setPeople] = useState<PeopleMode>(false);
   const [tag, setTag] = useState<string | null>(null); // plateau : catégorie mise en avant
   const tags = useMemo(() => tagsDe(projects), [projects]);
+  // clic sur le nom en haut : le plateau repart au hasard, sans tag choisi
+  useEffect(() => {
+    const enleve = (e: MouseEvent) => (e.target as Element).closest?.("[data-melange]") && setTag(null);
+    document.addEventListener("click", enleve);
+    return () => document.removeEventListener("click", enleve);
+  }, []);
   // case de l'en-tête, entre le nom et le menu, où vont les tags (elle n'existe qu'après le premier affichage)
   const [milieu, setMilieu] = useState<HTMLElement | null>(null);
   useEffect(() => {
@@ -100,8 +106,8 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
               aria-pressed={tag === t}
               onClick={() => setTag((v) => (v === t ? null : t))}
               className={cn(
-                "rounded-full border px-2 py-0.5 text-xs transition-colors [text-shadow:0_0_3px_var(--background),0_0_6px_var(--background),0_0_10px_var(--background)]", // halo couleur du fond : lisible même sur un rond
-                tag === t ? "border-[#615d93] font-semibold text-foreground" : "border-transparent font-medium text-muted-foreground hover:text-foreground" // contour bleu (celui du thème ostensoir) autour du tag choisi
+                "border px-1.5 py-0.5 font-mono text-[11px] uppercase leading-4 tracking-[0.12em] transition-colors [text-shadow:0_0_3px_var(--background),0_0_6px_var(--background),0_0_10px_var(--background)]", // style des étiquettes « réf. · n° » des pages projet ; halo couleur du fond : lisible même sur un rond
+                tag === t ? "border-[#615d93] text-[#615d93]" : "border-transparent text-muted-foreground hover:text-foreground" // tag choisi : encadré bleu (celui du thème ostensoir)
               )}
             >
               {NOM_TAG[t] ?? t}

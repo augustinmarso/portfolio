@@ -7,7 +7,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 function Bar({ active, milieu = false }: { active: NavHref; milieu?: boolean }) {
   return (
     <>
-      <Link href="/" className={cn("text-lg font-bold tracking-tight", active === "/" && "hidden sm:inline")}>
+      {/* data-melange : sur l'accueil, le clic remet les ronds au hasard */}
+      <Link href="/" data-melange className={cn("text-lg font-bold tracking-tight", active === "/" && "hidden sm:inline")}>
         augustin marsollier
       </Link>
       {/* accueil : case où l'accueil pose ses tags (plateau) */}
