@@ -124,7 +124,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
                       aria-pressed={tag === t}
                       onClick={() => setTag((v) => (v === t ? null : t))}
                       className={cn(
-                        "text-xs transition-colors",
+                        "text-xs transition-colors [text-shadow:0_0_3px_var(--background),0_0_6px_var(--background),0_0_10px_var(--background)]", // halo couleur du fond : lisible même sur un rond
                         tag === t ? "font-semibold text-foreground" : "font-medium text-muted-foreground hover:text-foreground"
                       )}
                     >
