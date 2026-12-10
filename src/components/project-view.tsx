@@ -411,6 +411,9 @@ export function ProjectPageView({ project }: { project: Project }) {
           {project.boucle && !video && !boucleApres1 && (
             <figure>
               <BoucleVideo video={project.boucle} label={`${project.title} en 3D`} />
+              {text?.legendeBoucle && (
+                <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{text.legendeBoucle}</figcaption>
+              )}
             </figure>
           )}
           {/* le mémoire commence par sa première de couverture */}

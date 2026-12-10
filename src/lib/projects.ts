@@ -22,6 +22,7 @@ export type ProjectText = {
   accroche?: string; // la grande phrase du projet, affichée au-dessus de tout sur sa page
   intro: string;
   captions: string[];
+  legendeBoucle?: string; // légende (et crédits) sous la vidéo en boucle du produit final
   masquees?: string[]; // planches masquées sur la page projet, par nom de fichier (« 06.webp »)
   petites?: string[]; // planches en demi-largeur (processus et produit), par nom de fichier
   grandes?: string[]; // planches toujours en pleine largeur, par nom de fichier (choix fait dans l'éditeur)

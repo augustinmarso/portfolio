@@ -8,7 +8,7 @@
     "jeu"
   ],
   "accroche": "Chaque jouet rangé déclenche un tour de magie.",
-  "intro": "Pour le concours de l'ENSCI, chaque objet devait se révolter. Celui-ci, c'est le coffre à jouets : il en a assez de ne servir à rien et d'être vu comme un ennemi, parce que les enfants ne veulent pas ranger. Abracadabra est un boîtier en étoile qu'on accroche dans n'importe quelle caisse. Un capteur de mouvement repère chaque jouet qui y tombe et joue un son au hasard : ranger devient un tour de magie. Coque imprimée en PLA, étoile en jean de récupération, carte Arduino, lecteur MP3 et batterie rechargeable par USB-C.",
+  "intro": "Pour le concours de l'ENSCI, chaque objet devait se révolter. Celui-ci, c'est le coffre à jouets : il en a assez de ne servir à rien et d'être vu comme un ennemi, parce que les enfants ne veulent pas ranger. Abracadabra est un boîtier en étoile qu'on accroche dans n'importe quelle caisse. Un capteur de mouvement repère chaque jouet qui y tombe et joue un cri d'animal au hasard : ranger devient un tour de magie. Coque imprimée en PLA, étoile en jean de récupération, carte Arduino, lecteur MP3 et batterie rechargeable par USB-C.",
   "captions": [
     "Contre la paroi de la caisse, sous un rai de soleil, en situation. Rendu 3D, Blender",
     "Un cube tombe dans le coffre, en situation. Rendu 3D, Blender",
@@ -56,5 +56,6 @@
     "17.webp",
     "03.webp",
     "09.webp"
-  ]
+  ],
+  "legendeBoucle": "Les jouets lancés dans la caisse, un cri d'animal à chaque passage. Animation 3D, Blender (simulation physique). Ours en peluche, canard en bois et jeu de construction : modèles Sketchfab, CC BY 4.0 ; cris : « Bear growl », Shizhao, CC BY 3.0 ; « Pekin duck & mallard », WaderClub, CC BY-SA 4.0 ; autres cris CC0, Wikimedia Commons."
 }
