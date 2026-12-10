@@ -64,7 +64,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
         // Cercle : les couvertures en anneau, le texte du site au milieu
         <Cercle projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
       ) : view === "plateau" ? (
-        <Plateau projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
+        <Plateau projects={mapProjects} people={people} className="fixed bottom-0 left-10 right-4 top-12 sm:bottom-10 sm:left-2 sm:right-14 sm:top-12" />
       ) : (
         <div className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24">
           <MindMap projects={mapProjects} className="h-full" />
@@ -73,9 +73,9 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
 
       {years.length > 1 && <YearRange years={years} value={range} onChange={setRange} />}
 
-      {/* Barre du bas : bande blanche pleine largeur, calée en bas, rien ne passe dessous.
-          Téléphone : boutons « personne / les gens » à droite. */}
-      <div data-barre-bas className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 bg-background px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2 text-[clamp(12px,3.3vw,15px)] font-semibold sm:px-6 sm:pb-3 sm:text-base">
+      {/* Barre du bas, sans bande blanche (demande d'Augustin) : le message à gauche ;
+          téléphone : boutons « personne / les gens » à droite. */}
+      <div data-barre-bas className="pointer-events-none fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2 text-[clamp(12px,3.3vw,15px)] font-semibold sm:px-6 sm:pb-3 sm:text-base">
         <p className="pointer-events-none hidden text-sm text-muted-foreground sm:block">
           {view === "canvas"
             ? "glisser pour explorer, cliquer pour ouvrir"
@@ -85,7 +85,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
             ? "tirer un rond d'un côté : il montre son titre, pousse les autres, puis le projet s'ouvre"
             : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
         </p>
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
+        <div className="pointer-events-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
           {view === "arborescence" ? (
             <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
               ← retour à l&apos;index

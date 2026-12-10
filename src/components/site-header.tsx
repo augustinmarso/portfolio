@@ -3,13 +3,14 @@ import { cn } from "@/lib/utils";
 import { SiteNav, type NavHref } from "@/components/site-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 
+// accueil, sur téléphone : le nom quitte la barre (il est en long sur le côté), les onglets restent seuls sur la ligne
 function Bar({ active }: { active: NavHref }) {
   return (
     <>
-      <Link href="/" className="text-lg font-bold tracking-tight">
+      <Link href="/" className={cn("text-lg font-bold tracking-tight", active === "/" && "hidden sm:inline")}>
         augustin marsollier
       </Link>
-      <div className="flex items-baseline gap-x-4 sm:gap-x-5">
+      <div className="flex items-baseline gap-x-3 sm:gap-x-5">
         <SiteNav active={active} />
         <ThemeToggle />
       </div>
@@ -29,6 +30,12 @@ export function SiteHeader({ active, className }: { active: NavHref; className?:
       <div className={cn(BAR, "fixed inset-x-0 top-0 z-50 bg-background px-4 sm:px-6")}>
         <Bar active={active} />
       </div>
+      {/* accueil sur téléphone : le nom en long sur le côté gauche, de bas en haut (ailleurs il couvrirait le texte) */}
+      {active === "/" && (
+        <Link href="/" className="fixed left-1.5 top-14 z-50 rotate-180 text-lg font-bold tracking-tight [writing-mode:vertical-rl] sm:hidden">
+          augustin marsollier
+        </Link>
+      )}
     </header>
   );
 }

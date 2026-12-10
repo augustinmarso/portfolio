@@ -14,7 +14,7 @@ export type NavHref = (typeof LINKS)[number]["href"] | null;
 // Navigation en minuscules, l'onglet actif en noir, les autres en gris.
 export function SiteNav({ active }: { active: NavHref }) {
   return (
-    <nav className="flex flex-wrap gap-x-4 gap-y-1 text-lg sm:gap-x-5 font-semibold tracking-tight">
+    <nav className="flex gap-x-3 text-base sm:flex-wrap sm:gap-x-5 sm:gap-y-1 sm:text-lg font-semibold tracking-tight">
       {LINKS.map((l) => {
         const props = {
           "aria-current": l.href === active ? ("page" as const) : undefined,

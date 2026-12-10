@@ -245,7 +245,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
               >
                 {libre && pieces[source.i].p ? (
                   // case libre : aperçu du projet, à la taille du rond
-                  <span data-cible={fixe ? dir : undefined} className={cn(bord, "inset-[13%]")} style={{ "--tw-enter-translate-x": `${-ux * 100}%`, "--tw-enter-translate-y": `${-uy * 100}%` } as React.CSSProperties}>
+                  <span data-cible={fixe ? dir : undefined} className={cn(bord, "inset-[7%]")} style={{ "--tw-enter-translate-x": `${-ux * 100}%`, "--tw-enter-translate-y": `${-uy * 100}%` } as React.CSSProperties}>
                     <Apercu p={pieces[source.i].p!} k={k} />
                   </span>
                 ) : (
@@ -271,8 +271,14 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
             // le rond tiré suit le pointeur (comme sur téléphone), freiné : il découvre le titre caché dessous ;
             // lâché, il avance d'une case dans ce sens et pousse ceux qui sont devant lui
             // il suit le pointeur librement jusqu'à une case (le titre est alors tout découvert), puis plus durement
-            const freine = (d: number, w: number) => Math.sign(d) * (Math.abs(d) < w ? Math.abs(d) : w + (Math.abs(d) - w) * 0.25);
-            const suit = t ? { x: freine(t.dx, t.w), y: freine(t.dy, t.w) } : null;
+            const pas = t ? t.w / 0.86 : 0; // d'une case à la suivante (le rond fait 86 % de sa case)
+            const borne = (d: number, dir: Direction) =>
+              peut(i, dir) ? Math.sign(d) * Math.min(Math.abs(d), pas) : Math.sign(d) * Math.min(Math.abs(d) * 0.25, t!.w * 0.15);
+            const suit = t
+              ? Math.abs(t.dx) > Math.abs(t.dy)
+                ? { x: borne(t.dx, t.dx > 0 ? "droite" : "gauche"), y: 0 }
+                : { x: 0, y: borne(t.dy, t.dy > 0 ? "bas" : "haut") }
+              : null;
             // les directions où ce rond peut être poussé (case vide avant le bord)
             const possibles = (Object.keys(DIRECTIONS) as Direction[]).filter((d) => peut(i, d));
             return (
@@ -349,7 +355,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   onPointerLeave={() => setSansFleches((k) => (k === i ? null : k))}
                   style={suit ? { translate: `${suit.x}px ${suit.y}px` } : undefined}
                   className={cn(
-                    "absolute inset-[13%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
+                    "absolute inset-[7%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
                     DOUX,
                     t && "cursor-grabbing transition-none",
                     sel && "shadow-md"
@@ -402,7 +408,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                 {/* au survol : de toutes petites flèches très fines et grises, dehors, juste au bord du rond, du côté de chaque case où il peut aller ;
                     elles arrivent en glissant vers l'extérieur (même boîte que le rond, qui grossit de 10 % au survol) */}
                 {!t && sansFleches !== i && (
-                  <span aria-hidden className="pointer-events-none absolute inset-[13%]">
+                  <span aria-hidden className="pointer-events-none absolute inset-[7%]">
                     {possibles.map((d) => {
                       const [dx, dy] = DIRECTIONS[d];
                       return (
@@ -434,10 +440,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
 function Bande({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const bande = useRef<HTMLDivElement>(null);
   // les projets, avec « am » en tête (on le voit en arrivant)
-  const liste: Piece[] = [
-    { cle: "am", titre: "augustin marsollier", href: (d) => PAGES[d].href },
-    ...projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` })),
-  ];
+  const liste: Piece[] = projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` }));
   const n = liste.length;
   // la liste est posée trois fois : on défile dans celle du milieu et on saute d'une longueur aux bords (bande sans fin)
   const tour = [...liste, ...liste, ...liste];
@@ -523,7 +526,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
         const am = q.cle === "am";
         const p = q.p;
         return (
-          <div key={k} aria-hidden={cache} className={cn("relative my-5 aspect-square w-[40vw] max-w-56", (ici || montre === k) && "z-10")}>
+          <div key={k} aria-hidden={cache} className={cn("relative my-5 aspect-square w-[44vw] max-w-60", (ici || montre === k) && "z-10")}>
             {/* comme aux échecs : pendant qu'on pousse ou après un toucher, un seul rond « open », à droite, juste à côté du rond ;
                 « am » : pourquoi à droite, processus dessus, contact dessous (cv est dans l'en-tête) ; plus foncé quand on y est */}
             {(ici?.tient || fixe) &&
@@ -585,8 +588,9 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 dx = Math.max(0, dx); // vers la droite seulement
                 if (Math.max(Math.abs(dx), Math.abs(dy)) > 8) aGlisse.current = true;
                 // suit le pouce librement jusqu'à presque tout son diamètre (titre tout découvert), puis plus durement
-                const w = e.currentTarget.offsetWidth, l = w * 0.95;
-                const freine = (v: number) => Math.sign(v) * (Math.abs(v) < l ? Math.abs(v) : l + (Math.abs(v) - l) * 0.25);
+                // il s'arrête pile sur le rond « open » (90 % de sa largeur à droite, 60 % en haut ou en bas)
+                const w = e.currentTarget.offsetWidth;
+                const freine = (v: number) => Math.sign(v) * Math.min(Math.abs(v), w * (dy ? 0.6 : 0.9));
                 setPousse({ k, dx: freine(dx), dy: freine(dy), tient: true, vise: sensBande(dx, dy, w, am) });
               }}
               onPointerUp={(e) => {

@@ -1058,8 +1058,8 @@
         "height": 2000
       },
       {
-        "src": "/projects/fish-eye/23.webp",
-        "sm": "/projects/fish-eye/23-sm.webp",
+        "src": "/projects/fish-eye/23-v2.webp",
+        "sm": "/projects/fish-eye/23-v2-sm.webp",
         "width": 2000,
         "height": 1011
       },
@@ -1339,8 +1339,14 @@
         "height": 2000
       },
       {
-        "src": "/projects/kai/33.webp",
-        "sm": "/projects/kai/33-sm.webp",
+        "src": "/projects/kai/33-v2.webp",
+        "sm": "/projects/kai/33-v2-sm.webp",
+        "width": 2982,
+        "height": 2108
+      },
+      {
+        "src": "/projects/kai/33-personnage.webp",
+        "sm": "/projects/kai/33-personnage-sm.webp",
         "width": 2982,
         "height": 2108
       },
