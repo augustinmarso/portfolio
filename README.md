@@ -1,6 +1,6 @@
 # Portfolio — Augustin Marsollier
 
-Site en ligne : https://augustinmarso.github.io/portfolio/
+Site en ligne : https://augustinmarsollier.fr/ (ancienne adresse : https://augustinmarso.github.io/portfolio/, redirigée par GitHub)
 
 Accueil en canvas infini (glisser pour explorer), une page par projet. Next.js + shadcn/ui + GSAP, export statique déployé sur GitHub Pages à chaque push sur `main`.
 

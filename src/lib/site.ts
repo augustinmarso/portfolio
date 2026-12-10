@@ -1,10 +1,10 @@
 // Informations du site pour le référencement (titres, partages, sitemap, données structurées).
-export const SITE_URL = "https://augustinmarso.github.io/portfolio";
+export const SITE_URL = "https://augustinmarsollier.fr";
 export const SITE_NAME = "Augustin Marsollier";
 export const SITE_DESCRIPTION =
   "Portfolio d'Augustin Marsollier, designer objet et service, étudiant en DSAA Design Produit à l'ENSAAMA (Paris) : objets, jeux, mobilier, services et prototypes.";
 
-// Adresse absolue d'une page du site (chemin sans le préfixe /portfolio).
+// Adresse absolue d'une page du site (chemin sans le préfixe éventuel du basePath).
 export const absolute = (path = "/") => `${SITE_URL}${path === "/" ? "/" : path}`;
 
 // Image de partage (1200 × 630, JPG) d'un projet ou du site.

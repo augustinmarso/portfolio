@@ -58,7 +58,7 @@ export default function CvPage() {
             {/* Tout est cliquable, aussi dans le PDF imprimé. */}
             <a href={`mailto:${contact.email}`} className="block hover:underline">{contact.email}</a>
             <a href={`tel:${contact.telephone.international}`} className="block hover:underline">{contact.telephone.affichage}</a>
-            <a href="https://augustinmarso.github.io/portfolio/" target="_blank" rel="noreferrer" className="block hover:underline">augustinmarso.github.io/portfolio</a>
+            <a href="https://augustinmarsollier.fr/" target="_blank" rel="noreferrer" className="block hover:underline">augustinmarsollier.fr</a>
             {SOCIALS.map((s) => (
               <span key={s.label} className="block">
                 <a href={s.href} target="_blank" rel="noreferrer" className="hover:underline">
