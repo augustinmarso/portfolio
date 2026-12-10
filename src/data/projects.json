@@ -3072,6 +3072,12 @@
         "sm": "/projects/montre-aiguilles-en-chaine/moodboard-sm.webp",
         "width": 1980,
         "height": 1400
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/10.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/10-sm.webp",
+        "width": 2000,
+        "height": 1414
       }
     ]
   },

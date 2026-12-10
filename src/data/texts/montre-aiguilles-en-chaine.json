@@ -25,7 +25,8 @@
     "Titane sablé, bracelet en cuir. Rendu 3D, Blender (moteur Cycles).",
     "Profil : 7,6 mm d'épaisseur",
     "Fiche technique",
-    "Moodboard. Images de référence."
+    "Moodboard. Images de référence.",
+    "plan technique"
   ],
   "masquees": [
     "08.webp",
@@ -50,7 +51,8 @@
     6,
     7,
     8,
-    17
+    17,
+    18
   ],
   "etapes": {
     "pendule-ref-1.webp": 1,
@@ -62,7 +64,8 @@
     "pendule-3.webp": 3,
     "pendule-4.webp": 3,
     "pendule-5.webp": 3,
-    "moodboard.webp": 2
+    "moodboard.webp": 2,
+    "10.webp": 3
   },
   "petites": [
     "pendule-2.webp",
