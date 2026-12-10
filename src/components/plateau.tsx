@@ -543,13 +543,13 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
       ref={bande}
       className={cn("no-scrollbar overflow-y-auto overscroll-contain", className)}
       style={cadre ?? undefined}
-      // toucher le rond « open » laissé à côté : le rond sort de ce côté, puis le projet (ou la page) s'ouvre
+      // toucher le rond « open » laissé à côté : le rond va s'y poser, puis le projet (ou la page) s'ouvre
       onClick={(e) => {
         const c = (e.target as Element).closest("[data-cible]") as HTMLElement | null;
         if (!c || montre === null) return;
         const dir = c.dataset.cible as Direction, [ux, uy] = DIRECTIONS[dir], w = c.offsetWidth;
         setMontre(null);
-        setPousse({ k: montre, dx: ux * w * 1.3, dy: uy * w * 1.3, tient: false });
+        setPousse({ k: montre, dx: ux * w * 0.9, dy: uy * w * 0.6, tient: false }); // pas plus loin que le rond « open » (demande d'Augustin)
         retour.current = setTimeout(() => router.push(tour[montre].href(dir)), 600);
       }}
     >
@@ -633,9 +633,9 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 const w = e.currentTarget.offsetWidth;
                 const dir = d?.k === k ? sensBande(e.clientX - d.x, am ? e.clientY - d.y : 0, w, am) : null;
                 if (dir) {
-                  // glissé assez loin : le rond sort de ce côté, puis le projet (ou la page) s'ouvre
+                  // glissé assez loin : le rond va se poser dans le rond « open », puis le projet (ou la page) s'ouvre
                   const [ux, uy] = DIRECTIONS[dir];
-                  setPousse({ k, dx: ux * w * 1.3, dy: uy * w * 1.3, tient: false });
+                  setPousse({ k, dx: ux * w * 0.9, dy: uy * w * 0.6, tient: false }); // il s'arrête dans le rond « open », pas plus loin
                   retour.current = setTimeout(() => router.push(q.href(dir)), 600);
                   return;
                 }
