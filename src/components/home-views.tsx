@@ -15,13 +15,14 @@ import { Cercle } from "@/components/cercle";
 import { Plateau } from "@/components/plateau";
 import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
 
-// tags du plateau : les catégories d'au moins 5 projets (sauf « enfance », retirée par Augustin), de la plus fournie à la moins fournie
+// tags du plateau, choisis par Augustin, rangés de la catégorie la plus fournie à la moins fournie
+const TAGS = ["objet", "jeu", "écologie", "nature", "rituel", "mobilier", "service", "espace public"];
 // un projet peut être dans plusieurs
 const NOM_TAG: Record<string, string> = { jeu: "jeux" };
 const tagsDe = (projects: Project[]) => {
   const n = new Map<string, number>();
   projects.forEach((p) => p.text?.themes.forEach((t) => n.set(t, (n.get(t) ?? 0) + 1)));
-  return [...n].filter(([t, k]) => t !== "enfance" && k >= 5).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr")).map(([t]) => t);
+  return [...n].filter(([t]) => TAGS.includes(t)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr")).map(([t]) => t);
 };
 
 type View = "canvas" | "arborescence" | "cercle" | "plateau";
