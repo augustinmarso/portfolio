@@ -83,6 +83,12 @@
     },
     "images": [
       {
+        "src": "/projects/cafetiere-au-beurre/croquis-fouet.webp",
+        "width": 1986,
+        "height": 1404,
+        "sm": "/projects/cafetiere-au-beurre/croquis-fouet-sm.webp"
+      },
+      {
         "src": "/projects/cafetiere-au-beurre/18.webp",
         "width": 840,
         "height": 1188
@@ -751,6 +757,12 @@
     },
     "images": [
       {
+        "src": "/projects/ephemeride/croquis-plaques.webp",
+        "width": 2121,
+        "height": 3000,
+        "sm": "/projects/ephemeride/croquis-plaques-sm.webp"
+      },
+      {
         "src": "/projects/ephemeride/14.webp",
         "width": 1200,
         "height": 800
@@ -977,6 +989,11 @@
         "sm": "/projects/ephemeride/38-sm.webp",
         "width": 2000,
         "height": 1333
+      },
+      {
+        "src": "/projects/ephemeride/plaque-saisons-meteo.webp",
+        "width": 802,
+        "height": 1843
       }
     ]
   },
@@ -1941,6 +1958,12 @@
       "height": 560
     },
     "images": [
+      {
+        "src": "/projects/ludilove/croquis-ecrans.webp",
+        "width": 3000,
+        "height": 2121,
+        "sm": "/projects/ludilove/croquis-ecrans-sm.webp"
+      },
       {
         "src": "/projects/ludilove/01.webp",
         "sm": "/projects/ludilove/01-sm.webp",
@@ -3376,6 +3399,12 @@
       "height": 448
     },
     "images": [
+      {
+        "src": "/projects/robinet-chronometre/croquis-sablier.webp",
+        "width": 3000,
+        "height": 2121,
+        "sm": "/projects/robinet-chronometre/croquis-sablier-sm.webp"
+      },
       {
         "src": "/projects/robinet-chronometre/moodboard.webp",
         "sm": "/projects/robinet-chronometre/moodboard-sm.webp",

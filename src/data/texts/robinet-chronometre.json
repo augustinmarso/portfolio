@@ -10,6 +10,7 @@
   "accroche": "La douche qui refroidit quand il est temps de sortir.",
   "intro": "Sous la douche, on perd vite la notion du temps, et l'eau chaude avec. Ce mitigeur la mesure à votre place : on tourne le sablier de droite sur le nombre de minutes voulu, comme un minuteur de cuisine, et le mouvement mécanique logé dedans fait glisser, minute après minute, le mélange du chaud vers le froid. À zéro, il ne reste que l'eau froide : la douche s'arrête d'elle-même, sans pile ni capteur. Le sablier de gauche ouvre et ferme l'eau.",
   "captions": [
+    "Les premiers sabliers : la graduation 30/40 °C et les cinq minutes. Croquis de recherche.",
     "Moodboard. Images de référence.",
     "Page de carnet : le mitigeur à descente de température. Croquis de recherche, annotations retapées.",
     "Minuteur à ressort spiral. Planche de brevet de référence (US 4 035 793, 1977).",
@@ -34,7 +35,8 @@
     2,
     3,
     4,
-    5
+    5,
+    6
   ],
   "etapes": {
     "moodboard.webp": 2,
@@ -42,7 +44,8 @@
     "ref-minuteur.webp": 2,
     "ref-mitigeur.webp": 2,
     "origine.webp": 3,
-    "rhino-5min.webp": 3
+    "rhino-5min.webp": 3,
+    "croquis-sablier.webp": 1
   },
   "masquees": [
     "12.webp",

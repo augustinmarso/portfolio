@@ -41,9 +41,9 @@
       "outils": "carton, découpe laser, impression 3D, Rhino et Grasshopper, storyboard, règles de jeu",
       "livrables": "trois pistes en croquis et en maquettes, storyboards, piste retenue",
       "exemples": [
-        "ephemeride 22"
+        "ephemeride 23"
       ],
-      "image": "ephemeride 22"
+      "image": "ephemeride 23"
     },
     {
       "titre": "éprouver",
@@ -70,7 +70,7 @@
       "outils": "Rhino pour les plans, Blender pour les rendus, InDesign et Illustrator pour la mise en page",
       "livrables": "dossier de fabrication, rendus, packaging et notices",
       "exemples": [
-        "cafetiere-au-beurre 0"
+        "cafetiere-au-beurre 1"
       ]
     }
   ]

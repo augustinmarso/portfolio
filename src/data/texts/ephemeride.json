@@ -12,6 +12,7 @@
   "accroche": "Savoir quel jour on est, c'est déjà se sentir chez soi.",
   "intro": "Bec et Croc fabrique de façon artisanale du matériel pédagogique pour les maisons de retraite, dans le Haut-Doubs. Son calendrier d'activités ne permettait ni aux résidents de se repérer dans le temps, ni aux soignants de faire circuler l'information. Le projet le remplace par quatre plaques modulaires : Semainier, Éphéméride, Infos et Activités. Elles se déplacent pour les ateliers de repères temporels.",
   "captions": [
+    "Plaques des saisons et de la météo, accroche en queue d'aronde. Croquis de recherche, annotations retapées.",
     "Le lieu du stage, chez Bec et Croc. Photographie de terrain.",
     "Le calendrier en bois existant de Bec et Croc. Photographie de l'existant, détourée.",
     "Usage du calendrier existant par une résidente. Photographie de terrain.",
@@ -50,7 +51,8 @@
     "Toutes les pièces à plat. Rendu 3D, Blender (moteur Cycles).",
     "Vue éclatée de la plaque Éphéméride. Rendu 3D, Blender (moteur Cycles).",
     "La caisse sans vide, en trois couches. Vue éclatée, rendu 3D, Blender (moteur Cycles).",
-    "Cartes en contreplaqué, chants brûlés au laser. Rendu 3D, Blender (moteur Cycles)."
+    "Cartes en contreplaqué, chants brûlés au laser. Rendu 3D, Blender (moteur Cycles).",
+    "Plaque des saisons et de la météo en bois. Prototype, photographie détourée."
   ],
   "processus": [
     0,
@@ -80,7 +82,9 @@
     24,
     25,
     26,
-    27
+    27,
+    28,
+    40
   ],
   "etapes": {
     "14.webp": 1,
@@ -110,7 +114,9 @@
     "42.webp": 5,
     "47.webp": 5,
     "49.webp": 5,
-    "questionnaire.webp": 1
+    "questionnaire.webp": 1,
+    "croquis-plaques.webp": 1,
+    "plaque-saisons-meteo.webp": 4
   },
   "notesEtapes": {
     "4": [

@@ -13,6 +13,7 @@
   "accroche": "L'appli qui vous fait poser le téléphone pour sortir un jeu.",
   "intro": "On joue moins, en partie à cause des écrans, et les parties créent parfois des tensions. LudiLove est une application mobile qui détourne les mécaniques des réseaux pour recréer du lien autour du jeu de société. Elle repose sur trois piliers : le jeu, de la boîte scannée au carnet de points ; la communauté, avec stories, défis et classement ; la découverte et la vente, avec recommandations, idées cadeaux et box mensuelle.",
   "captions": [
+    "Les écrans de l'application dessinés à la main. Croquis de recherche, textes retapés.",
     "Univers visuel : couleurs, typographie, logo. Planche de charte graphique, Illustrator.",
     "Pilier 1, le jeu. Planche d'écrans de l'application, Figma.",
     "Pilier 2, la communauté. Planche d'écrans de l'application, Figma.",
@@ -26,12 +27,13 @@
     "Recherches pour la mascotte, du pion au personnage. Croquis de recherche."
   ],
   "processus": [
-    5,
+    0,
     6,
     7,
     8,
     9,
-    10
+    10,
+    11
   ],
   "etapes": {
     "09.webp": 3,
@@ -39,7 +41,8 @@
     "11.webp": 4,
     "presentation.webp": 5,
     "moodboard.webp": 1,
-    "croquis-mascotte.webp": 5
+    "croquis-mascotte.webp": 5,
+    "croquis-ecrans.webp": 1
   },
   "masquees": [
     "moodboard.webp"
