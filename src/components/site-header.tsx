@@ -30,8 +30,7 @@ export function SiteHeader({ active, className }: { active: NavHref; className?:
       <div aria-hidden className={cn(BAR, "invisible")}>
         <Bar active={active} />
       </div>
-      {/* accueil, sur ordinateur : pas de bande blanche, les ronds passent dessous ; un halo couleur du fond garde le menu lisible */}
-      <div className={cn(BAR, "fixed inset-x-0 top-0 z-50 bg-background px-4 sm:px-6", active === "/" && "sm:bg-transparent sm:[text-shadow:0_0_4px_var(--background),0_0_10px_var(--background)]")}>
+      <div className={cn(BAR, "fixed inset-x-0 top-0 z-50 bg-background px-4 sm:px-6")}>
         <Bar active={active} milieu={active === "/"} />
       </div>
       {/* accueil sur téléphone : le nom en long sur le côté gauche, de bas en haut (ailleurs il couvrirait le texte) */}
