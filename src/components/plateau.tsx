@@ -16,7 +16,6 @@ import apercus from "@/data/apercus.json";
 const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
 const categories = (p: Project) => p.text?.themes?.join(" · ");
 // petit tag en haut à droite des ronds du plateau : le premier thème, sauf « objet » (presque tous l'ont) : alors celui d'après
-const petitTag = (p?: Project) => p?.text?.themes.find((t) => t !== "objet");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 // glissé des ronds poussés : part en douceur, arrive en douceur (pas de saut au départ)
 const GLISSE = "ease-[cubic-bezier(0.65,0,0.35,1)]";
@@ -161,7 +160,7 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
     };
     if (tag) {
       if (!avant) setAvant(etat);
-      vers(separe(etat.cases, pieces.map((q) => !!q.p?.text?.themes?.includes(tag)), etat.cols, etat.rows, [etat.aide, etat.aide + 1]));
+      vers(separe(etat.cases, pieces.map((q) => !!q.p?.text?.themes?.includes(tag)), etat.cols, etat.rows)); // les ronds peuvent recouvrir le mode d'emploi
     } else if (avant) {
       setAvant(null);
       if (avant.cols === etat.cols && avant.rows === etat.rows) vers(avant.cases); // la grille a changé de taille entre-temps : on les laisse
@@ -454,20 +453,6 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
                     />
                   )}
                 </button>
-                {/* le tag du projet (petitTag), petit, en haut à droite sur le bord du rond (caché quand le rond bouge) ; il mène à l'arborescence, ce tag choisi */}
-                {petitTag(p) && (
-                  <Link
-                    href={`/?vue=arborescence&theme=${encodeURIComponent(vu && tag ? tag : petitTag(p)!)}`}
-                    prefetch={false}
-                    tabIndex={-1}
-                    className={cn(
-                      "absolute left-[76%] top-[24%] z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-background/90 px-1.5 py-px text-[10px] leading-tight text-muted-foreground shadow-sm transition-opacity duration-300 hover:text-foreground",
-                      t || montre === i ? "pointer-events-none opacity-0" : "opacity-100"
-                    )}
-                  >
-                    {vu ? tag : petitTag(p)}
-                  </Link>
-                )}
                 {/* au survol : de toutes petites flèches très fines et grises, dehors, juste au bord du rond, du côté de chaque case où il peut aller ;
                     elles arrivent en glissant vers l'extérieur (même boîte que le rond, qui grossit de 10 % au survol) */}
                 {!t && sansFleches !== i && (
@@ -708,20 +693,6 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 />
               )}
             </Link>
-            {/* le tag du projet (petitTag), petit, en haut à droite sur le bord du rond (caché quand le rond bouge) */}
-            {petitTag(p) && (
-              <Link
-                href={`/?vue=arborescence&theme=${encodeURIComponent(petitTag(p)!)}`}
-                prefetch={false}
-                tabIndex={-1}
-                className={cn(
-                  "absolute left-[85%] top-[15%] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-background/90 px-2 py-px text-xs leading-tight text-muted-foreground shadow-sm transition-opacity duration-300",
-                  ici || montre === k ? "pointer-events-none opacity-0" : "opacity-100"
-                )}
-              >
-                {petitTag(p)}
-              </Link>
-            )}
           </div>
         );
       })}

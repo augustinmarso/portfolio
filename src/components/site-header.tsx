@@ -4,12 +4,14 @@ import { SiteNav, type NavHref } from "@/components/site-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 // accueil, sur téléphone : le nom quitte la barre (il est en long sur le côté), les onglets restent seuls sur la ligne
-function Bar({ active }: { active: NavHref }) {
+function Bar({ active, milieu = false }: { active: NavHref; milieu?: boolean }) {
   return (
     <>
       <Link href="/" className={cn("text-lg font-bold tracking-tight", active === "/" && "hidden sm:inline")}>
         augustin marsollier
       </Link>
+      {/* accueil : case où l'accueil pose ses tags (plateau) */}
+      {milieu && <div id="barre-milieu" className="hidden min-w-0 flex-1 justify-center sm:flex" />}
       <div className="flex items-baseline gap-x-3 sm:gap-x-5">
         <SiteNav active={active} />
         <ThemeToggle />
@@ -27,8 +29,9 @@ export function SiteHeader({ active, className }: { active: NavHref; className?:
       <div aria-hidden className={cn(BAR, "invisible")}>
         <Bar active={active} />
       </div>
-      <div className={cn(BAR, "fixed inset-x-0 top-0 z-50 bg-background px-4 sm:px-6")}>
-        <Bar active={active} />
+      {/* accueil, sur ordinateur : pas de bande blanche, les ronds passent dessous ; un halo couleur du fond garde le menu lisible */}
+      <div className={cn(BAR, "fixed inset-x-0 top-0 z-50 bg-background px-4 sm:px-6", active === "/" && "sm:bg-transparent sm:[text-shadow:0_0_4px_var(--background),0_0_10px_var(--background)]")}>
+        <Bar active={active} milieu={active === "/"} />
       </div>
       {/* accueil sur téléphone : le nom en long sur le côté gauche, de bas en haut (ailleurs il couvrirait le texte) */}
       {active === "/" && (

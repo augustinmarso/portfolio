@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { InfiniteCanvas, type PeopleMode } from "@/components/infinite-canvas";
 import { PeopleSwitch } from "@/components/people-switch";
@@ -34,6 +35,12 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
   const [people, setPeople] = useState<PeopleMode>(false);
   const [tag, setTag] = useState<string | null>(null); // plateau : catégorie mise en avant
   const tags = useMemo(() => tagsDe(projects), [projects]);
+  // case de l'en-tête, entre le nom et le menu, où vont les tags (elle n'existe qu'après le premier affichage)
+  const [milieu, setMilieu] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    const r = requestAnimationFrame(() => setMilieu(document.getElementById("barre-milieu")));
+    return () => cancelAnimationFrame(r);
+  }, []);
   // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence. Lu après l'hydratation :
   // la page est exportée en statique, l'adresse n'est connue que dans le navigateur.
   useEffect(() => {
@@ -76,12 +83,32 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
         // Cercle : les couvertures en anneau, le texte du site au milieu
         <Cercle projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
       ) : view === "plateau" ? (
-        <Plateau projects={mapProjects} people={people} tag={tag} className="fixed bottom-0 left-10 right-4 top-12 sm:left-2 sm:right-14 sm:top-12" />
+        <Plateau projects={mapProjects} people={people} tag={tag} className="fixed bottom-0 left-10 right-4 top-12 sm:left-2 sm:right-14 sm:top-0" />
       ) : (
         <div className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24">
           <MindMap projects={mapProjects} className="h-full" />
         </div>
       )}
+
+      {/* plateau, sur ordinateur, dans la bande du haut : les catégories principales ; un clic met leurs ronds en avant, un second clic les remet tous pareils */}
+      {view === "plateau" && milieu && createPortal(
+        <div className="hidden min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] sm:flex max-xl:[mask-image:linear-gradient(to_right,black_82%,transparent)] max-xl:pr-6">
+          {tags.map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={tag === t}
+              onClick={() => setTag((v) => (v === t ? null : t))}
+              className={cn(
+                "rounded-full border px-2 py-0.5 text-xs transition-colors [text-shadow:0_0_3px_var(--background),0_0_6px_var(--background),0_0_10px_var(--background)]", // halo couleur du fond : lisible même sur un rond
+                tag === t ? "border-[#615d93] font-semibold text-foreground" : "border-transparent font-medium text-muted-foreground hover:text-foreground" // contour bleu (celui du thème ostensoir) autour du tag choisi
+              )}
+            >
+              {NOM_TAG[t] ?? t}
+            </button>
+          ))}
+        </div>
+      , milieu)}
 
       {years.length > 1 && <YearRange years={years} value={range} onChange={setRange} />}
 
@@ -114,25 +141,6 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
             </button>
           ) : (
             <>
-              {/* plateau, sur ordinateur : les catégories principales ; un clic met leurs ronds en avant, un second clic les remet tous pareils */}
-              {view === "plateau" && (
-                <div className="hidden min-w-0 items-center gap-3 overflow-x-auto whitespace-nowrap [scrollbar-width:none] sm:flex">
-                  {tags.map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      aria-pressed={tag === t}
-                      onClick={() => setTag((v) => (v === t ? null : t))}
-                      className={cn(
-                        "text-xs transition-colors [text-shadow:0_0_3px_var(--background),0_0_6px_var(--background),0_0_10px_var(--background)]", // halo couleur du fond : lisible même sur un rond
-                        tag === t ? "font-semibold text-foreground" : "font-medium text-muted-foreground hover:text-foreground"
-                      )}
-                    >
-                      {NOM_TAG[t] ?? t}
-                    </button>
-                  ))}
-                </div>
-              )}
               <PeopleSwitch people={people} onChange={setPeople} />
             </>
           )}
