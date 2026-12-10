@@ -18,6 +18,8 @@ const categories = (p: Project) => p.text?.themes?.join(" · ");
 // petit tag en haut à droite des ronds du plateau : le premier thème, sauf « objet » (presque tous l'ont) : alors celui d'après
 const petitTag = (p?: Project) => p?.text?.themes.find((t) => t !== "objet");
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+// glissé des ronds poussés : part en douceur, arrive en douceur (pas de saut au départ)
+const GLISSE = "ease-[cubic-bezier(0.65,0,0.35,1)]";
 
 // sur une case libre où le rond peut aller : un aperçu de ce qu'il y a dedans, gris très pâle, en trame de petits ronds (pas inversé : en négatif, le fond blanc des photos se couvrait de points et cachait l'objet) ;
 // GIF de l'intérieur du projet, choisis un à un pour bien rendre en points (apercus.json : fichier, brightness b, contrast c
@@ -219,7 +221,11 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   const bouge = (i: number, dir: Direction) => {
     if (!etat) return;
     setChoisie(pieces[i].cle);
-    setEtat({ cols: etat.cols, rows: etat.rows, aide: etat.aide, cases: deplace(etat.cases, etat.cols, etat.rows, i, dir) });
+    const cases = deplace(etat.cases, etat.cols, etat.rows, i, dir);
+    // les ronds poussés partent l'un après l'autre, comme des dominos : le premier tout de suite, les suivants 60 ms plus tard chacun
+    const [x0, y0] = [etat.cases[i] % etat.cols, Math.floor(etat.cases[i] / etat.cols)];
+    const vague = etat.cases.map((c, k) => (k === i || c === cases[k] ? 0 : (Math.abs((c % etat.cols) - x0) + Math.abs(Math.floor(c / etat.cols) - y0) - 1) * 60));
+    setEtat({ cols: etat.cols, rows: etat.rows, aide: etat.aide, cases, vague });
   };
   // aller dans une direction : le rond avance (en poussant), puis le projet ou la page s'ouvre une fois arrivé (transition de 500 ms)
   const va = (i: number, dir: Direction) => {
@@ -315,8 +321,8 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
               <div
                 key={piece.cle}
                 className={cn(
-                  "group absolute left-0 top-0 transition-transform duration-500 hover:z-10 focus-within:z-10 motion-reduce:transition-none",
-                  DOUX,
+                  "group absolute left-0 top-0 transition-[transform,width,height] duration-500 hover:z-10 focus-within:z-10 motion-reduce:transition-none",
+                  GLISSE,
                   sel && "z-20 hover:z-20 focus-within:z-20"
                 )}
                 style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)`, transitionDelay: `${etat.vague?.[i] ?? 0}ms` }}
@@ -386,7 +392,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   style={suit ? { translate: `${suit.x}px ${suit.y}px` } : undefined}
                   className={cn(
                     "absolute inset-[7%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
-                    DOUX,
+                    GLISSE, // même courbe que le rond qui le porte : lâché, le rond tiré ne fait pas d'à-coup
                     t && "cursor-grabbing transition-none",
                     sel && "shadow-md"
                   )}
