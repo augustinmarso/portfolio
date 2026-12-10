@@ -813,14 +813,14 @@
       {
         "src": "/projects/ephemeride/croquis-meteo-mois.webp",
         "sm": "/projects/ephemeride/croquis-meteo-mois-sm.webp",
-        "width": 1536,
-        "height": 2172
+        "width": 1784,
+        "height": 2523
       },
       {
         "src": "/projects/ephemeride/croquis-calendrier.webp",
         "sm": "/projects/ephemeride/croquis-calendrier-sm.webp",
-        "width": 1966,
-        "height": 2780
+        "width": 2374,
+        "height": 3358
       },
       {
         "src": "/projects/ephemeride/croquis-activites-saisons.webp",
@@ -2287,8 +2287,8 @@
       {
         "src": "/projects/ratp/16.webp",
         "sm": "/projects/ratp/16-sm.webp",
-        "width": 5124,
-        "height": 3623
+        "width": 5447,
+        "height": 3851
       },
       {
         "src": "/projects/ratp/18.webp",
