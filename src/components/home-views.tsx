@@ -14,13 +14,13 @@ import { Cercle } from "@/components/cercle";
 import { Plateau } from "@/components/plateau";
 import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
 
-// tags du plateau : toutes les catégories d'au moins 3 projets, de la plus fournie à la moins fournie
+// tags du plateau : les catégories d'au moins 5 projets, de la plus fournie à la moins fournie
 // (« objet », sur presque tout, n'en est pas) ; un projet peut être dans plusieurs
 const NOM_TAG: Record<string, string> = { jeu: "jeux" };
 const tagsDe = (projects: Project[]) => {
   const n = new Map<string, number>();
   projects.forEach((p) => p.text?.themes.forEach((t) => n.set(t, (n.get(t) ?? 0) + 1)));
-  return [...n].filter(([t, k]) => t !== "objet" && k >= 3).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr")).map(([t]) => t);
+  return [...n].filter(([t, k]) => t !== "objet" && k >= 5).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr")).map(([t]) => t);
 };
 
 type View = "canvas" | "arborescence" | "cercle" | "plateau";
@@ -116,7 +116,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
             <>
               {/* plateau, sur ordinateur : les catégories principales ; un clic met leurs ronds en avant, un second clic les remet tous pareils */}
               {view === "plateau" && (
-                <div className="hidden max-w-[62vw] flex-wrap items-center justify-end gap-1.5 sm:flex">
+                <div className="hidden min-w-0 items-center gap-3 overflow-x-auto whitespace-nowrap [scrollbar-width:none] sm:flex">
                   {tags.map((t) => (
                     <button
                       key={t}
@@ -124,8 +124,8 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
                       aria-pressed={tag === t}
                       onClick={() => setTag((v) => (v === t ? null : t))}
                       className={cn(
-                        "rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors",
-                        tag === t ? "border-foreground bg-foreground text-background" : "border-foreground/15 bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                        "text-xs transition-colors",
+                        tag === t ? "font-semibold text-foreground" : "font-medium text-muted-foreground hover:text-foreground"
                       )}
                     >
                       {NOM_TAG[t] ?? t}
