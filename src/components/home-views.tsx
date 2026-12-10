@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { InfiniteCanvas, type PeopleMode } from "@/components/infinite-canvas";
 import { PeopleSwitch } from "@/components/people-switch";
+import { cn } from "@/lib/utils";
 import { YearRange } from "@/components/year-range";
 
 // Arborescence chargée seulement quand on l'ouvre (le canvas s'affiche seul au départ).
@@ -12,6 +13,9 @@ import type { Project } from "@/lib/projects";
 import { Cercle } from "@/components/cercle";
 import { Plateau } from "@/components/plateau";
 import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
+
+// les tags du plateau, choisis par Augustin : [texte affiché, catégorie des projets]
+const TAGS = [["jeux", "jeu"], ["service", "service"], ["rituel", "rituel"], ["nature", "nature"]] as const;
 
 type View = "canvas" | "arborescence" | "cercle" | "plateau";
 
@@ -22,6 +26,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
   const [view, setView] = useState<View>(initial);
   // Vignettes en paire : objet seul (par défaut) ou avec les personnes ; le survol montre l'autre.
   const [people, setPeople] = useState<PeopleMode>(false);
+  const [tag, setTag] = useState<string | null>(null); // plateau : catégorie mise en avant
   // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence. Lu après l'hydratation :
   // la page est exportée en statique, l'adresse n'est connue que dans le navigateur.
   useEffect(() => {
@@ -64,7 +69,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
         // Cercle : les couvertures en anneau, le texte du site au milieu
         <Cercle projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
       ) : view === "plateau" ? (
-        <Plateau projects={mapProjects} people={people} className="fixed bottom-0 left-10 right-4 top-12 sm:left-2 sm:right-14 sm:top-12" />
+        <Plateau projects={mapProjects} people={people} tag={tag} className="fixed bottom-0 left-10 right-4 top-12 sm:left-2 sm:right-14 sm:top-12" />
       ) : (
         <div className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24">
           <MindMap projects={mapProjects} className="h-full" />
@@ -101,7 +106,28 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
               ← retour à l&apos;index
             </button>
           ) : (
-            <PeopleSwitch people={people} onChange={setPeople} />
+            <>
+              {/* plateau, sur ordinateur : les catégories principales ; un clic met leurs ronds en avant, un second clic les remet tous pareils */}
+              {view === "plateau" && (
+                <div className="hidden items-center gap-1.5 sm:flex">
+                  {TAGS.map(([nom, t]) => (
+                    <button
+                      key={t}
+                      type="button"
+                      aria-pressed={tag === t}
+                      onClick={() => setTag((v) => (v === t ? null : t))}
+                      className={cn(
+                        "rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors",
+                        tag === t ? "border-foreground bg-foreground text-background" : "border-foreground/15 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                      )}
+                    >
+                      {nom}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <PeopleSwitch people={people} onChange={setPeople} />
+            </>
           )}
         </div>
       </div>

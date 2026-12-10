@@ -55,7 +55,7 @@ function Apercu({ p, k, decale = 0 }: { p: Project; k: number; decale?: number }
 // Téléphone : une longue bande verticale de ronds qu'on fait défiler au pouce ; le titre de chaque projet
 // est caché sous son rond, on le découvre en poussant le rond de côté.
 // people : comme sur l'index, l'image avec la personne par défaut et l'objet seul au survol.
-export function Plateau({ projects, people = false, className }: { projects: Project[]; people?: boolean; className?: string }) {
+export function Plateau({ projects, people = false, tag = null, className }: { projects: Project[]; people?: boolean; tag?: string | null; className?: string }) {
   const [telephone, setTelephone] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 639px)");
@@ -67,7 +67,7 @@ export function Plateau({ projects, people = false, className }: { projects: Pro
   return telephone ? (
     <Bande projects={projects} people={people} className={className} />
   ) : (
-    <Grille projects={projects} people={people} className={className} />
+    <Grille projects={projects} people={people} tag={tag} className={className} />
   );
 }
 
@@ -114,7 +114,8 @@ const PAGES: Record<Direction, { href: string; label: string }> = {
 };
 type Piece = { cle: string; titre: string; p?: Project; href: (d: Direction) => string };
 
-function Grille({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
+// tag : catégorie choisie à côté de l'interrupteur ; ses ronds grossissent, les autres rapetissent et pâlissent (les ronds se séparent)
+function Grille({ projects, people, tag, className }: { projects: Project[]; people: boolean; tag: string | null; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
   const [etat, setEtat] = useState<Etat | null>(null);
@@ -303,6 +304,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
             const c = etat.cases[i];
             const col = c % etat.cols, row = Math.floor(c / etat.cols);
             const sel = choisie === piece.cle;
+            const vu = tag ? !!p?.text?.themes?.includes(tag) : null; // null : aucun tag choisi
             const t = tire?.i === i ? tire : null;
             // le rond tiré suit le pointeur (comme sur téléphone), freiné : il découvre le titre caché dessous ;
             // lâché, il avance d'une case dans ce sens et pousse ceux qui sont devant lui
@@ -323,6 +325,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                 className={cn(
                   "group absolute left-0 top-0 transition-[transform,width,height] duration-500 hover:z-10 focus-within:z-10 motion-reduce:transition-none",
                   GLISSE,
+                  vu && "z-10",
                   sel && "z-20 hover:z-20 focus-within:z-20"
                 )}
                 style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)`, transitionDelay: `${etat.vague?.[i] ?? 0}ms` }}
@@ -389,9 +392,13 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   }}
                   onPointerCancel={() => { prise.current = null; setTire(null); }}
                   onPointerLeave={() => setSansFleches((k) => (k === i ? null : k))}
-                  style={suit ? { translate: `${suit.x}px ${suit.y}px` } : undefined}
+                  style={{
+                    ...(suit && { translate: `${suit.x}px ${suit.y}px` }),
+                    // tag choisi : grossi juste assez pour ne pas toucher son voisin (86 % × 1,15 < une case), sinon petit et pâle
+                    ...(vu !== null && !t && { scale: vu ? 1.15 : 0.55, opacity: vu ? 1 : 0.35 }),
+                  }}
                   className={cn(
-                    "absolute inset-[7%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
+                    "absolute inset-[7%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow,opacity] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
                     GLISSE, // même courbe que le rond qui le porte : lâché, le rond tiré ne fait pas d'à-coup
                     t && "cursor-grabbing transition-none",
                     sel && "shadow-md"
@@ -430,15 +437,15 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                 {/* le tag du projet (petitTag), petit, en haut à droite sur le bord du rond (caché quand le rond bouge) ; il mène à l'arborescence, ce tag choisi */}
                 {petitTag(p) && (
                   <Link
-                    href={`/?vue=arborescence&theme=${encodeURIComponent(petitTag(p)!)}`}
+                    href={`/?vue=arborescence&theme=${encodeURIComponent(vu && tag ? tag : petitTag(p)!)}`}
                     prefetch={false}
                     tabIndex={-1}
                     className={cn(
                       "absolute left-[76%] top-[24%] z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-background/90 px-1.5 py-px text-[10px] leading-tight text-muted-foreground shadow-sm transition-opacity duration-300 hover:text-foreground",
-                      t || montre === i ? "pointer-events-none opacity-0" : "opacity-100"
+                      t || montre === i || vu === false ? "pointer-events-none opacity-0" : "opacity-100"
                     )}
                   >
-                    {petitTag(p)}
+                    {vu ? tag : petitTag(p)}
                   </Link>
                 )}
                 {/* au survol : de toutes petites flèches très fines et grises, dehors, juste au bord du rond, du côté de chaque case où il peut aller ;
