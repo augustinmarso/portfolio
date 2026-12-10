@@ -32,11 +32,15 @@
     "09.webp": 1,
     "07.webp": 1,
     "08.webp": 1,
+    "croquis.webp": 2,
     "06.webp": 2,
-    "moodboard.webp": 1,
-    "croquis.webp": 2
+    "moodboard.webp": 1
   },
   "petites": [
+    "09.webp"
+  ],
+  "masquees": [
+    "07.webp",
     "09.webp"
   ]
 }
