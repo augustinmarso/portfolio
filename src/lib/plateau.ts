@@ -23,8 +23,8 @@ export function depart(n: number, total: number, hasard: () => number = Math.ran
 export const DIRECTIONS = { haut: [0, -1], bas: [0, 1], gauche: [-1, 0], droite: [1, 0] } as const;
 export type Direction = keyof typeof DIRECTIONS;
 
-// Les cases du mode d'emploi, gardées vides : les deux du coin en haut à gauche et les deux du coin en bas à droite.
-export const reservees = (cols: number, rows: number) => [0, 1, cols * rows - 2, cols * rows - 1];
+// Les cases du mode d'emploi, gardées vides : les deux premières de la rangée du haut, à gauche.
+export const reservees = () => [0, 1];
 
 // Déplace la pastille i d'une case dans la direction choisie. Les pastilles qui se trouvent devant
 // sont poussées d'une case elles aussi. Le déplacement n'est possible que s'il reste une case vide
@@ -44,5 +44,53 @@ export function deplace(cases: number[], cols: number, rows: number, i: number, 
   }
   const suite = cases.slice();
   for (const k of file) suite[k] += dx + dy * cols;
+  return suite;
+}
+
+// La grille change de taille (fenêtre élargie ou rétrécie) : chaque pastille garde sa colonne et sa rangée si elles existent encore.
+// Celles qui tombent dehors rentrent par le bord le plus proche et poussent les autres sur leur rangée, vers la droite ou vers la gauche
+// (du côté de la case vide la plus proche) : de proche en proche, comme un effet papillon. Une rangée pleine (ou fermée par un mur)
+// renvoie à la rangée voisine. Rendu : les nouvelles cases, dans le même ordre.
+export function resserre(cases: number[], ancienCols: number, cols: number, rows: number, murs: number[] = []) {
+  const place = new Map<number, number>(); // case → pastille
+  const ou = (x: number, y: number) => x + y * cols;
+  const dehors: number[] = [];
+  cases.forEach((c, k) => {
+    const x = c % ancienCols, y = Math.floor(c / ancienCols);
+    if (x < cols && y < rows && !murs.includes(ou(x, y))) place.set(ou(x, y), k);
+    else dehors.push(k);
+  });
+  // les plus à droite rentrent les premières : elles poussent celles qui suivent
+  dehors.sort((a, b) => (cases[b] % ancienCols) - (cases[a] % ancienCols));
+  for (const k of dehors) {
+    const x = Math.min(cases[k] % ancienCols, cols - 1), y0 = Math.min(Math.floor(cases[k] / ancienCols), rows - 1);
+    // la rangée d'origine d'abord, puis ses voisines de plus en plus loin
+    const rangees = Array.from({ length: rows }, (_, r) => r).sort((a, b) => Math.abs(a - y0) - Math.abs(b - y0));
+    let fait = false;
+    for (const y of rangees) {
+      // la case vide la plus proche de x sur cette rangée, sans traverser un mur
+      let vide = -1;
+      for (let d = 0; d < cols && vide < 0; d++) {
+        for (const v of d ? [x - d, x + d] : [x]) {
+          if (v < 0 || v >= cols) continue;
+          const pas = Math.sign(v - x);
+          let libre = true;
+          for (let u = x; u !== v + pas && pas !== 0; u += pas) if (murs.includes(ou(u, y))) libre = false;
+          if (!pas && murs.includes(ou(x, y))) libre = false;
+          if (libre && !place.has(ou(v, y))) { vide = v; break; }
+        }
+      }
+      if (vide < 0) continue;
+      // la file entre x et la case vide glisse d'une case vers elle, la pastille prend x
+      const pas = Math.sign(vide - x);
+      for (let u = vide; u !== x; u -= pas) place.set(ou(u, y), place.get(ou(u - pas, y))!);
+      place.set(ou(x, y), k);
+      fait = true;
+      break;
+    }
+    if (!fait) throw new Error("plateau : plus de place pour toutes les pastilles");
+  }
+  const suite = cases.slice();
+  for (const [c, k] of place) suite[k] = c;
   return suite;
 }

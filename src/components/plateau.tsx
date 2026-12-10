@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { asset, viewIndices, type Project } from "@/lib/projects";
-import { DIRECTIONS, deplace, depart, grille, reservees, type Direction } from "@/lib/plateau";
+import { DIRECTIONS, deplace, depart, grille, reservees, resserre, type Direction } from "@/lib/plateau";
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
@@ -71,8 +71,8 @@ export function Plateau({ projects, people = false, className }: { projects: Pro
 
 // place des ronds gardée pendant la visite (sessionStorage), une par taille de grille :
 // une fenêtre un moment plus petite n'efface pas l'ordre de la grande
-type Etat = { cols: number; rows: number; cases: number[] };
-const cle = (cols: number, rows: number) => `plateau-cases-v2-${cols}x${rows}`; // v2 : les cases du mode d'emploi sont réservées
+type Etat = { cols: number; rows: number; cases: number[]; vague?: number[] }; // vague : retard (ms) de chaque rond quand la grille change de taille
+const cle = (cols: number, rows: number) => `plateau-cases-v4-${cols}x${rows}`; // v4 : les deux cases du mode d'emploi (en haut à gauche) sont réservées
 const relu = (cols: number, rows: number, n: number): number[] | null => {
   try {
     const cases = JSON.parse(sessionStorage.getItem(cle(cols, rows)) ?? "null") as number[] | null;
@@ -153,9 +153,16 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
       const cols = g.cols + 1, rows = g.rows; // une colonne de plus, à droite (demande d'Augustin)
       setEtat((o) => {
         if (o && o.cols === cols && o.rows === rows && o.cases.length === m) return o;
+        // la fenêtre change de taille : les ronds restent où ils sont, ceux qui tombent dehors rentrent en poussant les autres de proche en proche ;
+        // ils partent l'un après l'autre depuis la droite (effet papillon)
+        if (o && o.cases.length === m) {
+          const cases = resserre(o.cases, o.cols, cols, rows, reservees());
+          const vague = cases.map((c, k) => (c % cols === o.cases[k] % o.cols && Math.floor(c / cols) === Math.floor(o.cases[k] / o.cols) ? 0 : (cols - 1 - (c % cols)) * 70));
+          return { cols, rows, cases, vague };
+        }
         // « am » part du milieu (ses quatre pages à portée), les autres au hasard sur les cases restantes
         const centre = Math.floor(rows / 2) * cols + Math.floor(cols / 2);
-        const murs = reservees(cols, rows);
+        const murs = reservees();
         const libres = Array.from({ length: cols * rows }, (_, c) => c).filter((c) => c !== centre && !murs.includes(c));
         const autres = depart(m - 1, libres.length).map((k) => libres[k]);
         return { cols, rows, cases: relu(cols, rows, m) ?? [...autres.slice(0, AM), centre, ...autres.slice(AM)] };
@@ -169,10 +176,10 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   // les autres seulement s'il reste une case vide avant le bord
   const peut = (i: number, d: Direction) => {
     if (!etat) return false;
-    if (i !== AM) return deplace(etat.cases, etat.cols, etat.rows, i, d, reservees(etat.cols, etat.rows)) !== etat.cases;
+    if (i !== AM) return deplace(etat.cases, etat.cols, etat.rows, i, d, reservees()) !== etat.cases;
     const [dx, dy] = DIRECTIONS[d];
     const col = (etat.cases[i] % etat.cols) + dx, row = Math.floor(etat.cases[i] / etat.cols) + dy;
-    return col >= 0 && row >= 0 && col < etat.cols && row < etat.rows && !reservees(etat.cols, etat.rows).includes(row * etat.cols + col);
+    return col >= 0 && row >= 0 && col < etat.cols && row < etat.rows && !reservees().includes(row * etat.cols + col);
   };
 
   // sens du glissé une fois assez loin pour pousser (un tiers de rond), sinon null
@@ -204,7 +211,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
   const bouge = (i: number, dir: Direction) => {
     if (!etat) return;
     setChoisie(pieces[i].cle);
-    setEtat({ ...etat, cases: deplace(etat.cases, etat.cols, etat.rows, i, dir, reservees(etat.cols, etat.rows)) });
+    setEtat({ cols: etat.cols, rows: etat.rows, cases: deplace(etat.cases, etat.cols, etat.rows, i, dir, reservees()) });
   };
   // aller dans une direction : le rond avance (en poussant), puis le projet ou la page s'ouvre une fois arrivé (transition de 500 ms)
   const va = (i: number, dir: Direction) => {
@@ -233,21 +240,14 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
           }}
           style={{ width: `min(100cqw, calc(100cqh * ${etat.cols / etat.rows}))`, aspectRatio: `${etat.cols} / ${etat.rows}` }}
         >
-          {/* le mode d'emploi, en deux bouts, chacun en long sur ses deux cases réservées (coin en haut à gauche, coin en bas à droite) :
-              aucun rond n'y entre, il ne bouge jamais */}
-          {AIDE.map((txt, k) => {
-            const c = reservees(etat.cols, etat.rows)[k * 2];
-            return (
-              <span
-                key={k}
-                aria-hidden
-                className="pointer-events-none absolute left-0 top-0"
-                style={{ width: `${200 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${((c % etat.cols) * 100) / 2}%, ${Math.floor(c / etat.cols) * 100}%)` }}
-              >
-                <span data-aide className="absolute inset-[5%] grid place-content-center text-balance text-center text-sm font-semibold leading-tight text-muted-foreground">{txt}</span>
-              </span>
-            );
-          })}
+          {/* le mode d'emploi, en deux lignes, sur les deux cases réservées en haut à gauche ; aucun rond n'y entre */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-0 grid place-content-center gap-1 p-[2%] text-center text-sm font-semibold leading-tight text-muted-foreground"
+            style={{ width: `${200 / etat.cols}%`, height: `${100 / etat.rows}%` }}
+          >
+            {AIDE.map((txt) => <span key={txt} data-aide>{txt}</span>)}
+          </span>
           {source && cibles.map(({ dir, col, row, libre }, k) => {
             const [ux, uy] = DIRECTIONS[dir];
             const dessus = fixe || source.i === AM; // au-dessus du rond voisin, pour qu'on lise « open » ou la page même sur une case prise
@@ -311,7 +311,7 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
                   DOUX,
                   sel && "z-20 hover:z-20 focus-within:z-20"
                 )}
-                style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)` }}
+                style={{ width: `${100 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${col * 100}%, ${row * 100}%)`, transitionDelay: `${etat.vague?.[i] ?? 0}ms` }}
               >
                 {/* le titre seul, au milieu, caché sous le rond (comme sur téléphone) */}
                 <Link

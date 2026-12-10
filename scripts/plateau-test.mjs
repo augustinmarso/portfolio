@@ -1,6 +1,6 @@
 // Vérifie la règle du plateau :  node scripts/plateau-test.mjs
 import assert from "node:assert/strict";
-import { DIRECTIONS, deplace, depart, grille, reservees } from "../src/lib/plateau.ts";
+import { DIRECTIONS, deplace, depart, grille, reservees, resserre } from "../src/lib/plateau.ts";
 
 // grille 3 × 3, pastilles 0, 1, 2 sur la rangée du haut (cases 0, 1, 2)
 const g = [0, 1, 2];
@@ -18,7 +18,27 @@ const seul = [0], deux = [0, 1];
 assert.equal(deplace(seul, 3, 3, 0, "droite", [1]), seul);
 assert.equal(deplace(deux, 3, 3, 0, "droite", [2]), deux);
 assert.deepEqual(deplace(seul, 3, 3, 0, "bas", [1]), [3]);
-assert.deepEqual(reservees(4, 3), [0, 1, 10, 11]);
+assert.deepEqual(reservees(), [0, 1]);
+// grille rétrécie de 4 à 3 colonnes : la pastille de la colonne 3 rentre et pousse sa rangée vers la case vide
+// rangée 0 : [a, b, _, d] → d rentre en x=2, la case 2 était vide → [a, b, d]
+assert.deepEqual(resserre([0, 1, 3], 4, 3, 2), [0, 1, 2]);
+// rangée 0 pleine [a, b, c, d] sur 4 colonnes, rangée 1 vide → d va dans la rangée voisine
+assert.deepEqual(resserre([0, 1, 2, 3], 4, 3, 2), [0, 1, 2, 5]);
+// rangée 0 : [_, b, c, d] → d rentre en x=2 et pousse c puis b vers la gauche
+assert.deepEqual(resserre([1, 2, 3], 4, 3, 1), [0, 1, 2]);
+// un mur en case 0 : la file ne peut pas y aller, d passe à la rangée suivante
+assert.deepEqual(resserre([1, 2, 3], 4, 3, 2, [0]), [1, 2, 5]);
+// mille tailles au hasard : jamais deux pastilles sur la même case, jamais sur un mur, toujours dans la grille
+{
+  let c2 = depart(24, 10 * 5).filter((x) => x > 1).slice(0, 20), cl = 10;
+  for (let n = 0; n < 1000; n++) {
+    const nc = 5 + Math.floor(Math.random() * 8), nr = Math.ceil(24 / nc) + 1;
+    c2 = resserre(c2, cl, nc, nr, [0, 1]);
+    cl = nc;
+    assert.equal(new Set(c2).size, c2.length);
+    assert.ok(c2.every((x) => x >= 2 && x < nc * nr));
+  }
+}
 // plateau plein : rien ne bouge
 const plein = [0, 1, 2, 3];
 for (const d of Object.keys(DIRECTIONS)) assert.equal(deplace(plein, 2, 2, 0, d), plein);
