@@ -97,6 +97,9 @@ function indice(el: HTMLElement | null | undefined, dirs: Direction[], depuis: [
   return el.animate(frames, { duration: dirs.length * 1500, iterations: Infinity, delay: 300 });
 }
 
+// le mode d'emploi du plateau, en deux bouts courts posés sur des cases vides
+const AIDE = ["tire un rond d'un côté", "il pousse les autres, le projet s'ouvre"];
+
 const TOUCHES: Record<string, Direction> = { ArrowUp: "haut", ArrowDown: "bas", ArrowLeft: "gauche", ArrowRight: "droite" };
 
 // un rond de plus que les projets : « am » (le logo du site), qu'on tire vers une page du site, une par direction
@@ -228,6 +231,24 @@ function Grille({ projects, people, className }: { projects: Project[]; people: 
           }}
           style={{ width: `min(100cqw, calc(100cqh * ${etat.cols / etat.rows}))`, aspectRatio: `${etat.cols} / ${etat.rows}` }}
         >
+          {/* le mode d'emploi, en deux bouts, chacun en long sur deux cases vides côte à côte (la première paire et la dernière) :
+              il change de place quand les ronds bougent */}
+          {AIDE.map((txt, k) => {
+            const vide = (c: number) => !etat.cases.includes(c);
+            const paires = Array.from({ length: etat.cols * etat.rows }, (_, c) => c).filter((c) => c % etat.cols < etat.cols - 1 && vide(c) && vide(c + 1));
+            const c = k ? paires[paires.length - 1] : paires[0];
+            if (c === undefined || paires[paires.length - 1] - paires[0] < 2) return null; // il faut deux paires qui ne se chevauchent pas
+            return (
+              <span
+                key={k}
+                aria-hidden
+                className="pointer-events-none absolute left-0 top-0 transition-transform duration-500"
+                style={{ width: `${200 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${((c % etat.cols) * 100) / 2}%, ${Math.floor(c / etat.cols) * 100}%)` }}
+              >
+                <span data-aide className="absolute inset-[5%] grid place-content-center text-balance text-center text-sm font-semibold leading-tight text-muted-foreground">{txt}</span>
+              </span>
+            );
+          })}
           {source && cibles.map(({ dir, col, row, libre }, k) => {
             const [ux, uy] = DIRECTIONS[dir];
             const dessus = fixe || source.i === AM; // au-dessus du rond voisin, pour qu'on lise « open » ou la page même sur une case prise

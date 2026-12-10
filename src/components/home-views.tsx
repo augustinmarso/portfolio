@@ -82,7 +82,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
             : view === "cercle"
             ? "survoler une image pour son titre, cliquer pour ouvrir"
             : view === "plateau"
-            ? "tirer un rond d'un côté : il montre son titre, pousse les autres, puis le projet s'ouvre"
+            ? <span className="sm:hidden">tire un rond d&apos;un côté : il pousse les autres</span> // sur ordinateur, le mode d'emploi est dans deux cases vides de la grille
             : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
         </p>
         <div className="pointer-events-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
