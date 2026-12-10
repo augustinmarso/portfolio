@@ -5,8 +5,7 @@
   "themes": [
     "objet",
     "rituel",
-    "jeu",
-    "écologie"
+    "jeu"
   ],
   "accroche": "La douche qui refroidit quand il est temps de sortir.",
   "intro": "Sous la douche, on perd vite la notion du temps, et l'eau chaude avec. Ce mitigeur la mesure à votre place : on tourne le sablier de droite sur le nombre de minutes voulu, comme un minuteur de cuisine, et le mouvement mécanique logé dedans fait glisser, minute après minute, le mélange du chaud vers le froid. À zéro, il ne reste que l'eau froide : la douche s'arrête d'elle-même, sans pile ni capteur. Le sablier de gauche ouvre et ferme l'eau.",

@@ -16,7 +16,7 @@ import { Plateau } from "@/components/plateau";
 import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
 
 // tags du plateau, choisis par Augustin, rangés de la catégorie la plus fournie à la moins fournie
-const TAGS = ["objet", "jeu", "écologie", "nature", "rituel", "mobilier", "service", "espace public"];
+const TAGS = ["objet", "jeu", "nature", "rituel", "mobilier", "service", "espace public"];
 // un projet peut être dans plusieurs
 const NOM_TAG: Record<string, string> = { jeu: "jeux" };
 const tagsDe = (projects: Project[]) => {
