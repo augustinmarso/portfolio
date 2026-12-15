@@ -32,6 +32,11 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
   // rond visé par la dernière flèche (ou molette) tant que le défilement n'y est pas arrivé : plusieurs appuis rapides s'additionnent
   const vise = useRef<number | null>(null);
   const suivant = (pas: number) => va((vise.current ?? curRef.current) + pas);
+  // glissé à la souris (le doigt et le pavé tactile défilent déjà seuls) : la piste suit le pointeur, puis, lâchée,
+  // file vers le rond le plus proche de là où l'élan l'aurait menée ; pendant ce temps l'aimant est coupé
+  const tire = useRef<{ x: number; gauche: number; dernierX: number; t: number; v: number; bouge: boolean; depart: number } | null>(null);
+  const aTire = useRef(false); // un glissé vient de finir : le clic qui suit n'ouvre rien
+  const [libre, setLibre] = useState(false);
   const n = projects.length;
 
   const doux = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth") as ScrollBehavior;
@@ -65,12 +70,21 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
         if (Math.abs(d) < mieux) { mieux = Math.abs(d); proche = i; }
       });
       if (proche !== curRef.current) { curRef.current = proche; setCur(proche); }
-      if (vise.current === proche) vise.current = null; // arrivé
+      if (vise.current === proche) vise.current = null; // arrivé : plus de cible en attente
+      // l'aimant (coupé pendant un glissé à la souris) ne revient qu'une fois un rond pile au milieu :
+      // remis en route plus tôt, Chrome recolle le rond d'où l'on est parti
+      if (mieux < 0.01 && !tire.current) setLibre(false);
     };
     const surDefile = () => { if (!image) image = requestAnimationFrame(maj); };
     maj();
     el.addEventListener("scroll", surDefile, { passive: true });
-    const ro = new ResizeObserver(() => { va(curRef.current, "auto"); maj(); });
+    // fenêtre redimensionnée : le rond courant revient au milieu ; seulement si la largeur change (la hauteur bouge
+    // avec la longueur du titre, et recentrer à ce moment-là couperait le défilement en cours)
+    let largeur = el.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth !== largeur) { largeur = el.clientWidth; va(curRef.current, "auto"); }
+      maj();
+    });
     ro.observe(el);
     return () => { el.removeEventListener("scroll", surDefile); ro.disconnect(); cancelAnimationFrame(image); };
   }, [n]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -135,8 +149,53 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
       {/* les gros ronds : défilement natif aimanté sur chaque rond (fluide au doigt comme au pavé tactile) */}
       <div
         ref={piste}
-        onPointerDown={() => { vise.current = null; }}
-        className="no-scrollbar flex min-h-0 flex-1 snap-x snap-mandatory items-center overflow-x-auto overscroll-x-contain"
+        onPointerDown={(e) => {
+          vise.current = null;
+          if (e.pointerType !== "mouse" || e.button !== 0) return;
+          tire.current = { x: e.clientX, gauche: e.currentTarget.scrollLeft, dernierX: e.clientX, t: e.timeStamp, v: 0, bouge: false, depart: curRef.current };
+        }}
+        onPointerMove={(e) => {
+          const t = tire.current, el = e.currentTarget;
+          if (!t) return;
+          const dx = e.clientX - t.x;
+          if (!t.bouge) {
+            if (Math.abs(dx) < 5) return; // en dessous : un simple clic
+            t.bouge = true;
+            el.setPointerCapture(e.pointerId);
+            setLibre(true);
+          }
+          el.scrollLeft = t.gauche - dx;
+          const dt = Math.max(1, e.timeStamp - t.t);
+          t.v = 0.7 * t.v + 0.3 * ((e.clientX - t.dernierX) / dt); // vitesse lissée, en px/ms
+          t.dernierX = e.clientX;
+          t.t = e.timeStamp;
+        }}
+        onPointerUp={(e) => {
+          const t = tire.current, el = e.currentTarget;
+          tire.current = null;
+          if (!t?.bouge) return;
+          aTire.current = true;
+          setTimeout(() => { aTire.current = false; }, 0);
+          // là où l'élan mènerait (≈ 250 ms de plus à la même vitesse, un rond au plus), puis le rond le plus proche
+          const pas = (el.children[0] as HTMLElement).offsetWidth * 0.88;
+          const elan = Math.max(-pas, Math.min(pas, -t.v * 250));
+          const milieu = el.scrollLeft + elan + el.clientWidth / 2;
+          let k = curRef.current, mieux = Infinity;
+          [...el.children].forEach((c, i) => {
+            const b = c as HTMLElement, d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - milieu);
+            if (d < mieux) { mieux = d; k = i; }
+          });
+          // un petit geste suffit, comme sur le plateau : tiré d'un sixième de rond, on passe au moins au suivant
+          const dx = e.clientX - t.x;
+          if (k === t.depart && Math.abs(dx) > pas / 6) k = t.depart - Math.sign(dx);
+          va(k); // l'aimant revient quand ce rond arrive au milieu (voir maj)
+
+        }}
+        onPointerCancel={() => { tire.current = null; setLibre(false); }}
+        className={cn(
+          "no-scrollbar flex min-h-0 flex-1 cursor-grab select-none items-center overflow-x-auto overscroll-x-contain",
+          libre ? "cursor-grabbing snap-none" : "snap-x snap-mandatory"
+        )}
         style={{ paddingInline: "calc(50% - var(--d) * 0.44)" }} // le 1er et le dernier rond peuvent venir au milieu (marges de -6 %)
       >
         {projects.map((q, i) => (
@@ -145,8 +204,8 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
               type="button"
               tabIndex={i === cur ? 0 : -1}
               aria-label={i === cur ? `ouvrir ${q.title}` : q.title}
-              onClick={() => (i === cur ? ouvre(i) : va(i))}
-              className={cn("group relative block size-full origin-center overflow-hidden rounded-full shadow-md will-change-[scale,opacity]", i === cur ? "cursor-pointer" : "cursor-default")}
+              onClick={() => { if (aTire.current) return; if (i === cur) ouvre(i); else va(i); }}
+              className={cn("group relative block size-full origin-center overflow-hidden rounded-full shadow-md will-change-[scale,opacity]", i === cur ? "cursor-pointer" : "cursor-grab")}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
