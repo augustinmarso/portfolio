@@ -2,13 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { type Project } from "@/lib/projects";
+import { asset, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle et le plateau (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
+// versions HD des couvertures (et de quelques survols), même image et même cadre que la miniature, retrouvées dans
+// l'historique du dépôt, les planches du projet ou les sources (behance/_covers, rendus) : nettes en très gros rond
+import rondsHd from "@/data/ronds-hd.json";
 
 const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const hd = (p: Project, quoi: "couverture" | "survol") => {
+  const f = (rondsHd as Record<string, { couverture?: string; survol?: string }>)[p.slug]?.[quoi];
+  return f ? asset(`/projects/${p.slug}/${f}`) : quoi === "couverture" ? p.cover.src : p.hover?.src;
+};
 
 // Tous les projets en grand, ouverts par le rond « tout voir » du plateau : en haut, de très gros ronds qui défilent
 // de côté (celui du milieu en entier, ses voisins plus petits de chaque côté) ; en bas, un petit rond par projet,
@@ -142,7 +149,7 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={q.cover.src}
+                src={hd(q, "couverture")}
                 alt=""
                 loading={Math.abs(i - cur) <= 2 ? "eager" : "lazy"}
                 decoding="async"
@@ -154,7 +161,7 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
               {q.hover && i === cur && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={q.hover.src}
+                  src={hd(q, "survol")}
                   alt=""
                   loading="lazy"
                   decoding="async"

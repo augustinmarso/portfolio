@@ -119,7 +119,7 @@ function MiniCercle({ projects }: { projects: Project[] }) {
 // une fenêtre un moment plus petite n'efface pas l'ordre de la grande
 // aide : la première des deux cases du mode d'emploi ; vague : retard (ms) de chaque rond quand la grille change de taille
 type Etat = { cols: number; rows: number; cases: number[]; aide: number; vague?: number[] };
-const cle = (cols: number, rows: number) => `plateau-v6-${cols}x${rows}`; // v6 : le rond « tout voir » avant « am »
+const cle = (cols: number, rows: number) => `plateau-v7-${cols}x${rows}`; // v7 : « tout voir » dans le coin en haut à gauche
 const relu = (cols: number, rows: number, n: number): Pick<Etat, "cases" | "aide"> | null => {
   try {
     const lu = JSON.parse(sessionStorage.getItem(cle(cols, rows)) ?? "null") as Pick<Etat, "cases" | "aide"> | null;
@@ -158,16 +158,17 @@ const PAGES: Record<Direction, { href: string; label: string }> = {
 };
 type Piece = { cle: string; titre: string; p?: Project; href: (d: Direction) => string };
 
-// Placement tiré au hasard : « am » (dernière pastille) au milieu, ses quatre pages à portée ; le mode d'emploi sur deux cases
-// côte à côte, pas celle de « am » ; les autres ronds ailleurs (ils pourront le recouvrir ensuite)
-function tirage(cols: number, rows: number, m: number, AM: number) {
-  const centre = Math.floor(rows / 2) * cols + Math.floor(cols / 2);
+// Placement tiré au hasard : « am » (dernière pastille) au milieu, ses quatre pages à portée ; « tout voir » (l'avant-dernière)
+// dans le coin en haut à gauche, loin de « am » (demande d'Augustin) ; le mode d'emploi sur deux cases côte à côte,
+// ni celle de « am » ni le coin ; les autres ronds ailleurs (ils pourront le recouvrir ensuite)
+function tirage(cols: number, rows: number, m: number) {
+  const centre = Math.floor(rows / 2) * cols + Math.floor(cols / 2), coin = 0;
   const toutes = Array.from({ length: cols * rows }, (_, c) => c);
-  const paires = toutes.filter((c) => c % cols < cols - 1 && c !== centre && c + 1 !== centre);
+  const paires = toutes.filter((c) => c % cols < cols - 1 && c !== centre && c + 1 !== centre && c !== coin);
   const aide = paires[Math.floor(Math.random() * paires.length)];
-  const libres = toutes.filter((c) => c !== centre && c !== aide && c !== aide + 1);
-  const autres = depart(m - 1, libres.length).map((k) => libres[k]);
-  return { aide, cases: [...autres.slice(0, AM), centre, ...autres.slice(AM)] };
+  const libres = toutes.filter((c) => c !== centre && c !== coin && c !== aide && c !== aide + 1);
+  const autres = depart(m - 2, libres.length).map((k) => libres[k]);
+  return { aide, cases: [...autres, coin, centre] };
 }
 
 // tag : catégorie choisie à côté de l'interrupteur ; ses ronds vont à gauche et grossissent, les autres vont à droite
@@ -196,7 +197,7 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
     return () => document.removeEventListener("pointerdown", efface);
   }, [montre]);
   const n = projects.length;
-  const TOUT = n, AM = n + 1; // les projets d'abord, puis « tout voir », puis « am » (toujours le dernier : le mélange du nom en haut compte dessus)
+  const TOUT = n, AM = n + 1; // les projets d'abord, puis « tout voir », puis « am » (tirage() compte sur cet ordre)
   const pieces: Piece[] = [
     ...projects.map((p) => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` })),
     { cle: "tout", titre: "tous les projets", href: () => "/" },
@@ -230,7 +231,7 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
     const melange = (e: MouseEvent) => {
       if (!(e.target as Element).closest?.("[data-melange]")) return;
       setAvant(null); // le tag choisi est enlevé en même temps (accueil) : pas de retour aux places d'avant
-      setEtat((o) => o && { cols: o.cols, rows: o.rows, ...tirage(o.cols, o.rows, o.cases.length, o.cases.length - 1), vague: o.cases.map((_, k) => (k * 37) % 400) });
+      setEtat((o) => o && { cols: o.cols, rows: o.rows, ...tirage(o.cols, o.rows, o.cases.length), vague: o.cases.map((_, k) => (k * 37) % 400) });
     };
     document.addEventListener("click", melange);
     return () => document.removeEventListener("click", melange);
@@ -256,12 +257,12 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
         }
         const lu = relu(cols, rows, m);
         if (lu) return { cols, rows, ...lu };
-        return { cols, rows, ...tirage(cols, rows, m, AM) };
+        return { cols, rows, ...tirage(cols, rows, m) };
       });
     });
     ro.observe(z);
     return () => ro.disconnect();
-  }, [m, AM]);
+  }, [m]);
 
   // où ce rond peut aller : « am » vers toute case voisine dans la grille (même si la file devant est pleine : la page s'ouvre sans pousser),
   // les autres seulement s'il reste une case vide avant le bord
