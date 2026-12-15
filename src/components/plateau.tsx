@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { asset, viewIndices, type Project } from "@/lib/projects";
 import { DIRECTIONS, deplace, depart, grille, resserre, separe, type Direction } from "@/lib/plateau";
 import { cn } from "@/lib/utils";
+import { TousLesProjets } from "@/components/tous-les-projets";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
 // aperçus des cases libres : 4 petits GIF par projet (public/projects/<slug>/apercu-k.gif), avec leur lumière ;
@@ -63,10 +64,54 @@ export function Plateau({ projects, people = false, tag = null, className }: { p
     mq.addEventListener("change", maj);
     return () => mq.removeEventListener("change", maj);
   }, []);
-  return telephone ? (
-    <Bande projects={projects} people={people} className={className} />
-  ) : (
-    <Grille projects={projects} people={people} tag={tag} className={className} />
+  // rond « tout voir » : tous les projets en grand, par-dessus le plateau ; le retour du navigateur la ferme
+  // (l'état de Next est gardé dans l'entrée ajoutée, sinon il recharge la page)
+  const [tout, setTout] = useState(false);
+  const ouvreTout = () => { window.history.pushState({ ...window.history.state, tous: true }, ""); setTout(true); };
+  useEffect(() => {
+    if (!tout) return;
+    const ferme = () => setTout(false);
+    window.addEventListener("popstate", ferme);
+    return () => window.removeEventListener("popstate", ferme);
+  }, [tout]);
+  return (
+    <>
+      {telephone ? (
+        <Bande projects={projects} people={people} onTout={ouvreTout} className={className} />
+      ) : (
+        <Grille projects={projects} people={people} tag={tag} onTout={ouvreTout} className={className} />
+      )}
+      {tout && <TousLesProjets projects={projects} onClose={() => window.history.back()} />}
+    </>
+  );
+}
+
+// le rond « tout voir » : un petit rond par projet sur un anneau qui tourne lentement
+function MiniCercle({ projects }: { projects: Project[] }) {
+  const n = projects.length;
+  const cote = Math.min(15, ((2 * Math.PI * 38) / Math.max(n, 1)) * 0.85);
+  return (
+    <span className="absolute inset-0 bg-background">
+      <span className="absolute inset-0 [animation:cercle-tourne_60s_linear_infinite] motion-reduce:[animation:none]">
+        {projects.map((p, i) => {
+          const a = (i / n) * 2 * Math.PI - Math.PI / 2;
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={p.slug}
+              src={p.cover.sm ?? p.cover.src}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              style={{ ...cadreDe(p), width: `${cote}%`, left: `${50 + 38 * Math.cos(a)}%`, top: `${50 + 38 * Math.sin(a)}%` }}
+              className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full object-cover"
+            />
+          );
+        })}
+      </span>
+      <span className="absolute inset-0 grid place-content-center text-[clamp(10px,1.1vw,14px)] font-semibold leading-tight">tout voir</span>
+    </span>
   );
 }
 
@@ -74,7 +119,7 @@ export function Plateau({ projects, people = false, tag = null, className }: { p
 // une fenêtre un moment plus petite n'efface pas l'ordre de la grande
 // aide : la première des deux cases du mode d'emploi ; vague : retard (ms) de chaque rond quand la grille change de taille
 type Etat = { cols: number; rows: number; cases: number[]; aide: number; vague?: number[] };
-const cle = (cols: number, rows: number) => `plateau-v5-${cols}x${rows}`; // v5 : les ronds et la place du mode d'emploi
+const cle = (cols: number, rows: number) => `plateau-v6-${cols}x${rows}`; // v6 : le rond « tout voir » avant « am »
 const relu = (cols: number, rows: number, n: number): Pick<Etat, "cases" | "aide"> | null => {
   try {
     const lu = JSON.parse(sessionStorage.getItem(cle(cols, rows)) ?? "null") as Pick<Etat, "cases" | "aide"> | null;
@@ -126,7 +171,7 @@ function tirage(cols: number, rows: number, m: number, AM: number) {
 }
 
 // tag : catégorie choisie à côté de l'interrupteur ; ses ronds vont à gauche et grossissent, les autres vont à droite
-function Grille({ projects, people, tag, className }: { projects: Project[]; people: boolean; tag: string | null; className?: string }) {
+function Grille({ projects, people, tag, onTout, className }: { projects: Project[]; people: boolean; tag: string | null; onTout: () => void; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
   const [etat, setEtat] = useState<Etat | null>(null);
@@ -151,9 +196,10 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
     return () => document.removeEventListener("pointerdown", efface);
   }, [montre]);
   const n = projects.length;
-  const AM = n; // les projets d'abord, puis « am »
+  const TOUT = n, AM = n + 1; // les projets d'abord, puis « tout voir », puis « am » (toujours le dernier : le mélange du nom en haut compte dessus)
   const pieces: Piece[] = [
     ...projects.map((p) => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` })),
+    { cle: "tout", titre: "tous les projets", href: () => "/" },
     { cle: "am", titre: "augustin marsollier", href: (d: Direction) => PAGES[d].href },
   ];
   const m = pieces.length;
@@ -267,7 +313,10 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
     if (i === AM && !peut(i, dir)) return;
     setMontre(null);
     bouge(i, dir);
-    ouverture.current = setTimeout(() => router.push(pieces[i].href(dir)), 560);
+    // « tout voir » poussé : il pousse les autres comme un projet, puis tous les projets s'ouvrent en grand
+    ouverture.current = setTimeout(() => {
+      if (i === TOUT) { ouverture.current = undefined; onTout(); } else router.push(pieces[i].href(dir));
+    }, 560);
   };
 
   return (
@@ -383,7 +432,9 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
                   data-piece={i}
                   aria-pressed={sel}
                   aria-label={
-                    !p
+                    i === TOUT
+                      ? "tout voir : cliquer pour voir tous les projets en grand"
+                      : !p
                       ? "augustin marsollier : le glisser à gauche pour le cv, à droite pour pourquoi, en haut pour processus, en bas pour contact (au clavier : les flèches)"
                       : `${p.title} : le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)`
                   }
@@ -392,6 +443,7 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
                     // on n'entre qu'en glissant le rond d'un côté : un clic de souris ne fait rien ; Entrée au clavier ouvre
                     // (« am » : seulement en glissant, une page par direction)
                     if (p && e.detail === 0) router.push(piece.href("droite"));
+                    if (i === TOUT && e.detail === 0) onTout();
                   }}
                   onKeyDown={(e) => {
                     const d = TOUCHES[e.key];
@@ -420,8 +472,9 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
                     const dx = e.clientX - t.x, dy = e.clientY - t.y;
                     // lâché près de sa place (remis sur son titre) : il revient, rien ne s'ouvre
                     const dir = sens(dx, dy, t.w);
-                    // simple clic : ses ronds « open » restent autour
-                    if (!dir) setMontre(i);
+                    // simple clic : ses ronds « open » restent autour (« tout voir » : un clic suffit, tous les projets s'ouvrent en grand)
+                    if (!dir && i === TOUT) onTout();
+                    else if (!dir) setMontre(i);
                     else va(i, dir);
                   }}
                   onPointerCancel={() => { prise.current = null; setTire(null); }}
@@ -438,7 +491,9 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
                     sel && "shadow-md"
                   )}
                 >
-                  {!p ? (
+                  {i === TOUT ? (
+                    <MiniCercle projects={projects} />
+                  ) : !p ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
                   ) : (
@@ -500,10 +555,13 @@ function Grille({ projects, people, tag, className }: { projects: Project[]; peo
   );
 }
 
-function Bande({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
+function Bande({ projects, people, onTout, className }: { projects: Project[]; people: boolean; onTout: () => void; className?: string }) {
   const bande = useRef<HTMLDivElement>(null);
-  // les projets, avec « am » en tête (on le voit en arrivant)
-  const liste: Piece[] = projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` }));
+  // les projets, avec « tout voir » en tête (on le voit en arrivant)
+  const liste: Piece[] = [
+    { cle: "tout", titre: "tous les projets", href: () => "/" },
+    ...projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` })),
+  ];
   const n = liste.length;
   // la liste est posée trois fois : on défile dans celle du milieu et on saute d'une longueur aux bords (bande sans fin)
   const tour = [...liste, ...liste, ...liste];
@@ -585,6 +643,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
         const fixe = montre === k && !ici?.tient; // rond « open » laissé après un toucher
         const cache = k < n || k >= 2 * n; // copies de bord : hors du clavier et des lecteurs d'écran
         const am = q.cle === "am";
+        const toutVoir = q.cle === "tout";
         const p = q.p;
         return (
           <div key={k} aria-hidden={cache} className={cn("relative my-5 aspect-square w-[44vw] max-w-60", (ici || montre === k) && "z-10")}>
@@ -628,6 +687,8 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               aria-label={
                 am
                   ? "augustin marsollier : le glisser à droite pour pourquoi, en haut pour processus, en bas pour contact"
+                  : toutVoir
+                  ? "tout voir : toucher pour voir tous les projets en grand"
                   : q.titre
               }
               tabIndex={cache ? -1 : undefined}
@@ -643,7 +704,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               }}
               onPointerMove={(e) => {
                 const d = depart.current;
-                if (!d || d.k !== k) return;
+                if (!d || d.k !== k || toutVoir) return; // « tout voir » ne se pousse pas : il s'ouvre
                 let dx = e.clientX - d.x, dy = am ? e.clientY - d.y : 0;
                 if (Math.abs(dy) > Math.abs(dx)) dx = 0; else dy = 0; // un seul sens à la fois
                 dx = Math.max(0, dx); // vers la droite seulement
@@ -659,6 +720,8 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 depart.current = null;
                 const w = e.currentTarget.offsetWidth;
                 const dir = d?.k === k ? sensBande(e.clientX - d.x, am ? e.clientY - d.y : 0, w, am) : null;
+                // « tout voir » : un toucher ou un glissé ouvre tous les projets en grand
+                if (toutVoir && (dir || !aGlisse.current)) { setPousse(null); onTout(); return; }
                 if (dir) {
                   // glissé assez loin : le rond va se poser dans le rond « open », puis le projet (ou la page) s'ouvre
                   const [ux, uy] = DIRECTIONS[dir];
@@ -674,7 +737,10 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               }}
               onPointerCancel={() => { depart.current = null; setPousse(null); }}
               // on n'entre qu'en glissant : un toucher seul ne fait rien ; Entrée au clavier ouvre
-              onClick={(e) => { if (aGlisse.current || e.detail !== 0) e.preventDefault(); }}
+              onClick={(e) => {
+                if (aGlisse.current || e.detail !== 0 || toutVoir) e.preventDefault();
+                if (toutVoir && e.detail === 0) onTout(); // Entrée au clavier
+              }}
               style={ici ? { translate: `${ici.dx}px ${ici.dy}px` } : undefined}
               className={cn(
                 "absolute inset-0 block overflow-hidden rounded-full shadow-sm motion-reduce:transition-none",
@@ -683,7 +749,9 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 DOUX
               )}
             >
-              {!p ? (
+              {toutVoir ? (
+                <MiniCercle projects={projects} />
+              ) : !p ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
               ) : (
