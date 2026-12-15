@@ -77,7 +77,7 @@ export function Plateau({ projects, people = false, tag = null, className }: { p
   return (
     <>
       {telephone ? (
-        <Bande projects={projects} people={people} onTout={ouvreTout} className={className} />
+        <Bande projects={projects} people={people} className={className} />
       ) : (
         <Grille projects={projects} people={people} tag={tag} onTout={ouvreTout} className={className} />
       )}
@@ -555,13 +555,10 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
   );
 }
 
-function Bande({ projects, people, onTout, className }: { projects: Project[]; people: boolean; onTout: () => void; className?: string }) {
+function Bande({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const bande = useRef<HTMLDivElement>(null);
-  // les projets, avec « tout voir » en tête (on le voit en arrivant)
-  const liste: Piece[] = [
-    { cle: "tout", titre: "tous les projets", href: () => "/" },
-    ...projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` })),
-  ];
+  // les projets seuls (pas de « tout voir » sur téléphone : demande d'Augustin)
+  const liste: Piece[] = projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` }));
   const n = liste.length;
   // la liste est posée trois fois : on défile dans celle du milieu et on saute d'une longueur aux bords (bande sans fin)
   const tour = [...liste, ...liste, ...liste];
@@ -643,7 +640,6 @@ function Bande({ projects, people, onTout, className }: { projects: Project[]; p
         const fixe = montre === k && !ici?.tient; // rond « open » laissé après un toucher
         const cache = k < n || k >= 2 * n; // copies de bord : hors du clavier et des lecteurs d'écran
         const am = q.cle === "am";
-        const toutVoir = q.cle === "tout";
         const p = q.p;
         return (
           <div key={k} aria-hidden={cache} className={cn("relative my-5 aspect-square w-[44vw] max-w-60", (ici || montre === k) && "z-10")}>
@@ -687,8 +683,6 @@ function Bande({ projects, people, onTout, className }: { projects: Project[]; p
               aria-label={
                 am
                   ? "augustin marsollier : le glisser à droite pour pourquoi, en haut pour processus, en bas pour contact"
-                  : toutVoir
-                  ? "tout voir : toucher pour voir tous les projets en grand"
                   : q.titre
               }
               tabIndex={cache ? -1 : undefined}
@@ -704,7 +698,7 @@ function Bande({ projects, people, onTout, className }: { projects: Project[]; p
               }}
               onPointerMove={(e) => {
                 const d = depart.current;
-                if (!d || d.k !== k || toutVoir) return; // « tout voir » ne se pousse pas : il s'ouvre
+                if (!d || d.k !== k) return;
                 let dx = e.clientX - d.x, dy = am ? e.clientY - d.y : 0;
                 if (Math.abs(dy) > Math.abs(dx)) dx = 0; else dy = 0; // un seul sens à la fois
                 dx = Math.max(0, dx); // vers la droite seulement
@@ -720,8 +714,6 @@ function Bande({ projects, people, onTout, className }: { projects: Project[]; p
                 depart.current = null;
                 const w = e.currentTarget.offsetWidth;
                 const dir = d?.k === k ? sensBande(e.clientX - d.x, am ? e.clientY - d.y : 0, w, am) : null;
-                // « tout voir » : un toucher ou un glissé ouvre tous les projets en grand
-                if (toutVoir && (dir || !aGlisse.current)) { setPousse(null); onTout(); return; }
                 if (dir) {
                   // glissé assez loin : le rond va se poser dans le rond « open », puis le projet (ou la page) s'ouvre
                   const [ux, uy] = DIRECTIONS[dir];
@@ -737,10 +729,7 @@ function Bande({ projects, people, onTout, className }: { projects: Project[]; p
               }}
               onPointerCancel={() => { depart.current = null; setPousse(null); }}
               // on n'entre qu'en glissant : un toucher seul ne fait rien ; Entrée au clavier ouvre
-              onClick={(e) => {
-                if (aGlisse.current || e.detail !== 0 || toutVoir) e.preventDefault();
-                if (toutVoir && e.detail === 0) onTout(); // Entrée au clavier
-              }}
+              onClick={(e) => { if (aGlisse.current || e.detail !== 0) e.preventDefault(); }}
               style={ici ? { translate: `${ici.dx}px ${ici.dy}px` } : undefined}
               className={cn(
                 "absolute inset-0 block overflow-hidden rounded-full shadow-sm motion-reduce:transition-none",
@@ -749,9 +738,7 @@ function Bande({ projects, people, onTout, className }: { projects: Project[]; p
                 DOUX
               )}
             >
-              {toutVoir ? (
-                <MiniCercle projects={projects} />
-              ) : !p ? (
+              {!p ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
               ) : (
