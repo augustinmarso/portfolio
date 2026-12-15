@@ -1,73 +1,24 @@
 {
-  "abracadabra": {
-    "couverture": "rond-hd.webp"
-  },
-  "cafetiere-au-beurre": {
-    "couverture": "rond-hd.webp"
-  },
-  "collection-d-objets-liturgiques": {
-    "couverture": "rond-hd.webp"
-  },
-  "cylinder-chair": {
-    "couverture": "rond-hd.webp"
-  },
-  "de-passager-a-equipier": {
-    "couverture": "rond-hd.webp"
-  },
-  "ephemeride": {
-    "couverture": "rond-hd.webp"
-  },
-  "fish-eye": {
-    "couverture": "rond-hd.webp"
-  },
-  "gorillachoc": {
-    "survol": "rond-hd-survol.webp",
-    "couverture": "rond-hd.webp"
-  },
-  "kai": {
-    "couverture": "rond-hd.webp"
-  },
-  "kit-fables-de-la-fontaine": {
-    "couverture": "rond-hd.webp"
-  },
-  "la-societe-de-jeux": {
-    "survol": "rond-hd-survol.webp",
-    "couverture": "rond-hd.webp"
-  },
-  "le-choix-de-malo": {
-    "survol": "rond-hd-survol.webp",
-    "couverture": "rond-hd.webp"
-  },
-  "le-jeu-de-la-grenouille": {
-    "couverture": "rond-hd.webp"
-  },
-  "les-mauvais-lundis": {
-    "couverture": "rond-hd.webp"
-  },
-  "ludilove": {
-    "survol": "rond-hd-survol.webp",
-    "couverture": "rond-hd.webp"
-  },
-  "montre-aiguilles-en-chaine": {
-    "couverture": "rond-hd.webp"
-  },
-  "open-mind": {
-    "couverture": "rond-hd.webp"
-  },
-  "pied-a-terre": {
-    "couverture": "rond-hd.webp"
-  },
-  "porte-cle-jeton-de-caddie": {
-    "survol": "rond-hd-survol.webp",
-    "couverture": "rond-hd.webp"
-  },
-  "quatre-pieds-par-terre": {
-    "couverture": "rond-hd.webp"
-  },
-  "ratp": {
-    "couverture": "rond-hd.webp"
-  },
-  "robinet-chronometre": {
-    "couverture": "rond-hd.webp"
-  }
+  "abracadabra": "rond-hd.webp",
+  "cafetiere-au-beurre": "rond-hd.webp",
+  "collection-d-objets-liturgiques": "rond-hd.webp",
+  "cylinder-chair": "rond-hd.webp",
+  "de-passager-a-equipier": "rond-hd.webp",
+  "ephemeride": "rond-hd.webp",
+  "fish-eye": "rond-hd.webp",
+  "gorillachoc": "rond-hd.webp",
+  "kai": "rond-hd.webp",
+  "kit-fables-de-la-fontaine": "rond-hd.webp",
+  "la-societe-de-jeux": "rond-hd.webp",
+  "le-choix-de-malo": "rond-hd.webp",
+  "le-jeu-de-la-grenouille": "rond-hd.webp",
+  "les-mauvais-lundis": "rond-hd.webp",
+  "ludilove": "rond-hd.webp",
+  "montre-aiguilles-en-chaine": "rond-hd.webp",
+  "open-mind": "rond-hd.webp",
+  "pied-a-terre": "rond-hd.webp",
+  "porte-cle-jeton-de-caddie": "rond-hd.webp",
+  "quatre-pieds-par-terre": "rond-hd.webp",
+  "ratp": "rond-hd.webp",
+  "robinet-chronometre": "rond-hd.webp"
 }

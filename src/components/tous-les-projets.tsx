@@ -6,15 +6,16 @@ import { asset, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 // même recadrage carré que le cercle et le plateau (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
-// versions HD des couvertures (et de quelques survols), même image et même cadre que la miniature, retrouvées dans
+// versions HD des couvertures, même image et même cadre que la miniature, retrouvées dans
 // l'historique du dépôt, les planches du projet ou les sources (behance/_covers, rendus) : nettes en très gros rond
 import rondsHd from "@/data/ronds-hd.json";
 
 const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
-const hd = (p: Project, quoi: "couverture" | "survol") => {
-  const f = (rondsHd as Record<string, { couverture?: string; survol?: string }>)[p.slug]?.[quoi];
-  return f ? asset(`/projects/${p.slug}/${f}`) : quoi === "couverture" ? p.cover.src : p.hover?.src;
+// pas d'image de survol (avec les mains) en grand : demande d'Augustin
+const hd = (p: Project) => {
+  const f = (rondsHd as Record<string, string>)[p.slug];
+  return f ? asset(`/projects/${p.slug}/${f}`) : p.cover.src;
 };
 
 // Tous les projets en grand, ouverts par le rond « tout voir » du plateau : en haut, de très gros ronds qui défilent
@@ -149,7 +150,7 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={hd(q, "couverture")}
+                src={hd(q)}
                 alt=""
                 loading={Math.abs(i - cur) <= 2 ? "eager" : "lazy"}
                 decoding="async"
@@ -157,19 +158,6 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
                 style={cadreDe(q)}
                 className={cn("block size-full object-cover transition-transform duration-700", DOUX, i === cur && "group-hover:scale-105")}
               />
-              {/* l'image avec la personne arrive au survol, en s'ouvrant depuis le bas (comme sur le plateau) */}
-              {q.hover && i === cur && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={hd(q, "survol")}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  style={cadreDe(q)}
-                  className={cn("pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition-[opacity,clip-path] duration-500 [clip-path:circle(0%_at_50%_100%)] group-hover:opacity-100 group-hover:[clip-path:circle(150%_at_50%_100%)]", DOUX)}
-                />
-              )}
             </button>
           </div>
         ))}
