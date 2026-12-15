@@ -134,7 +134,7 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
       aria-modal="true"
       aria-label="tous les projets"
       className="fixed inset-0 z-[60] flex flex-col bg-background animate-in fade-in duration-500"
-      style={{ "--d": "min(calc(100svh - 270px), 84vw)" } as React.CSSProperties} // diamètre du gros rond du milieu : toute la hauteur libre
+      style={{ "--d": "min(calc(100svh - 240px), 84vw)" } as React.CSSProperties} // diamètre du gros rond du milieu : toute la hauteur libre
     >
       {/* en haut : où on en est, et fermer */}
       <div className="flex items-center justify-between px-4 pt-4 sm:px-6">
@@ -222,13 +222,10 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
         ))}
       </div>
 
-      {/* le projet du milieu : titre, année et thèmes, puis l'entrée */}
+      {/* le projet du milieu : titre, année et thèmes (on entre en cliquant le gros rond) */}
       <div key={p.slug} className="px-4 pb-2 pt-3 text-center animate-in fade-in slide-in-from-bottom-1 duration-500">
         <p className="text-balance text-xl font-semibold leading-tight sm:text-2xl">{p.title}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{[p.text?.year, p.text?.themes?.join(" · ")].filter(Boolean).join(" — ")}</p>
-        <button type="button" onClick={() => ouvre(cur)} className="mt-2 text-sm font-semibold underline-offset-4 hover:underline">
-          ouvrir le projet →
-        </button>
+        <p className="mt-1 text-sm text-muted-foreground">{[p.text?.year, p.text?.themes?.join(" · ")].filter(Boolean).join(" · ")}</p>
       </div>
 
       {/* les petits ronds : un par projet, celui où l'on est plus grand et cerclé */}
