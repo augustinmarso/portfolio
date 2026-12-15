@@ -3918,6 +3918,12 @@
         "src": "/projects/abracadabra/17.webp",
         "width": 1200,
         "height": 1200
+      },
+      {
+        "src": "/projects/abracadabra/18.webp",
+        "sm": "/projects/abracadabra/18-sm.webp",
+        "width": 2000,
+        "height": 1417
       }
     ]
   }
