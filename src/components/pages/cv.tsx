@@ -34,6 +34,7 @@ export function CvPage({ lang }: { lang: Lang }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- portrait fixe (photo LinkedIn), aussi imprimé */}
           <img
             src={asset("/cv-portrait.webp")}
+            data-no-zoom
             alt="Augustin Marsollier"
             width={480}
             height={480}
