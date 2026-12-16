@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/lib/projects";
+import { hidden, projects } from "@/lib/projects";
 import { absolute, ogImage } from "@/lib/site";
 
 // Généré au build (fichier statique /sitemap.xml), à déclarer dans Google Search Console.
@@ -23,7 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "yearly" as const,
       priority: 0.8,
-      images: [ogImage(p.slug)],
+      // toutes les planches visibles du projet : elles peuvent sortir dans Google Images
+      images: [ogImage(p.slug), ...p.images.filter((_, i) => !hidden(p, i)).map((im) => absolute(im.src))],
     })),
     ...projects.map((p) => ({ url: absolute(`/en/projets/${p.slug}/`), lastModified: now, changeFrequency: "yearly" as const, priority: 0.6 })),
   ];

@@ -113,7 +113,7 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
       <FadeImg
         src={img.src}
         sm={img.sm}
-        alt={caption || `${project.title}, ${tr("planche")} ${n + 1}`}
+        alt={caption ? `${project.title} : ${caption}` : `${project.title}, ${tr("planche")} ${n + 1}`}
         width={img.width}
         height={img.height}
         priority={n === first && !video}
