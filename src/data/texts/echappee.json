@@ -20,7 +20,7 @@
     "Version finale : les deux jerricans sur les rails du coffre",
     "Version finale : dans le coffre du Range Rover, photomontage sur une photo de presse Land Rover",
     "Version finale : le jerrican à la main, photomontage sur une photo de PORTENT Studio",
-    "V4 : Recherches de motifs en bas du jerrican (Rhino et Grasshopper), vagues et dunes retenues",
+    "V2 : Quatre pistes pour la caisse, la première retenue",
     "Version finale : dans la cuisine d'une maison de vacances des Cyclades",
     "Version finale : les deux pédales au pied de la caisse",
     "Dossier du concours, planche 1 : couverture",
@@ -52,11 +52,11 @@
     "V1 : Le tri dans l’entrée",
     "V1 : Un meuble avant d'être une poubelle",
     "V1 : Le carton ouvert sur ses calages.",
-    "V2 : Croquis 3D des trois états : fermée, ouverte au pied, jerrican sorti",
-    "V2 : Coupe de principe : le jerrican dans la caisse",
-    "V3 : Quatre pistes pour la caisse, la première retenue",
+    "V3 : Essais de motifs emboutis sur le jerrican, Rhino",
+    "V3 : Recherches de motifs en bas du jerrican (Rhino et Grasshopper), vagues et dunes retenues",
+    "V4 : Coupe de principe : le jerrican dans la caisse",
+    "V4 : Croquis 3D des trois états : fermée, ouverte au pied, jerrican sorti",
     "Écorché : le jerrican et le mécanisme des pédales",
-    "V4 : Essais de motifs emboutis sur le jerrican, Rhino",
     "V4 : Calage de la perspective sur une photo du coffre : lignes de fuite et grille de 10 cm. Capture de travail."
   ],
   "processus": [
@@ -65,12 +65,11 @@
     18,
     22,
     27,
+    8,
     40,
     41,
     42,
-    8,
-    44,
-    45
+    43
   ],
   "etapes": {
     "moodboard.webp": 2,
@@ -80,12 +79,12 @@
     "20.webp": 4,
     "18.webp": 5,
     "21.webp": 2,
-    "40.webp": 3,
+    "40.webp": 4,
     "41.webp": 3,
-    "42.webp": 3,
+    "42.webp": 4,
     "43.webp": 4,
-    "44.webp": 4,
-    "32.webp": 4,
+    "44.webp": 3,
+    "32.webp": 3,
     "01.webp": 3,
     "05.webp": 2,
     "06.webp": 3,
@@ -130,7 +129,8 @@
     "16.webp",
     "17.webp",
     "43.webp",
-    "18.webp"
+    "18.webp",
+    "45.webp"
   ],
   "petites": [
     "22.webp"
