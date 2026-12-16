@@ -412,6 +412,10 @@
   50% { flex-grow: 2.6; }
 }
 /* pictogrammes en défilement continu (la liste est doublée pour boucler sans couture) */
+/* Bande d'image très large qui défile en boucle (page projet, champ « defile ») */
+.defile { animation: defile 70s linear infinite; }
+@keyframes defile { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .defile { animation: none; } }
 .llb-marquee { display: flex; gap: 2.5rem; width: max-content; animation: llb-marquee 40s linear infinite; }
 .llb-marquee-rev { animation-direction: reverse; }
 @keyframes llb-marquee {

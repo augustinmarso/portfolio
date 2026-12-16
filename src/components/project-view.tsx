@@ -498,6 +498,28 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
             );
           })}
 
+          {/* Image très large : à la fin, en bande qui défile en boucle (deux copies bout à bout). */}
+          {(() => {
+            const n = text?.defile ? project.images.findIndex((i) => i.src.endsWith(`/${text.defile}`)) : -1;
+            if (n < 0) return null;
+            const src = asset(project.images[n].src);
+            return (
+              <figure>
+                <div className="overflow-hidden">
+                  <div className="defile flex w-max">
+                    {[0, 1].map((c) => (
+                      // eslint-disable-next-line @next/next/no-img-element -- bande animée, deux copies
+                      <img key={c} src={src} alt={c ? "" : (text?.captions[n] ?? project.title)} aria-hidden={c ? true : undefined} data-no-zoom className="h-[min(60vh,576px)] w-auto max-w-none" />
+                    ))}
+                  </div>
+                </div>
+                {text?.captions[n] && (
+                  <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{text.captions[n]}</figcaption>
+                )}
+              </figure>
+            );
+          })()}
+
           {text?.texte?.map((partie) => (
             <section key={partie.titre} className="grid max-w-prose gap-3 border-t pt-4 text-lg leading-relaxed">
               <h2 className="mb-2 text-2xl font-bold tracking-tight sm:text-3xl">{partie.titre}</h2>

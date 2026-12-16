@@ -16,6 +16,7 @@ export type ProjectText = {
   etudes?: { auteurs: string; annee: string; sujet: string; titre: string; url: string }[]; // études scientifiques sur le matériau ou le principe
   brief?: string; // PDF du sujet (public/briefs/<slug>.pdf) ou page du concours : bouton « lire le brief »
   demo?: string; // site ou application en ligne à essayer : bouton « tester l’application »
+  defile?: string; // fichier d'une image très large, montrée à la fin en bande qui défile en boucle
   memoire?: string; // slug de la page du mémoire lié au projet : bouton « lire le mémoire »
   // vue de la démo sur ordinateur : téléphone par défaut ; « pc » = écran d'ordinateur ; « fenetre » = l'app refuse
   // d'être encadrée (frame-ancestors), elle s'ouvre dans une fenêtre au format téléphone
