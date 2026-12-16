@@ -2455,12 +2455,6 @@
         "height": 2000
       },
       {
-        "src": "/projects/ratp/23.webp",
-        "sm": "/projects/ratp/23-sm.webp",
-        "width": 2000,
-        "height": 1300
-      },
-      {
         "src": "/projects/ratp/21.webp",
         "width": 1024,
         "height": 1536
@@ -2476,6 +2470,12 @@
         "sm": "/projects/ratp/v2-01b-sm.webp",
         "width": 1652,
         "height": 688
+      },
+      {
+        "src": "/projects/ratp/23.webp",
+        "sm": "/projects/ratp/23-sm.webp",
+        "width": 2000,
+        "height": 1300
       },
       {
         "src": "/projects/ratp/v2-02b.webp",
