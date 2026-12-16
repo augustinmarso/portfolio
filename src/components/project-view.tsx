@@ -504,7 +504,8 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
             if (n < 0) return null;
             const src = asset(project.images[n].src);
             return (
-              <figure>
+              // min-w-0 : sans lui la bande (deux fois la largeur de l'image) élargit toute la colonne
+              <figure className="min-w-0">
                 <div className="overflow-hidden">
                   <div className="defile flex w-max">
                     {[0, 1].map((c) => (
