@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { SiteNav, type NavHref } from "@/components/site-nav";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 // accueil, sur téléphone : le nom quitte la barre (il est en long sur le côté), les onglets restent seuls sur la ligne
 function Bar({ active, milieu = false }: { active: NavHref; milieu?: boolean }) {
@@ -15,7 +14,6 @@ function Bar({ active, milieu = false }: { active: NavHref; milieu?: boolean }) 
       {milieu && <div id="barre-milieu" className="hidden min-w-0 flex-1 justify-center sm:flex" />}
       <div className="flex items-baseline gap-x-3 sm:gap-x-5">
         <SiteNav active={active} />
-        <ThemeToggle />
       </div>
     </>
   );

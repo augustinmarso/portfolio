@@ -42,16 +42,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning : le script ci-dessous peut ajouter la classe « ostensoir » avant React
-    <html lang="fr" className="h-full antialiased" suppressHydrationWarning>
-      <head>
-        {/* version des couleurs choisie lors d'une visite précédente, remise avant l'affichage */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("couleurs")==="ostensoir")document.documentElement.classList.add("ostensoir")}catch(e){}`,
-          }}
-        />
-      </head>
+    // Une seule version des couleurs : bleu sur beige (classe « ostensoir »), demande d'Augustin du 16/12/2026
+    <html lang="fr" className="ostensoir h-full antialiased">
       <body className="min-h-full flex flex-col">
         {/* filtre des logos : leurs parties sombres deviennent bleu (#6b7cc4, un peu plus foncé que le bleu pâle #8a99d6 des pictos), le blanc devient transparent */}
         <svg aria-hidden width="0" height="0" className="absolute">
