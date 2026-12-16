@@ -7,7 +7,7 @@ import { projectsFor } from "@/lib/projects";
 import { loc, t, type Lang } from "@/lib/i18n";
 import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
 import site from "@/data/site.json";
-import { jsonLd, PERSON, SITE_DESCRIPTION } from "@/lib/site";
+import { jsonLd, PROFIL, SITE_DESCRIPTION } from "@/lib/site";
 
 // vue d'accueil choisie dans l'éditeur en ligne (index, cercle ou plateau)
 const accueil = (site as { accueil?: Accueil }).accueil;
@@ -46,7 +46,7 @@ export function AccueilPage({ lang }: { lang: Lang }) {
           </ul>
         </nav>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PERSON) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PROFIL) }} />
 
       <HomeDecor lang={lang} />
       <HomeViews projects={projects} initial={versVue(vueDuJour(accueil, aujourdhui()))} accueil={accueil} />
