@@ -36,7 +36,7 @@
     "Vue en coupe du KAI V5. Rendu 3D en coupe, Blender.",
     "Coupe légendée du KAI V5. Rendu 3D en coupe, Blender.",
     "Vue éclatée du KAI V5. Rendu 3D, Blender.",
-    "Les différents usages et leur durée. Planche graphique d'après des gravures anciennes. Pichet : Niwat, rawpixel.com (licence premium) ; pot : rawpixel.com ; pain : VectorStock.",
+    "Les différents usages et leur durée. Planche graphique d'après des gravures anciennes.",
     "On sort la cuve par son anse. Photomontage : rendu 3D, Blender, et photographie d'une main.",
     "Ouvert : le lait fermenté, la louche, un bol. Rendu 3D en situation, Blender.",
     "",
@@ -90,7 +90,8 @@
     "10.webp",
     "19.webp",
     "07.webp",
-    "moodboard.webp"
+    "moodboard.webp",
+    "18.webp"
   ],
   "petites": [
     "25-v3.webp",
