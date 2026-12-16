@@ -32,8 +32,8 @@ export function ProjectPageView({ project }: { project: Project }) {
   const video = project.video;
   // vidéo en boucle placée après la 1re planche (comme sur Behance) plutôt qu'en tête
   const boucleApres1 = project.slug === "porte-cle-jeton-de-caddie";
-  // De passager à équipier : le voilier en 3D accroché en tête du produit final, pas à côté de la vidéo du téléphone
-  const boucleAuProduit = project.slug === "de-passager-a-equipier";
+  // De passager à équipier : le voilier en 3D au-dessus de la vidéo du téléphone, pas en dessous
+  const boucleDessus = project.slug === "de-passager-a-equipier";
   // KAI : le film des essais de chaleur va dans le processus (étape 4, « éprouver »), pas dans la colonne de côté
   const videoDedans = project.slug === "kai";
   // Mémoire « La société de jeux » : ses 17 doubles pages en image sont remplacées par le mémoire
@@ -353,14 +353,19 @@ export function ProjectPageView({ project }: { project: Project }) {
           {/* Exception : le téléphone sous le texte ; une fois apparu, il reste fixe pendant le défilement. */}
           {/* Avec une vidéo 3D en dessous : le téléphone reste accroché le long d'une piste haute (≈ 2 écrans
               de défilement) ; la vidéo 3D n'arrive qu'à la fin de cette piste, puis reste accrochée à son tour. */}
+          {video && project.boucle && boucleDessus && (
+            <figure className="mt-12">
+              <BoucleVideo video={project.boucle} label={`${project.title} en 3D`} />
+            </figure>
+          )}
           {video && !videoDedans && (
-            <div className={cn("mt-12", project.boucle && !boucleAuProduit && "md:min-h-[260dvh]")}>
+            <div className={cn("mt-12", project.boucle && !boucleDessus && "md:min-h-[260dvh]")}>
               <figure className="md:sticky md:top-[84px]">
                 <VideoPlayer src={video.src} poster={video.poster} label={`Vidéo de présentation : ${project.title}`} phone={video.src.endsWith("/de-passager-a-equipier.mp4") || video.src.endsWith("/ludilove.mp4")} />
               </figure>
             </div>
           )}
-          {video && project.boucle && !boucleAuProduit && (
+          {video && project.boucle && !boucleDessus && (
             <figure className="mt-12 md:sticky md:top-[84px]">
               <BoucleVideo video={project.boucle} label={`${project.title} en 3D`} />
             </figure>
@@ -412,7 +417,7 @@ export function ProjectPageView({ project }: { project: Project }) {
               produit final
             </h2>
           )}
-          {project.boucle && (!video || boucleAuProduit) && !boucleApres1 && (
+          {project.boucle && !video && !boucleApres1 && (
             <figure>
               <BoucleVideo video={project.boucle} label={`${project.title} en 3D`} />
               {text?.legendeBoucle && (
