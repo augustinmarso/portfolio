@@ -104,17 +104,6 @@
         "sm": "/projects/cafetiere-au-beurre/croquis-fouet-sm.webp"
       },
       {
-        "src": "/projects/cafetiere-au-beurre/recherche-a-v2.webp",
-        "sm": "/projects/cafetiere-au-beurre/recherche-a-v2-sm.webp",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "src": "/projects/cafetiere-au-beurre/rhino.webp",
-        "width": 373,
-        "height": 555
-      },
-      {
         "src": "/projects/cafetiere-au-beurre/maquette-carton-a.webp",
         "sm": "/projects/cafetiere-au-beurre/maquette-carton-a-sm.webp",
         "width": 1500,
@@ -131,6 +120,17 @@
         "sm": "/projects/cafetiere-au-beurre/maquette-carton-c-sm.webp",
         "width": 1500,
         "height": 2000
+      },
+      {
+        "src": "/projects/cafetiere-au-beurre/recherche-a-v2.webp",
+        "sm": "/projects/cafetiere-au-beurre/recherche-a-v2-sm.webp",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "src": "/projects/cafetiere-au-beurre/rhino.webp",
+        "width": 373,
+        "height": 555
       },
       {
         "src": "/projects/cafetiere-au-beurre/15.webp",
