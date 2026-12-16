@@ -325,6 +325,14 @@ export function ProjectPageView({ project }: { project: Project }) {
               lire le brief {/\.pdf$/i.test(text.brief) ? <FileText aria-hidden className="size-5" /> : <Globe aria-hidden className="size-5" />}
             </a>
           )}
+          {text?.memoire && (
+            <Link
+              href={`/projets/${text.memoire}/`}
+              className="mt-8 mr-8 inline-flex items-center gap-2 text-base font-semibold tracking-tight underline-offset-4 hover:underline"
+            >
+              lire le mémoire <FileText aria-hidden className="size-5" />
+            </Link>
+          )}
           {/* Sur ordinateur, l'app s'ouvre dans un cadre de téléphone (ou d'ordinateur : demoVue « pc ») par-dessus la page. */}
           {text?.demo && (
             <AppTelephone

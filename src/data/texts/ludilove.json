@@ -1,9 +1,10 @@
 {
   "slug": "ludilove",
   "year": "2026",
-  "context": "DSAA Design Produit, ENSAAMA, projet personnel",
+  "context": "DSAA Design Produit, ENSAAMA, projet de diplôme",
   "demo": "https://ludilove.com/",
   "demoVue": "fenetre",
+  "memoire": "la-societe-de-jeux",
   "ensaama": "https://ensaama.net/site/home/formations/dsaa/design-produit-strategies-et-innovations-industrielles-produire-autrement",
   "themes": [
     "jeu",
