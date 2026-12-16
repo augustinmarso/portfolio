@@ -48,7 +48,7 @@ export function CvPage({ lang }: { lang: Lang }) {
               </span>
             ))}
           </p>
-          <p className="font-normal text-muted-foreground print:col-start-2">{cv.profil}</p>
+          {cv.profil && <p className="font-normal text-muted-foreground print:col-start-2">{cv.profil}</p>}
           <p className="font-normal print:col-start-2 print:flex print:flex-wrap print:gap-x-5">
             {/* Tout est cliquable, aussi dans le PDF imprimé. */}
             <a href={`mailto:${contact.email}`} className="block hover:underline">{contact.email}</a>

@@ -1,5 +1,5 @@
 {
-  "profil": "De l'observation de l'usage au prototype, avec un goût pour les objets simples, durables et faciles à fabriquer.",
+  "profil": "",
   "sections": [
     {
       "title": "stage recherché",
@@ -101,7 +101,7 @@
         },
         {
           "when": "numérique",
-          "what": "Prototypes d'applications et de sites web avec l'IA (Claude Code), automatisation avec n8n"
+          "what": "Prototypes d'applications et de sites web avec l'IA (Claude Code)"
         },
         {
           "when": "recherche",
