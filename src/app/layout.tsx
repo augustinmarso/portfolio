@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* filtre des logos : leurs parties sombres deviennent bleu (#6b7cc4, un peu plus foncé que le bleu pâle #8a99d6 des pictos), le blanc devient transparent */}
         <svg aria-hidden width="0" height="0" className="absolute">
           <filter id="logo-bleu" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.486  0 0 0 0 0.769  -0.2126 -0.7152 -0.0722 1 0" />
+            <feColorMatrix type="matrix" values="0 0 0 0 0.263  0 0 0 0 0.247  0 0 0 0 0.471  -0.6378 -2.1456 -0.2166 3 0" />
           </filter>
         </svg>
         <LoadingScreen />

@@ -12,41 +12,6 @@
       ]
     },
     {
-      "title": "projects",
-      "items": [
-        {
-          "when": "furniture",
-          "what": "Bad Mondays",
-          "detail": "A seat for the Mobilier national 2026 competition.",
-          "href": "https://augustinmarsollier.fr/projets/les-mauvais-lundis/"
-        },
-        {
-          "when": "transport",
-          "what": "At your fingertips",
-          "detail": "Grab holds for the Paris metro, with the RATP.",
-          "href": "https://augustinmarsollier.fr/projets/ratp/"
-        },
-        {
-          "when": "sailing",
-          "what": "From passenger to crew",
-          "detail": "Making sailing easier to pick up, with Bénéteau and the Tribord Sailing Lab.",
-          "href": "https://augustinmarsollier.fr/projets/de-passager-a-equipier/"
-        },
-        {
-          "when": "low-tech",
-          "what": "KAI",
-          "detail": "A slow cooker with no electrical parts, Design Zéro Déchet competition.",
-          "href": "https://augustinmarsollier.fr/projets/kai/"
-        },
-        {
-          "when": "game",
-          "what": "The Frog Game",
-          "detail": "A traditional Flemish game remade in laser cut wood, Bois français & Design competition.",
-          "href": "https://augustinmarsollier.fr/projets/le-jeu-de-la-grenouille/"
-        }
-      ]
-    },
-    {
       "title": "education",
       "items": [
         {
