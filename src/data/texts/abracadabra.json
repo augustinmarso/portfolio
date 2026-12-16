@@ -28,7 +28,7 @@
     "Galet. Modèle 3D, Blender",
     "Chapeau. Modèle 3D, Blender",
     "Baguette. Modèle 3D, Blender",
-    "Un jouet, un cri d'animal au hasard : la forme du jouet ne change rien au son. Icônes game-icons.net (CC BY 3.0) et Material Design Icons"
+    "Un jouet rangé, un cri d'animal au hasard. Schéma de principe."
   ],
   "processus": [
     9,
@@ -38,7 +38,8 @@
     13,
     14,
     15,
-    16
+    16,
+    17
   ],
   "etapes": {
     "10.webp": 1,
@@ -48,7 +49,8 @@
     "14.webp": 3,
     "15.webp": 3,
     "16.webp": 3,
-    "17.webp": 3
+    "17.webp": 3,
+    "18.webp": 2
   },
   "masquees": [
     "14.webp",
