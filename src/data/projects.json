@@ -869,6 +869,12 @@
         "sm": "/projects/echappee/44-sm.webp",
         "width": 2000,
         "height": 917
+      },
+      {
+        "src": "/projects/echappee/45.webp",
+        "width": 2000,
+        "height": 1333,
+        "sm": "/projects/echappee/45-sm.webp"
       }
     ]
   },
