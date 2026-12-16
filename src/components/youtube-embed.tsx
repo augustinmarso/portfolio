@@ -1,5 +1,8 @@
 "use client";
 
+import { t } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
+
 import { useState } from "react";
 import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -7,6 +10,7 @@ import { cn } from "@/lib/utils";
 // Vidéo YouTube en façade : la miniature et un bouton lecture, le vrai lecteur (près d'1 Mo
 // de scripts YouTube par vidéo) ne se charge qu'au clic, et démarre aussitôt.
 export function YouTubeEmbed({ id, title, vertical }: { id: string; title: string; vertical: boolean }) {
+  const lang = useLang();
   const [active, setActive] = useState(false);
   const frame = cn("w-full rounded-md bg-muted", vertical ? "aspect-[9/16]" : "aspect-video");
 
@@ -25,7 +29,7 @@ export function YouTubeEmbed({ id, title, vertical }: { id: string; title: strin
     <button
       type="button"
       onClick={() => setActive(true)}
-      aria-label={`Lire la vidéo : ${title}`}
+      aria-label={`${t(lang, "Lire la vidéo")} : ${title}`}
       className={cn(frame, "group relative block overflow-hidden")}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- miniature servie par YouTube */}

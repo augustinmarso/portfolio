@@ -1,0 +1,27 @@
+{
+  "title": "Chained-hands watch",
+  "context": "Personal project",
+  "accroche": "Three hands linked end to end, and the hour unfolds before your eyes.",
+  "intro": "A watch where the minute hand is fixed to the tip of the hour hand, and the second hand to the tip of the minute hand. All three turn together, like a jointed pendulum that folds and unfolds as the hour goes by. Each hand is a small arm holding a train of tiny wheels: it carries the rotation from the centre out to its tip, so a standard movement is enough to drive the whole thing. The dial stays bare, with no markers. The inner mechanism is a 3D model found online, adapted for the watch.",
+  "captions": [
+    "A light at the end of a two-arm pendulum, long exposure. Photo Cristian V., CC BY-SA 4.0",
+    "Same pendulum, another release. Photo Cristian V., CC BY-SA 4.0",
+    "Same pendulum, another release. Photo Cristian V., CC BY-SA 4.0",
+    "Same pendulum, another release. Photo Cristian V., CC BY-SA 4.0",
+    "One, two, three, then six arms: the path of the tip",
+    "Black at 90°, orange at 90.1°: together at first, apart after 8 seconds",
+    "Left, the three-arm pendulum; right, the watch over one hour. Computer simulation.",
+    "The path of the second hand over one minute, one hour, twelve hours",
+    "Distance from tip to centre over one hour: from 0 to 16.4 mm",
+    "The three hands, one after the other. Instruction-style exploded view, 3D render, Blender, dot screen.",
+    "Three hands, each hooked to the tip of the last. 3D render, Blender.",
+    "Exploded view. 3D render, Blender; inner movement based on a 3D model found online, adapted.",
+    "A train of five wheels per arm. 3D render, Blender.",
+    "10:12.",
+    "Sandblasted titanium, leather strap.",
+    "Side view: 7.6 mm thick",
+    "Technical sheet",
+    "Moodboard. Reference images.",
+    "technical drawing"
+  ]
+}

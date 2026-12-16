@@ -6,6 +6,8 @@ import dynamic from "next/dynamic";
 import { InfiniteCanvas, type PeopleMode } from "@/components/infinite-canvas";
 import { PeopleSwitch } from "@/components/people-switch";
 import { cn } from "@/lib/utils";
+import { t as tl } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 import { YearRange } from "@/components/year-range";
 
 // Arborescence chargée seulement quand on l'ouvre (le canvas s'affiche seul au départ).
@@ -31,6 +33,7 @@ type View = "canvas" | "arborescence" | "cercle" | "plateau";
 // relue à la date du visiteur), sans bouton pour en changer (demande d'Augustin). L'arborescence des thèmes
 // ne s'ouvre que par les liens des thèmes (/?vue=arborescence) ; un bouton y ramène à la vue choisie.
 export function HomeViews({ projects, initial, accueil }: { projects: Project[]; initial: View; accueil?: Accueil }) {
+  const lang = useLang();
   const [view, setView] = useState<View>(initial);
   // Vignettes en paire : objet seul (par défaut) ou avec les personnes ; le survol montre l'autre.
   const [people, setPeople] = useState<PeopleMode>(false);
@@ -111,7 +114,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
                 tag === t ? "border-[#615d93] text-[#615d93]" : "border-transparent text-muted-foreground hover:text-foreground" // tag choisi : encadré bleu (celui du thème ostensoir)
               )}
             >
-              {NOM_TAG[t] ?? t}
+              {tl(lang, NOM_TAG[t] ?? t)}
             </button>
           ))}
         </div>
@@ -133,18 +136,18 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
         </svg>
         <p className={view === "plateau" ? "text-sm text-muted-foreground" : "hidden text-sm text-muted-foreground sm:block"}>
           {view === "canvas"
-            ? "glisser pour explorer, cliquer pour ouvrir"
+            ? tl(lang, "glisser pour explorer, cliquer pour ouvrir")
             : view === "cercle"
-            ? "survoler une image pour son titre, cliquer pour ouvrir"
+            ? tl(lang, "survoler une image pour son titre, cliquer pour ouvrir")
             : view === "plateau"
-            ? <span className="sm:hidden">tire un rond d&apos;un côté : il pousse les autres</span> // sur ordinateur, le mode d'emploi est dans deux cases vides de la grille
-            : "cliquer un thème pour l'ouvrir, un projet pour le voir"}
+            ? <span className="sm:hidden">{tl(lang, "tire un rond d'un côté : il pousse les autres")}</span> // sur ordinateur, le mode d'emploi est dans deux cases vides de la grille
+            : tl(lang, "cliquer un thème pour l'ouvrir, un projet pour le voir")}
         </p>
         </div>
         <div className="pointer-events-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-8">
           {view === "arborescence" ? (
             <button type="button" onClick={backToCanvas} className="text-muted-foreground hover:text-foreground">
-              ← retour à l&apos;index
+              ← {tl(lang, "retour à l'index")}
             </button>
           ) : (
             <>

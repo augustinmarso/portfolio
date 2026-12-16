@@ -1,0 +1,26 @@
+{
+  "context": "ENSCI competition, 2023: “What would our objects do if they could rebel?”",
+  "accroche": "Every toy put away sets off a magic trick.",
+  "intro": "For the ENSCI competition, each object had to rebel. This one is the toy box: it is tired of being useless and seen as the enemy, because children do not want to tidy up. Abracadabra is a star-shaped unit that clips into any box. A motion sensor spots each toy that drops in and plays a random animal sound: tidying up becomes a magic trick. 3D printed PLA shell, star in upcycled denim, Arduino board, MP3 player and a battery that charges over USB-C.",
+  "captions": [
+    "Against the side of the box, in a ray of sunlight, in context. 3D render, Blender",
+    "A cube drops into the toy box, in context.",
+    "Clipped into a plastic crate, in context. 3D render, Blender",
+    "Clipped into a wooden toy box, in context.",
+    "Exploded view, battery, speaker, sensor and USB-C port.",
+    "Abracadabra, on a light backdrop.",
+    "The back and its clip, picked to fit the thickness of the edge.",
+    "The motion sensor, ringed in red.",
+    "Open, the electronics inside the shell. 3D render, Blender",
+    "Before, after, the room tidies itself. Hand sketches, 2023",
+    "The star-shaped unit. Hand sketches, 2023",
+    "Clipped onto the toy box.",
+    "Starry square, the chosen shape. 3D model, Blender",
+    "Solid star. 3D model, Blender",
+    "Pebble. 3D model, Blender",
+    "Hat. 3D model, Blender",
+    "Wand. 3D model, Blender",
+    "One toy, one random animal sound: the toy's shape does not change the sound. Icons from game-icons.net (CC BY 3.0) and Material Design Icons"
+  ],
+  "legendeBoucle": "Toys thrown into the box, in context. 3D animation, Blender. Sketchfab models and Wikimedia Commons sounds, CC BY"
+}

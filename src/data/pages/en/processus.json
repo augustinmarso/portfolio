@@ -1,0 +1,77 @@
+{
+  "surtitre": "method · product and service design",
+  "intro": "I like telling stories through objects and services. A project starts from an everyday gesture. I watch it and break it down. Each stage ends with a milestone, where I take stock with the client before moving on.",
+  "etapes": [
+    {
+      "titre": "wonder",
+      "sousEtapes": [
+        "reading the brief",
+        "field research and interviews",
+        "user journey"
+      ],
+      "texte": "I start from the brief, which I read closely and question. Then I go into the field to watch everyday gestures and listen to users. I map their journey to see where the problem really lies.",
+      "outils": "interviews, surveys, photos, use sketches",
+      "livrables": "field analysis, user journey",
+      "exemples": [
+        "ratp 15"
+      ]
+    },
+    {
+      "titre": "search",
+      "sousEtapes": [
+        "state of the art",
+        "references across fields",
+        "problem statement and design brief"
+      ],
+      "texte": "I study what already exists: old objects and nearby solutions, which often solved the problem simply and with little material. I also look at the services already around it. From this I draw a problem statement and selection criteria. Then I sketch fast and a lot, without sorting. I bring together ideas that have nothing in common and borrow solutions from other fields, to get past the obvious answers. Sorting comes later, with the criteria.",
+      "outils": "sketchbook, archives, libraries",
+      "livrables": "moodboard, research boards, problem statement and design brief",
+      "exemples": [
+        "points-de-vue 18"
+      ]
+    },
+    {
+      "titre": "play",
+      "sousEtapes": [
+        "three design directions",
+        "iterations in drawing, models and 3D",
+        "mechanisms and joints"
+      ],
+      "texte": "I develop three directions, each thinking through both the object and how it is used. Each one moves back and forth between drawing, models and 3D, and for each I work out its mechanism and its joints. Then I pick one direction, based on the criteria set at the start.",
+      "outils": "cardboard, laser cut, 3D print, Rhino and Grasshopper, storyboard, game rules",
+      "livrables": "three directions in sketches and models, storyboards, chosen direction",
+      "exemples": [
+        "ephemeride 23"
+      ],
+      "image": "ephemeride 23"
+    },
+    {
+      "titre": "test",
+      "sousEtapes": [
+        "choice of materials and processes",
+        "service testing",
+        "user testing"
+      ],
+      "texte": "For the chosen direction, I pick simple materials that can be sourced locally, so the object can be repaired. A quick prototype is enough to put it in users' hands. I also test the service by acting it out with them, step by step, to see where the journey gets stuck. Then I watch what the object and the service change in their habits.",
+      "outils": "quick prototype, material sheets, service role-play",
+      "livrables": "tested object and service, test summary, chosen materials",
+      "exemples": [
+        "open-mind 14"
+      ]
+    },
+    {
+      "titre": "pass on",
+      "sousEtapes": [
+        "dimensioned drawings and manufacturing file",
+        "renders and storytelling",
+        "packaging and instructions"
+      ],
+      "texte": "I prepare the drawings and the manufacturing file for the people who would make it. For the people who would use it, I make the instructions, the packaging and images of the object in context.",
+      "outils": "Rhino for drawings, Blender for renders, InDesign and Illustrator for layout",
+      "livrables": "manufacturing file, renders, packaging and instructions",
+      "exemples": [
+        "cafetiere-au-beurre 1"
+      ]
+    }
+  ]
+}

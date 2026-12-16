@@ -1,5 +1,8 @@
 "use client";
 
+import { t } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
+
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { FadeImg } from "@/components/fade-img";
@@ -9,6 +12,7 @@ export type Slide = { href: string; src: string; sm?: string; width: number; hei
 // Carrousel des planches d'une étape : défilement horizontal aimanté (glisser au doigt ou au pavé),
 // flèches et compteur, dans le style du menu, pour passer d'une planche à l'autre. Chaque planche mène à son projet.
 export function PlateCarousel({ slides }: { slides: Slide[] }) {
+  const lang = useLang();
   const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -57,7 +61,7 @@ export function PlateCarousel({ slides }: { slides: Slide[] }) {
           <button
             type="button"
             onClick={() => go(index - 1)}
-            aria-label="planche précédente"
+            aria-label={t(lang, "planche précédente")}
             className="text-muted-foreground transition-colors hover:text-foreground"
           >
             ←
@@ -68,7 +72,7 @@ export function PlateCarousel({ slides }: { slides: Slide[] }) {
           <button
             type="button"
             onClick={() => go(index + 1)}
-            aria-label="planche suivante"
+            aria-label={t(lang, "planche suivante")}
             className="text-muted-foreground transition-colors hover:text-foreground"
           >
             →

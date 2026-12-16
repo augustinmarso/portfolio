@@ -1,5 +1,8 @@
 "use client";
 
+import { t } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
+
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +18,7 @@ export function YearRange({
   value: [number, number]; // [début, fin]
   onChange: (v: [number, number]) => void;
 }) {
+  const lang = useLang();
   const track = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<{ which: 0 | 1; pos: number } | null>(null);
   const start = useRef<number | null>(null); // glisser commencé sur deux poignées superposées
@@ -51,7 +55,7 @@ export function YearRange({
     <div
       className="fixed right-3 top-1/2 z-20 h-[min(40vh,320px)] -translate-y-1/2 select-none sm:right-6"
       role="group"
-      aria-label="Filtrer les projets par année"
+      aria-label={t(lang, "Filtrer les projets par année")}
     >
       {/* ligne et poignées ; la zone sensible est plus large que le trait */}
       <div
@@ -101,7 +105,7 @@ export function YearRange({
             role="slider"
             tabIndex={0}
             aria-orientation="vertical"
-            aria-label={which === 1 ? "année de fin" : "année de début"}
+            aria-label={t(lang, which === 1 ? "année de fin" : "année de début")}
             aria-valuemin={min}
             aria-valuemax={max}
             aria-valuenow={value[which]}

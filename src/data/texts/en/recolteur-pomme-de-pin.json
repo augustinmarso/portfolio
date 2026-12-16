@@ -1,0 +1,33 @@
+{
+  "title": "Pine cone harvester",
+  "accroche": "When the rain fails, it drinks the air like a pine cone.",
+  "intro": "Droughts are getting more frequent. They shrink harvests and weaken farmers who depend on rain. The harvester collects the water held in the air using two natural principles. Its facets copy the pine cone, which opens when the air is damp. Its small spikes recall the desert beetle.",
+  "captions": [
+    "Title board, the harvester surrounded by pine cones",
+    "The harvester set in a dry landscape",
+    "Pine cone closed and open. Reference photograph.",
+    "The pine cone, from damp air to dry air. Diagram, silhouettes vectorised from photographs.",
+    "The pine cone seen from above, printed like a woodblock print",
+    "Desert beetle covered in droplets. Reference photograph (© www.foto-passion.com).",
+    "The desert beetle, fog droplets on its bumps. Diagram, silhouette vectorised from a photograph.",
+    "Modelling in Rhino and Grasshopper. Wireframe, Rhino 7 and Grasshopper, first version.",
+    "Wireframe 3D model",
+    "Form study, Corolla: petals open at night. Wireframe, Rhino 7.",
+    "Form study, Funnels: four stacked scales.",
+    "Version 2 at sunrise, flaps open. 3D render in context, Blender.",
+    "Before and after, at the same scale. 3D renders comparing the 2023 version and version 2, Blender.",
+    "Flaps closed by day, open at night. 3D renders, Blender.",
+    "Flax and PLA flap, dew guided towards the spout. Close-up 3D render, Blender.",
+    "Exploded view. 3D render, Blender.",
+    "How it works, closed by day, open at night. Annotated diagram, line drawings in Blender.",
+    "In the studio, flaps open and closed.",
+    "From the first version to version 2. Analysis board, line drawings in Blender.",
+    "In Grasshopper, one slider turns every flap. Animation, Rhino 7 and Grasshopper.",
+    "Inspiration: HygroSkin, a pavilion that reacts to humidity. Reference photograph (© ICD, University of Stuttgart; A. Menges, O. Krieg, S. Reichert, 2013; icd.uni-stuttgart.de).",
+    "Inspiration: HygroSkin, an opening that reacts to humidity. Reference photograph (© ICD, University of Stuttgart; icd.uni-stuttgart.de).",
+    "In water, a pine scale slowly straightens. Experiment photographs (source: Quan et al., 2021, CC BY).",
+    "Under the microscope, the coiled fibres of the scale. Scanning electron micrograph (source: Quan et al., 2021, CC BY).",
+    "Printed flax and PLA, humidity bends the piece. Experiment photograph (source: de Kergariou et al., 2023, CC BY).",
+    "Moodboard. Reference images."
+  ]
+}

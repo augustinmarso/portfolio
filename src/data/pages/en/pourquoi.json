@@ -1,0 +1,205 @@
+{
+  "titre": "energy materialism[1], degrowth of design and spiritual growth",
+  "exergue": {
+    "texte": "\"You understand absolutely nothing about modern civilisation unless you first admit that it is a universal conspiracy against any kind of inner life.\"",
+    "source": "Georges Bernanos, La France contre les robots (1947)"
+  },
+  "sections": [
+    {
+      "id": "foi",
+      "titre": "faith and creation",
+      "paragraphes": [
+        "I am Catholic. I apologise in advance if this sounds like preaching, but since my faith guides many of my choices, it naturally shows up in my design. In principle, my outlook is deeply anti-modern[2]: it stands against innovation, technical progress and endless growth. The simple life of subsistence that God offers should be enough for me, without my getting lost in the fantasies of production.",
+        "But here is the thing: I am creative, and making objects is fun for me. As a rule, I go where I have fun. I love systems, interfaces, technical objects and games, which are systems too. Play interests me most of all. But as Clouscard pointed out, it is play that makes children dependent on consumption and hooked on it. So the designer has to reinvent the job, because making overconsumption desirable is no longer moral at a time when the planet has to break that addiction."
+      ]
+    },
+    {
+      "id": "fin",
+      "titre": "the end of a model",
+      "paragraphes": [
+        "Industrialisation and the modern world \"killed God\"[3], and saw the birth of industrial design. Today, I believe we are living through the end of that model. Design was born with fossil fuels; it will vanish with them. We are facing peak oil[4]. We have to speed up this energy decline if we want to avoid devastating global warming. So we must prepare for the degrowth of the designer's job. That means producing better, but above all producing far less.",
+        "I do not believe in a disruptive innovation[5] that would let us keep producing the same way. If fewer young designers are hired today, it is not only because of a cyclical crisis[6] of capitalism, but because oil is getting harder and harder to extract. Less oil means fewer objects made each year, and so, mechanically, fewer designers to design them: we will have to be very good!"
+      ]
+    },
+    {
+      "id": "ia",
+      "titre": "artificial intelligence",
+      "paragraphes": [
+        "Another major shift is speeding up this change: the arrival of artificial intelligence (even though it will have to shrink too). AI is shaking up every step of creation. In my view, AI is truly creative: if creativity lies in linking different ideas and concepts, that is exactly what it does by nature. Yet this creativity is not always relevant: it links things without intent, without lived experience and without responsibility, and it does not replace the designer's eye.",
+        "What I find exciting about AI are the bridges and translations it builds between fields. The moral argument that it \"steals\" the designer's work seems a bit hypocritical to me, when you know that designers themselves stripped many craftsmen and workers of their aesthetic skill[7] by making cheap mass production possible.",
+        "I think AI will push people to stop defining themselves by what they produce or consume, which was the false promise and the lie of modernity. It will turn them back towards the love they can give to others and towards a deeper bond with the spiritual. Faced with these generative tools, it becomes essential for designers to build their own language through boredom, repetition, mistakes, reading and writing.",
+        "AI can produce in abundance, but it cannot choose. Taste then becomes the designer's rare skill: keeping one form out of a thousand, knowing how to say no, recognising what is right for a place, a person, a use. Taste cannot be downloaded; it forms slowly, through the eye, the hand and time spent with things. Ritual plays the same role for the person who uses the object: making coffee, making yoghurt, marking the passage through a door. An object that goes with a repeated gesture takes on a meaning that AI cannot give it, because that meaning grows from the time lived with it. Faced with all this generated abundance, I want to design objects that slow us down, that ask for a gesture and become part of a habit, rather than add more images to the world."
+      ]
+    },
+    {
+      "id": "pistes",
+      "titre": "the ways forward",
+      "paragraphes": [
+        "Now that this diagnosis is laid out (a fairly radical one, in the spirit of Victor Papanek, who claimed in his day that design could kill), what are the ways to change?",
+        "It is our duty to reindustrialise France on local foundations. This industrial localism[8] aims to root production in place, to guard against the excesses of overproduction and to regain independence from the United States, Europe, China or automation by AI. It also brings in craft, the original source of our practice, so we can learn to live in a post-carbon society[9]. The answer may not always be an object, either: it can be a service, which meets the need without producing more.",
+        "One project I really enjoyed on this question was the zero waste project, where I took an old traditional fermentation practice to create a [[yoghurt maker with no electricity|/en/projets/kai]], an object that lasts and gets passed down.",
+        "If this transition leads us to a more sober way of life, close in some ways to the medieval society described by William Morris or the one the Compagnons du Devoir keep alive, it will not make me sad: I love fantasy and the medieval imagination. All these prospects delight me. It is in times of rupture and turmoil that history is written. Seen against the whole of human experience, we live in a fascinating age."
+      ]
+    },
+    {
+      "id": "designers",
+      "titre": "my three favourite designers",
+      "liste": [
+        {
+          "nom": "Leo XIV",
+          "detail": "Pope since 2025",
+          "photo": "/manifeste/leon-xiv.webp"
+        },
+        {
+          "nom": "Jean-Marc Jancovici",
+          "detail": "Engineer, founder of The Shift Project",
+          "photo": "/manifeste/jancovici.webp"
+        },
+        {
+          "nom": "Michel Clouscard",
+          "detail": "Philosopher and sociologist (1928–2009)",
+          "photo": "/manifeste/clouscard.webp"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "terme": "Energy materialism",
+      "texte": "a reading that puts energy at the root of everything. The amount of energy available (oil, coal, gas) decides what a society can produce, consume and design, and also shapes its social relations and political structures."
+    },
+    {
+      "terme": "Anti-modern",
+      "texte": "rejecting the values of modernity (technical progress, growth, the cult of the new) in favour of tradition."
+    },
+    {
+      "terme": "\"Killed God\"",
+      "texte": "Nietzsche's phrase (The Gay Science, 1882) for the retreat of religion from the heart of modern society."
+    },
+    {
+      "terme": "Peak oil",
+      "texte": "the point when world oil production reaches its maximum before it starts to decline."
+    },
+    {
+      "terme": "Disruptive innovation",
+      "texte": "a new technology that upends a market or a practice, presented as the answer to crises."
+    },
+    {
+      "terme": "Cyclical crisis",
+      "texte": "a passing crisis, tied to the economic situation of the moment, as opposed to a lasting structural crisis."
+    },
+    {
+      "terme": "Aesthetic skill",
+      "texte": "for Bernard Stiegler, industry caused a \"proletarianisation\": the worker loses his know-how to the machine, then the consumer loses the ability to create and to judge beauty, left with forms made for him. He calls it \"symbolic misery\"."
+    },
+    {
+      "terme": "Industrial localism",
+      "texte": "bringing production back as close as possible to where things are consumed."
+    },
+    {
+      "terme": "Post-carbon society",
+      "texte": "a society that no longer depends on fossil fuels (oil, gas, coal)."
+    }
+  ],
+  "ouvrages": [
+    {
+      "auteur": "Bernanos",
+      "titre": "La France contre les robots",
+      "detail": "Georges Bernanos, 1947",
+      "couleur": "#E9E1CF",
+      "encre": "#2B2B2B",
+      "h": 0.86,
+      "l": 36
+    },
+    {
+      "auteur": "Clouscard",
+      "titre": "Le Capitalisme de la séduction",
+      "detail": "Michel Clouscard, Éditions sociales, 1981",
+      "couleur": "#9B3A2C",
+      "encre": "#F4EEE2",
+      "h": 0.94,
+      "l": 40
+    },
+    {
+      "auteur": "François",
+      "titre": "Laudato si'",
+      "detail": "Pope Francis, encyclical on care for our common home, 2015",
+      "couleur": "#F2EEE6",
+      "encre": "#7A5C1E",
+      "h": 0.78,
+      "l": 30
+    },
+    {
+      "auteur": "Jancovici",
+      "titre": "The Shift Project",
+      "detail": "Jean-Marc Jancovici, The Shift Project, open access reports and publications, theshiftproject.org",
+      "couleur": "#2F4858",
+      "encre": "#EAF0F2",
+      "h": 1,
+      "l": 46
+    },
+    {
+      "auteur": "Léon XIV",
+      "titre": "Magnifica humanitas",
+      "detail": "Pope Leo XIV, encyclical on the human person in the age of artificial intelligence, 2026",
+      "couleur": "#F7F3EA",
+      "encre": "#8C1C1C",
+      "h": 0.8,
+      "l": 30
+    },
+    {
+      "auteur": "Masure",
+      "titre": "Design sous artifice",
+      "detail": "Anthony Masure, creation at the risk of machine learning, HEAD – Publishing, 2023",
+      "couleur": "#1E1E1E",
+      "encre": "#F2F2F2",
+      "h": 0.9,
+      "l": 32
+    },
+    {
+      "auteur": "Morris",
+      "titre": "Nouvelles de nulle part",
+      "detail": "William Morris, News from Nowhere, 1890",
+      "couleur": "#4E6145",
+      "encre": "#EDE6CF",
+      "h": 0.84,
+      "l": 36
+    },
+    {
+      "auteur": "Papanek",
+      "titre": "Design pour un monde réel",
+      "detail": "Victor Papanek, Design for the Real World, 1971",
+      "couleur": "#D9A441",
+      "encre": "#1E1E1E",
+      "h": 0.96,
+      "l": 38
+    },
+    {
+      "auteur": "Stiegler",
+      "titre": "De la misère symbolique",
+      "detail": "Bernard Stiegler, Galilée, 2004",
+      "couleur": "#E4E0D8",
+      "encre": "#3A3A3A",
+      "h": 0.88,
+      "l": 30
+    },
+    {
+      "auteur": "Tesson",
+      "titre": "Dans les forêts de Sibérie",
+      "detail": "Sylvain Tesson, Gallimard, 2011",
+      "couleur": "#5B6F80",
+      "encre": "#F4F1EA",
+      "h": 0.82,
+      "l": 32
+    },
+    {
+      "auteur": "Guénon",
+      "titre": "Le Roi du monde",
+      "detail": "René Guénon, 1927",
+      "couleur": "#E9E1CF",
+      "encre": "#2B2B2B",
+      "h": 0.86,
+      "l": 36
+    }
+  ]
+}

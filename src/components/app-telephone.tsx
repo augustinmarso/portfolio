@@ -1,5 +1,8 @@
 "use client";
 
+import { t } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
+
 import { useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -15,6 +18,7 @@ export function AppTelephone({ src, title, vue, className, children }: {
   className?: string;
   children: ReactNode;
 }) {
+  const lang = useLang();
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const close = () => dialog.current?.close();
@@ -67,7 +71,7 @@ export function AppTelephone({ src, title, vue, className, children }: {
         <button
           type="button"
           onClick={close}
-          aria-label="Fermer"
+          aria-label={t(lang, "Fermer")}
           className="absolute -right-14 top-0 grid size-10 place-items-center rounded-full bg-background text-foreground"
         >
           <X className="size-5" />

@@ -16,14 +16,17 @@ import { MemoireBook } from "@/components/memoire-book";
 import { PointsDeVueBento } from "@/components/points-de-vue-bento";
 import { PartnerLogo } from "@/components/partner-logos";
 import embeds from "@/data/embeds.json";
-import cv from "@/data/pages/cv.json";
-import { asset, plateStep, projects, viewIndices, type Project } from "@/lib/projects";
+import { pageCv } from "@/lib/pages";
+import { asset, plateStep, projectsFor, viewIndices, type Project } from "@/lib/projects";
+import { loc, t, type Lang } from "@/lib/i18n";
 import { absolute, jsonLd, ogImage, PERSON } from "@/lib/site";
 
 // Page d'un projet, d'un seul tenant : le processus étape par étape (méthode de la page Processus),
 // puis le produit fini. Un bouton en haut saute directement au produit (#produit).
-export function ProjectPageView({ project }: { project: Project }) {
-  const i = projects.indexOf(project);
+export function ProjectPageView({ project, lang = "fr" }: { project: Project; lang?: Lang }) {
+  const projects = projectsFor(lang);
+  const tr = (fr: string) => t(lang, fr);
+  const i = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(i + 1) % projects.length];
   const text = project.text;
   // Vidéos d'autres chaînes (droits non cédés) : lecteur YouTube intégré, jamais une copie du fichier.
@@ -67,7 +70,7 @@ export function ProjectPageView({ project }: { project: Project }) {
   const petite = (n: number) => !!text?.petites?.includes(fileOf(n));
   const grande = (n: number) => !!text?.grandes?.includes(fileOf(n));
   // logos des partenaires du projet (liste tenue dans pages/cv.json, section « partenaires » du CV)
-  const partners = cv.partenaires.filter((p) => p.projet === project.slug);
+  const partners = pageCv(lang).partenaires.filter((p) => p.projet === project.slug);
 
   // Projet en plusieurs jeux (kit Fables) : dessin vectoriel d'un jeu, teint de la couleur du texte (suit le thème) :
   // le SVG sert de masque à un fond « currentColor » ; l'image invisible donne la taille.
@@ -93,9 +96,9 @@ export function ProjectPageView({ project }: { project: Project }) {
 
   // Bouton en haut : saute directement au produit final.
   const tabs = groups.length > 0 && (
-    <nav aria-label="Sommaire du projet" className="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-base font-semibold tracking-tight">
+    <nav aria-label={tr("Sommaire du projet")} className="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-base font-semibold tracking-tight">
       <a href="#produit" className="border-b-2 border-foreground pb-0.5">
-        produit final <span aria-hidden>↓</span>
+        {tr("produit final")} <span aria-hidden>↓</span>
       </a>
     </nav>
   );
@@ -109,7 +112,7 @@ export function ProjectPageView({ project }: { project: Project }) {
       <FadeImg
         src={img.src}
         sm={img.sm}
-        alt={caption || `${project.title}, planche ${n + 1}`}
+        alt={caption || `${project.title}, ${tr("planche")} ${n + 1}`}
         width={img.width}
         height={img.height}
         priority={n === first && !video}
@@ -119,7 +122,7 @@ export function ProjectPageView({ project }: { project: Project }) {
     return (
       <figure key={img.src} id={`planche-${fileOf(n).replace(/\.\w+$/, "")}`} className="scroll-mt-24">
         {lire ? (
-          <a href={asset(lire)} target="_blank" rel="noreferrer" title="lire le document" className="block">
+          <a href={asset(lire)} target="_blank" rel="noreferrer" title={tr("lire le document")} className="block">
             {image}
           </a>
         ) : (
@@ -129,10 +132,10 @@ export function ProjectPageView({ project }: { project: Project }) {
           <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
             {pageOrder.includes(n) && <span className={cn(tag, "mr-2 px-1 align-[1px] text-[10px] leading-4")}>pl. {plateNo(n)}</span>}
             {caption.toLowerCase()}
-            {logiciel && ` · logiciel : ${logiciel.toLowerCase()}`}
+            {logiciel && ` · ${tr("logiciel")} : ${logiciel.toLowerCase()}`}
             {lire && (
               <a href={asset(lire)} target="_blank" rel="noreferrer" className="ml-2 text-foreground underline decoration-1 underline-offset-4">
-                lire (pdf)
+                {tr("lire (pdf)")}
               </a>
             )}
           </figcaption>
@@ -144,16 +147,16 @@ export function ProjectPageView({ project }: { project: Project }) {
   // Cartouche de plan (NF EN ISO 7200), en pied de page projet : esprit dessin industriel.
   const cartouche = (
     <dl className="mt-16 grid grid-cols-2 border-l border-t border-[var(--grid)] font-mono text-[10px] uppercase leading-tight sm:grid-cols-4 lg:grid-cols-8 [&>div]:border-b [&>div]:border-r [&>div]:border-[var(--grid)] [&>div]:px-2 [&>div]:py-1.5 [&_dd]:mt-0.5 [&_dt]:text-muted-foreground">
-      <div className="col-span-2"><dt>titre</dt><dd className="normal-case">{project.title}</dd></div>
-      <div><dt>réf.</dt><dd>{ref}</dd></div>
-      <div><dt>commencé en</dt><dd>{text?.year}</dd></div>
-      <div><dt>dessiné par</dt><dd>a. marsollier</dd></div>
-      <div><dt>format · unités</dt><dd>A4 ISO 216 · <span className="normal-case">mm</span></dd></div>
+      <div className="col-span-2"><dt>{tr("titre")}</dt><dd className="normal-case">{project.title}</dd></div>
+      <div><dt>{tr("réf.")}</dt><dd>{ref}</dd></div>
+      <div><dt>{tr("commencé en")}</dt><dd>{text?.year}</dd></div>
+      <div><dt>{tr("dessiné par")}</dt><dd>a. marsollier</dd></div>
+      <div><dt>{tr("format · unités")}</dt><dd>A4 ISO 216 · <span className="normal-case">mm</span></dd></div>
       <div>
-        <dt>projection</dt>
+        <dt>{tr("projection")}</dt>
         <dd className="flex items-center gap-1.5">
           {/* symbole de la projection européenne (ISO 5456-2) : tronc de cône et ses deux cercles */}
-          <svg viewBox="0 0 28 12" className="h-3 w-7" fill="none" stroke="currentColor" strokeWidth="1" aria-label="projection européenne">
+          <svg viewBox="0 0 28 12" className="h-3 w-7" fill="none" stroke="currentColor" strokeWidth="1" aria-label={tr("projection européenne")}>
             <path d="M2 4 L12 1 L12 11 L2 8 Z" />
             <circle cx="21" cy="6" r="5" />
             <circle cx="21" cy="6" r="2" />
@@ -161,16 +164,16 @@ export function ProjectPageView({ project }: { project: Project }) {
           ISO 5456-2
         </dd>
       </div>
-      <div><dt>norme · feuille</dt><dd>NF EN ISO 7200 · {serial}</dd></div>
+      <div><dt>{tr("norme · feuille")}</dt><dd>NF EN ISO 7200 · {serial}</dd></div>
     </dl>
   );
 
   const nextLink = (
     <>
     {cartouche}
-    <Link href={`/projets/${next.slug}`} className="group mt-12 flex items-end justify-between gap-6 border-t pt-6">
+    <Link href={loc(lang, `/projets/${next.slug}`)} className="group mt-12 flex items-end justify-between gap-6 border-t pt-6">
       <div>
-        <span className="text-lg font-semibold text-muted-foreground">projet suivant</span>
+        <span className="text-lg font-semibold text-muted-foreground">{tr("projet suivant")}</span>
         <p className="text-3xl font-bold lowercase tracking-tight group-hover:underline sm:text-5xl">{next.title}</p>
       </div>
       <Image
@@ -189,11 +192,11 @@ export function ProjectPageView({ project }: { project: Project }) {
     "@type": "CreativeWork",
     name: project.title,
     description: project.text?.intro,
-    url: absolute(`/projets/${project.slug}/`),
+    url: absolute(loc(lang, `/projets/${project.slug}/`)),
     image: ogImage(project.slug),
     dateCreated: project.text?.year ?? undefined,
-    keywords: project.text?.themes.join(", "),
-    inLanguage: "fr",
+    keywords: project.text?.themes.map(tr).join(", "),
+    inLanguage: lang,
     creator: PERSON,
   };
 
@@ -221,12 +224,12 @@ export function ProjectPageView({ project }: { project: Project }) {
         >
           <h1 className="text-4xl font-bold lowercase leading-[0.95] tracking-tight sm:text-5xl">{project.title}</h1>
           <p className={cn(tag, "mt-3 px-1.5 py-0.5 text-[11px] leading-4")}>
-            réf. {ref} <span aria-hidden>·</span> n° {serial}
+            {tr("réf.")} {ref} <span aria-hidden>·</span> {tr("n°")} {serial}
           </p>
-          {text?.enCours && <EnCours className="ml-2 mt-3 align-top px-1.5 py-0.5 text-[11px] leading-4" />}
+          {text?.enCours && <EnCours lang={lang} className="ml-2 mt-3 align-top px-1.5 py-0.5 text-[11px] leading-4" />}
           {tabs}
           {text?.jeux?.length ? (
-            <nav aria-label="Les jeux du projet" className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-4">
+            <nav aria-label={tr("Les jeux du projet")} className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-4">
               {text.jeux.map((j) => (
                 <a key={j.planche} href={`#${ancreJeu(j)}`} title={j.titre} aria-label={j.titre} className="text-foreground transition-opacity hover:opacity-60">
                   {picto(j, "h-20")}
@@ -238,13 +241,13 @@ export function ProjectPageView({ project }: { project: Project }) {
           <dl className="mt-10 grid gap-2 text-base font-semibold leading-snug tracking-tight">
             {text?.year && (
               <div className="flex gap-2">
-                <dt className={dtCls}>commencé en</dt>
+                <dt className={dtCls}>{tr("commencé en")}</dt>
                 <dd>{text.year}</dd>
               </div>
             )}
             {text?.context && (
               <div className="flex gap-2">
-                <dt className={cn(dtCls, "shrink-0")}>contexte</dt>
+                <dt className={cn(dtCls, "shrink-0")}>{tr("contexte")}</dt>
                 <dd className="lowercase">
                   {/* « ensaama » mène à la page de l'école sur ce projet (ou sa formation). */}
                   {text.ensaama
@@ -263,13 +266,13 @@ export function ProjectPageView({ project }: { project: Project }) {
             )}
             {text?.team && (
               <div className="flex gap-2">
-                <dt className={cn(dtCls, "shrink-0")}>équipe</dt>
+                <dt className={cn(dtCls, "shrink-0")}>{tr("équipe")}</dt>
                 <dd className="lowercase">{text.team}</dd>
               </div>
             )}
             {text?.presse?.length ? (
               <div className="flex gap-2">
-                <dt className={cn(dtCls, "shrink-0")}>presse</dt>
+                <dt className={cn(dtCls, "shrink-0")}>{tr("presse")}</dt>
                 <dd className="grid gap-1 lowercase">
                   {text.presse.map((a) => (
                     <a key={a.url} href={a.url} title={a.titre} target="_blank" rel="noreferrer" className="underline decoration-1 underline-offset-4 hover:text-muted-foreground">
@@ -281,7 +284,7 @@ export function ProjectPageView({ project }: { project: Project }) {
             ) : null}
             {text?.etudes?.length ? (
               <div className="flex gap-2">
-                <dt className={cn(dtCls, "shrink-0")}>études</dt>
+                <dt className={cn(dtCls, "shrink-0")}>{tr("études")}</dt>
                 <dd className="grid gap-1 lowercase">
                   {text.etudes.map((e) => (
                     <a key={e.url} href={e.url} title={e.titre} target="_blank" rel="noreferrer" className="hover:text-muted-foreground">
@@ -293,13 +296,13 @@ export function ProjectPageView({ project }: { project: Project }) {
             ) : null}
             {text?.themes.length ? (
               <div className="flex gap-2">
-                <dt className={dtCls}>thèmes</dt>
+                <dt className={dtCls}>{tr("thèmes")}</dt>
                 <dd>
                   {text.themes.map((t, n) => (
                     <span key={t}>
                       {/* le tag s'ouvre choisi dans l'arborescence, avec les tags qui le croisent */}
-                      <Link href={`/?vue=arborescence&theme=${encodeURIComponent(t)}`} className="underline-offset-4 hover:underline">
-                        {t}
+                      <Link href={loc(lang, `/?vue=arborescence&theme=${encodeURIComponent(t)}`)} className="underline-offset-4 hover:underline">
+                        {tr(t)}
                       </Link>
                       {n < text.themes.length - 1 && ", "}
                     </span>
@@ -309,7 +312,7 @@ export function ProjectPageView({ project }: { project: Project }) {
             ) : null}
             {!memoire && (
               <div className="flex gap-2">
-                <dt className={dtCls}>planches</dt>
+                <dt className={dtCls}>{tr("planches")}</dt>
                 <dd>{project.images.length - (text?.masquees?.length ?? 0)}</dd>
               </div>
             )}
@@ -322,15 +325,15 @@ export function ProjectPageView({ project }: { project: Project }) {
               rel="noreferrer"
               className="mt-8 mr-8 inline-flex items-center gap-2 text-base font-semibold tracking-tight underline-offset-4 hover:underline"
             >
-              lire le brief {/\.pdf$/i.test(text.brief) ? <FileText aria-hidden className="size-5" /> : <Globe aria-hidden className="size-5" />}
+              {tr("lire le brief")} {/\.pdf$/i.test(text.brief) ? <FileText aria-hidden className="size-5" /> : <Globe aria-hidden className="size-5" />}
             </a>
           )}
           {text?.memoire && (
             <Link
-              href={`/projets/${text.memoire}/`}
+              href={loc(lang, `/projets/${text.memoire}/`)}
               className="mt-8 mr-8 inline-flex items-center gap-2 text-base font-semibold tracking-tight underline-offset-4 hover:underline"
             >
-              lire le mémoire <FileText aria-hidden className="size-5" />
+              {tr("lire le mémoire")} <FileText aria-hidden className="size-5" />
             </Link>
           )}
           {/* Sur ordinateur, l'app s'ouvre dans un cadre de téléphone (ou d'ordinateur : demoVue « pc ») par-dessus la page. */}
@@ -341,12 +344,12 @@ export function ProjectPageView({ project }: { project: Project }) {
               vue={text.demoVue}
               className="mt-8 inline-flex items-center gap-2 text-base font-semibold tracking-tight underline-offset-4 hover:underline"
             >
-              tester l’application <Globe aria-hidden className="size-5" />
+              {tr("tester l’application")} <Globe aria-hidden className="size-5" />
             </AppTelephone>
           )}
 
           {partners.length > 0 && (
-            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4" aria-label="Partenaires du projet">
+            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4" aria-label={tr("Partenaires du projet")}>
               {partners.map((p) => (
                 <span key={p.nom}>
                   <PartnerLogo p={p} scale={0.85} />
@@ -363,25 +366,25 @@ export function ProjectPageView({ project }: { project: Project }) {
               de défilement) ; la vidéo 3D n'arrive qu'à la fin de cette piste, puis reste accrochée à son tour. */}
           {video && project.boucle && boucleDessus && (
             <figure className="mt-12">
-              <BoucleVideo video={project.boucle} label={`${project.title} en 3D`} />
+              <BoucleVideo video={project.boucle} label={`${project.title} ${tr("en 3D")}`} />
             </figure>
           )}
           {video && !videoDedans && (
             <div className={cn("mt-12", project.boucle && !boucleDessus && "md:min-h-[260dvh]")}>
               <figure className="md:sticky md:top-[84px]">
-                <VideoPlayer src={video.src} poster={video.poster} label={`Vidéo de présentation : ${project.title}`} phone={video.src.endsWith("/de-passager-a-equipier.mp4") || video.src.endsWith("/ludilove.mp4")} />
+                <VideoPlayer src={video.src} poster={video.poster} label={`${tr("Vidéo de présentation")} : ${project.title}`} phone={video.src.endsWith("/de-passager-a-equipier.mp4") || video.src.endsWith("/ludilove.mp4")} />
               </figure>
             </div>
           )}
           {video && project.boucle && !boucleDessus && (
             <figure className="mt-12 md:sticky md:top-[84px]">
-              <BoucleVideo video={project.boucle} label={`${project.title} en 3D`} />
+              <BoucleVideo video={project.boucle} label={`${project.title} ${tr("en 3D")}`} />
             </figure>
           )}
           {embedList.map((embed) => (
             <figure key={embed.youtube} className="mt-12">
               <YouTubeEmbed id={embed.youtube} title={embed.title} vertical={embed.vertical} />
-              <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{embed.credit}</figcaption>
+              <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{tr(embed.credit)}</figcaption>
             </figure>
           ))}
         </div>
@@ -400,9 +403,9 @@ export function ProjectPageView({ project }: { project: Project }) {
               )}
               {video && videoDedans && step === 4 && (
                 <figure>
-                  <VideoPlayer src={video.src} poster={video.poster} label={`Essais de chaleur : ${project.title}`} />
+                  <VideoPlayer src={video.src} poster={video.poster} label={`${tr("Essais de chaleur")} : ${project.title}`} />
                   <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                    la chaleur dans cinq versions, de V1 à V5, simulée
+                    {tr("la chaleur dans cinq versions, de V1 à V5, simulée")}
                   </figcaption>
                 </figure>
               )}
@@ -422,12 +425,12 @@ export function ProjectPageView({ project }: { project: Project }) {
           {/* Produit : l'aboutissement, en pleine largeur. */}
           {groups.length > 0 && (
             <h2 id="produit" className="scroll-mt-24 border-t pt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-              produit final
+              {tr("produit final")}
             </h2>
           )}
           {project.boucle && !video && !boucleApres1 && (
             <figure>
-              <BoucleVideo video={project.boucle} label={`${project.title} en 3D`} />
+              <BoucleVideo video={project.boucle} label={`${project.title} ${tr("en 3D")}`} />
               {text?.legendeBoucle && (
                 <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{text.legendeBoucle}</figcaption>
               )}
@@ -454,7 +457,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                 })()}
                 {boucleApres1 && k === 1 && project.boucle && (
                   <figure>
-                    <BoucleVideo video={project.boucle} label={`${project.title} en démonstration`} />
+                    <BoucleVideo video={project.boucle} label={`${project.title} ${tr("en démonstration")}`} />
                   </figure>
                 )}
                 {/* LudiLove : les composants puis la charte en mouvement, juste avant les planches de la charte. */}
@@ -462,7 +465,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                   <figure>
                     <LudiloveUiBento />
                     <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                      les écrans principaux
+                      {tr("les écrans principaux")}
                     </figcaption>
                   </figure>
                 )}
@@ -470,7 +473,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                   <figure>
                     <LudiloveBento />
                     <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                      la charte en mouvement
+                      {tr("la charte en mouvement")}
                     </figcaption>
                   </figure>
                 )}
@@ -479,7 +482,7 @@ export function ProjectPageView({ project }: { project: Project }) {
                   <figure>
                     <PointsDeVueBento />
                     <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-                      la charte en mouvement
+                      {tr("la charte en mouvement")}
                     </figcaption>
                   </figure>
                 )}
@@ -507,7 +510,7 @@ export function ProjectPageView({ project }: { project: Project }) {
       </section>
 
       {memoire && (
-        <section aria-label="Le mémoire" className="mt-20">
+        <section aria-label={tr("Le mémoire")} className="mt-20">
           <MemoireBook pages="rest" />
           {nextLink}
         </section>

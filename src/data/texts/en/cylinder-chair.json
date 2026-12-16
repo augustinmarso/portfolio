@@ -1,0 +1,15 @@
+{
+  "context": "Personal project",
+  "accroche": "A seat you are allowed to roll, and that stores inside the next one.",
+  "intro": "The project is a series of easy-to-store seats for a primary school. The parts are cylinders that nest into each other. Children can sit on the seats, spin them, roll them or stack them, for a use that is both practical and imaginative.",
+  "captions": [
+    "Moodboard. Reference images.",
+    "Form study “Half-tube”: rolled sheet metal and central leg. Wireframe, Rhino 7.",
+    "Form study “Bevel”: cylinder cut at an angle.",
+    "The three parts of the seat. Sketches.",
+    "Study model, separate parts. FDM 3D print in PLA, 1:8 scale.",
+    "The three cylindrical parts. 3D render, Blender.",
+    "The stored seat unfolds into three parts, in a classroom. 3D animation, Blender.",
+    "The seats in a playroom. 3D render, Blender; hand-drawn figures."
+  ]
+}

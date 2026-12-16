@@ -1,0 +1,26 @@
+{
+  "title": "Timer mixer tap",
+  "context": "DN MADE Object Service, ENSAAMA, brief “The Thrifty Home”",
+  "accroche": "The shower that turns cold when it's time to get out.",
+  "intro": "In the shower, you quickly lose track of time, and of hot water with it. This mixer tap keeps count for you: turn the right-hand hourglass to the number of minutes you want, like a kitchen timer, and the mechanical movement inside shifts the mix, minute by minute, from hot to cold. At zero, only cold water is left: the shower stops on its own, with no battery and no sensor. The left-hand hourglass turns the water on and off.",
+  "captions": [
+    "Moodboard. Reference images.",
+    "Sketchbook page: the mixer tap that cools down over time. Sketches, notes retyped.",
+    "Spiral-spring timer. Reference patent drawing (US 4 035 793, 1977).",
+    "Hansgrohe Ecostat 1001 CL thermostatic mixer, temperature on one side, flow on the other. Reference exploded view (source: Hansgrohe data sheet).",
+    "The five-minute hourglass, from the front and from the end. Sketches.",
+    "The 3D model from January 2026. Rhino model without materials, rendered in Blender (Workbench).",
+    "Rhino model detail: “5 min” on the timer hourglass. Wireframe, Rhino.",
+    "The shower running, the timer mixer tap on the wall. 3D render in context, Blender.",
+    "The hourglass bulb, seen from below",
+    "On a black background, the hose curling like a snake. 3D render, Blender.",
+    "The hourglass engraving in the steam. 3D render in context, Blender.",
+    "In place on a zellige wall.",
+    "Under the shower, seen from below.",
+    "The timer hourglass, with engraved grains and “5 min”.",
+    "The timer movement inside the hourglass. 3D section render, Blender.",
+    "The shower head, water flowing. 3D render in context, Blender.",
+    "The shower head, water flowing",
+    "The shuttle halfway along, the water turns lukewarm"
+  ]
+}

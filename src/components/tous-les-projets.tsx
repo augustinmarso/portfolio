@@ -1,5 +1,7 @@
 "use client";
 
+import { loc, t } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { asset, type Project } from "@/lib/projects";
@@ -38,6 +40,7 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
   const aTire = useRef(false); // un glissé vient de finir : le clic qui suit n'ouvre rien
   const [libre, setLibre] = useState(false);
   const n = projects.length;
+  const lang = useLang();
 
   const doux = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth") as ScrollBehavior;
   // centre le gros rond i dans la piste
@@ -48,7 +51,7 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
     if (el && c) el.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - el.clientWidth / 2, behavior });
   };
   // remplace l'entrée « tous les projets » de l'historique : le retour depuis le projet ramène au plateau
-  const ouvre = (i: number) => router.replace(`/projets/${projects[i].slug}`);
+  const ouvre = (i: number) => router.replace(loc(lang, `/projets/${projects[i].slug}`));
 
   // à chaque image du défilement : chaque gros rond rétrécit et pâlit selon sa distance au milieu (sans passer par React,
   // pour rester fluide) ; le projet le plus proche du milieu devient le projet courant
@@ -132,16 +135,16 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="tous les projets"
+      aria-label={t(lang, "tous les projets")}
       className="fixed inset-0 z-[60] flex flex-col bg-background animate-in fade-in duration-500"
       style={{ "--d": "min(calc(100svh - 240px), 84vw)" } as React.CSSProperties} // diamètre du gros rond du milieu : toute la hauteur libre
     >
       {/* en haut : où on en est, et fermer */}
       <div className="flex items-center justify-between px-4 pt-4 sm:px-6">
         <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-          tous les projets · {String(cur + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+          {t(lang, "tous les projets")} · {String(cur + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
         </p>
-        <button ref={fermer} type="button" onClick={onClose} aria-label="fermer" className="grid size-10 place-content-center rounded-full text-2xl font-light leading-none text-muted-foreground transition-colors hover:text-foreground">
+        <button ref={fermer} type="button" onClick={onClose} aria-label={t(lang, "fermer")} className="grid size-10 place-content-center rounded-full text-2xl font-light leading-none text-muted-foreground transition-colors hover:text-foreground">
           ×
         </button>
       </div>
@@ -225,7 +228,7 @@ export function TousLesProjets({ projects, onClose }: { projects: Project[]; onC
       {/* le projet du milieu : titre, année et thèmes (on entre en cliquant le gros rond) */}
       <div key={p.slug} className="px-4 pb-2 pt-3 text-center animate-in fade-in slide-in-from-bottom-1 duration-500">
         <p className="text-balance text-xl font-semibold leading-tight sm:text-2xl">{p.title}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{[p.text?.year, p.text?.themes?.join(" · ")].filter(Boolean).join(" · ")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{[p.text?.year, p.text?.themes?.map((x) => t(lang, x)).join(" · ")].filter(Boolean).join(" · ")}</p>
       </div>
 
       {/* les petits ronds : un par projet, celui où l'on est plus grand et cerclé */}

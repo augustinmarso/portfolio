@@ -1,0 +1,62 @@
+{
+  "title": "La Fontaine's Fables Kit",
+  "context": "Personal project: a teaching kit for primary school",
+  "accroche": "Play first, and the moral comes on its own.",
+  "intro": "I love La Fontaine's Fables: short stories, talking animals, and a moral you remember all your life, especially in the edition illustrated by Benjamin Rabier in 1906. This kit brings them to primary school pupils through play, with one goal: that they understand the moral. First they play, then they read the fable, then they put the moral into their own words. Each fable becomes a small game in 3 mm plywood, laser cut and engraved from Rabier's drawings. The first one, The Hare and the Tortoise, is a string race: each player winds the string around a stick to pull their character in. The hare's string is shorter, 1.20 m against 2 m for the tortoise, but the hare starts later: just like in the fable, he takes his time. Playing again, the class finds out that he does not lose because of his speed, but because he started late. The second one, The Crow and the Fox, is played with flattery: each of the fox's compliments, sewn on a felt bag and thrown at the cheese, slides it one notch along the crow's long beak, until it falls. Each fable comes with game rules and a teacher's guide.",
+  "captions": [
+    "The race seen from above, 1.20 m of string for the hare, 2 m for the tortoise. 3D render in context, Blender.",
+    "The figure slots into its sled without glue. Exploded view, 3D render, Blender.",
+    "The hare and the tortoise on their sleds, strings wound on the sticks. 3D render on a studio backdrop, Blender.",
+    "At ground level, the hare near the finish, the tortoise far behind. 3D render in context, Blender.",
+    "Rabier's hare engraved on both sides, edges darkened by the laser. 3D render, Blender.",
+    "The tortoise on its sled, the string knotted through the hole.",
+    "The teacher's guide, one sheet folded into three A5 panels. Mock-up, 3D render, Blender.",
+    "The string wound on the stick engraved with the moral. 3D render, Blender.",
+    "The Hare and the Tortoise, illustrated by Benjamin Rabier in 1906. Reference image (source: Internet Archive, public domain).",
+    "Four fables illustrated by Benjamin Rabier in 1906. Reference images (source: Internet Archive, public domain).",
+    "From Rabier's drawing to the laser path. Vector paths for engraving and cutting, Rhino.",
+    "The three panels of the leaflet: game rules, teacher's guide, fable. Layout in HTML and CSS, PDF export.",
+    "The leaflet open on its three A5 panels. Mock-up, 3D render, Blender.",
+    "The Crow and the Fox, the cheese on the notched beak. 3D render in context, Blender.",
+    "The Crow on a classroom table.",
+    "Rabier's crow, beak wide open. 3D render, Blender.",
+    "The Laughing Cow cheese in its notch.",
+    "Game over, the cheese has fallen. 3D render in context, Blender.",
+    "The Crow's parts and the seven bags. 3D render on a studio backdrop, Blender.",
+    "The seven compliment bags in sewn felt. 3D render, Blender.",
+    "The leaflet for The Crow and the Fox. Layout in HTML and CSS, PDF export.",
+    "The Fox and the Stork on a classroom table. 3D render in context, Blender.",
+    "Dinner seen from above: the plate, the vase, the two tongs and the bowls.",
+    "The fox's plate and the felt broth. 3D render, Blender.",
+    "The stork's beak dips into the star-shaped vase.",
+    "Rabier's fox and his vase.",
+    "Rabier's stork. 3D render, Blender.",
+    "The star-shaped vase and the fox, on their sheet. 3D render, Blender.",
+    "The two friends at dinner. 3D render on a studio backdrop, Blender.",
+    "The leaflet for The Fox and the Stork.",
+    "The Hare and the Tortoise sheet after laser cutting. 3D render on a studio backdrop, Blender.",
+    "The leaflet for The Fox and the Stork, standing on the table. Mock-up, 3D render, Blender.",
+    "The Heron on a classroom table. 3D render in context, Blender.",
+    "The game seen from above: the river, the nests, the fish supply. 3D render in context, Blender.",
+    "The river at noon, the waves have covered the carp and the pike. 3D render, Blender.",
+    "On the back of each fish, its value: 1, 2, 4, 8.",
+    "The empty nest of the one who waited too long.",
+    "Rabier's heron.",
+    "The river and the lying heron, on their sheet. 3D render on a studio backdrop, Blender.",
+    "Moodboard. Reference images."
+  ],
+  "jeux": [
+    {
+      "titre": "the hare and the tortoise"
+    },
+    {
+      "titre": "the crow and the fox"
+    },
+    {
+      "titre": "the fox and the stork"
+    },
+    {
+      "titre": "the heron"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { asset, getProject } from "@/lib/projects";
+import { loc, type Lang } from "@/lib/i18n";
 
 export type Partner = { nom: string; logo: string; projet: string; ratio: number };
 
@@ -22,14 +23,14 @@ export function PartnerLogo({ p, scale }: { p: Partner; scale?: number }) {
 }
 
 // Bande du CV : chaque logo mène au projet fait avec ce partenaire.
-export function PartnerLogos({ partners }: { partners: Partner[] }) {
+export function PartnerLogos({ partners, lang = "fr" }: { partners: Partner[]; lang?: Lang }) {
   return (
     <ul className="flex flex-wrap items-center gap-x-10 gap-y-6 print:gap-x-6 print:gap-y-3">
       {partners.map((p) => (
         <li key={p.nom}>
           {/* projet masqué dans site.json : pas de page, donc logo sans lien */}
           {getProject(p.projet) ? (
-            <Link href={`/projets/${p.projet}/`} className="block transition-opacity hover:opacity-70">
+            <Link href={loc(lang, `/projets/${p.projet}/`)} className="block transition-opacity hover:opacity-70">
               <PartnerLogo p={p} />
             </Link>
           ) : (

@@ -3,6 +3,8 @@ import methode from "@/data/pages/processus.json";
 import site from "@/data/site.json";
 import plans from "@/data/plans.json";
 import { texts } from "@/data/texts";
+import { textsEn, type TexteEn } from "@/data/texts/en";
+import type { Lang } from "@/lib/i18n";
 
 export type ProjectImage = { src: string; sm?: string; width: number; height: number };
 export type ProjectText = {
@@ -110,7 +112,25 @@ export const projects: Project[] = (raw as Project[]).filter((p) => !MASQUES.has
   plan: PLANS.has(p.slug) ? asset(`/projects/${p.slug}/plan.webp`) : undefined,
 }));
 
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+// Version anglaise : chaque champ traduit (texts/en/<slug>.json) remplace le français, les autres retombent sur le français.
+// Légendes et jeux : une par une, dans l'ordre des planches.
+const enTexte = (fr: ProjectText, en: TexteEn): ProjectText => {
+  const { title: _title, captions, jeux, notesEtapes, ...reste } = en; // eslint-disable-line @typescript-eslint/no-unused-vars
+  return {
+    ...fr,
+    ...reste,
+    captions: fr.captions.map((c, i) => captions?.[i] || c),
+    jeux: fr.jeux?.map((j, i) => ({ ...j, titre: jeux?.[i]?.titre ?? j.titre })),
+    notesEtapes: fr.notesEtapes && { ...fr.notesEtapes, ...notesEtapes },
+  };
+};
+const projectsEn: Project[] = projects.map((p) => {
+  const en = textsEn[p.slug];
+  return en ? { ...p, title: en.title ?? p.title, text: p.text && enTexte(p.text, en) } : p;
+});
+export const projectsFor = (lang: Lang) => (lang === "en" ? projectsEn : projects);
+
+export const getProject = (slug: string, lang: Lang = "fr") => projectsFor(lang).find((p) => p.slug === slug);
 
 // Onglets d'un projet : « produit » (l'objet fini) et « processus » (recherche, croquis, maquettes,
 // fabrication). Le classement de chaque planche se règle dans l'éditeur en ligne.

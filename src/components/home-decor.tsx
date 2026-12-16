@@ -1,3 +1,5 @@
+import { t, type Lang } from "@/lib/i18n";
+
 // Décor de l'accueil, derrière les cartes : nom en grand tourné à 90° sur le bord droit, ligne de
 // spécifications et code-barres, esprit étiquette industrielle. Purement décoratif (aria-hidden, sans clic).
 
@@ -29,7 +31,7 @@ function code39(value: string) {
 const REF = "AM-PF-2026";
 const SPECS = "designer objet et service · dsaa design produit · ensaama paris · portfolio 2026 · réf. am-pf-2026 · lot 01/21";
 
-export function HomeDecor() {
+export function HomeDecor({ lang = "fr" }: { lang?: Lang }) {
   const { bars, length } = code39(REF);
   return (
     <div
@@ -46,7 +48,7 @@ export function HomeDecor() {
         <span className="font-mono text-[10px] [writing-mode:vertical-rl]">{REF}</span>
       </div>
       {/* spécifications, en petites capitales à chasse fixe */}
-      <p className="overflow-hidden whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.2em] [writing-mode:vertical-rl]">{SPECS}</p>
+      <p className="overflow-hidden whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.2em] [writing-mode:vertical-rl]">{t(lang, SPECS)}</p>
       {/* nom en grand, à 90° */}
       <p className="whitespace-nowrap text-[calc((100dvh-10rem)/9.5)] font-bold leading-[0.8] tracking-[-0.05em] [writing-mode:vertical-rl]">augustin marsollier</p>
     </div>

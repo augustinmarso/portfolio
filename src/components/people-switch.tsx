@@ -1,5 +1,8 @@
 "use client";
 
+import { t } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
+
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +15,7 @@ const TRAVEL = W - PAD * 2 - KNOB; // course du curseur
 // Interrupteur objet / personnes : un clic bascule ; maintenu, le curseur suit la souris
 // puis se cale du côté le plus proche au relâchement.
 export function PeopleSwitch({ people, onChange: set }: { people: boolean; onChange: (v: boolean) => void }) {
+  const lang = useLang();
   const onChange = (v: boolean) => {
     set(v);
   };
@@ -32,7 +36,7 @@ export function PeopleSwitch({ people, onChange: set }: { people: boolean; onCha
       type="button"
       role="switch"
       aria-checked={people}
-      aria-label={people ? "Vignettes avec les personnes" : "Vignettes avec l'objet seul"}
+      aria-label={t(lang, people ? "Vignettes avec les personnes" : "Vignettes avec l'objet seul")}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         drag.current = { startX: e.clientX, moved: false };

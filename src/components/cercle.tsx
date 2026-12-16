@@ -1,5 +1,8 @@
 "use client";
 
+import { loc, t } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
+
 import { useRef, useState } from "react";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
@@ -11,6 +14,7 @@ import cadrage from "@/data/cadrage.json";
 // Anneau des couvertures : un rond par projet, posé sur un cercle et qui tourne lentement sur lui-même,
 // le texte du site au milieu ; au survol d'une image, le milieu montre le titre du projet.
 export function Cercle({ projects, people = false, className }: { projects: Project[]; people?: boolean; className?: string }) {
+  const lang = useLang();
   const [vu, setVu] = useState<Project | null>(null);
   // le titre reste un court instant après la sortie : pas de clignotement en glissant d'une image à sa voisine
   const sortie = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -28,7 +32,7 @@ export function Cercle({ projects, people = false, className }: { projects: Proj
           return (
             <Link
               key={p.slug}
-              href={`/projets/${p.slug}`}
+              href={loc(lang, `/projets/${p.slug}`)}
               title={p.title}
               onMouseEnter={() => entre(p)}
               onMouseLeave={sort}
@@ -80,10 +84,10 @@ export function Cercle({ projects, people = false, className }: { projects: Proj
               </p>
               {vu.text?.accroche && <p className="text-[clamp(11px,calc(var(--d)*0.022),16px)] leading-snug">{vu.text.accroche}</p>}
               {vu.text?.context && <p className="text-[clamp(10px,calc(var(--d)*0.018),13px)] leading-snug text-muted-foreground">{vu.text.context}</p>}
-              {!!vu.text?.themes?.length && <p className="text-[clamp(10px,calc(var(--d)*0.018),13px)] text-muted-foreground">{vu.text.themes.join(" · ")}</p>}
+              {!!vu.text?.themes?.length && <p className="text-[clamp(10px,calc(var(--d)*0.018),13px)] text-muted-foreground">{vu.text.themes.map((x) => t(lang, x)).join(" · ")}</p>}
             </div>
           ) : (
-            <p className="text-balance text-[clamp(11px,calc(var(--d)*0.022),16px)] text-muted-foreground">{SITE_DESCRIPTION}</p>
+            <p className="text-balance text-[clamp(11px,calc(var(--d)*0.022),16px)] text-muted-foreground">{t(lang, SITE_DESCRIPTION)}</p>
           )}
         </div>
       </div>

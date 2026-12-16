@@ -1,0 +1,248 @@
+{
+  "profil": "From watching how things are used to the prototype, with a taste for simple, durable objects that are easy to make.",
+  "sections": [
+    {
+      "title": "internship wanted",
+      "items": [
+        {
+          "when": "April to June 2027",
+          "what": "Product design internship",
+          "detail": "Internship agreement through the DSAA Product Design, ENSAAMA, Paris"
+        }
+      ]
+    },
+    {
+      "title": "projects",
+      "items": [
+        {
+          "when": "furniture",
+          "what": "Bad Mondays",
+          "detail": "A seat for the Mobilier national 2026 competition.",
+          "href": "https://augustinmarsollier.fr/projets/les-mauvais-lundis/"
+        },
+        {
+          "when": "transport",
+          "what": "At your fingertips",
+          "detail": "Grab holds for the Paris metro, with the RATP.",
+          "href": "https://augustinmarsollier.fr/projets/ratp/"
+        },
+        {
+          "when": "sailing",
+          "what": "From passenger to crew",
+          "detail": "Making sailing easier to pick up, with Bénéteau and the Tribord Sailing Lab.",
+          "href": "https://augustinmarsollier.fr/projets/de-passager-a-equipier/"
+        },
+        {
+          "when": "low-tech",
+          "what": "KAI",
+          "detail": "A slow cooker with no electrical parts, Design Zéro Déchet competition.",
+          "href": "https://augustinmarsollier.fr/projets/kai/"
+        },
+        {
+          "when": "game",
+          "what": "The Frog Game",
+          "detail": "A traditional Flemish game remade in laser cut wood, Bois français & Design competition.",
+          "href": "https://augustinmarsollier.fr/projets/le-jeu-de-la-grenouille/"
+        }
+      ]
+    },
+    {
+      "title": "education",
+      "items": [
+        {
+          "when": "2026-2027",
+          "what": "DSAA Product Design",
+          "detail": "ENSAAMA, Paris",
+          "href": "https://ensaama.net/site/home/formations/dsaa/design-produit-strategies-et-innovations-industrielles-produire-autrement"
+        },
+        {
+          "when": "2023-2026",
+          "what": "DN MADE, Object / Service",
+          "detail": "ENSAAMA, Paris",
+          "href": "https://ensaama.net/site/home/formations/dnmade/objet-design-de-produits-et-services"
+        },
+        {
+          "when": "2021-2023",
+          "what": "STD2A applied arts high school diploma (baccalauréat)",
+          "detail": "ESAAT, Roubaix"
+        }
+      ]
+    },
+    {
+      "title": "experience and commitments",
+      "items": [
+        {
+          "when": "2026",
+          "what": "Territorial design week in Granville",
+          "detail": "Transformation accelerator of Granville Terre et Mer: a week of fieldwork as a team on health communication, ending with the pitch of the Points de vue project."
+        },
+        {
+          "when": "2026",
+          "what": "A week at Decathlon's Tribord Sailing Lab",
+          "detail": "Time spent with the sailing design teams, as part of the \"From passenger to crew\" project with Bénéteau."
+        },
+        {
+          "when": "2025",
+          "what": "Internship at Bec et Croc",
+          "detail": "Handmade wooden games. Three months redesigning an activity calendar for care homes."
+        },
+        {
+          "when": "2024",
+          "what": "Maison Magis, Paris",
+          "detail": "Street outreach to people in hardship; video editing at the RCF radio lab."
+        },
+        {
+          "when": "2021-2022",
+          "what": "ATD Fourth World",
+          "detail": "A weekly street library, using play as a learning and cultural tool."
+        },
+        {
+          "when": "2020-2023",
+          "what": "Birthday party host",
+          "detail": "About fifteen events for children aged 6 to 11, with games and stories made to measure."
+        }
+      ]
+    },
+    {
+      "title": "skills",
+      "items": [
+        {
+          "when": "3d",
+          "what": "Rhino 3D and Grasshopper, Blender"
+        },
+        {
+          "when": "rendering",
+          "what": "Blender, photorealistic renders in context"
+        },
+        {
+          "when": "prototyping",
+          "what": "3D print (TPU, PLA), laser engraving and cutting, models"
+        },
+        {
+          "when": "materials",
+          "what": "Paper, cardboard, silicone, wood"
+        },
+        {
+          "when": "hand",
+          "what": "Drawing in volume, research sketches"
+        },
+        {
+          "when": "graphic design",
+          "what": "InDesign, Photoshop, Illustrator, Figma"
+        },
+        {
+          "when": "video",
+          "what": "Premiere Pro, presentation edits"
+        },
+        {
+          "when": "digital",
+          "what": "App and website prototypes with AI (Claude Code), automation with n8n"
+        },
+        {
+          "when": "research",
+          "what": "Reading scientific papers with the Cornell method"
+        }
+      ]
+    }
+  ],
+  "partenaires": [
+    {
+      "nom": "Bénéteau",
+      "logo": "/partenaires/beneteau.png",
+      "projet": "de-passager-a-equipier",
+      "ratio": 1.61,
+      "type": "partenariat"
+    },
+    {
+      "nom": "Tribord Sailing Lab (Decathlon)",
+      "logo": "/partenaires/tribord.svg",
+      "projet": "de-passager-a-equipier",
+      "ratio": 5.35,
+      "type": "partenariat"
+    },
+    {
+      "nom": "Range Rover",
+      "logo": "/partenaires/range-rover.svg",
+      "projet": "echappee",
+      "ratio": 19.41,
+      "type": "concours"
+    },
+    {
+      "nom": "Muuto",
+      "logo": "/partenaires/muuto.svg",
+      "projet": "open-mind",
+      "ratio": 5.22,
+      "type": "concours"
+    },
+    {
+      "nom": "RATP",
+      "logo": "/partenaires/ratp.svg",
+      "projet": "ratp",
+      "ratio": 1.49,
+      "type": "partenariat"
+    },
+    {
+      "nom": "Silmo",
+      "logo": "/partenaires/silmo.png",
+      "projet": "fish-eye",
+      "ratio": 1.79,
+      "type": "concours"
+    },
+    {
+      "nom": "Bec et Croc",
+      "logo": "/partenaires/bec-et-croc.png",
+      "projet": "ephemeride",
+      "ratio": 5.14,
+      "type": "partenariat"
+    },
+    {
+      "nom": "Sauge, artisans du bois",
+      "logo": "/partenaires/sauge.png",
+      "projet": "porte-cle-jeton-de-caddie",
+      "ratio": 2.41,
+      "type": "partenariat"
+    },
+    {
+      "nom": "Département du Doubs",
+      "logo": "/partenaires/doubs.png",
+      "projet": "porte-cle-jeton-de-caddie",
+      "ratio": 2.44,
+      "type": "partenariat"
+    },
+    {
+      "nom": "Concours Design Zéro Déchet (Syctom)",
+      "logo": "/partenaires/design-zero-dechet.png",
+      "projet": "kai",
+      "ratio": 2.57,
+      "type": "concours"
+    },
+    {
+      "nom": "Concours Bois français & Design (Fibois Grand Est)",
+      "logo": "/partenaires/bois-francais-design.png",
+      "projet": "le-jeu-de-la-grenouille",
+      "ratio": 3.22,
+      "type": "concours"
+    },
+    {
+      "nom": "Granville Terre et Mer",
+      "logo": "/partenaires/granville-terre-et-mer.png",
+      "projet": "points-de-vue",
+      "ratio": 3.12,
+      "type": "partenariat"
+    },
+    {
+      "nom": "Les Compagnons du Devoir et du Tour de France",
+      "logo": "/partenaires/compagnons-du-devoir.svg",
+      "projet": "compagnons-du-devoir",
+      "ratio": 1.07,
+      "type": "partenariat"
+    },
+    {
+      "nom": "Mobilier national",
+      "logo": "/partenaires/mobilier-national.png",
+      "projet": "les-mauvais-lundis",
+      "ratio": 4.37,
+      "type": "concours"
+    }
+  ]
+}

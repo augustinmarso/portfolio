@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { asset, viewIndices, type Project } from "@/lib/projects";
 import { DIRECTIONS, deplace, depart, grille, resserre, separe, type Direction } from "@/lib/plateau";
 import { cn } from "@/lib/utils";
+import { loc, t, type Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 import { TousLesProjets } from "@/components/tous-les-projets";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
@@ -15,7 +17,7 @@ import cadrage from "@/data/cadrage.json";
 import apercus from "@/data/apercus.json";
 
 const cadreDe = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
-const categories = (p: Project) => p.text?.themes?.join(" · ");
+const categories = (p: Project, lang: Lang) => p.text?.themes?.map((x) => t(lang, x)).join(" · ");
 // petit tag en haut à droite des ronds du plateau : le premier thème, sauf « objet » (presque tous l'ont) : alors celui d'après
 const DOUX = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 // glissé des ronds poussés : part en douceur, arrive en douceur (pas de saut au départ)
@@ -110,7 +112,7 @@ function MiniCercle({ projects }: { projects: Project[] }) {
           );
         })}
       </span>
-      <span className="absolute inset-0 grid place-content-center text-[clamp(10px,1.1vw,14px)] font-semibold leading-tight">tout voir</span>
+      <span className="absolute inset-0 grid place-content-center text-[clamp(10px,1.1vw,14px)] font-semibold leading-tight">{t(useLang(), "tout voir")}</span>
     </span>
   );
 }
@@ -196,12 +198,14 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
     document.addEventListener("pointerdown", efface);
     return () => document.removeEventListener("pointerdown", efface);
   }, [montre]);
+  const lang = useLang();
+  const tr = (fr: string) => t(lang, fr);
   const n = projects.length;
   const TOUT = n, AM = n + 1; // les projets d'abord, puis « tout voir », puis « am » (tirage() compte sur cet ordre)
   const pieces: Piece[] = [
-    ...projects.map((p) => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` })),
-    { cle: "tout", titre: "tous les projets", href: () => "/" },
-    { cle: "am", titre: "augustin marsollier", href: (d: Direction) => PAGES[d].href },
+    ...projects.map((p) => ({ cle: p.slug, titre: p.title, p, href: () => loc(lang, `/projets/${p.slug}`) })),
+    { cle: "tout", titre: tr("tous les projets"), href: () => loc(lang, "/") },
+    { cle: "am", titre: "augustin marsollier", href: (d: Direction) => loc(lang, PAGES[d].href) },
   ];
   const m = pieces.length;
   const router = useRouter();
@@ -345,7 +349,7 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
             className="pointer-events-none absolute left-0 top-0 grid place-content-center gap-1 p-[2%] text-center text-sm font-semibold leading-tight text-muted-foreground"
             style={{ width: `${200 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${((etat.aide % etat.cols) * 100) / 2}%, ${Math.floor(etat.aide / etat.cols) * 100}%)` }}
           >
-            {AIDE.map((txt) => <span key={txt} data-aide>{txt}</span>)}
+            {AIDE.map((txt) => <span key={txt} data-aide>{tr(txt)}</span>)}
           </span>
           {source && cibles.map(({ dir, col, row, libre }, k) => {
             const [ux, uy] = DIRECTIONS[dir];
@@ -376,7 +380,7 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
                     className={cn(bord, "inset-[7%] grid place-content-center text-sm font-light tracking-wide text-foreground/30")}
                     style={{ "--tw-enter-translate-x": `${-ux * 100}%`, "--tw-enter-translate-y": `${-uy * 100}%` } as React.CSSProperties}
                   >
-                    {dessus ? <span className="rounded-full bg-background/85 px-2 py-px text-foreground/80">{source.i === AM ? PAGES[dir].label : "open"}</span> : "open"}
+                    {dessus ? <span className="rounded-full bg-background/85 px-2 py-px text-foreground/80">{source.i === AM ? tr(PAGES[dir].label) : "open"}</span> : "open"}
                   </span>
                 )}
               </span>
@@ -434,10 +438,10 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
                   aria-pressed={sel}
                   aria-label={
                     i === TOUT
-                      ? "tout voir : cliquer pour voir tous les projets en grand"
+                      ? tr("tout voir : cliquer pour voir tous les projets en grand")
                       : !p
-                      ? "augustin marsollier : le glisser à gauche pour le cv, à droite pour pourquoi, en haut pour processus, en bas pour contact (au clavier : les flèches)"
-                      : `${p.title} : le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)`
+                      ? tr("augustin marsollier : le glisser à gauche pour le cv, à droite pour pourquoi, en haut pour processus, en bas pour contact (au clavier : les flèches)")
+                      : `${p.title} : ${tr("le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)")}`
                   }
                   onClick={(e) => {
                     if (aGlisse.current) { aGlisse.current = false; return; }
@@ -448,7 +452,7 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
                   }}
                   onKeyDown={(e) => {
                     const d = TOUCHES[e.key];
-                    if (d && i === AM) { e.preventDefault(); if (peut(i, d)) { bouge(i, d); ouverture.current = setTimeout(() => router.push(PAGES[d].href), 560); } }
+                    if (d && i === AM) { e.preventDefault(); if (peut(i, d)) { bouge(i, d); ouverture.current = setTimeout(() => router.push(loc(lang, PAGES[d].href)), 560); } }
                     else if (d) { e.preventDefault(); bouge(i, d); }
                     else if (e.key === "Escape") { setChoisie(null); setMontre(null); }
                   }}
@@ -559,7 +563,8 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
 function Bande({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
   const bande = useRef<HTMLDivElement>(null);
   // les projets seuls (pas de « tout voir » sur téléphone : demande d'Augustin)
-  const liste: Piece[] = projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => `/projets/${p.slug}` }));
+  const lang = useLang();
+  const liste: Piece[] = projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => loc(lang, `/projets/${p.slug}`) }));
   const n = liste.length;
   // la liste est posée trois fois : on défile dans celle du milieu et on saute d'une longueur aux bords (bande sans fin)
   const tour = [...liste, ...liste, ...liste];
@@ -667,7 +672,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                     ) : (
                       // « am » : le nom de la page (rapproché du rond en haut et en bas, pour ne pas être coupé au bord de l'écran)
                       <span className="absolute inset-0 grid place-content-center" style={{ translate: `0 ${-uy * 30}%` }}>
-                        <span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">{PAGES[dir].label}</span>
+                        <span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">{t(lang, PAGES[dir].label)}</span>
                       </span>
                     )}
                   </span>
@@ -676,14 +681,14 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
             {/* le titre, caché sous le rond */}
             <p className="absolute inset-[14%] grid place-content-center text-balance text-center">
               <span className="text-lg font-semibold leading-tight">{q.titre}</span>
-              {p && categories(p) && <span className="mt-1 text-xs text-muted-foreground">{categories(p)}</span>}
+              {p && categories(p, lang) && <span className="mt-1 text-xs text-muted-foreground">{categories(p, lang)}</span>}
             </p>
             <Link
               href={q.href("gauche")}
               prefetch={false}
               aria-label={
                 am
-                  ? "augustin marsollier : le glisser à droite pour pourquoi, en haut pour processus, en bas pour contact"
+                  ? t(lang, "augustin marsollier : le glisser à droite pour pourquoi, en haut pour processus, en bas pour contact")
                   : q.titre
               }
               tabIndex={cache ? -1 : undefined}

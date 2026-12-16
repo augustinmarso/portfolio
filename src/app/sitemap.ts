@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absolute("/pourquoi/"), lastModified: now, changeFrequency: "yearly", priority: 0.7 },
     { url: absolute("/cv/"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: absolute("/contact/"), lastModified: now, changeFrequency: "yearly", priority: 0.6 },
+    // version anglaise : mêmes pages sous /en/
+    ...["/", "/processus/", "/pourquoi/", "/cv/", "/contact/"].map((p) => ({ url: absolute(`/en${p}`), lastModified: now, changeFrequency: "yearly" as const, priority: 0.5 })),
     ...projects.map((p) => ({
       url: absolute(`/projets/${p.slug}/`),
       lastModified: now,
@@ -23,5 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       images: [ogImage(p.slug)],
     })),
+    ...projects.map((p) => ({ url: absolute(`/en/projets/${p.slug}/`), lastModified: now, changeFrequency: "yearly" as const, priority: 0.6 })),
   ];
 }

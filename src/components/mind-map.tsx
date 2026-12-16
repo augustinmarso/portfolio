@@ -1,5 +1,8 @@
 "use client";
 
+import { loc, t as tl } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -33,6 +36,7 @@ type L = SimulationLinkDatum<N> & { source: N; target: N; secondary?: boolean; c
 type View = { id: string; kind: Kind; label: string; r: number; dot: number; x: number; y: number; theme?: string; project?: Project; side?: 1 | -1 };
 
 export function MindMap({ projects, className }: { projects: Project[]; className?: string }) {
+  const lang = useLang();
   const router = useRouter();
   const boxRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 1100, h: 760 });
@@ -113,7 +117,7 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
     const nodes: N[] = [root];
     const links: L[] = [];
     groups.forEach((g) => {
-      const t = get(`t:${g.theme}`, { kind: "theme", label: g.theme, r: (shown.has(g.theme) ? 54 : 48) * k, theme: g.theme }, root);
+      const t = get(`t:${g.theme}`, { kind: "theme", label: tl(lang, g.theme), r: (shown.has(g.theme) ? 54 : 48) * k, theme: g.theme }, root);
       nodes.push(t);
       links.push({ source: root, target: t });
       if (shown.has(g.theme))
@@ -252,7 +256,7 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
       sim.stop();
       cancelAnimationFrame(raf);
     };
-  }, [projects, groups, shown, focus, k, size.w, size.h]);
+  }, [projects, groups, shown, focus, k, size.w, size.h, lang]);
 
   const toggle = (theme: string) =>
     setOpen((s) => {
@@ -272,7 +276,7 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
       if (focus) setFocus(focus === v.theme ? null : v.theme!);
       else toggle(v.theme!);
     }
-    if (v.kind === "project") router.push(`/projets/${v.project!.slug}`);
+    if (v.kind === "project") router.push(loc(lang, `/projets/${v.project!.slug}`));
     if (v.kind === "root") {
       setFocus(null);
       setOpen((s) => (s.size ? new Set() : new Set(groups.map((g) => g.theme))));
@@ -416,7 +420,7 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
             key={n.id}
             role="button"
             tabIndex={0}
-            aria-label={n.kind === "project" ? `Ouvrir ${n.label}` : n.kind === "theme" ? `Déplier ${n.label}` : n.label}
+            aria-label={n.kind === "project" ? `${tl(lang, "Ouvrir")} ${n.label}` : n.kind === "theme" ? `${tl(lang, "Déplier")} ${n.label}` : n.label}
             onKeyDown={(e) => e.key === "Enter" && activate(n)}
             onPointerDown={(e) => {
               e.preventDefault();
@@ -462,7 +466,7 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
           aria-pressed={!focus}
           className={cn(!focus ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
         >
-          tout
+          {tl(lang, "tout")}
         </button>
         {groups.map((g) => (
           <button
@@ -473,7 +477,7 @@ export function MindMap({ projects, className }: { projects: Project[]; classNam
             className={cn(focus === g.theme ? "underline underline-offset-4" : "text-muted-foreground hover:text-foreground")}
             style={focus === g.theme ? { color: ACCENT } : undefined}
           >
-            {g.theme}
+            {tl(lang, g.theme)}
             <sup className="ml-0.5 font-medium">{counts.get(g.theme)}</sup>
           </button>
         ))}

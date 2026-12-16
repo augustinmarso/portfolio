@@ -1,5 +1,8 @@
 "use client";
 
+import { loc } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -107,6 +110,7 @@ function PlanFond({ projects }: { projects: Project[] }) {
 }
 
 export function InfiniteCanvas({ projects, people = false }: { projects: Project[]; people?: PeopleMode }) {
+  const lang = useLang();
   const router = useRouter();
   const viewport = useViewport();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -236,7 +240,7 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
     const slug = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-slug]")?.dataset.slug;
     if (!slug || prefetched.current.has(slug)) return;
     prefetched.current.add(slug);
-    router.prefetch(`/projets/${slug}`);
+    router.prefetch(loc(lang, `/projets/${slug}`));
   };
 
   // Délégation : un seul handler pour toutes les cartes (et pas de clic après un glisser).
@@ -250,7 +254,7 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
     const slug = card.dataset.slug;
     const others = rootRef.current?.querySelectorAll(".canvas-card") ?? [];
     gsap
-      .timeline({ onComplete: () => router.push(`/projets/${slug}`) })
+      .timeline({ onComplete: () => router.push(loc(lang, `/projets/${slug}`)) })
       .to([...others].filter((c) => c !== card), { opacity: 0, scale: 0.9, duration: 0.45, ease: "power2.in" }, 0)
       .to(card, { scale: 1.08, duration: 0.5, ease: "power3.inOut" }, 0);
   };
@@ -281,7 +285,7 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
               {placed.map((p) => (
                 <Link
                   key={p.project.slug}
-                  href={`/projets/${p.project.slug}`}
+                  href={loc(lang, `/projets/${p.project.slug}`)}
                   data-slug={p.project.slug}
                   data-year={p.project.text?.year ?? undefined}
                   prefetch={false} // une centaine de cartes à l'écran : préchargées au survol (onPointerOver)
@@ -313,7 +317,7 @@ export function InfiniteCanvas({ projects, people = false }: { projects: Project
                       />
                     )}
                     {p.project.text?.enCours && (
-                      <EnCours className="pointer-events-none absolute left-1.5 top-1.5 border-transparent bg-background/90 px-1 py-[3px] text-[9px] leading-none text-foreground" />
+                      <EnCours lang={lang} className="pointer-events-none absolute left-1.5 top-1.5 border-transparent bg-background/90 px-1 py-[3px] text-[9px] leading-none text-foreground" />
                     )}
                   </div>
                   <div className="pt-1.5 text-[12px] font-semibold leading-none transition-[opacity,filter] duration-700 ease-out">

@@ -1,19 +1,26 @@
+"use client";
+
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { SiteNav, type NavHref } from "@/components/site-nav";
+import { LangSwitch } from "@/components/lang-switch";
+import { loc } from "@/lib/i18n";
+import { useLang } from "@/lib/use-lang";
 
 // accueil, sur téléphone : le nom quitte la barre (il est en long sur le côté), les onglets restent seuls sur la ligne
 function Bar({ active, milieu = false }: { active: NavHref; milieu?: boolean }) {
+  const lang = useLang();
   return (
     <>
       {/* data-melange : sur l'accueil, le clic remet les ronds au hasard */}
-      <Link href="/" data-melange className={cn("text-lg font-bold tracking-tight", active === "/" && "hidden sm:inline")}>
+      <Link href={loc(lang, "/")} data-melange className={cn("text-lg font-bold tracking-tight", active === "/" && "hidden sm:inline")}>
         augustin marsollier
       </Link>
       {/* accueil : case où l'accueil pose ses tags (plateau) */}
       {milieu && <div id="barre-milieu" className="hidden min-w-0 flex-1 justify-center sm:flex" />}
       <div className="flex items-baseline gap-x-3 sm:gap-x-5">
         <SiteNav active={active} />
+        <LangSwitch />
       </div>
     </>
   );
@@ -23,6 +30,7 @@ const BAR = "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3"
 
 // Barre blanche fixée en haut : nom à gauche, menu à droite. La copie invisible garde sa place dans la page.
 export function SiteHeader({ active, className }: { active: NavHref; className?: string }) {
+  const lang = useLang();
   return (
     <header className={className}>
       <div aria-hidden className={cn(BAR, "invisible")}>
@@ -33,7 +41,7 @@ export function SiteHeader({ active, className }: { active: NavHref; className?:
       </div>
       {/* accueil sur téléphone : le nom en long sur le côté gauche, de bas en haut (ailleurs il couvrirait le texte) */}
       {active === "/" && (
-        <Link href="/" className="fixed left-1.5 top-14 z-50 rotate-180 text-lg font-bold tracking-tight [writing-mode:vertical-rl] sm:hidden">
+        <Link href={loc(lang, "/")} className="fixed left-1.5 top-14 z-50 rotate-180 text-lg font-bold tracking-tight [writing-mode:vertical-rl] sm:hidden">
           augustin marsollier
         </Link>
       )}
