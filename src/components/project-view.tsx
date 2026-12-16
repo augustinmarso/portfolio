@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { FileText, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ColonneCollante } from "@/components/colonne-collante";
 import { SiteHeader } from "@/components/site-header";
 import { FadeImg } from "@/components/fade-img";
 import { EnCours } from "@/components/en-cours";
@@ -214,12 +215,12 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
         )}
         {/* Texte figé : collé à sa position de départ (barre 52 px + marges 16 + 16), il ne bouge jamais ;
             plus haut que la place (écran − 84 px en haut − 64 px de marge basse), il défile dans sa propre colonne. */}
-        <div
+        <ColonneCollante
           className={cn(
             text?.accroche && "pb-10 md:col-start-1 md:row-span-2 md:row-start-1",
             video || embedList.length
               ? "md:pb-4" // projets avec téléphone ou vidéos YouTube : le texte défile avec la page (sinon colonne figée, vidéos coupées)
-              : "no-scrollbar md:sticky md:top-[84px] md:max-h-[calc(100dvh-164px)] md:self-start md:overflow-y-auto md:pb-4",
+              : "md:sticky md:top-[84px] md:self-start md:pb-4",
           )}
         >
           <h1 className="text-4xl font-bold lowercase leading-[0.95] tracking-tight sm:text-5xl">{project.title}</h1>
@@ -387,7 +388,7 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
               <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{tr(embed.credit)}</figcaption>
             </figure>
           ))}
-        </div>
+        </ColonneCollante>
 
         <div className={cn("grid gap-24 sm:gap-32", text?.accroche && "md:col-start-2 md:row-start-2")}>
           {/* Processus : dans l'ordre des étapes de la méthode, sans intertitre — notes du projet,
