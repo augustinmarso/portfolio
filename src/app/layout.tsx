@@ -3,6 +3,7 @@ import { ImageZoom } from "@/components/image-zoom";
 import { LoadingScreen } from "@/components/loading-screen";
 import { OffscreenPause } from "@/components/offscreen-pause";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { SuiviClic } from "@/components/suivi-clic";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, ogImage } from "@/lib/site";
 import "./globals.css";
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <OffscreenPause />
         <ImageZoom />
+        <SuiviClic />
       </body>
     </html>
   );
