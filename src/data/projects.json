@@ -1470,12 +1470,6 @@
         "height": 2108
       },
       {
-        "src": "/projects/kai/33-personnage.webp",
-        "sm": "/projects/kai/33-personnage-sm.webp",
-        "width": 2982,
-        "height": 2108
-      },
-      {
         "src": "/projects/kai/34.webp",
         "sm": "/projects/kai/34-sm.webp",
         "width": 2966,
@@ -3674,8 +3668,8 @@
       {
         "src": "/projects/quatre-pieds-par-terre/croquis.webp",
         "sm": "/projects/quatre-pieds-par-terre/croquis-sm.webp",
-        "width": 4176,
-        "height": 2953
+        "width": 3993,
+        "height": 2823
       },
       {
         "src": "/projects/quatre-pieds-par-terre/06.webp",

@@ -18,7 +18,6 @@
     "Courbe de fermentation du lait cru",
     "Brevet de 1907 : bouteille à double paroi. Planche de brevet de référence (R. Burger, n° 872 795, domaine public).",
     "Croquis de recherche.",
-    "Le personnage reconstitué : la boîte coiffée de son chapeau.",
     "La forme inclinée. Croquis de recherche.",
     "Le KAI en forme de kaïku.",
     "Schémas de principe. Dessins vectoriels, Illustrator.",
@@ -62,9 +61,8 @@
     15,
     16,
     17,
-    18,
-    22,
-    29
+    21,
+    28
   ],
   "etapes": {
     "02-v2.webp": 1,
@@ -84,8 +82,7 @@
     "10.webp": 4,
     "06.webp": 5,
     "28.webp": 5,
-    "moodboard.webp": 1,
-    "33-personnage.webp": 3
+    "moodboard.webp": 1
   },
   "masquees": [
     "04.webp",
