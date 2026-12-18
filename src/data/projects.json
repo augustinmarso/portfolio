@@ -2669,8 +2669,8 @@
         "height": 1333
       },
       {
-        "src": "/projects/echappee/30.webp",
-        "sm": "/projects/echappee/30-sm.webp",
+        "src": "/projects/echappee/30-v2.webp",
+        "sm": "/projects/echappee/30-v2-sm.webp",
         "width": 2000,
         "height": 1399
       },
@@ -2686,10 +2686,10 @@
         "height": 1013
       },
       {
-        "src": "/projects/echappee/33.webp",
-        "sm": "/projects/echappee/33-sm.webp",
-        "width": 1745,
-        "height": 576
+        "src": "/projects/echappee/33-v2.webp",
+        "sm": "/projects/echappee/33-v2-sm.webp",
+        "width": 2400,
+        "height": 720
       },
       {
         "src": "/projects/echappee/34.webp",
