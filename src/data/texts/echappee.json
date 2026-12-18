@@ -103,7 +103,7 @@
     "26.webp",
     "28.webp",
     "29.webp",
-    "33-v2.webp",
+    "33.webp",
     "34.webp",
     "35.webp",
     "36.webp",
@@ -135,5 +135,5 @@
   "petites": [
     "22.webp"
   ],
-  "defile": "33-v2.webp"
+  "defile": "33.webp"
 }
