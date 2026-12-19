@@ -1,3 +1,4 @@
+import natures from "@/data/seo-natures.json";
 // Informations du site pour le référencement (titres, partages, sitemap, données structurées).
 export const SITE_URL = "https://augustinmarsollier.fr";
 export const SITE_NAME = "Augustin Marsollier";
@@ -16,6 +17,16 @@ export const excerpt = (text: string, max = 155) => {
   const cut = text.slice(0, max);
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 };
+
+// Titre d'un projet pour l'onglet et les résultats de recherche : son nom, puis ce que c'est en quelques mots
+// (seo-natures.json ; un projet absent de ce fichier garde son nom seul). Jamais affiché dans la page.
+export const titreProjet = (slug: string, title: string, lang: "fr" | "en" = "fr") => {
+  const nature = (natures as Record<string, { fr: string; en: string }>)[slug]?.[lang];
+  return nature ? `${title}, ${nature}` : title;
+};
+// Description d'un projet pour les moteurs : la grande phrase (elle dit ce qu'est l'objet), puis le début du texte.
+export const descriptionProjet = (accroche: string | undefined, intro: string | undefined, sinon: string) =>
+  excerpt([accroche, intro].filter(Boolean).join(" ") || sinon);
 
 // Sérialise des données structurées sans permettre de fermer la balise <script>.
 export const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, "\\u003c");

@@ -201,9 +201,19 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
     creator: PERSON,
   };
 
+  // fil d'Ariane pour les moteurs : accueil > projet (affiché à la place de l'adresse dans les résultats)
+  const fil = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Augustin Marsollier", item: absolute(loc(lang, "/")) },
+      { "@type": "ListItem", position: 2, name: project.title },
+    ],
+  };
+
   return (
     <main className="w-full px-4 pb-16 pt-4 sm:px-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([structured, fil]) }} />
       <SiteHeader active={null} />
 
       <section className={cn("grid gap-x-16 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4 lg:gap-x-28", !text?.accroche && "gap-y-10")}>
