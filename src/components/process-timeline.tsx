@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // une seule couleur pour toute la frise : ronds, trait rempli, rond qui chasse.
@@ -9,20 +8,19 @@ import { cn } from "@/lib/utils";
 const COULEUR = "color-mix(in oklab, var(--foreground) 32%, var(--background))";
 const TEINTE = "bg-(--frise)";
 
-// Frise du processus : un trait vertical se remplit au fil du défilement. Chaque rond ([data-dot] dans les étapes)
-// est un bouton « j'aime » : rien ne se coche tout seul, c'est le visiteur qui clique (demande d'Augustin).
-// Quand on aime une étape, un double du rond descend le trait et vient chasser le suivant, comme les ronds du plateau.
-// Les étapes aimées sont gardées dans le navigateur du visiteur (pas de compteur commun : le site n'a pas de serveur).
+// Frise du processus : un trait vertical fixe relie les étapes. Chaque rond ([data-dot] dans les étapes) se coche
+// comme une liste de choses à faire : rien ne se coche ni n'avance tout seul au défilement, c'est le visiteur qui
+// clique (demande d'Augustin). Quand on coche une étape, un double du rond descend le trait et vient chasser le
+// suivant, comme les ronds du plateau. Les étapes cochées sont gardées dans le navigateur du visiteur.
 // Mis à jour directement dans le DOM, sans rendu React, pour rester fluide.
 export function ProcessTimeline({ children, className }: { children: ReactNode; className?: string }) {
   const list = useRef<HTMLOListElement>(null);
-  const fill = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = list.current;
     if (!el) return;
     const dots = [...el.querySelectorAll<HTMLElement>("[data-dot]")];
-    const CLE = "frise-aime";
+    const CLE = "frise-coche";
     const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const centre = (d: HTMLElement) => {
@@ -70,24 +68,16 @@ export function ProcessTimeline({ children, className }: { children: ReactNode; 
         .finally(() => boule.remove());
     };
 
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const r = el.getBoundingClientRect();
-      // la pointe du trait suit une ligne placée un peu au-dessus du milieu de l'écran
-      const tip = Math.min(r.height, Math.max(0, window.innerHeight * 0.55 - r.top));
-      if (fill.current) fill.current.style.height = `${tip}px`;
-    };
-    // aimer / ne plus aimer : l'état est porté par le rond (data-done) et dit aux lecteurs d'écran (aria-pressed)
+    // cocher / décocher : l'état est porté par le rond (data-done) et dit aux lecteurs d'écran (aria-pressed)
     const pose = (d: HTMLElement, oui: boolean) => {
       d.toggleAttribute("data-done", oui);
       d.setAttribute("aria-pressed", String(oui));
     };
-    let aimes: unknown = [];
+    let coches: unknown = [];
     try {
-      aimes = JSON.parse(localStorage.getItem(CLE) ?? "[]");
+      coches = JSON.parse(localStorage.getItem(CLE) ?? "[]");
     } catch {} // stockage refusé ou abîmé : on repart de zéro
-    dots.forEach((d, i) => pose(d, Array.isArray(aimes) && aimes.includes(i)));
+    dots.forEach((d, i) => pose(d, Array.isArray(coches) && coches.includes(i)));
     const clic = (e: MouseEvent) => {
       const d = (e.target as Element).closest<HTMLElement>("[data-dot]");
       const i = d ? dots.indexOf(d) : -1;
@@ -102,36 +92,22 @@ export function ProcessTimeline({ children, className }: { children: ReactNode; 
       chasse(i);
     };
     el.addEventListener("click", clic);
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    // un dérouleur de planches qui s'ouvre change la hauteur de la frise
-    const resize = new ResizeObserver(onScroll);
-    resize.observe(el);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
     return () => {
-      cancelAnimationFrame(frame);
-      resize.disconnect();
       el.removeEventListener("click", clic);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
   return (
     <ol ref={list} className={cn("relative grid gap-28 pl-12 sm:gap-36 sm:pl-24", className)} style={{ "--frise": COULEUR } as CSSProperties}>
-      <span aria-hidden className="absolute bottom-0 left-[15px] top-4 w-0.5 bg-foreground/[0.07] sm:left-[19px]">
-        <span ref={fill} className={cn("block w-full", TEINTE)} style={{ height: 0 }} />
-      </span>
+      <span aria-hidden className="absolute bottom-0 left-[15px] top-4 w-0.5 bg-foreground/[0.07] sm:left-[19px]" />
       {children}
     </ol>
   );
 }
 
-// Rond d'une étape : un petit bouton « j'aime ». Vide avec un cœur au trait tant qu'on n'a pas cliqué, plein ensuite ;
-// un second clic l'enlève. Centré sur le trait (left 15 px / 19 px + 1 px de demi-largeur).
+// Rond d'une étape : une case à cocher ronde, comme dans une liste de choses à faire. Vide tant qu'on n'a pas cliqué,
+// pleine avec une coche qui se dessine ensuite ; un second clic la décoche.
+// Centré sur le trait (left 15 px / 19 px + 1 px de demi-largeur).
 // L'état (data-done, aria-pressed) est posé par ProcessTimeline, pas par React.
 export function TimelineDot({ label }: { label: string }) {
   return (
@@ -146,7 +122,16 @@ export function TimelineDot({ label }: { label: string }) {
         "data-done:bg-(--frise)"
       )}
     >
-      <Heart aria-hidden className="size-2.5 fill-none stroke-(--frise) stroke-[2.5] transition-colors duration-300 group-data-done/dot:fill-background group-data-done/dot:stroke-background sm:size-3" />
+      {/* la coche se dessine d'un trait quand on coche */}
+      <svg aria-hidden viewBox="0 0 24 24" className="size-3 fill-none stroke-background stroke-[3] sm:size-3.5">
+        <path
+          d="M5 12.5l4.5 4.5L19 7.5"
+          pathLength={1}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="opacity-0 transition-[stroke-dashoffset,opacity] duration-300 [stroke-dasharray:1] [stroke-dashoffset:1] group-data-done/dot:opacity-100 group-data-done/dot:[stroke-dashoffset:0]"
+        />
+      </svg>
     </button>
   );
 }

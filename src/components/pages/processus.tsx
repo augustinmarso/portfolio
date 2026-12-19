@@ -21,7 +21,7 @@ type Etape = {
 type Page = { surtitre: string; titre?: string; allersRetours?: string; intro?: string; inspirations?: string; etapes: Etape[] };
 
 // Page volontairement nue, comme « pourquoi » : un seul bloc de texte, sans image ;
-// seul effet gardé, le trait de la frise qui se remplit au défilement ; chaque rond est un « j'aime » à cliquer.
+// seul effet gardé, la frise, dont chaque rond se coche d'un clic comme une liste de choses à faire.
 export function ProcessusPage({ lang }: { lang: Lang }) {
   const page: Page = pageProcessus(lang);
   return (
@@ -38,7 +38,7 @@ export function ProcessusPage({ lang }: { lang: Lang }) {
         <ProcessTimeline className="mt-16 gap-16 sm:gap-16">
           {page.etapes.map((e, i) => (
             <li key={e.titre} id={`etape-${i + 1}`} className="relative min-w-0 scroll-mt-24">
-              <TimelineDot label={t(lang, "aimer cette étape")} />
+              <TimelineDot label={t(lang, "cocher cette étape")} />
               <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{e.titre}</h2>
               {e.sousEtapes && <p className="mt-2 font-mono text-sm uppercase tracking-[0.12em] leading-relaxed text-muted-foreground">{e.sousEtapes.join(" · ")}</p>}
               <p className="mt-5">{e.texte}</p>
