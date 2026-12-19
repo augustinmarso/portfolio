@@ -49,7 +49,7 @@ export function SideScrollNav({ items }: { items: { id: string; titre: string }[
       <span aria-hidden className="absolute left-0 top-0 h-full w-px bg-foreground/10" />
       <span
         aria-hidden
-        className="absolute left-0 w-[2px] -translate-x-[0.5px] rounded-full bg-foreground transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
+        className="absolute left-0 w-[2px] -translate-x-[0.5px] rounded-full bg-foreground transition-[top,height] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
         style={{ top: bar.top, height: bar.height }}
       />
       <ol className="grid gap-1">

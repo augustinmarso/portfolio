@@ -490,8 +490,9 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
                     ...(vu && !t && { scale: 1.15 }),
                   }}
                   className={cn(
-                    "absolute inset-[7%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,scale,box-shadow,opacity] duration-500 active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
-                    GLISSE, // même courbe que le rond qui le porte : lâché, le rond tiré ne fait pas d'à-coup
+                    "absolute inset-[7%] cursor-pointer touch-none overflow-hidden rounded-full shadow-sm outline-offset-2 transition-[translate,opacity,scale,box-shadow] duration-[500ms,500ms,300ms,300ms] active:scale-95 group-hover:scale-110 motion-reduce:transition-none",
+                    // déplacement : même courbe que le rond qui le porte (lâché, le rond tiré ne fait pas d'à-coup) ; survol et appui : départ vif, arrivée douce
+                    "ease-[cubic-bezier(0.65,0,0.35,1),cubic-bezier(0.65,0,0.35,1),cubic-bezier(0.23,1,0.32,1),cubic-bezier(0.23,1,0.32,1)]",
                     t && "cursor-grabbing transition-none",
                     sel && "shadow-md"
                   )}

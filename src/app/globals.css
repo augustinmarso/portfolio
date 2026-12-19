@@ -537,6 +537,21 @@
   .llu-confetti { display: none; }
 }
 
+/* Pages projet : chaque planche monte un peu et s'éclaircit en entrant par le bas de l'écran, liée au défilement
+   (sans JavaScript ; les navigateurs qui ne savent pas le faire affichent la planche telle quelle). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .planche-entre {
+      animation: planche-entre linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 320px;
+    }
+  }
+}
+@keyframes planche-entre {
+  from { opacity: 0.25; translate: 0 44px; }
+}
+
 /* Performance : animations en boucle mises en pause hors écran (composant OffscreenPause),
    et cellules des bentos isolées : leurs animations de largeur ou de graisse ne recalculent
    plus la mise en page du reste de la page. */

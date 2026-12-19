@@ -121,7 +121,7 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
       />
     );
     return (
-      <figure key={img.src} id={`planche-${fileOf(n).replace(/\.\w+$/, "")}`} className="scroll-mt-24">
+      <figure key={img.src} id={`planche-${fileOf(n).replace(/\.\w+$/, "")}`} className="planche-entre scroll-mt-24">
         {lire ? (
           <a href={asset(lire)} target="_blank" rel="noreferrer" title={tr("lire le document")} className="block">
             {image}
@@ -209,7 +209,7 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
       <section className={cn("grid gap-x-16 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4 lg:gap-x-28", !text?.accroche && "gap-y-10")}>
         {/* la grande phrase du projet : juste au-dessus des images, avant tous les textes (en tête sur téléphone) */}
         {text?.accroche && (
-          <p className="max-w-4xl text-balance py-14 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl md:col-start-2 md:row-start-1 md:mx-auto md:py-24 md:text-center md:text-5xl">
+          <p className="animate-in fade-in slide-in-from-bottom-2 duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] fill-mode-backwards motion-reduce:animate-none max-w-4xl text-balance py-14 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl md:col-start-2 md:row-start-1 md:mx-auto md:py-24 md:text-center md:text-5xl">
             {text.accroche}
           </p>
         )}
@@ -217,6 +217,7 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
             plus haut que la place (écran − 84 px en haut − 64 px de marge basse), il défile dans sa propre colonne. */}
         <ColonneCollante
           className={cn(
+            "animate-in fade-in slide-in-from-bottom-2 duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] fill-mode-backwards motion-reduce:animate-none delay-75",
             text?.accroche && "pb-10 md:col-start-1 md:row-span-2 md:row-start-1",
             video || embedList.length
               ? "md:pb-4" // projets avec téléphone ou vidéos YouTube : le texte défile avec la page (sinon colonne figée, vidéos coupées)

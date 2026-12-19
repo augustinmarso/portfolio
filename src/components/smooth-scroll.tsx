@@ -34,7 +34,19 @@ export function SmoothScroll() {
     const raf = (time: number) => lenis?.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
+    // Liens vers un endroit de la page (#…) : on glisse jusqu'à lui au lieu de sauter.
+    // Laissés de côté : les liens déjà pris en charge (sommaire de « pourquoi ») et les clics avec une touche (nouvel onglet).
+    const ancre = (e: MouseEvent) => {
+      const href = (e.target as Element).closest?.("a[href^='#']")?.getAttribute("href");
+      const cible = href && document.getElementById(decodeURIComponent(href.slice(1)));
+      if (!cible || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, "", href);
+      scrollToElement(cible, 0); // la marge au-dessus est déjà dans la page (scroll-mt)
+    };
+    document.addEventListener("click", ancre);
     return () => {
+      document.removeEventListener("click", ancre);
       gsap.ticker.remove(raf);
       lenis?.destroy();
       lenis = null;

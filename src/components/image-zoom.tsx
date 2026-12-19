@@ -48,8 +48,8 @@ export function ImageZoom() {
       ref={dialog}
       data-lenis-prevent
       onClick={() => dialog.current?.close()}
-      onClose={() => { setImg(null); setZ(1); }}
-      className="m-0 h-dvh max-h-none w-dvw max-w-none cursor-zoom-out overflow-hidden border-0 bg-background p-4 pt-12 text-foreground backdrop:bg-transparent sm:p-8 sm:pt-14"
+      onClose={() => setZ(1)} // l'image reste le temps du fondu de fermeture
+      className="m-0 h-dvh max-h-none w-dvw max-w-none cursor-zoom-out overflow-hidden border-0 bg-background p-4 pt-12 text-foreground backdrop:bg-transparent sm:p-8 sm:pt-14 opacity-0 scale-[0.985] transition-[opacity,scale,display,overlay] transition-discrete duration-200 ease-out open:opacity-100 open:scale-100 open:duration-300 starting:open:opacity-0 starting:open:scale-[0.985] motion-reduce:scale-100 motion-reduce:starting:open:scale-100"
     >
       <button type="button" className="absolute right-4 top-3 z-10 text-lg font-semibold tracking-tight outline-none focus-visible:underline sm:right-6">
         fermer
@@ -82,6 +82,7 @@ export function ImageZoom() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
           <img
+            key={img.src} // une autre image : un élément neuf, l'ancienne ne reste pas affichée
             src={img.src}
             alt={img.alt}
             draggable={false}
