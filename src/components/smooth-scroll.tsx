@@ -45,7 +45,14 @@ export function SmoothScroll() {
       scrollToElement(cible, 0); // la marge au-dessus est déjà dans la page (scroll-mt)
     };
     document.addEventListener("click", ancre);
+    // Barre de défilement attrapée (ou touches du clavier) pendant que la page glisse encore : Lenis ramenait la page
+    // en arrière à chaque image. Dès que la page n'est plus là où Lenis l'a posée, on arrête le glissement sur place.
+    const reprise = () => {
+      if (lenis?.isScrolling === "smooth" && Math.abs(window.scrollY - lenis.animatedScroll) > 2) lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+    };
+    window.addEventListener("scroll", reprise, { passive: true });
     return () => {
+      window.removeEventListener("scroll", reprise);
       document.removeEventListener("click", ancre);
       gsap.ticker.remove(raf);
       lenis?.destroy();
