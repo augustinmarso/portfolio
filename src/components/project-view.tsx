@@ -36,8 +36,10 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
   const video = project.video;
   // vidéo en boucle placée après la 1re planche (comme sur Behance) plutôt qu'en tête
   const boucleApres1 = project.slug === "porte-cle-jeton-de-caddie";
-  // De passager à équipier : le voilier en 3D au-dessus de la vidéo du téléphone, pas en dessous
-  const boucleDessus = project.slug === "de-passager-a-equipier";
+  // De passager à équipier : le téléphone d'abord, accroché bien plus longtemps (sa vidéo dure plus d'une minute),
+  // le voilier en 3D n'arrive qu'ensuite (demande d'Augustin du 19/12/2026). En largeurs d'écran (vw) : les planches
+  // grandissent avec la largeur, la piste garde ainsi la même part de la page (≈ la moitié) sur tous les écrans.
+  const piste = project.slug === "de-passager-a-equipier" ? "md:min-h-[600vw]" : "md:min-h-[260dvh]";
   // KAI : le film des essais de chaleur va dans le processus (étape 4, « éprouver »), pas dans la colonne de côté
   const videoDedans = project.slug === "kai";
   // Mémoire « La société de jeux » : ses 17 doubles pages en image sont remplacées par le mémoire
@@ -375,20 +377,15 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
 
           {/* Exception : le téléphone sous le texte ; une fois apparu, il reste fixe pendant le défilement. */}
           {/* Avec une vidéo 3D en dessous : le téléphone reste accroché le long d'une piste haute (≈ 2 écrans
-              de défilement) ; la vidéo 3D n'arrive qu'à la fin de cette piste, puis reste accrochée à son tour. */}
-          {video && project.boucle && boucleDessus && (
-            <figure className="mt-12">
-              <BoucleVideo video={project.boucle} label={`${project.title} ${tr("en 3D")}`} />
-            </figure>
-          )}
+              de défilement, la moitié de la page pour De passager à équipier) ; la vidéo 3D n'arrive qu'à la fin de cette piste, puis reste accrochée à son tour. */}
           {video && !videoDedans && (
-            <div className={cn("mt-12", project.boucle && !boucleDessus && "md:min-h-[260dvh]")}>
+            <div className={cn("mt-12", project.boucle && piste)}>
               <figure className="md:sticky md:top-[84px]">
                 <VideoPlayer src={video.src} poster={video.poster} label={`${tr("Vidéo de présentation")} : ${project.title}`} phone={video.src.endsWith("/de-passager-a-equipier.mp4") || video.src.endsWith("/ludilove.mp4")} />
               </figure>
             </div>
           )}
-          {video && project.boucle && !boucleDessus && (
+          {video && project.boucle && (
             <figure className="mt-12 md:sticky md:top-[84px]">
               <BoucleVideo video={project.boucle} label={`${project.title} ${tr("en 3D")}`} />
             </figure>
