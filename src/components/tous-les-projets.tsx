@@ -2,7 +2,7 @@
 
 import { loc, t } from "@/lib/i18n";
 import { useLang } from "@/lib/use-lang";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { asset, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,9 @@ const hd = (p: Project) => {
 // de côté (celui du milieu en entier, ses voisins plus petits de chaque côté) ; en bas, un petit rond par projet,
 // celui où l'on est mis en avant, pour savoir où on en est. On défile au doigt, à la molette, aux flèches,
 // ou en touchant un petit rond ; le gros rond du milieu (ou Entrée) ouvre le projet ; Échap ou × ferme.
-export function TousLesProjets({ projects, onClose }: { projects: Project[]; onClose: () => void }) {
+export function TousLesProjets({ projects: liste, onClose }: { projects: Project[]; onClose: () => void }) {
+  // du plus récent au plus ancien : la liste retournée, puis rangée par année (le tri garde l'ordre à année égale)
+  const projects = useMemo(() => [...liste].reverse().sort((a, b) => (Number(b.text?.year) || 0) - (Number(a.text?.year) || 0)), [liste]);
   const router = useRouter();
   const piste = useRef<HTMLDivElement>(null); // les gros ronds
   const petits = useRef<HTMLDivElement>(null); // les petits ronds
