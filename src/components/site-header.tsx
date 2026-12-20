@@ -4,16 +4,14 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { SiteNav, type NavHref } from "@/components/site-nav";
 import { LangSwitch } from "@/components/lang-switch";
-import { loc, t } from "@/lib/i18n";
+import { loc } from "@/lib/i18n";
 import { pageCv } from "@/lib/pages";
-import { asset } from "@/lib/projects";
 import { useLang } from "@/lib/use-lang";
 
 // accueil, sur téléphone : le nom quitte la barre (il est en long sur le côté), les onglets restent seuls sur la ligne
 function Bar({ active, milieu = false }: { active: NavHref; milieu?: boolean }) {
   const lang = useLang();
   const stage = pageCv(lang).sections[0].items[0]; // « stage recherché » : première ligne de cv.json
-  const lien = "underline underline-offset-4 hover:text-foreground";
   return (
     <>
       {/* data-melange : sur l'accueil, le clic remet les ronds au hasard */}
@@ -26,11 +24,9 @@ function Bar({ active, milieu = false }: { active: NavHref; milieu?: boolean }) 
         <SiteNav active={active} />
         <LangSwitch />
       </div>
-      {/* Stage recherché : dates de cv.json, CV en un clic, contact. Accueil sur ordinateur : la ligne est dans le plateau, sur deux cases au hasard. */}
+      {/* Stage recherché : dates de cv.json. Accueil sur ordinateur : la ligne est dans le plateau, sur deux cases au hasard. */}
       <p className={cn("basis-full text-sm lowercase text-muted-foreground", active === "/" && "sm:hidden")}>
-        {stage.what} · {stage.when} ·{" "}
-        <a href={asset("/CV-Augustin-Marsollier.pdf")} download className={lien}>cv (pdf)</a> ·{" "}
-        <Link href={loc(lang, "/contact")} className={lien}>{t(lang, "contact")}</Link>
+        {stage.what} · {stage.when}
       </p>
     </>
   );

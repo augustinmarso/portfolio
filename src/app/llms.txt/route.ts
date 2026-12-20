@@ -13,7 +13,7 @@ export function GET() {
 
 > ${SITE_DESCRIPTION}
 
-Augustin Marsollier est designer objet et service. Il étudie en DSAA Design Produit à l'ENSAAMA (Paris, 2026-2027), après un DN MADE mention Objet / Service à l'ENSAAMA (2023-2026) et un bac STD2A à l'ESAAT de Roubaix. Il cherche un stage en design produit d'avril à juin 2027.
+Augustin Marsollier est designer objet et service. Il étudie en DSAA Design Produit à l'ENSAAMA (Paris, 2026-2027), après un DN MADE mention Objet / Service à l'ENSAAMA (2023-2026) et un bac STD2A à l'ESAAT de Roubaix. Il cherche un stage en design industriel d'avril à juin 2027.
 
 ## Pages
 
