@@ -3459,6 +3459,12 @@
         "sm": "/projects/montre-aiguilles-en-chaine/10-sm.webp",
         "width": 2000,
         "height": 1414
+      },
+      {
+        "src": "/projects/montre-aiguilles-en-chaine/poignet.webp",
+        "sm": "/projects/montre-aiguilles-en-chaine/poignet-sm.webp",
+        "width": 2000,
+        "height": 777
       }
     ]
   },
