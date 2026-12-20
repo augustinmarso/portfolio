@@ -8,6 +8,7 @@ import { DIRECTIONS, deplace, depart, grille, resserre, separe, type Direction }
 import { cn } from "@/lib/utils";
 import { loc, t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/use-lang";
+import { pageCv } from "@/lib/pages";
 import { TousLesProjets } from "@/components/tous-les-projets";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
@@ -121,7 +122,7 @@ function MiniCercle({ projects }: { projects: Project[] }) {
 // une fenêtre un moment plus petite n'efface pas l'ordre de la grande
 // aide : la première des deux cases du mode d'emploi ; vague : retard (ms) de chaque rond quand la grille change de taille
 type Etat = { cols: number; rows: number; cases: number[]; aide: number; vague?: number[] };
-const cle = (cols: number, rows: number) => `plateau-v7-${cols}x${rows}`; // v7 : « tout voir » dans le coin en haut à gauche
+const cle = (cols: number, rows: number) => `plateau-v8-${cols}x${rows}`; // v8 : deux cases de plus gardées libres pour la ligne « stage »
 const relu = (cols: number, rows: number, n: number): Pick<Etat, "cases" | "aide"> | null => {
   try {
     const lu = JSON.parse(sessionStorage.getItem(cle(cols, rows)) ?? "null") as Pick<Etat, "cases" | "aide"> | null;
@@ -163,12 +164,23 @@ type Piece = { cle: string; titre: string; p?: Project; href: (d: Direction) => 
 // Placement tiré au hasard : « am » (dernière pastille) au milieu, ses quatre pages à portée ; « tout voir » (l'avant-dernière)
 // dans le coin en haut à gauche, loin de « am » (demande d'Augustin) ; le mode d'emploi sur deux cases côte à côte,
 // ni celle de « am » ni le coin ; les autres ronds ailleurs (ils pourront le recouvrir ensuite)
+// la ligne « stage recherché » : deux autres cases côte à côte, déduites de la place du mode d'emploi
+// (même hasard, rien de plus à garder en mémoire) ; -1 : pas de place
+const stageDe = (aide: number, cols: number, rows: number) => {
+  const centre = Math.floor(rows / 2) * cols + Math.floor(cols / 2);
+  const paires = Array.from({ length: cols * rows }, (_, c) => c).filter((c) => c % cols < cols - 1 && c !== centre && c + 1 !== centre && c !== 0 && Math.abs(c - aide) > 1);
+  return paires.length ? paires[(aide * 7 + 3) % paires.length] : -1;
+};
+
 function tirage(cols: number, rows: number, m: number) {
   const centre = Math.floor(rows / 2) * cols + Math.floor(cols / 2), coin = 0;
   const toutes = Array.from({ length: cols * rows }, (_, c) => c);
   const paires = toutes.filter((c) => c % cols < cols - 1 && c !== centre && c + 1 !== centre && c !== coin);
   const aide = paires[Math.floor(Math.random() * paires.length)];
-  const libres = toutes.filter((c) => c !== centre && c !== coin && c !== aide && c !== aide + 1);
+  const stage = stageDe(aide, cols, rows);
+  const sansAide = toutes.filter((c) => c !== centre && c !== coin && c !== aide && c !== aide + 1);
+  const sansStage = sansAide.filter((c) => c !== stage && c !== stage + 1);
+  const libres = sansStage.length >= m - 2 ? sansStage : sansAide; // grille trop pleine : les ronds peuvent couvrir la ligne « stage »
   const autres = depart(m - 2, libres.length).map((k) => libres[k]);
   return { aide, cases: [...autres, coin, centre] };
 }
@@ -324,6 +336,8 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
     }, 560);
   };
 
+  const stage = etat ? stageDe(etat.aide, etat.cols, etat.rows) : -1;
+  const offre = pageCv(lang).sections[0].items[0];
   return (
     <div
       ref={zone}
@@ -351,6 +365,19 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
           >
             {AIDE.map((txt) => <span key={txt} data-aide>{tr(txt)}</span>)}
           </span>
+          {/* le stage recherché (première ligne de cv.json), posé de la même façon sur deux autres cases ; ses liens restent cliquables */}
+          {stage >= 0 && (
+            <span
+              className="pointer-events-none absolute left-0 top-0 grid place-content-center gap-1 p-[2%] text-center text-sm font-semibold lowercase leading-tight text-muted-foreground"
+              style={{ width: `${200 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${((stage % etat.cols) * 100) / 2}%, ${Math.floor(stage / etat.cols) * 100}%)` }}
+            >
+              <span>{offre.what} · {offre.when}</span>
+              <span className="pointer-events-auto">
+                <a href={asset("/CV-Augustin-Marsollier.pdf")} download className="underline underline-offset-4 hover:text-foreground">cv (pdf)</a> ·{" "}
+                <Link href={loc(lang, "/contact")} className="underline underline-offset-4 hover:text-foreground">{tr("contact")}</Link>
+              </span>
+            </span>
+          )}
           {source && cibles.map(({ dir, col, row, libre }, k) => {
             const [ux, uy] = DIRECTIONS[dir];
             const dessus = fixe || source.i === AM; // au-dessus du rond voisin, pour qu'on lise « open » ou la page même sur une case prise
