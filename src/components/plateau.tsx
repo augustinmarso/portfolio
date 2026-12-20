@@ -369,9 +369,10 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
           {stage >= 0 && (
             <span
               className="pointer-events-none absolute left-0 top-0 grid place-content-center gap-1 p-[2%] text-center text-sm font-semibold lowercase leading-tight text-muted-foreground"
-              style={{ width: `${200 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${((stage % etat.cols) * 100) / 2}%, ${Math.floor(stage / etat.cols) * 100}%)` }}
+              // deux lignes, pas plus (demande d'Augustin) : le texte rétrécit avec la grille pour tenir dans ses deux cases
+              style={{ fontSize: `min(0.875rem, ${8.5 / etat.cols}cqw)`, width: `${200 / etat.cols}%`, height: `${100 / etat.rows}%`, transform: `translate(${((stage % etat.cols) * 100) / 2}%, ${Math.floor(stage / etat.cols) * 100}%)` }}
             >
-              <span>{offre.what} · {offre.when}</span>
+              <span className="whitespace-nowrap">{offre.what} · {offre.when}</span>
               <span className="pointer-events-auto">
                 <a href={asset("/CV-Augustin-Marsollier.pdf")} download className="underline underline-offset-4 hover:text-foreground">cv (pdf)</a> ·{" "}
                 <Link href={loc(lang, "/contact")} className="underline underline-offset-4 hover:text-foreground">{tr("contact")}</Link>
