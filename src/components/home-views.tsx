@@ -24,7 +24,8 @@ const NOM_TAG: Record<string, string> = { jeu: "jeux" };
 const tagsDe = (projects: Project[]) => {
   const n = new Map<string, number>();
   projects.forEach((p) => p.text?.themes.forEach((t) => n.set(t, (n.get(t) ?? 0) + 1)));
-  return [...n].filter(([t]) => TAGS.includes(t)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr")).map(([t]) => t);
+  // « jeux » toujours en premier (demande d'Augustin), puis du plus fourni au moins fourni
+  return [...n].filter(([t]) => TAGS.includes(t)).sort((a, b) => +(b[0] === "jeu") - +(a[0] === "jeu") || b[1] - a[1] || a[0].localeCompare(b[0], "fr")).map(([t]) => t);
 };
 
 type View = "canvas" | "arborescence" | "cercle" | "plateau";
