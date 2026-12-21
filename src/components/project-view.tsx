@@ -216,7 +216,7 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
   return (
     <main className="w-full px-4 pb-16 pt-4 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([structured, fil]) }} />
-      <SiteHeader active={null} />
+      <SiteHeader active={null} retour />
 
       <section className={cn("grid gap-x-16 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:pt-4 lg:gap-x-28", !text?.accroche && "gap-y-10")}>
         {/* la grande phrase du projet : juste au-dessus des images, avant tous les textes (en tête sur téléphone) */}
