@@ -38,7 +38,7 @@ export function CvPage({ lang }: { lang: Lang }) {
             alt="Augustin Marsollier"
             width={480}
             height={480}
-            className="w-36 rounded-sm object-cover sm:w-44 print:col-start-1 print:row-span-4 print:row-start-1 print:size-[30mm]"
+            className="hidden w-36 rounded-sm object-cover sm:w-44 print:block print:col-start-1 print:row-span-4 print:row-start-1 print:size-[30mm]"
           />
           <p className="hidden font-bold leading-none tracking-[-0.05em] print:col-start-2 print:block print:text-[24pt]">augustin marsollier</p>
           <p className="print:col-start-2">
