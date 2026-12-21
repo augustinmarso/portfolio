@@ -13,6 +13,9 @@ const LINKS = [
   { href: "/contact", label: "contact" },
 ] as const;
 
+// pages masquées pour l'instant (demande d'Augustin) : elles existent toujours, vider la liste les remet au menu
+const MASQUEES: string[] = ["/processus", "/pourquoi"];
+
 export type NavHref = (typeof LINKS)[number]["href"] | null;
 
 // Navigation en minuscules, l'onglet actif en noir, les autres en gris.
@@ -20,7 +23,7 @@ export function SiteNav({ active }: { active: NavHref }) {
   const lang = useLang();
   return (
     <nav className="flex gap-x-3 text-base sm:flex-wrap sm:gap-x-5 sm:gap-y-1 sm:text-lg font-semibold tracking-tight">
-      {LINKS.map((l) => {
+      {LINKS.filter((l) => !MASQUEES.includes(l.href)).map((l) => {
         const props = {
           "aria-current": l.href === active ? ("page" as const) : undefined,
           className: cn("transition-colors", l.href === active ? "text-foreground" : "text-muted-foreground hover:text-foreground"),

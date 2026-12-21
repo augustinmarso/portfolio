@@ -19,8 +19,6 @@ Augustin Marsollier est designer objet et service. Il étudie en DSAA Design Pro
 
 - [Accueil, tous les projets](${absolute("/")})
 - [CV](${absolute("/cv/")})
-- [Démarche de projet](${absolute("/processus/")})
-- [Pourquoi le design](${absolute("/pourquoi/")})
 - [Contact](${absolute("/contact/")})
 - [English version](${absolute("/en/")})
 

@@ -155,8 +155,9 @@ const TOUCHES: Record<string, Direction> = { ArrowUp: "haut", ArrowDown: "bas", 
 // un rond de plus que les projets : « am » (le logo du site), qu'on tire vers une page du site, une par direction
 const PAGES: Record<Direction, { href: string; label: string }> = {
   gauche: { href: "/cv", label: "cv" },
-  droite: { href: "/pourquoi", label: "pourquoi" },
-  haut: { href: "/processus", label: "processus" },
+  // processus et pourquoi masquées pour l'instant : à droite le cv, en haut contact (avant : "/pourquoi" et "/processus")
+  droite: { href: "/cv", label: "cv" },
+  haut: { href: "/contact", label: "contact" },
   bas: { href: "/contact", label: "contact" },
 };
 type Piece = { cle: string; titre: string; p?: Project; href: (d: Direction) => string };
@@ -468,7 +469,7 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
                     i === TOUT
                       ? tr("tout voir : cliquer pour voir tous les projets en grand")
                       : !p
-                      ? tr("augustin marsollier : le glisser à gauche pour le cv, à droite pour pourquoi, en haut pour processus, en bas pour contact (au clavier : les flèches)")
+                      ? tr("augustin marsollier : le glisser à gauche ou à droite pour le cv, en haut ou en bas pour contact (au clavier : les flèches)")
                       : `${p.title} : ${tr("le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)")}`
                   }
                   onClick={(e) => {
@@ -717,7 +718,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               prefetch={false}
               aria-label={
                 am
-                  ? t(lang, "augustin marsollier : le glisser à droite pour pourquoi, en haut pour processus, en bas pour contact")
+                  ? t(lang, "augustin marsollier : le glisser à droite pour le cv, en haut ou en bas pour contact")
                   : q.titre
               }
               tabIndex={cache ? -1 : undefined}
