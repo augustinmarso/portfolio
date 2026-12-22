@@ -21,7 +21,7 @@ const hd = (p: Project) => {
 const JOUR = "--background:#fff;--foreground:#202124;--muted-foreground:#5f6368;--border:#dadce0";
 const NUIT = "--background:#000;--foreground:#dfdedb;--muted-foreground:#a09c97;--border:#3c4043";
 
-// typo du jeu (celle du score) dans toute la vue, à la place de la Scoutie du site ; elle n'a qu'une graisse
+// typo du jeu (celle du score), pour le jeu et ses textes ; l'en-tête et la grille gardent la Scoutie du site
 const POLICE = '"Press Start 2P",monospace';
 const TROUVE = "dino-trouve";
 
@@ -40,7 +40,7 @@ export function Dinosaure({ projects, people }: { projects: Project[]; people: b
   }, []);
   return (
     <>
-      <style>{`html.ostensoir{${nuit ? NUIT : JOUR}}[data-decor]{display:none!important}body,body .font-mono{font-family:${POLICE};font-synthesis:none;letter-spacing:0}body [class*=tracking-]{letter-spacing:0}`}</style>
+      <style>{`html.ostensoir{${nuit ? NUIT : JOUR}}[data-decor]{display:none!important}`}</style>
       <div ref={page} tabIndex={-1} className="fixed inset-x-0 bottom-0 top-12 overflow-y-auto overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 sm:top-[52px]">
         <Jeu projects={projects} lang={lang} page={page} onNuit={setNuit} onProjet={percute} trouve={trouve} />
         {trouve && <Fil projects={projects} people={people} lang={lang} />}
@@ -130,8 +130,8 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
       // au doigt : pendant la partie, toucher n'importe où fait sauter ; sinon la page défile normalement
       onPointerDown={(e) => { if (etat === "jeu" && e.button === 0) jeu.current?.saute(); }}
       onPointerUp={() => jeu.current?.lache()}
-      className={cn("flex min-h-[380px] flex-col items-center overflow-hidden pl-10 pr-4 pt-14 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
-      style={trouve ? { minHeight: 460 } : { minHeight: "100%" }} // la grille monte sous le jeu une fois trouvée
+      className={cn("flex min-h-[380px] flex-col items-center overflow-hidden pl-10 pr-4 pt-8 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
+      style={{ minHeight: trouve ? 460 : "100%", fontFamily: POLICE, fontSynthesis: "none" }} // la grille monte sous le jeu une fois trouvée
     >
       <canvas
         ref={toile}
@@ -191,7 +191,7 @@ function Fil({ projects, people, lang }: { projects: Project[]; people: boolean;
   return (
     <div className="grid grid-cols-1 items-start gap-x-8 pb-24 pl-10 pr-2 duration-700 animate-in fade-in slide-in-from-bottom-8 motion-reduce:animate-none sm:px-20 lg:px-8 lg:[@media(hover:hover)]:grid-cols-[minmax(0,1fr)_minmax(0,620px)_minmax(0,1fr)]">
       <div aria-hidden className="contents">
-        <p key={vu} className={cn(cote, "text-balance text-right text-xl leading-snug xl:text-2xl")}>{p?.title}</p>
+        <p key={vu} className={cn(cote, "text-balance text-right text-2xl font-semibold leading-tight tracking-tight xl:text-3xl")}>{p?.title}</p>
       </div>
       <ol aria-label={t(lang, "tous les projets")} onPointerLeave={() => setVu(null)} className="mx-auto grid w-full max-w-[620px] grid-cols-3 gap-1">
         {projects.map((p, i) => (
@@ -220,14 +220,14 @@ function Fil({ projects, people, lang }: { projects: Project[]; people: boolean;
                   />
                 )}
               </span>
-              <span className="block pb-3 pt-1.5 text-[10px] leading-snug sm:text-xs lg:[@media(hover:hover)]:sr-only">{p.title}</span>
+              <span className="block pb-3 pt-1.5 text-xs font-semibold leading-tight sm:text-sm lg:[@media(hover:hover)]:sr-only">{p.title}</span>
             </Link>
           </li>
         ))}
       </ol>
       <div aria-hidden className="contents">
-        <p key={vu} className={cn(cote, "text-xs leading-relaxed text-muted-foreground")}>
-          {p?.text?.year && <span className="block text-base text-foreground">{p.text.year}</span>}
+        <p key={vu} className={cn(cote, "text-sm text-muted-foreground")}>
+          {p?.text?.year && <span className="block text-lg font-semibold text-foreground">{p.text.year}</span>}
           {p?.text?.themes?.map((x) => t(lang, x)).join(" · ")}
         </p>
       </div>
