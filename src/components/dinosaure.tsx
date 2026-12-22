@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { asset, type Project } from "@/lib/projects";
 import { BoutonsTags, tagsDe } from "@/components/boutons-tags";
-import { HAUTEUR, LARGEUR, Trex, type Cactus, type Etat } from "@/lib/trex";
+import { HAUTEUR, LARGEUR, Trex, type Cactus, type Etat, type Perso } from "@/lib/trex";
 import { loc, t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
@@ -68,9 +68,20 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
     [projects]
   );
   const depart = useRef(cactus);
+  // on commence avec le dinosaure ; la petite phrase sous le jeu fait venir le pélican, gardé pendant la visite
+  const [perso, setPerso] = useState<Perso>(() => { try { return sessionStorage.getItem("jeu-perso") === "pelican" ? "pelican" : "dinosaure"; } catch { return "dinosaure"; } });
+  const persoDepart = useRef(perso);
+  const change = () => {
+    const x: Perso = perso === "pelican" ? "dinosaure" : "pelican";
+    setPerso(x);
+    jeu.current?.incarne(x);
+    page.current?.focus({ preventScroll: true }); // la barre d'espace relance le jeu, pas la phrase
+    try { sessionStorage.setItem("jeu-perso", x); } catch {}
+  };
+  const pelican = perso === "pelican";
 
   useEffect(() => {
-    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); if (x) onProjet(x); }, nuit: onNuit });
+    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); if (x) onProjet(x); }, nuit: onNuit }, persoDepart.current);
     jeu.current = g;
     page.current?.focus({ preventScroll: true });
 
@@ -150,7 +161,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
   return (
     <section
       ref={zone}
-      aria-label={t(lang, "Jeu du pélican : chaque cactus est un projet")}
+      aria-label={t(lang, "Jeu du dinosaure : chaque cactus est un projet")}
       // au doigt : pendant la partie, toucher n'importe où fait sauter ; sinon la page défile normalement
       onPointerDown={(e) => { if (etat === "jeu" && e.button === 0) jeu.current?.saute(); }}
       onPointerUp={() => jeu.current?.lache()}
@@ -160,7 +171,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
       <canvas
         ref={toile}
         role="img"
-        aria-label={t(lang, "Pélican en pixels qui court et saute par-dessus les projets")}
+        aria-label={t(lang, pelican ? "Pélican en pixels qui court et saute par-dessus les projets" : "Dinosaure en pixels qui court et saute par-dessus les projets")}
         onClick={() => { if (etat !== "jeu") jeu.current?.saute(); }}
         className="shrink-0 cursor-pointer"
         style={{ width: largeur, height: HAUTEUR }}
@@ -189,9 +200,14 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
           <p className="mb-4 text-pretty sm:mb-6">{t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens.")}</p>
           <h3 className="text-foreground">
             <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer")}</span>
-            <span className="hidden [@media(hover:none)]:inline">{t(lang, "Touche le pélican pour jouer")}</span>
+            <span className="hidden [@media(hover:none)]:inline">{t(lang, pelican ? "Touche le pélican pour jouer" : "Touche le dinosaure pour jouer")}</span>
           </h3>
-          <p className="mt-3 text-[9px] sm:text-[10px]">{t(lang, "Le pélican, c'est mon animal préféré.")}</p>
+          <p className="mt-1 text-[9px] sm:text-[10px]">
+            {pelican && <>{t(lang, "Ce n'est pas un dinosaure, c'est un pélican.")} </>}
+            <button type="button" disabled={lance} onClick={change} className="cursor-pointer py-2.5 text-left underline underline-offset-4 hover:text-foreground">
+              {t(lang, pelican ? "Revoir le dinosaure" : "Le pélican est mon animal fétiche")}
+            </button>
+          </p>
         </div>
       )}
     </section>

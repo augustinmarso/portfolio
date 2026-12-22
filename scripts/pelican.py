@@ -60,7 +60,7 @@ def pose_dans(im, x0, lignes, largeur):
     for x, y, _ in cases: bloc(x, y, clair, 4)  # le liseré clair de Chrome
     for x, y, c in cases: bloc(x, y, gris if c == "#" else blanc)
 
-PLANCHE = "public/dino/planche.png"
+PLANCHE = "public/dino/pelican.png"
 im = Image.open(PLANCHE).convert("RGBA")
 X = 1678
 for i, (l, o) in enumerate([(CORPS + DEBOUT, "ouvert"), (CORPS + DEBOUT, "ferme"), (CORPS + PAS_1, "ouvert"), (CORPS + PAS_2, "ouvert"), (CORPS + DEBOUT, "choc"), (CORPS + DEBOUT, "choc")]):
