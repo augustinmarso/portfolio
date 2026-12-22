@@ -1,10 +1,11 @@
 // Le jeu du dinosaure de Chrome, porté depuis Chromium (components/neterror/resources/offline.js).
 // Copyright 2014 The Chromium Authors, licence BSD : public/dino/LICENSE.txt.
-// Mêmes constantes, mêmes sons, même planche d'images, où un pélican remplace le dinosaure (scripts/pelican.py). Une seule différence de règle : chaque cactus est un projet
+// Mêmes constantes, mêmes sons, même planche d'images ; un pélican peut remplacer le dinosaure (pelican.png, dessiné par scripts/pelican.py). Une seule différence de règle : chaque cactus est un projet
 // détouré (public/projects/<slug>/dino.webp, tailles dans src/data/dino.json), tiré dans un paquet mélangé
 // pour que tous passent avant qu'un projet revienne.
 
 export type Cactus = { slug: string; src: string; w: number; h: number };
+export type Perso = "dinosaure" | "pelican";
 export type Etat = "attente" | "jeu" | "pause" | "perdu";
 // touche : le projet percuté, ou null pour un ptérodactyle
 export type Rappels = { etat: (e: Etat, touche: string | null) => void; nuit: (n: boolean) => void };
@@ -38,9 +39,11 @@ const IMAGES = {
   baisse: { x: [264, 323], ms: 125 }, perdu: { x: [220], ms: MS },
 };
 const PHASES = [140, 120, 100, 60, 40, 20, 0];
-// pélican : tête, bec, poche, cou, corps, pattes
-const B_DEBOUT: Boite[] = [[18, 1, 16, 8], [24, 7, 18, 10], [26, 17, 12, 4], [18, 9, 6, 12], [1, 22, 24, 12], [10, 34, 13, 10]];
-const B_BAISSE: Boite[] = [[1, 23, 55, 20]];
+const B_DEBOUT: Record<Perso, Boite[]> = {
+  dinosaure: [[22, 0, 17, 16], [1, 18, 30, 9], [10, 35, 14, 8], [1, 24, 29, 5], [5, 30, 21, 4], [9, 34, 15, 4]],
+  pelican: [[18, 1, 16, 8], [24, 7, 18, 10], [26, 17, 12, 4], [18, 9, 6, 12], [1, 22, 24, 12], [10, 34, 13, 10]], // tête, bec, poche, cou, corps, pattes
+};
+const B_BAISSE: Record<Perso, Boite[]> = { dinosaure: [[1, 18, 55, 25]], pelican: [[1, 23, 55, 20]] };
 const B_OISEAU: Boite[] = [[15, 15, 16, 5], [18, 21, 24, 6], [2, 14, 4, 3], [6, 10, 4, 7], [10, 8, 6, 9]];
 
 const hasard = (a: number, b: number) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -69,6 +72,7 @@ export class Trex {
   private ctx: CanvasRenderingContext2D;
   private jour!: CanvasImageSource;
   private noir!: CanvasImageSource; // la même planche en négatif, pour la nuit (les projets gardent leurs couleurs)
+  private planches: Partial<Record<Perso, { jour: CanvasImageSource; noir: CanvasImageSource }>> = {};
   private paquet: Cactus[] = [];
   private images = new Map<string, { img: HTMLImageElement; boites: Boite[] }>();
   private raf = 0;
@@ -96,14 +100,18 @@ export class Trex {
   // dinosaure
   private d = { x: 0, y: C.SOL_DINO, v: 0, saute: false, baisse: false, chute: false, mini: false, sauts: 0, anim: "attente" as keyof typeof IMAGES, i: 0, t: 0, cligne: 0 };
 
-  constructor(private canvas: HTMLCanvasElement, private base: string, private cactus: Cactus[], private rappels: Rappels) {
+  constructor(private canvas: HTMLCanvasElement, private base: string, private cactus: Cactus[], private rappels: Rappels, private perso: Perso = "dinosaure") {
     this.ctx = canvas.getContext("2d")!;
     try { this.record = Number(localStorage.getItem(RECORD)) || 0; } catch {}
     this.d.cligne = performance.now() + Math.random() * 7000;
+    for (const p of ["dinosaure", "pelican"] as const) this.planche(p);
+    this.charge(cactus);
+  }
+
+  private planche(p: Perso) {
     const s = new Image();
     s.onload = () => {
       if (this.mort) return;
-      this.jour = s;
       const c = document.createElement("canvas");
       c.width = s.naturalWidth; c.height = s.naturalHeight;
       const x = c.getContext("2d")!;
@@ -113,13 +121,20 @@ export class Trex {
         x.globalCompositeOperation = "difference"; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
         x.globalCompositeOperation = "destination-in"; x.drawImage(s, 0, 0);
       }
-      this.noir = c;
-      this.pret = true;
-      this.boucle(performance.now());
+      this.planches[p] = { jour: s, noir: c };
+      if (p === this.perso) this.habille();
     };
-    s.src = `${base}/dino/planche.png`;
-    this.charge(cactus);
+    s.src = `${this.base}/dino/${p === "pelican" ? "pelican" : "sprite"}.png`;
   }
+  private habille() {
+    const p = this.planches[this.perso];
+    if (!p) return; // pas encore chargée : elle s'habille en arrivant
+    this.jour = p.jour; this.noir = p.noir;
+    if (this.pret) this.dessine();
+    else { this.pret = true; this.boucle(performance.now()); }
+  }
+  // le personnage : le dinosaure de Chrome ou le pélican
+  incarne(p: Perso) { if (p !== this.perso) { this.perso = p; this.habille(); } }
 
   // projets en jeu (la ligne des années peut en retirer)
   charge(cactus: Cactus[]) {
@@ -313,7 +328,7 @@ export class Trex {
   private collision(o: Obstacle) {
     const d = this.d;
     if (o.x > d.x + C.DINO_W_BAISSE) return false;
-    for (const a of d.baisse ? B_BAISSE : B_DEBOUT)
+    for (const a of (d.baisse ? B_BAISSE : B_DEBOUT)[this.perso])
       for (const b of o.boites)
         if (croise([a[0] + d.x + 1, a[1] + d.y + 1, a[2], a[3]], [b[0] + o.x + 1, b[1] + o.y + 1, b[2] - 1, b[3]])) return true;
     return false;
