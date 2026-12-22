@@ -19,10 +19,10 @@ const MASQUEES: string[] = ["/processus", "/pourquoi"];
 export type NavHref = (typeof LINKS)[number]["href"] | null;
 
 // Navigation en minuscules, l'onglet actif en noir, les autres en gris.
-export function SiteNav({ active, className }: { active: NavHref; className?: string }) {
+export function SiteNav({ active }: { active: NavHref }) {
   const lang = useLang();
   return (
-    <nav className={cn("flex gap-x-3 text-base sm:flex-wrap sm:gap-x-5 sm:gap-y-1 sm:text-lg font-semibold tracking-tight", className)}>
+    <nav className="flex gap-x-2 text-[clamp(12px,3.6vw,15px)] sm:flex-wrap sm:gap-x-5 sm:gap-y-1 sm:text-lg font-semibold tracking-tight">
       {LINKS.filter((l) => !MASQUEES.includes(l.href)).map((l) => {
         const props = {
           "aria-current": l.href === active ? ("page" as const) : undefined,
