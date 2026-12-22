@@ -94,8 +94,8 @@ export function Plateau({ projects, people = false, tag = null, className }: { p
 
 // le rond « vidéos » : un bouton lecture, seulement au trait (demande d'Augustin)
 const RondVideo = () => (
-  <span className="grid size-full place-content-center rounded-full border-[1.5px] border-foreground bg-background text-foreground">
-    <Play aria-hidden strokeWidth={1.5} className="[&_*]:[vector-effect:non-scaling-stroke] size-[clamp(1.75rem,3vw,3.5rem)] translate-x-[8%] max-sm:size-14" />
+  <span className="grid size-full place-content-center rounded-full border-[3px] border-foreground bg-background text-foreground">
+    <Play aria-hidden strokeWidth={3} className="[&_*]:[vector-effect:non-scaling-stroke] size-[clamp(1.75rem,3vw,3.5rem)] translate-x-[8%] max-sm:size-14" />
   </span>
 );
 
