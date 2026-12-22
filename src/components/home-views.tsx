@@ -42,12 +42,12 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
     const r = requestAnimationFrame(() => setMilieu(document.getElementById("barre-milieu")));
     return () => cancelAnimationFrame(r);
   }, []);
-  // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence, ?vue=dinosaure le jeu. Lu après l'hydratation :
+  // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence, ?vue=dinosaure le jeu, ?vue=plateau le plateau. Lu après l'hydratation :
   // la page est exportée en statique, l'adresse n'est connue que dans le navigateur.
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get("vue");
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setView(v === "arborescence" || v === "dinosaure" ? v : versVue(vueDuJour(accueil, aujourdhui())));
+    setView(v === "arborescence" || v === "dinosaure" || v === "plateau" ? v : versVue(vueDuJour(accueil, aujourdhui())));
   }, [accueil]);
 
   // Période choisie sur la ligne des années (toutes au départ).
@@ -78,6 +78,8 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
   return (
     <>
       {hideCss && <style>{hideCss}</style>}
+      {/* ici et pas dans Dinosaure, chargé après coup : la page exportée est blanche tout de suite, sans éclair beige */}
+      {view === "dinosaure" && <style>{"html.ostensoir{--background:#fff;--foreground:#202124;--muted-foreground:#5f6368;--border:#dadce0}[data-decor]{display:none!important}"}</style>}
       {view === "canvas" ? (
         <InfiniteCanvas projects={projects} people={people} />
       ) : view === "cercle" ? (
