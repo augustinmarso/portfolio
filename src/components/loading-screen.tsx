@@ -41,7 +41,7 @@ function Jeu() {
 // page projet : les textes à gauche, la phrase et les images à droite ; téléphone : la phrase, puis les textes
 function Projet() {
   return (
-    <div className="flex flex-col gap-12 px-4 pt-32 sm:px-6 lg:flex-row lg:gap-28 lg:pt-8">
+    <div className="flex flex-col gap-12 px-4 pt-[6.25rem] sm:px-6 lg:flex-row lg:gap-28 lg:pt-8">
       <div className="order-2 w-full shrink-0 lg:order-1 lg:w-[373px]">
         <Ligne l="w-40" className="mb-3 text-5xl" />
         <Ligne l="w-[212px]" className="mb-10" />
