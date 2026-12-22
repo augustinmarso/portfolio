@@ -19,8 +19,7 @@ const hd = (p: Project) => {
   return f ? asset(`/projects/${p.slug}/${f}`) : p.cover.src;
 };
 
-// Couleurs de cette vue : le gris et blanc de la page hors ligne de Chrome (au lieu du bleu sur beige du site), inversées la nuit.
-const JOUR = "--background:#fff;--foreground:#202124;--muted-foreground:#5f6368;--border:#dadce0";
+// La nuit, les couleurs de la vue s'inversent (celles du jour, le gris et blanc de Chrome, sont dans home-views.tsx).
 const NUIT = "--background:#000;--foreground:#dfdedb;--muted-foreground:#a09c97;--border:#3c4043";
 
 // typo du jeu (celle du score), pour le jeu et ses textes ; l'en-tête et la grille gardent la Scoutie du site
@@ -45,7 +44,7 @@ export function Dinosaure({ projects, people }: { projects: Project[]; people: b
   }, []);
   return (
     <>
-      <style>{`html.ostensoir{${nuit ? NUIT : JOUR}}[data-decor]{display:none!important}`}</style>
+      {nuit && <style>{`html.ostensoir.ostensoir{${NUIT}}`}</style>}
       <div ref={page} tabIndex={-1} className="fixed inset-x-0 bottom-0 top-12 overflow-y-auto overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 sm:top-[52px]">
         <Jeu projects={projects} lang={lang} page={page} onNuit={setNuit} onProjet={percute} trouve={trouve} />
         {trouve && <Fil projects={projects} people={people} lang={lang} percute={projects.find((x) => x.slug === dernier)} />}
