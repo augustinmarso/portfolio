@@ -17,7 +17,7 @@ const PASSAGE = {
   "de-passager-a-equipier": [2, 10],
   "montre-aiguilles-en-chaine": [4, 8],
   "cylinder-chair-boucle": [5, 9],
-  kai: [0, 10, "crop=1470:806:66:88"],
+  kai: [0, 10, "crop=1470:726:66:168"],
 };
 // images animées des pages projet : fichier, recadrage (sans les barres d'outils de Rhino)
 const PROJETS = path.resolve(import.meta.dirname, "../public/projects");
@@ -31,8 +31,7 @@ const noms = (await fs.readdir(VIDEOS)).filter((f) => f.endsWith(".mp4")).map((f
 await fs.mkdir(path.join(VIDEOS, "bento"), { recursive: true });
 async function extrait(n, entree, cadre) {
   const sortie = path.join(VIDEOS, "bento", n);
-  // 640 px pour le plus grand des côtés, 960 px pour la chaise, la plus grande case
-  const cote = n === "quatre-pieds-par-terre-boucle" ? 960 : 640;
+  const cote = n === "quatre-pieds-par-terre-boucle" ? 1280 : 960; // la chaise prend toute la largeur
   const vf = [cadre, `scale=${cote}:${cote}:force_original_aspect_ratio=decrease:force_divisible_by=2`, "fps=24"].filter(Boolean).join(",");
   await run("ffmpeg", ["-y", "-v", "error", ...entree, "-an", "-vf", vf, "-c:v", "libx264", "-crf", "27", "-preset", "slow", "-pix_fmt", "yuv420p", "-map_metadata", "-1", "-movflags", "+faststart", `${sortie}.mp4`].map(String));
   await run("ffmpeg", ["-y", "-v", "error", "-i", `${sortie}.mp4`, "-frames:v", "1", "-q:v", "4", `${sortie}.jpg`]);

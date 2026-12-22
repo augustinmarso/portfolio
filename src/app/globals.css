@@ -73,7 +73,6 @@
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant ostensoir (&:is(.ostensoir *));
-@custom-variant paysage (@media (min-width: 640px) and (min-aspect-ratio: 4/3));
 
 @theme inline {
   --color-background: var(--background);

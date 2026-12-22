@@ -8,41 +8,34 @@ import { asset, type Project } from "@/lib/projects";
 import { LazyVideo } from "@/components/lazy-video";
 import { cn } from "@/lib/utils";
 
-// Places du bento, plein écran et sans trou : téléphone 2 colonnes qui défilent ; fenêtre en hauteur 7 colonnes × 6 rangées ;
-// écran en largeur (variante « paysage », globals.css) 9 colonnes × 5 rangées, à la place écrite en dernier (rangée/colonne/…).
-// Deux cases de large = film en largeur, deux de haut = téléphone.
-const LARGE = "col-span-2", HAUT = "row-span-2", PETIT = "sm:col-span-2";
-const PLACES: [nom: string, classes: string, paysage: string][] = [
-  ["quatre-pieds-par-terre-boucle", "col-span-2 sm:col-span-3 sm:row-span-2", "1/1/span 2/span 3"],
-  ["abracadabra-boucle", LARGE, "2/4/span 1/span 2"],
-  ["montre-aiguilles-en-chaine", "sm:col-span-2 sm:row-span-2", "4/6/span 2/span 2"],
-  ["robinet-chronometre-boucle", LARGE, "3/3/span 1/span 2"],
-  ["ludilove", HAUT, "3/2/span 2/span 1"],
-  ["cylinder-chair-boucle", PETIT, "1/9"],
-  ["de-passager-a-equipier-boucle", HAUT, "3/1/span 2/span 1"],
-  ["de-passager-a-equipier", HAUT, "2/9/span 2/span 1"],
-  ["points-de-vue-boucle", LARGE, "4/3/span 2/span 3"],
-  ["porte-cle-jeton-de-caddie-boucle", PETIT, "1/4/span 1/span 2"],
-  ["kai", PETIT, "3/7/span 1/span 2"],
-  ["cylinder-chair-gif", "col-span-2 row-span-2", "4/8/span 2/span 2"],
-  ["collection-d-objets-liturgiques-gif", LARGE, "5/1/span 1/span 2"],
-  ["le-choix-de-malo-gif", "col-span-2 sm:col-span-3 sm:row-span-2", "1/6/span 2/span 3"],
-  ["open-mind-gif", LARGE, "3/5/span 1/span 2"],
+// Films du bento, chacun à son format d'origine, jamais coupé (demande d'Augustin) : largeur / hauteur, puis rang sur téléphone.
+// Les cases d'une rangée grandissent selon leur format : même hauteur, et la rangée remplit la largeur. L'ordre fait les rangées.
+const FILMS: [nom: string, format: number, telephone: number][] = [
+  ["quatre-pieds-par-terre-boucle", 16 / 9, 1],
+  ["open-mind-gif", 960 / 498, 13],
+  ["montre-aiguilles-en-chaine", 1, 2],
+  ["de-passager-a-equipier", 0.52, 5],
+  ["points-de-vue-boucle", 16 / 9, 10],
+  ["le-choix-de-malo-gif", 3 / 2, 11],
+  ["cylinder-chair-gif", 1, 9],
+  ["collection-d-objets-liturgiques-gif", 960 / 504, 12],
+  ["kai", 960 / 474, 7],
+  ["ludilove", 0.52, 4],
+  ["de-passager-a-equipier-boucle", 9 / 16, 8],
+  ["robinet-chronometre-boucle", 16 / 9, 6],
+  ["abracadabra-boucle", 16 / 9, 3],
+  ["cylinder-chair-boucle", 16 / 9, 14],
+  ["porte-cle-jeton-de-caddie-boucle", 16 / 9, 15],
 ];
 
-// apps : l'écran entier, jamais recadré, le titre dessous (sur téléphone, pas de titre : l'écran est centré). Coins des téléphones arrondis comme sur la page du projet (video-player)
-const TELEPHONE = "top-1/2 h-[calc(100%-3.5rem)] -translate-y-1/2 sm:top-4 sm:h-[min(100%-5.5rem,(100cqw-1rem)*2.1)] sm:translate-y-0 rounded-[16.5%/7.8%]";
-const APPS: Record<string, { fond: string; ecran: string; ratio?: string }> = {
-  ludilove: { fond: "bg-foreground/10", ecran: TELEPHONE, ratio: "620/1344" },
-  "de-passager-a-equipier": { fond: "bg-foreground/10", ecran: TELEPHONE, ratio: "620/1312" },
-  "points-de-vue-boucle": { fond: "bg-white", ecran: "top-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] object-contain sm:h-[calc(100%-3.25rem)]" },
-};
+// apps : le téléphone entier dans une case un peu plus large, le titre dessous. Coins arrondis comme sur la page du projet (video-player)
+const APPS: Record<string, string> = { ludilove: "620/1344", "de-passager-a-equipier": "620/1312" };
 
-// shortcut: un film ajouté plus tard arrive à la fin, en largeur ; lui donner sa place dans PLACES (et son extrait) quand il est là
+// shortcut: un film ajouté plus tard arrive à la fin, en 16/9 ; lui donner sa ligne dans FILMS (et son extrait) quand il est là
 const filmsDe = (projects: Project[]) => {
-  const rang = (nom: string) => (PLACES.findIndex(([n]) => n === nom) + PLACES.length + 1) % (PLACES.length + 1);
+  const rang = (nom: string) => (FILMS.findIndex(([n]) => n === nom) + FILMS.length + 1) % (FILMS.length + 1);
   return projects
-    .flatMap((p) => [p.video && { p, nom: p.slug }, p.boucle && { p, nom: `${p.slug}-boucle` }, rang(`${p.slug}-gif`) < PLACES.length && { p, nom: `${p.slug}-gif` }])
+    .flatMap((p) => [p.video && { p, nom: p.slug }, p.boucle && { p, nom: `${p.slug}-boucle` }, rang(`${p.slug}-gif`) < FILMS.length && { p, nom: `${p.slug}-gif` }])
     .filter((f) => !!f)
     .sort((a, b) => rang(a.nom) - rang(b.nom));
 };
@@ -73,22 +66,21 @@ export function ToutesLesVideos({ projects, onClose }: { projects: Project[]; on
       <button type="button" onClick={onClose} aria-label={t(lang, "fermer")} className="fixed right-4 top-4 z-10 grid size-10 place-content-center rounded-full bg-background/90 text-2xl font-light leading-none transition-colors hover:bg-foreground hover:text-background">
         ×
       </button>
-      {/* les rangées se partagent la hauteur de l'écran ; écran très bas (téléphone couché) : 5,5rem au moins, et on défile */}
-      <ul className="grid shrink-0 grid-flow-row-dense auto-rows-[calc(50vw*9/8)] grid-cols-2 gap-2 p-2 sm:min-h-full sm:auto-rows-[minmax(5.5rem,1fr)] sm:grid-cols-7 paysage:grid-cols-9">
+      <ul className="flex shrink-0 flex-wrap items-start gap-2 p-2">
         {filmsDe(projects).map(({ p, nom }, i) => {
-          const [, classes = LARGE, paysage] = PLACES.find(([n]) => n === nom) ?? [];
+          const [, format = 16 / 9, telephone = 99] = FILMS.find(([n]) => n === nom) ?? [];
           return (
             <li
               key={nom}
-              className={cn("animate-in fade-in zoom-in-95 fill-mode-both duration-500 motion-reduce:animate-none paysage:[grid-area:var(--place)]", classes)}
-              style={{ animationDelay: `${i * 35}ms`, "--place": paysage } as CSSProperties}
+              className={cn("animate-in fade-in zoom-in-95 fill-mode-both duration-500 motion-reduce:animate-none min-w-0 basis-[calc(var(--format)*45vw)] max-sm:order-(--telephone) sm:basis-[calc(var(--format)*26vw)]", i === 0 && "sm:basis-full")}
+              style={{ animationDelay: `${i * 35}ms`, aspectRatio: format, flexGrow: format, "--format": format, "--telephone": telephone } as CSSProperties}
             >
               {/* replace : prend la place du bento dans l'historique, le retour depuis le projet ramène au plateau */}
               <Link
                 href={loc(lang, `/projets/${p.slug}`)}
                 replace
                 prefetch={false}
-                className={cn("group @container relative block size-full overflow-hidden rounded-[1.75rem] outline-offset-4", APPS[nom]?.fond ?? "bg-foreground/5")}
+                className={cn("group @container relative block size-full overflow-hidden rounded-[1.75rem] outline-offset-4", APPS[nom] ? "bg-foreground/10" : "bg-foreground/5")}
               >
                 <LazyVideo
                   src={asset(`/videos/bento/${nom}.mp4`)}
@@ -96,10 +88,10 @@ export function ToutesLesVideos({ projects, onClose }: { projects: Project[]; on
                   pausedRef={immobile}
                   aria-hidden
                   tabIndex={-1}
-                  style={{ aspectRatio: APPS[nom]?.ratio }}
+                  style={{ aspectRatio: APPS[nom] }}
                   className={cn(
                     "absolute transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                    APPS[nom] ? cn("left-1/2 -translate-x-1/2 object-cover group-hover:scale-[1.02]", APPS[nom].ecran) : "inset-0 size-full object-cover group-hover:scale-105"
+                    APPS[nom] ? "left-1/2 top-2 h-[min(100%-1rem,(100cqw-1rem)*2.1)] -translate-x-1/2 rounded-[16.5%/7.8%] object-cover group-hover:scale-[1.02] sm:h-[calc(100%-3.25rem)]" : "inset-0 size-full object-cover group-hover:scale-105"
                   )}
                 />
                 {/* pas de titre visible sur téléphone (demande d'Augustin) ; il reste lu par les lecteurs d'écran */}
