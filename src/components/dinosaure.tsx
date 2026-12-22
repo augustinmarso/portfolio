@@ -198,14 +198,14 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
         </div>
       ) : (
         <div aria-hidden={lance} className={cn("w-full pt-1 text-[13px] leading-normal text-muted-foreground sm:pt-3 sm:text-[15px] sm:leading-relaxed transition-opacity duration-300", lance && "opacity-0")} style={{ maxWidth: largeur }}>
-          {/* l'erreur de connexion, avec les mots de Chrome */}
-          <h2 className="mb-2 text-xl text-foreground sm:mb-3 sm:text-2xl">{t(lang, "Pas d'Internet")}</h2>
+          {/* l'erreur de connexion de Chrome, tournée en invitation */}
+          <h2 className="mb-2 text-balance text-xl text-foreground sm:mb-3 sm:text-2xl">{t(lang, "Pas d'Internet ? Découvre mes projets")}</h2>
           <p className="mb-4 mt-2 text-xs sm:mb-7 sm:mt-3">ERR_INTERNET_DISCONNECTED</p>
           <p className="mb-2 text-balance text-foreground">{t(lang, "Quand il n'y a plus de connexion, ça laisse de la place pour le jeu.")}</p>
           <p className="mb-4 text-pretty sm:mb-6">{t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens.")}</p>
-          <h3 className="text-foreground">
-            <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer")}</span>
-            <span className="hidden [@media(hover:none)]:inline">{t(lang, "Touche l'écran pour jouer")}</span>
+          <h3 className="text-balance text-foreground">
+            <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer et découvrir mes projets")}</span>
+            <span className="hidden [@media(hover:none)]:inline">{t(lang, "Tape sur le dinosaure pour jouer et découvrir mes projets")}</span>
           </h3>
           <p className="mt-1 hidden text-[10px] sm:[@media(hover:hover)]:block">
             {pelican && <>{t(lang, "Ce n'est pas un dinosaure, c'est un pélican.")} </>}
