@@ -132,8 +132,5 @@
   "catégories": "categories",
   "Quand il n'y a plus de connexion, ça laisse de la place pour le jeu.": "When the connection drops, it leaves room for play.",
   "Décrocher, je trouve ça important, et mes projets vont dans le même sens.": "Unplugging matters to me, and my projects pull the same way.",
-  "Pas d'Internet": "No internet",
-  "Voici quelques conseils :": "Try:",
-  "Vérifiez les câbles réseau, le modem et le routeur": "Checking the network cables, modem, and router",
-  "Reconnectez-vous au réseau Wi-Fi": "Reconnecting to Wi-Fi"
+  "Pas d'Internet": "No internet"
 }

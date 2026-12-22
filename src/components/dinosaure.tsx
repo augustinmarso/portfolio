@@ -184,11 +184,6 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
         <div aria-hidden={lance} className={cn("w-full pt-1 text-[13px] leading-normal text-muted-foreground sm:pt-3 sm:text-[15px] sm:leading-relaxed transition-opacity duration-300", lance && "opacity-0")} style={{ maxWidth: largeur }}>
           {/* l'erreur de connexion, avec les mots de Chrome */}
           <h2 className="mb-2 text-xl text-foreground sm:mb-3 sm:text-2xl">{t(lang, "Pas d'Internet")}</h2>
-          <p>{t(lang, "Voici quelques conseils :")}</p>
-          <ul className="my-1 list-disc pl-8 sm:pl-10">
-            <li>{t(lang, "Vérifiez les câbles réseau, le modem et le routeur")}</li>
-            <li>{t(lang, "Reconnectez-vous au réseau Wi-Fi")}</li>
-          </ul>
           <p className="mb-4 mt-2 text-xs sm:mb-7 sm:mt-3">ERR_INTERNET_DISCONNECTED</p>
           <p className="mb-2 text-balance text-foreground">{t(lang, "Quand il n'y a plus de connexion, ça laisse de la place pour le jeu.")}</p>
           <p className="mb-4 text-pretty sm:mb-6">{t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens.")}</p>
