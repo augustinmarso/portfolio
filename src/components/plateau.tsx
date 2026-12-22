@@ -92,6 +92,7 @@ export function Plateau({ projects, people = false, tag = null, className }: { p
   );
 }
 
+const AVEC_VIDEOS: boolean = false; // rond « vidéos » masqué pour l'instant (demande d'Augustin) ; true le remet
 // le rond « vidéos » : un bouton lecture, seulement au trait (demande d'Augustin)
 const RondVideo = () => (
   <span className="grid size-full place-content-center rounded-full border-[3px] border-foreground bg-background text-foreground">
@@ -225,10 +226,10 @@ function Grille({ projects, people, tag, onVue, className }: { projects: Project
   const lang = useLang();
   const tr = (fr: string) => t(lang, fr);
   const n = projects.length;
-  const VIDEOS = n, TOUT = n + 1, AM = n + 2; // les projets d'abord, puis « vidéos », « tout voir » et « am » (tirage() compte sur cet ordre)
+  const VIDEOS = AVEC_VIDEOS ? n : -1, TOUT = AVEC_VIDEOS ? n + 1 : n, AM = TOUT + 1; // les projets d'abord, puis « vidéos », « tout voir » et « am » (tirage() compte sur cet ordre)
   const pieces: Piece[] = [
     ...projects.map((p) => ({ cle: p.slug, titre: p.title, p, href: () => loc(lang, `/projets/${p.slug}`) })),
-    { cle: "videos", titre: tr("vidéos"), href: () => loc(lang, "/") },
+    ...(AVEC_VIDEOS ? [{ cle: "videos", titre: tr("vidéos"), href: () => loc(lang, "/") }] : []),
     { cle: "tout", titre: tr("tous les projets"), href: () => loc(lang, "/") },
     { cle: "am", titre: "augustin marsollier", href: (d: Direction) => loc(lang, PAGES[d].href) },
   ];
@@ -616,7 +617,7 @@ function Bande({ projects, people, onVideos, className }: { projects: Project[];
   const lang = useLang();
   const liste: Piece[] = projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => loc(lang, `/projets/${p.slug}`) }));
   // le rond « vidéos » en troisième : visible dès l'arrivée ; un toucher suffit pour l'ouvrir
-  liste.splice(2, 0, { cle: "videos", titre: t(lang, "vidéos"), href: () => loc(lang, "/") });
+  if (AVEC_VIDEOS) liste.splice(2, 0, { cle: "videos", titre: t(lang, "vidéos"), href: () => loc(lang, "/") });
   const n = liste.length;
   // la liste est posée trois fois : on défile dans celle du milieu et on saute d'une longueur aux bords (bande sans fin)
   const tour = [...liste, ...liste, ...liste];
