@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Play } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { asset, viewIndices, type Project } from "@/lib/projects";
 import { DIRECTIONS, deplace, depart, grille, resserre, separe, type Direction } from "@/lib/plateau";
@@ -10,6 +11,7 @@ import { loc, t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/use-lang";
 import { pageCv } from "@/lib/pages";
 import { TousLesProjets } from "@/components/tous-les-projets";
+import { ToutesLesVideos } from "@/components/toutes-les-videos";
 // même recadrage carré que le cercle (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
 // aperçus des cases libres : 4 petits GIF par projet (public/projects/<slug>/apercu-k.gif), avec leur lumière ;
@@ -67,27 +69,35 @@ export function Plateau({ projects, people = false, tag = null, className }: { p
     mq.addEventListener("change", maj);
     return () => mq.removeEventListener("change", maj);
   }, []);
-  // rond « tout voir » : tous les projets en grand, par-dessus le plateau ; le retour du navigateur la ferme
+  // ronds « tout voir » (tous les projets en grand) et « vidéos » (le bento), par-dessus le plateau ; le retour du navigateur les ferme
   // (l'état de Next est gardé dans l'entrée ajoutée, sinon il recharge la page)
-  const [tout, setTout] = useState(false);
-  const ouvreTout = () => { window.history.pushState({ ...window.history.state, tous: true }, ""); setTout(true); };
+  const [vue, setVue] = useState<Vue | null>(null);
+  const ouvre = (v: Vue) => { window.history.pushState({ ...window.history.state, vue: v }, ""); setVue(v); };
   useEffect(() => {
-    if (!tout) return;
-    const ferme = () => setTout(false);
+    if (!vue) return;
+    const ferme = () => setVue(null);
     window.addEventListener("popstate", ferme);
     return () => window.removeEventListener("popstate", ferme);
-  }, [tout]);
+  }, [vue]);
   return (
     <>
       {telephone ? (
-        <Bande projects={projects} people={people} className={className} />
+        <Bande projects={projects} people={people} onVideos={() => ouvre("videos")} className={className} />
       ) : (
-        <Grille projects={projects} people={people} tag={tag} onTout={ouvreTout} className={className} />
+        <Grille projects={projects} people={people} tag={tag} onVue={ouvre} className={className} />
       )}
-      {tout && <TousLesProjets projects={projects} onClose={() => window.history.back()} />}
+      {vue === "tout" && <TousLesProjets projects={projects} onClose={() => window.history.back()} />}
+      {vue === "videos" && <ToutesLesVideos projects={projects} onClose={() => window.history.back()} />}
     </>
   );
 }
+
+// le rond « vidéos » : un bouton lecture, seulement au trait (demande d'Augustin)
+const RondVideo = () => (
+  <span className="grid size-full place-content-center rounded-full border-[1.5px] border-foreground bg-background text-foreground">
+    <Play aria-hidden strokeWidth={1.5} className="[&_*]:[vector-effect:non-scaling-stroke] size-[clamp(1.75rem,3vw,3.5rem)] translate-x-[8%] max-sm:size-14" />
+  </span>
+);
 
 // le rond « tout voir » : un petit rond par projet sur un anneau qui tourne lentement
 function MiniCercle({ projects }: { projects: Project[] }) {
@@ -160,6 +170,7 @@ const PAGES: Record<Direction, { href: string; label: string }> = {
   haut: { href: "/contact", label: "contact" },
   bas: { href: "/contact", label: "contact" },
 };
+type Vue = "tout" | "videos"; // ce qu'un rond ouvre par-dessus le plateau
 type Piece = { cle: string; titre: string; p?: Project; href: (d: Direction) => string };
 
 // Placement tiré au hasard : « am » (dernière pastille) au milieu, ses quatre pages à portée ; « tout voir » (l'avant-dernière)
@@ -187,7 +198,7 @@ function tirage(cols: number, rows: number, m: number) {
 }
 
 // tag : catégorie choisie à côté de l'interrupteur ; ses ronds vont à gauche et grossissent, les autres vont à droite
-function Grille({ projects, people, tag, onTout, className }: { projects: Project[]; people: boolean; tag: string | null; onTout: () => void; className?: string }) {
+function Grille({ projects, people, tag, onVue, className }: { projects: Project[]; people: boolean; tag: string | null; onVue: (v: Vue) => void; className?: string }) {
   const zone = useRef<HTMLDivElement>(null);
   // la grille dépend de la forme de l'écran : calculée dans le navigateur, refaite si l'écran change de forme
   const [etat, setEtat] = useState<Etat | null>(null);
@@ -214,12 +225,14 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
   const lang = useLang();
   const tr = (fr: string) => t(lang, fr);
   const n = projects.length;
-  const TOUT = n, AM = n + 1; // les projets d'abord, puis « tout voir », puis « am » (tirage() compte sur cet ordre)
+  const VIDEOS = n, TOUT = n + 1, AM = n + 2; // les projets d'abord, puis « vidéos », « tout voir » et « am » (tirage() compte sur cet ordre)
   const pieces: Piece[] = [
     ...projects.map((p) => ({ cle: p.slug, titre: p.title, p, href: () => loc(lang, `/projets/${p.slug}`) })),
+    { cle: "videos", titre: tr("vidéos"), href: () => loc(lang, "/") },
     { cle: "tout", titre: tr("tous les projets"), href: () => loc(lang, "/") },
     { cle: "am", titre: "augustin marsollier", href: (d: Direction) => loc(lang, PAGES[d].href) },
   ];
+  const vueDe = (i: number): Vue | null => (i === TOUT ? "tout" : i === VIDEOS ? "videos" : null);
   const m = pieces.length;
   const router = useRouter();
 
@@ -331,9 +344,10 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
     if (i === AM && !peut(i, dir)) return;
     setMontre(null);
     bouge(i, dir);
-    // « tout voir » poussé : il pousse les autres comme un projet, puis tous les projets s'ouvrent en grand
+    // « tout voir » ou « vidéos » poussé : il pousse les autres comme un projet, puis sa vue s'ouvre
+    const v = vueDe(i);
     ouverture.current = setTimeout(() => {
-      if (i === TOUT) { ouverture.current = undefined; onTout(); } else router.push(pieces[i].href(dir));
+      if (v) { ouverture.current = undefined; onVue(v); } else router.push(pieces[i].href(dir));
     }, 560);
   };
 
@@ -468,6 +482,8 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
                   aria-label={
                     i === TOUT
                       ? tr("tout voir : cliquer pour voir tous les projets en grand")
+                      : i === VIDEOS
+                      ? tr("vidéos : cliquer pour voir toutes les vidéos")
                       : !p
                       ? tr("augustin marsollier : le glisser à gauche ou à droite pour le cv, en haut ou en bas pour contact (au clavier : les flèches)")
                       : `${p.title} : ${tr("le glisser d'un côté pour le pousser et ouvrir le projet (au clavier : flèches pour pousser, Entrée pour ouvrir)")}`
@@ -477,7 +493,8 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
                     // on n'entre qu'en glissant le rond d'un côté : un clic de souris ne fait rien ; Entrée au clavier ouvre
                     // (« am » : seulement en glissant, une page par direction)
                     if (p && e.detail === 0) router.push(piece.href("droite"));
-                    if (i === TOUT && e.detail === 0) onTout();
+                    const v = vueDe(i);
+                    if (v && e.detail === 0) onVue(v);
                   }}
                   onKeyDown={(e) => {
                     const d = TOUCHES[e.key];
@@ -506,8 +523,9 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
                     const dx = e.clientX - t.x, dy = e.clientY - t.y;
                     // lâché près de sa place (remis sur son titre) : il revient, rien ne s'ouvre
                     const dir = sens(dx, dy, t.w);
-                    // simple clic : ses ronds « open » restent autour (« tout voir » : un clic suffit, tous les projets s'ouvrent en grand)
-                    if (!dir && i === TOUT) onTout();
+                    // simple clic : ses ronds « open » restent autour (« tout voir » et « vidéos » : un clic suffit, leur vue s'ouvre)
+                    const v = vueDe(i);
+                    if (!dir && v) onVue(v);
                     else if (!dir) setMontre(i);
                     else va(i, dir);
                   }}
@@ -528,6 +546,8 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
                 >
                   {i === TOUT ? (
                     <MiniCercle projects={projects} />
+                  ) : i === VIDEOS ? (
+                    <RondVideo />
                   ) : !p ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
@@ -590,11 +610,13 @@ function Grille({ projects, people, tag, onTout, className }: { projects: Projec
   );
 }
 
-function Bande({ projects, people, className }: { projects: Project[]; people: boolean; className?: string }) {
+function Bande({ projects, people, onVideos, className }: { projects: Project[]; people: boolean; onVideos: () => void; className?: string }) {
   const bande = useRef<HTMLDivElement>(null);
   // les projets seuls (pas de « tout voir » sur téléphone : demande d'Augustin)
   const lang = useLang();
   const liste: Piece[] = projects.map((p): Piece => ({ cle: p.slug, titre: p.title, p, href: () => loc(lang, `/projets/${p.slug}`) }));
+  // le rond « vidéos » en troisième : visible dès l'arrivée ; un toucher suffit pour l'ouvrir
+  liste.splice(2, 0, { cle: "videos", titre: t(lang, "vidéos"), href: () => loc(lang, "/") });
   const n = liste.length;
   // la liste est posée trois fois : on défile dans celle du milieu et on saute d'une longueur aux bords (bande sans fin)
   const tour = [...liste, ...liste, ...liste];
@@ -675,7 +697,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
         const ici = pousse?.k === k ? pousse : null;
         const fixe = montre === k && !ici?.tient; // rond « open » laissé après un toucher
         const cache = k < n || k >= 2 * n; // copies de bord : hors du clavier et des lecteurs d'écran
-        const am = q.cle === "am";
+        const am = q.cle === "am", video = q.cle === "videos";
         const p = q.p;
         return (
           <div key={k} aria-hidden={cache} className={cn("relative my-5 aspect-square w-[44vw] max-w-60", (ici || montre === k) && "z-10")}>
@@ -702,7 +724,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                     ) : (
                       // « am » : le nom de la page (rapproché du rond en haut et en bas, pour ne pas être coupé au bord de l'écran)
                       <span className="absolute inset-0 grid place-content-center" style={{ translate: `0 ${-uy * 30}%` }}>
-                        <span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">{t(lang, PAGES[dir].label)}</span>
+                        <span className="rounded-full bg-background/85 px-2 py-px text-xs font-light tracking-wide text-foreground/80">{video ? "open" : t(lang, PAGES[dir].label)}</span>
                       </span>
                     )}
                   </span>
@@ -719,6 +741,8 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               aria-label={
                 am
                   ? t(lang, "augustin marsollier : le glisser à droite pour le cv, en haut ou en bas pour contact")
+                  : video
+                  ? t(lang, "vidéos : cliquer pour voir toutes les vidéos")
                   : q.titre
               }
               tabIndex={cache ? -1 : undefined}
@@ -754,10 +778,11 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                   // glissé assez loin : le rond va se poser dans le rond « open », puis le projet (ou la page) s'ouvre
                   const [ux, uy] = DIRECTIONS[dir];
                   setPousse({ k, dx: ux * w * 0.9, dy: uy * w * 0.6, tient: false }); // il s'arrête dans le rond « open », pas plus loin
-                  retour.current = setTimeout(() => router.push(q.href(dir)), 600);
+                  retour.current = setTimeout(() => { if (video) { setPousse(null); onVideos(); } else router.push(q.href(dir)); }, 600);
                   return;
                 }
                 // simple toucher : le rond « open » apparaît à droite, le rond y glisse un peu en boucle et découvre son titre
+                if (!aGlisse.current && video) { onVideos(); return; }
                 if (!aGlisse.current) { setMontre(k); setPousse({ k, dx: 0, dy: 0, tient: false }); return; }
                 // lâché près de sa place : il revient sur son titre, rien ne s'ouvre
                 setPousse((o) => (o ? { ...o, tient: false } : o));
@@ -765,7 +790,7 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
               }}
               onPointerCancel={() => { depart.current = null; setPousse(null); }}
               // on n'entre qu'en glissant : un toucher seul ne fait rien ; Entrée au clavier ouvre
-              onClick={(e) => { if (aGlisse.current || e.detail !== 0) e.preventDefault(); }}
+              onClick={(e) => { if (aGlisse.current || e.detail !== 0 || video) e.preventDefault(); if (video && e.detail === 0) onVideos(); }}
               style={ici ? { translate: `${ici.dx}px ${ici.dy}px` } : undefined}
               className={cn(
                 "absolute inset-0 block overflow-hidden rounded-full shadow-sm motion-reduce:transition-none",
@@ -774,7 +799,9 @@ function Bande({ projects, people, className }: { projects: Project[]; people: b
                 DOUX
               )}
             >
-              {!p ? (
+              {video ? (
+                <RondVideo />
+              ) : !p ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={asset("/icon.svg")} alt="" draggable={false} className="block size-full" />
               ) : (
