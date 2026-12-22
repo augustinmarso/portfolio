@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { asset, type Project } from "@/lib/projects";
@@ -182,15 +182,20 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
         </div>
       ) : (
         <div aria-hidden={lance} className={cn("w-full pt-3 text-[15px] leading-relaxed text-muted-foreground transition-opacity duration-300", lance && "opacity-0")} style={{ maxWidth: largeur }}>
-          <h2 className="mb-3 text-balance text-xl leading-snug text-foreground sm:text-2xl sm:leading-snug">{t(lang, "Quand il n'y a plus de connexion, ça laisse de la place pour le jeu.")}</h2>
-          <p className="mb-5 text-pretty">
-            {t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens.")}
-          </p>
-          <h3 className="mb-3 text-foreground">
+          {/* l'erreur de connexion, avec les mots de Chrome */}
+          <h2 className="mb-3 text-xl text-foreground sm:text-2xl">{t(lang, "Pas d'Internet")}</h2>
+          <p>{t(lang, "Voici quelques conseils :")}</p>
+          <ul className="my-1 list-disc pl-8 sm:pl-10">
+            <li>{t(lang, "Vérifiez les câbles réseau, le modem et le routeur")}</li>
+            <li>{t(lang, "Reconnectez-vous au réseau Wi-Fi")}</li>
+          </ul>
+          <p className="mb-7 mt-3 text-xs">ERR_INTERNET_DISCONNECTED</p>
+          <p className="mb-2 text-balance text-foreground">{t(lang, "Quand il n'y a plus de connexion, ça laisse de la place pour le jeu.")}</p>
+          <p className="mb-6 text-pretty">{t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens.")}</p>
+          <h3 className="text-foreground">
             <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer")}</span>
             <span className="hidden [@media(hover:none)]:inline">{t(lang, "Touche le dinosaure pour jouer")}</span>
           </h3>
-          <p className="mt-3 text-xs">ERR_INTERNET_DISCONNECTED</p>
         </div>
       )}
     </section>
@@ -199,28 +204,56 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
 
 // Tous les projets en grille par 3, comme un profil Instagram. Chaque image a ses deux versions (objet seul / avec les gens) :
 // le survol montre l'autre, l'interrupteur du bas les change toutes, et au doigt elles alternent.
-// Au survol, le titre apparaît à gauche de la grille, l'année et les thèmes à droite, et ils restent jusqu'au projet suivant ; sans la place ou au doigt, le titre est sous l'image.
+// Au survol, le titre apparaît à gauche de la grille, l'année et les thèmes à droite, sur la ligne de l'image, et ils restent jusqu'au projet suivant ; sans la place ou au doigt, le titre est sous l'image.
 function Fil({ projects, people, lang, percute }: { percute?: Project; projects: Project[]; people: boolean; lang: Lang }) {
   const [vu, setVu] = useState<string | null>(null);
   const p = projects.find((x) => x.slug === vu);
   const actifs = (p ?? percute)?.text?.themes;
   const tags = useMemo(() => tagsDe(projects), [projects]);
   const [tag, setTag] = useState<string | null>(null);
+  // catégorie choisie : ses projets remontent en tête, les autres suivent, estompés
+  const range = useMemo(() => {
+    const dedans = (x: Project) => !tag || !!x.text?.themes.includes(tag);
+    return [...projects.filter(dedans), ...projects.filter((x) => !dedans(x))];
+  }, [projects, tag]);
+  // les images glissent de leur ancienne place à la nouvelle
+  const liste = useRef<HTMLOListElement>(null);
+  const places = useRef(new Map<string, [number, number]>());
+  useLayoutEffect(() => {
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const avant = places.current, apres = new Map<string, [number, number]>();
+    for (const li of liste.current!.children as Iterable<HTMLElement>) {
+      const slug = li.dataset.slug!, x = li.offsetLeft, y = li.offsetTop, a = avant.get(slug);
+      apres.set(slug, [x, y]);
+      if (a && !calme && (a[0] !== x || a[1] !== y)) li.animate([{ transform: `translate(${a[0] - x}px,${a[1] - y}px)` }, { transform: "none" }], { duration: 500, easing: "cubic-bezier(.23,1,.32,1)" });
+    }
+    places.current = apres;
+  }, [range]);
+  // les textes de côté se calent sur la ligne de l'image, quelle que soit sa place (grille : 3 par ligne, 4 px entre les lignes)
+  const lignes = Math.ceil(range.length / 3), ligne = Math.floor(Math.max(0, range.findIndex((x) => x.slug === vu)) / 3);
+  const calage = { top: `calc((100% + 4px) / ${lignes} * ${ligne})`, height: `calc((100% + 4px) / ${lignes} - 4px)`, width: "calc((100vw - 620px) / 2 - 4rem)" };
   const image = "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out";
-  const cote = "sticky top-[calc(50dvh-6rem)] hidden animate-in fade-in duration-300 lg:[@media(hover:hover)]:block";
+  const cote = "absolute hidden flex-col justify-center transition-[top] duration-500 ease-[cubic-bezier(.23,1,.32,1)] lg:[@media(hover:hover)]:flex";
   return (
-    <div className="grid grid-cols-1 items-start gap-x-8 pb-24 pl-10 pr-2 duration-700 animate-in fade-in slide-in-from-bottom-8 motion-reduce:animate-none sm:px-20 lg:px-8 lg:[@media(hover:hover)]:grid-cols-[minmax(0,1fr)_minmax(0,620px)_minmax(0,1fr)]">
-      <div aria-hidden className="contents">
-        <p key={vu} className={cn(cote, "text-balance text-right text-2xl font-semibold leading-tight tracking-tight xl:text-3xl")}>{p?.title}</p>
-      </div>
+    <div className="pb-24 pl-10 pr-2 duration-700 animate-in fade-in slide-in-from-bottom-8 motion-reduce:animate-none sm:px-20">
       <div className="mx-auto w-full max-w-[620px]">
         {/* les catégories du plateau, étalées sur la largeur des images : un clic en met une en avant ; en noir, la catégorie choisie ou, sinon, celles du projet survolé ou percuté */}
         <div role="group" aria-label={t(lang, "catégories")} className="mb-3 flex justify-between">
           <BoutonsTags tags={tags} tag={tag} onChange={setTag} lang={lang} sansCadre actifs={tag ? undefined : actifs} className="py-1" />
         </div>
-      <ol aria-label={t(lang, "tous les projets")} className="grid grid-cols-3 gap-1">
-        {projects.map((p, i) => (
-          <li key={p.slug} className={cn("transition-opacity duration-300", tag && !p.text?.themes.includes(tag) && "opacity-15 focus-within:opacity-100 hover:opacity-100")}>
+        <div className="relative">
+          {p && (
+            <>
+              <p aria-hidden style={calage} className={cn(cote, "right-full mr-8 text-balance text-right text-xl font-semibold leading-tight tracking-tight xl:text-3xl")}>{p.title}</p>
+              <p aria-hidden style={calage} className={cn(cote, "left-full ml-8 text-sm text-muted-foreground")}>
+                {p.text?.year && <span className="block text-lg font-semibold text-foreground">{p.text.year}</span>}
+                <span>{p.text?.themes?.map((x) => t(lang, x)).join(" · ")}</span>
+              </p>
+            </>
+          )}
+      <ol ref={liste} aria-label={t(lang, "tous les projets")} className="grid grid-cols-3 gap-1">
+        {range.map((p, i) => (
+          <li key={p.slug} data-slug={p.slug} className={cn("transition-opacity duration-300", tag && !p.text?.themes.includes(tag) && "opacity-15 focus-within:opacity-100 hover:opacity-100")}>
             <Link
               href={loc(lang, `/projets/${p.slug}`)}
               prefetch={false}
@@ -249,12 +282,7 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
           </li>
         ))}
       </ol>
-      </div>
-      <div aria-hidden className="contents">
-        <p key={vu} className={cn(cote, "text-sm text-muted-foreground")}>
-          {p?.text?.year && <span className="block text-lg font-semibold text-foreground">{p.text.year}</span>}
-          {p?.text?.themes?.map((x) => t(lang, x)).join(" · ")}
-        </p>
+        </div>
       </div>
     </div>
   );
