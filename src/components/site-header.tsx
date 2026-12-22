@@ -10,6 +10,7 @@ import { loc, t } from "@/lib/i18n";
 import { pageCv } from "@/lib/pages";
 import { useLang } from "@/lib/use-lang";
 
+// page projet (retour), sur téléphone : tout est un peu plus petit, pour que le menu tienne derrière le nom, sur la même ligne
 // accueil, sur téléphone : pas de nom, les onglets restent seuls sur la ligne (demande d'Augustin)
 function Bar({ active, milieu = false, retour = false }: { active: NavHref; milieu?: boolean; retour?: boolean }) {
   const lang = useLang();
@@ -17,7 +18,7 @@ function Bar({ active, milieu = false, retour = false }: { active: NavHref; mili
   const stage = pageCv(lang).sections[0].items[0]; // « stage recherché » : première ligne de cv.json
   return (
     <>
-      <div className={cn("flex items-baseline gap-x-2", active === "/" && "hidden sm:flex")}>
+      <div className={cn("flex items-baseline gap-x-2", retour && "max-sm:gap-x-1.5", active === "/" && "hidden sm:flex")}>
         {retour && (
           <Link
             href={loc(lang, "/")}
@@ -38,18 +39,18 @@ function Bar({ active, milieu = false, retour = false }: { active: NavHref; mili
               else router.push(loc(lang, "/"));
             }}
           >
-            <ArrowLeft aria-hidden className="size-5" />
+            <ArrowLeft aria-hidden className="size-4 sm:size-5" />
           </Link>
         )}
         {/* data-melange : sur l'accueil, le clic remet les ronds au hasard */}
-        <Link href={loc(lang, "/")} data-melange className="text-lg font-bold tracking-tight">
+        <Link href={loc(lang, "/")} data-melange className={cn("text-lg font-bold tracking-tight", retour && "max-sm:text-[clamp(12px,3.85vw,16px)]")}>
           augustin marsollier
         </Link>
       </div>
       {/* accueil : case où l'accueil pose ses tags (plateau) */}
       {milieu && <div id="barre-milieu" className="hidden min-w-0 flex-1 justify-center sm:flex" />}
-      <div className="flex items-baseline gap-x-3 sm:gap-x-5 lg:order-last">
-        <SiteNav active={active} />
+      <div className={cn("flex items-baseline gap-x-3 sm:gap-x-5 lg:order-last", retour && "max-sm:gap-x-2")}>
+        <SiteNav active={active} className={retour ? "max-sm:gap-x-2 max-sm:text-[clamp(12px,3.6vw,15px)]" : undefined} />
         <LangSwitch />
       </div>
       {/* Stage recherché : dates de cv.json. Accueil : la ligne est au-dessus de la grille (dinosaure.tsx), ou dans le plateau sur deux cases au hasard. */}
@@ -63,7 +64,7 @@ function Bar({ active, milieu = false, retour = false }: { active: NavHref; mili
   );
 }
 
-const BAR = "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3";
+const BAR = "flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 py-3 sm:gap-x-6";
 
 // Barre blanche fixée en haut : nom à gauche, menu à droite. La copie invisible garde sa place dans la page.
 export function SiteHeader({ active, className, retour }: { active: NavHref; className?: string; retour?: boolean }) {
