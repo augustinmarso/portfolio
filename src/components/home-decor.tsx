@@ -36,6 +36,7 @@ export function HomeDecor({ lang = "fr" }: { lang?: Lang }) {
   return (
     <div
       aria-hidden
+      data-decor
       className="pointer-events-none fixed inset-y-0 right-0 -z-10 hidden select-none items-stretch gap-3 overflow-hidden pb-20 pr-3 pt-20 text-foreground/15 sm:flex"
     >
       {/* code-barres Code 39 de la référence, lisible par un lecteur, et son texte en clair */}

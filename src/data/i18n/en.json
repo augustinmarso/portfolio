@@ -121,5 +121,17 @@
   "envoyer": "send",
   "envoi…": "sending…",
   "message envoyé, merci !": "message sent, thank you!",
-  "l'envoi a échoué, écrivez directement à": "sending failed, write directly to"
+  "l'envoi a échoué, écrivez directement à": "sending failed, write directly to",
+  "Jeu du dinosaure : chaque cactus est un projet": "Dinosaur game: every cactus is a project",
+  "Dinosaure en pixels qui court et saute par-dessus les projets": "Pixel dinosaur running and jumping over the projects",
+  "Un ptérodactyle !": "A pterodactyl!",
+  "voir le projet": "see the project",
+  "rejouer": "play again",
+  "Appuie sur espace pour jouer": "Press space to play",
+  "Touche le dinosaure pour jouer": "Tap the dinosaur to play",
+  "Essaie de :": "Try:",
+  "sauter par-dessus les projets": "jumping over the projects",
+  "foncer dans un projet pour découvrir son nom": "running into a project to find out its name",
+  "descendre pour les voir tous": "scrolling down to see them all",
+  "espace pour sauter, descendre pour voir tous les projets": "space to jump, scroll down to see every project"
 }
