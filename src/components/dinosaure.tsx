@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { asset, type Project } from "@/lib/projects";
+import { BoutonsTags, tagsDe } from "@/components/boutons-tags";
 import { HAUTEUR, LARGEUR, Trex, type Cactus, type Etat } from "@/lib/trex";
 import { loc, t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/use-lang";
@@ -125,7 +126,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
 
   useEffect(() => { jeu.current?.charge(cactus); }, [cactus]);
 
-  // Perdu sur un projet : on y entre tout seul peu après. Rejouer, défiler vers la grille ou naviguer au clavier (Tab) l'annule.
+  // Perdu sur un projet : on y entre tout seul peu après. Rejouer, cliquer, défiler vers la grille ou naviguer au clavier (Tab) l'annule.
   const router = useRouter();
   useEffect(() => {
     if (etat !== "perdu" || !touche) return;
@@ -135,10 +136,12 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
     const tab = (e: KeyboardEvent) => { if (e.key === "Tab") arret(); };
     const minuteur = setTimeout(() => router.push(url), ENTREE);
     el?.addEventListener("scroll", arret);
+    el?.addEventListener("pointerdown", arret);
     window.addEventListener("keydown", tab);
     return () => {
       arret();
       el?.removeEventListener("scroll", arret);
+      el?.removeEventListener("pointerdown", arret);
       window.removeEventListener("keydown", tab);
     };
   }, [etat, touche, lang, page, router]);
@@ -208,12 +211,8 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
   const [vu, setVu] = useState<string | null>(null);
   const p = projects.find((x) => x.slug === vu);
   const actifs = (p ?? percute)?.text?.themes;
-  // de la plus à la moins fréquente
-  const themes = useMemo(() => {
-    const n = new Map<string, number>();
-    projects.forEach((x) => x.text?.themes.forEach((c) => n.set(c, (n.get(c) ?? 0) + 1)));
-    return [...n.keys()].sort((a, b) => n.get(b)! - n.get(a)!);
-  }, [projects]);
+  const tags = useMemo(() => tagsDe(projects), [projects]);
+  const [tag, setTag] = useState<string | null>(null);
   const image = "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out";
   const cote = "sticky top-[calc(50dvh-6rem)] hidden animate-in fade-in duration-300 lg:[@media(hover:hover)]:block";
   return (
@@ -222,15 +221,13 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
         <p key={vu} className={cn(cote, "text-balance text-right text-2xl font-semibold leading-tight tracking-tight xl:text-3xl")}>{p?.title}</p>
       </div>
       <div className="mx-auto w-full max-w-[620px]">
-        {/* toutes les catégories, étalées sur la largeur des images ; en noir, celles du projet survolé ou, sinon, du dernier percuté */}
-        <ul aria-label={t(lang, "catégories")} className="mb-3 flex flex-wrap justify-between gap-x-3 gap-y-0.5 text-xs sm:text-sm">
-          {themes.map((x) => (
-            <li key={x} className={cn("transition-colors duration-300", actifs?.includes(x) ? "text-foreground" : actifs ? "text-foreground/35" : "text-muted-foreground")}>{t(lang, x)}</li>
-          ))}
-        </ul>
+        {/* les catégories du plateau, étalées sur la largeur des images : un clic en met une en avant ; en noir, la catégorie choisie ou, sinon, celles du projet survolé ou percuté */}
+        <div role="group" aria-label={t(lang, "catégories")} className="mb-3 flex justify-between">
+          <BoutonsTags tags={tags} tag={tag} onChange={setTag} lang={lang} sansCadre actifs={tag ? undefined : actifs} className="py-1" />
+        </div>
       <ol aria-label={t(lang, "tous les projets")} onPointerLeave={() => setVu(null)} className="grid grid-cols-3 gap-1">
         {projects.map((p, i) => (
-          <li key={p.slug}>
+          <li key={p.slug} className={cn("transition-opacity duration-300", tag && !p.text?.themes.includes(tag) && "opacity-15 focus-within:opacity-100 hover:opacity-100")}>
             <Link
               href={loc(lang, `/projets/${p.slug}`)}
               prefetch={false}
