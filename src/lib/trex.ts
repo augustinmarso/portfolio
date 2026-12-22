@@ -1,6 +1,7 @@
 // Le jeu du dinosaure de Chrome, porté depuis Chromium (components/neterror/resources/offline.js).
 // Copyright 2014 The Chromium Authors, licence BSD : public/dino/LICENSE.txt.
-// Mêmes constantes, mêmes sons, même planche d'images ; un pélican peut remplacer le dinosaure (pelican.png, dessiné par scripts/pelican.py). Une seule différence de règle : chaque cactus est un projet
+// Mêmes constantes, mêmes sons, même planche d'images ; un pélican peut remplacer le dinosaure (pelican.png, dessiné par scripts/pelican.py). Deux différences de règle : le premier obstacle arrive tout de suite
+// (Chrome laisse 3 s de piste vide, CLEAR_TIME), et chaque cactus est un projet
 // détouré (public/projects/<slug>/dino.webp, tailles dans src/data/dino.json), tiré dans un paquet mélangé
 // pour que tous passent avant qu'un projet revienne.
 
@@ -22,7 +23,7 @@ export const LARGEUR = 600;
 const FPS = 60;
 const MS = 1000 / FPS;
 const C = {
-  ACCELERATION: 0.001, CLEAR_TIME: 3000, GAMEOVER_CLEAR_TIME: 750, GAP: 0.6, MAX_GAP: 1.5, MIN_GAP: 120,
+  ACCELERATION: 0.001, CLEAR_TIME: 0, GAMEOVER_CLEAR_TIME: 750, GAP: 0.6, MAX_GAP: 1.5, MIN_GAP: 120,
   INVERT_FADE: 12000, INVERT_DISTANCE: 700, MAX_SPEED: 13, SPEED: 6, MOBILE_SPEED: 1.2,
   GRAVITY: 0.6, JUMP: -10, DROP: -5, JUMP_LIMIT: 30, SPEED_DROP: 3,
   DINO_W: 44, DINO_H: 47, DINO_X: 50, DINO_W_BAISSE: 59, SOL: 140, SOL_DINO: 93, INTRO: 400,
