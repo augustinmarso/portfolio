@@ -182,9 +182,9 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
         </div>
       ) : (
         <div aria-hidden={lance} className={cn("w-full pt-3 text-[15px] leading-relaxed text-muted-foreground transition-opacity duration-300", lance && "opacity-0")} style={{ maxWidth: largeur }}>
-          <h2 className="mb-3 text-xl text-foreground sm:text-2xl">{t(lang, "Pas de connexion ? Tant mieux.")}</h2>
+          <h2 className="mb-3 text-balance text-xl leading-snug text-foreground sm:text-2xl sm:leading-snug">{t(lang, "Quand il n'y a plus de connexion, ça laisse de la place pour le jeu.")}</h2>
           <p className="mb-5 text-pretty">
-            {t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens : ils te rendent à la vraie vie. (Oui, je te l'annonce sur un écran.)")}
+            {t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens.")}
           </p>
           <h3 className="mb-3 text-foreground">
             <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer")}</span>
