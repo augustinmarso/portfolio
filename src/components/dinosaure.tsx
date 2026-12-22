@@ -191,6 +191,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
             <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer")}</span>
             <span className="hidden [@media(hover:none)]:inline">{t(lang, "Touche le pélican pour jouer")}</span>
           </h3>
+          <p className="mt-3 text-[9px] sm:text-[10px]">{t(lang, "Le pélican est l'animal préféré de Claude.")}</p>
         </div>
       )}
     </section>
