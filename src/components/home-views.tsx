@@ -125,12 +125,8 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
         </div>
       , milieu)}
 
-      {/* dinosaure sur téléphone : le bord droit est pris par les titres du fil */}
-      {years.length > 1 && (
-        <div className={view === "dinosaure" ? "hidden sm:block" : undefined}>
-          <YearRange years={years} value={range} onChange={setRange} />
-        </div>
-      )}
+      {/* pas de ligne des années dans la vue dinosaure */}
+      {years.length > 1 && view !== "dinosaure" && <YearRange years={years} value={range} onChange={setRange} />}
 
       {/* Barre du bas, sans bande blanche (demande d'Augustin) : le message à gauche ;
           téléphone : boutons « personne / les gens » à droite. */}
@@ -150,7 +146,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
             : view === "cercle"
             ? tl(lang, "survoler une image pour son titre, cliquer pour ouvrir")
             : view === "dinosaure"
-            ? tl(lang, "espace pour sauter, descendre pour voir tous les projets")
+            ? null // la règle du jeu est déjà écrite sous le dinosaure
             : view === "plateau"
             ? <span className="sm:hidden">{tl(lang, "tire un rond d'un côté : il pousse les autres")}</span> // sur ordinateur, le mode d'emploi est dans deux cases vides de la grille
             : tl(lang, "cliquer un thème pour l'ouvrir, un projet pour le voir")}

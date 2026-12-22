@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { asset, type Project } from "@/lib/projects";
 import { HAUTEUR, LARGEUR, Trex, type Cactus, type Etat } from "@/lib/trex";
@@ -21,30 +21,41 @@ const hd = (p: Project) => {
 const JOUR = "--background:#fff;--foreground:#202124;--muted-foreground:#5f6368;--border:#dadce0";
 const NUIT = "--background:#000;--foreground:#dfdedb;--muted-foreground:#a09c97;--border:#3c4043";
 
+// typo du jeu (celle du score) dans toute la vue, à la place de la Scoutie du site ; elle n'a qu'une graisse
+const POLICE = '"Press Start 2P",monospace';
+const TROUVE = "dino-trouve";
+
 // Vue d'accueil « dinosaure » : en haut, le jeu et la mise en page de Chrome sans connexion, où chaque cactus est un projet
-// détouré ; foncer dedans donne son nom. En dessous, tous les projets en fil, à la façon d'Instagram.
+// détouré ; foncer dedans donne son nom. Le premier projet percuté fait apparaître en dessous
+// tous les projets en grille par 3, à la façon d'Instagram.
 export function Dinosaure({ projects, people }: { projects: Project[]; people: boolean }) {
   const lang = useLang();
   const page = useRef<HTMLDivElement>(null);
   const [nuit, setNuit] = useState(false);
+  // le fil n'apparaît qu'une fois le premier projet percuté, puis reste là (aussi au retour d'une page projet, dans le même onglet)
+  const [trouve, setTrouve] = useState(() => { try { return sessionStorage.getItem(TROUVE) === "1"; } catch { return false; } });
+  const percute = useCallback(() => {
+    setTrouve(true);
+    try { sessionStorage.setItem(TROUVE, "1"); } catch {}
+  }, []);
   return (
     <>
-      <style>{`html.ostensoir{${nuit ? NUIT : JOUR}}[data-decor]{display:none!important}`}</style>
+      <style>{`html.ostensoir{${nuit ? NUIT : JOUR}}[data-decor]{display:none!important}body,body .font-mono{font-family:${POLICE};font-synthesis:none;letter-spacing:0}body [class*=tracking-]{letter-spacing:0}`}</style>
       <div ref={page} tabIndex={-1} className="fixed inset-x-0 bottom-0 top-12 overflow-y-auto overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 sm:top-[52px]">
-        <Jeu projects={projects} lang={lang} page={page} onNuit={setNuit} />
-        <Fil projects={projects} people={people} lang={lang} page={page} />
+        <Jeu projects={projects} lang={lang} page={page} onNuit={setNuit} onProjet={percute} trouve={trouve} />
+        {trouve && <Fil projects={projects} people={people} lang={lang} />}
       </div>
     </>
   );
 }
 
-function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null>; onNuit: (n: boolean) => void }) {
+function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boolean; projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null>; onNuit: (n: boolean) => void; onProjet: () => void }) {
   const zone = useRef<HTMLElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
   const jeu = useRef<Trex | null>(null);
   const [etat, setEtat] = useState<Etat>("attente");
   const [touche, setTouche] = useState<string | null>(null);
-  const [dim, setDim] = useState({ l: LARGEUR, s: 1 });
+  const [largeur, setL] = useState(LARGEUR);
   const cactus = useMemo<Cactus[]>(
     () => projects.flatMap((p) => {
       const d = (tailles as Record<string, number[]>)[p.slug];
@@ -55,19 +66,18 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
   const depart = useRef(cactus);
 
   useEffect(() => {
-    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); }, nuit: onNuit });
+    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); if (x) onProjet(); }, nuit: onNuit });
     jeu.current = g;
     page.current?.focus({ preventScroll: true });
 
-    // comme dans Chrome : 600 de large au plus au repos, puis agrandi à la fenêtre une fois la partie lancée
+    // taille d'origine de Chrome : 600 de large au plus, sans agrandissement
     const mesure = () => {
       const el = zone.current;
       if (!el) return;
       const st = getComputedStyle(el), large = el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
       const l = Math.min(LARGEUR, Math.floor(large));
-      const s = Math.max(1, Math.min(large / l, (el.clientHeight - 230) / HAUTEUR));
-      g.taille(l, s * (window.devicePixelRatio || 1));
-      setDim({ l, s });
+      g.taille(l, window.devicePixelRatio || 1);
+      setL(l);
     };
     const ro = new ResizeObserver(mesure);
     ro.observe(zone.current!);
@@ -107,12 +117,11 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
       g.detruit();
       jeu.current = null;
     };
-  }, [onNuit, page]);
+  }, [onNuit, onProjet, page]);
 
   useEffect(() => { jeu.current?.charge(cactus); }, [cactus]);
 
   const lance = etat !== "attente";
-  const s = lance ? dim.s : 1;
   const p = projects.find((x) => x.slug === touche);
   return (
     <section
@@ -121,8 +130,8 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
       // au doigt : pendant la partie, toucher n'importe où fait sauter ; sinon la page défile normalement
       onPointerDown={(e) => { if (etat === "jeu" && e.button === 0) jeu.current?.saute(); }}
       onPointerUp={() => jeu.current?.lache()}
-      className={cn("flex min-h-[380px] flex-col items-center overflow-hidden pl-10 pr-4 pt-6 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
-      style={{ height: "calc(100% - 84px)", fontFamily: 'system-ui,"Segoe UI",Roboto,Tahoma,sans-serif' }}
+      className={cn("flex min-h-[380px] flex-col items-center overflow-hidden pl-10 pr-4 pt-14 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
+      style={trouve ? { minHeight: 460 } : { minHeight: "100%" }} // la grille monte sous le jeu une fois trouvée
     >
       <canvas
         ref={toile}
@@ -130,11 +139,11 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
         aria-label={t(lang, "Dinosaure en pixels qui court et saute par-dessus les projets")}
         onClick={() => { if (etat !== "jeu") jeu.current?.saute(); }}
         className="shrink-0 cursor-pointer"
-        style={{ width: dim.l * s, height: HAUTEUR * s, transition: lance ? "width 250ms cubic-bezier(.4,0,1,1) 400ms, height 250ms cubic-bezier(.4,0,1,1) 400ms" : undefined }}
+        style={{ width: largeur, height: HAUTEUR }}
       />
       {etat === "perdu" ? (
         // la place du titre de la page : le nom du projet percuté
-        <div role="status" className="w-full pt-5" style={{ maxWidth: dim.l }}>
+        <div role="status" className="w-full pt-5" style={{ maxWidth: largeur }}>
           <h2 className="text-balance text-[clamp(1.5rem,5vw,2.25rem)] font-medium leading-tight">{p ? p.title : t(lang, "Un ptérodactyle !")}</h2>
           {p && <p className="mt-1 text-[15px] text-muted-foreground">{[p.text?.year, p.text?.themes?.map((x) => t(lang, x)).join(" · ")].filter(Boolean).join(" · ")}</p>}
           <div className="mt-4 flex flex-wrap gap-2 text-sm font-medium">
@@ -149,60 +158,55 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
           </div>
         </div>
       ) : (
-        <div aria-hidden={lance} className={cn("w-full pt-3 text-[15px] leading-relaxed text-muted-foreground transition-opacity duration-300", lance && "opacity-0")} style={{ maxWidth: dim.l }}>
-          <h2 className="mb-3 text-2xl font-medium text-foreground">
+        <div aria-hidden={lance} className={cn("w-full pt-3 text-[15px] leading-relaxed text-muted-foreground transition-opacity duration-300", lance && "opacity-0")} style={{ maxWidth: largeur }}>
+          <h2 className="mb-3 text-xl text-foreground sm:text-2xl">{t(lang, "Pas de connexion ? Tant mieux.")}</h2>
+          <p className="mb-5 text-pretty">
+            {t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens : ils te rendent à la vraie vie. (Oui, je te l'annonce sur un écran.)")}
+          </p>
+          <h3 className="mb-3 text-foreground">
             <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer")}</span>
             <span className="hidden [@media(hover:none)]:inline">{t(lang, "Touche le dinosaure pour jouer")}</span>
-          </h2>
+          </h3>
           <p>{t(lang, "Essaie de :")}</p>
           <ul className="my-1 list-disc pl-10">
             <li>{t(lang, "sauter par-dessus les projets")}</li>
             <li>{t(lang, "foncer dans un projet pour découvrir son nom")}</li>
-            <li>{t(lang, "descendre pour les voir tous")}</li>
+            <li>{t(lang, "en percuter un premier pour faire apparaître tous les autres")}</li>
           </ul>
-          <p className="mt-3 text-xs">ERR_PROJECTS_NOT_DISCOVERED</p>
+          <p className="mt-3 text-xs">ERR_INTERNET_DISCONNECTED</p>
         </div>
       )}
     </section>
   );
 }
 
-// Tous les projets l'un sous l'autre, colonne centrée de la largeur d'une publication Instagram. Chaque image a ses deux versions
-// (objet seul / avec les gens) : le survol montre l'autre, l'interrupteur du bas les change toutes, et au doigt elles alternent.
-// Le titre, à gauche, et l'année avec les thèmes, à droite, apparaissent quand le projet arrive au milieu de l'écran.
-function Fil({ projects, people, lang, page }: { projects: Project[]; people: boolean; lang: Lang; page: React.RefObject<HTMLDivElement | null> }) {
-  const liste = useRef<HTMLOListElement>(null);
+// Tous les projets en grille par 3, comme un profil Instagram. Chaque image a ses deux versions (objet seul / avec les gens) :
+// le survol montre l'autre, l'interrupteur du bas les change toutes, et au doigt elles alternent.
+// Au survol, le titre apparaît à gauche de la grille, l'année et les thèmes à droite ; sans la place ou au doigt, le titre est sous l'image.
+function Fil({ projects, people, lang }: { projects: Project[]; people: boolean; lang: Lang }) {
   const [vu, setVu] = useState<string | null>(null);
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => {
-        const slug = (e.target as HTMLElement).dataset.slug!;
-        setVu((v) => (e.isIntersecting ? slug : v === slug ? null : v));
-      }),
-      { root: page.current, rootMargin: "-50% 0px -50% 0px" } // la ligne du milieu de l'écran
-    );
-    [...liste.current!.children].forEach((c) => io.observe(c));
-    return () => io.disconnect();
-  }, [projects, page]);
-
+  const p = projects.find((x) => x.slug === vu);
+  const image = "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out";
+  const cote = "sticky top-[calc(50dvh-6rem)] hidden animate-in fade-in duration-300 lg:[@media(hover:hover)]:block";
   return (
-    <ol ref={liste} aria-label={t(lang, "tous les projets")} className="pb-[30vh] pl-10 pr-2 sm:px-20">
-      {projects.map((p, i) => {
-        const { width, height } = p.cover;
-        const texte = cn("transition-[opacity,translate] duration-500 ease-out group-focus-within:translate-x-0 group-focus-within:opacity-100", vu === p.slug ? "translate-x-0 opacity-100" : "opacity-0");
-        const image = "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out";
-        return (
-          <li key={p.slug} data-slug={p.slug} className="py-3 sm:py-5">
+    <div className="grid grid-cols-1 items-start gap-x-8 pb-24 pl-10 pr-2 duration-700 animate-in fade-in slide-in-from-bottom-8 motion-reduce:animate-none sm:px-20 lg:px-8 lg:[@media(hover:hover)]:grid-cols-[minmax(0,1fr)_minmax(0,620px)_minmax(0,1fr)]">
+      <div aria-hidden className="contents">
+        <p key={vu} className={cn(cote, "text-balance text-right text-xl leading-snug xl:text-2xl")}>{p?.title}</p>
+      </div>
+      <ol aria-label={t(lang, "tous les projets")} onPointerLeave={() => setVu(null)} className="mx-auto grid w-full max-w-[620px] grid-cols-3 gap-1">
+        {projects.map((p, i) => (
+          <li key={p.slug}>
             <Link
               href={loc(lang, `/projets/${p.slug}`)}
               prefetch={false}
-              className="group mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_2rem] items-center gap-x-2 outline-none md:grid-cols-[minmax(0,1fr)_minmax(0,470px)_minmax(0,1fr)] md:gap-x-8"
+              onPointerEnter={(e) => { if (e.pointerType === "mouse") setVu(p.slug); }}
+              onFocus={() => setVu(p.slug)}
+              onBlur={() => setVu(null)}
+              className="group block outline-none"
             >
-              <span className={cn("hidden text-balance text-right text-2xl font-semibold leading-tight tracking-tight md:block lg:text-3xl", texte, vu !== p.slug && "translate-x-4")}>{p.title}</span>
-              {/* cadre d'une publication : jamais plus haut que 4:5 ni plus large que 3:2 */}
-              <span className="relative block w-full overflow-hidden rounded-[4px] bg-foreground/5 group-focus-visible:ring-2 group-focus-visible:ring-foreground" style={{ aspectRatio: Math.min(1.5, Math.max(0.8, width / height)) }}>
+              <span className="relative block aspect-square overflow-hidden bg-foreground/5 group-focus-visible:ring-2 group-focus-visible:ring-foreground">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={hd(p)} alt={p.title} loading={i ? "lazy" : "eager"} decoding="async" draggable={false} className={image} />
+                <img src={hd(p)} alt="" loading="lazy" decoding="async" draggable={false} className={image} />
                 {p.hover && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -216,16 +220,17 @@ function Fil({ projects, people, lang, page }: { projects: Project[]; people: bo
                   />
                 )}
               </span>
-              {/* téléphone : le titre se lit de bas en haut, sur le côté */}
-              <span aria-hidden className={cn("max-h-full rotate-180 justify-self-center overflow-hidden text-base font-semibold leading-tight [writing-mode:vertical-rl] md:hidden", texte)}>{p.title}</span>
-              <span className={cn("hidden text-sm text-muted-foreground md:block", texte, vu !== p.slug && "-translate-x-4")}>
-                {p.text?.year && <span className="block text-lg font-semibold text-foreground">{p.text.year}</span>}
-                {p.text?.themes?.map((x) => t(lang, x)).join(" · ")}
-              </span>
+              <span className="block pb-3 pt-1.5 text-[10px] leading-snug sm:text-xs lg:[@media(hover:hover)]:sr-only">{p.title}</span>
             </Link>
           </li>
-        );
-      })}
-    </ol>
+        ))}
+      </ol>
+      <div aria-hidden className="contents">
+        <p key={vu} className={cn(cote, "text-xs leading-relaxed text-muted-foreground")}>
+          {p?.text?.year && <span className="block text-base text-foreground">{p.text.year}</span>}
+          {p?.text?.themes?.map((x) => t(lang, x)).join(" · ")}
+        </p>
+      </div>
+    </div>
   );
 }
