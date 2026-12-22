@@ -26,6 +26,7 @@ const FILMS: [nom: string, format: number, telephone: number][] = [
   ["abracadabra-boucle", 16 / 9, 3],
   ["cylinder-chair-boucle", 16 / 9, 14],
   ["porte-cle-jeton-de-caddie-boucle", 16 / 9, 15],
+  ["les-mauvais-lundis-boucle", 9 / 16, 16],
 ];
 
 // apps : le téléphone entier dans une case un peu plus large, le titre dessous. Coins arrondis comme sur la page du projet (video-player)
