@@ -12,6 +12,7 @@ import { YearRange } from "@/components/year-range";
 
 // Arborescence chargée seulement quand on l'ouvre (le canvas s'affiche seul au départ).
 const MindMap = dynamic(() => import("@/components/mind-map").then((m) => m.MindMap), { ssr: false });
+const Dinosaure = dynamic(() => import("@/components/dinosaure").then((m) => m.Dinosaure), { ssr: false });
 import type { Project } from "@/lib/projects";
 import { Cercle } from "@/components/cercle";
 import { Plateau } from "@/components/plateau";
@@ -28,7 +29,7 @@ const tagsDe = (projects: Project[]) => {
   return [...n].filter(([t]) => TAGS.includes(t)).sort((a, b) => +(b[0] === "jeu") - +(a[0] === "jeu") || b[1] - a[1] || a[0].localeCompare(b[0], "fr")).map(([t]) => t);
 };
 
-type View = "canvas" | "arborescence" | "cercle" | "plateau";
+type View = "canvas" | "arborescence" | "cercle" | "plateau" | "dinosaure";
 
 // Une seule vue d'index sur l'accueil : celle choisie dans l'éditeur en ligne (accueil, avec ses périodes,
 // relue à la date du visiteur), sans bouton pour en changer (demande d'Augustin). L'arborescence des thèmes
@@ -52,12 +53,12 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
     const r = requestAnimationFrame(() => setMilieu(document.getElementById("barre-milieu")));
     return () => cancelAnimationFrame(r);
   }, []);
-  // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence. Lu après l'hydratation :
+  // ?vue=arborescence (liens des thèmes) ouvre directement l'arborescence, ?vue=dinosaure le jeu. Lu après l'hydratation :
   // la page est exportée en statique, l'adresse n'est connue que dans le navigateur.
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get("vue");
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setView(v === "arborescence" ? v : versVue(vueDuJour(accueil, aujourdhui())));
+    setView(v === "arborescence" || v === "dinosaure" ? v : versVue(vueDuJour(accueil, aujourdhui())));
   }, [accueil]);
 
   // Période choisie sur la ligne des années (toutes au départ).
@@ -95,6 +96,9 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
         <Cercle projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
       ) : view === "plateau" ? (
         <Plateau projects={mapProjects} people={people} tag={tag} className="fixed bottom-0 left-10 right-4 top-12 sm:left-2 sm:right-14 sm:top-[52px]" />
+      ) : view === "dinosaure" ? (
+        // le jeu de Chrome, puis tous les projets en fil quand on descend
+        <Dinosaure projects={mapProjects} people={people} />
       ) : (
         <div className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24">
           <MindMap projects={mapProjects} className="h-full" />
@@ -121,7 +125,8 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
         </div>
       , milieu)}
 
-      {years.length > 1 && <YearRange years={years} value={range} onChange={setRange} />}
+      {/* pas de ligne des années dans la vue dinosaure */}
+      {years.length > 1 && view !== "dinosaure" && <YearRange years={years} value={range} onChange={setRange} />}
 
       {/* Barre du bas, sans bande blanche (demande d'Augustin) : le message à gauche ;
           téléphone : boutons « personne / les gens » à droite. */}
@@ -140,6 +145,8 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
             ? tl(lang, "glisser pour explorer, cliquer pour ouvrir")
             : view === "cercle"
             ? tl(lang, "survoler une image pour son titre, cliquer pour ouvrir")
+            : view === "dinosaure"
+            ? null // la règle du jeu est déjà écrite sous le dinosaure
             : view === "plateau"
             ? <span className="sm:hidden">{tl(lang, "tire un rond d'un côté : il pousse les autres")}</span> // sur ordinateur, le mode d'emploi est dans deux cases vides de la grille
             : tl(lang, "cliquer un thème pour l'ouvrir, un projet pour le voir")}

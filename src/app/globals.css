@@ -4,6 +4,15 @@
 
 /* Scoutie Sans (Google Fonts, OFL), hébergée sur le site : plus de requête bloquante vers Google.
    Police variable 200–800, découpée en latin et latin étendu comme chez Google. */
+/* typo du jeu, pour le jeu de la vue dinosaure seulement (licence OFL, à côté du fichier) : très large, donc réduite d'origine */
+@font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 56%;
+  src: url("./fonts/press-start-2p-latin-400-normal.woff2") format("woff2");
+}
 @font-face {
   font-family: "Scoutie Sans";
   font-style: normal;
