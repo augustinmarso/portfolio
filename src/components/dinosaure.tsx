@@ -207,6 +207,13 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
 function Fil({ projects, people, lang, percute }: { percute?: Project; projects: Project[]; people: boolean; lang: Lang }) {
   const [vu, setVu] = useState<string | null>(null);
   const p = projects.find((x) => x.slug === vu);
+  const actifs = (p ?? percute)?.text?.themes;
+  // de la plus à la moins fréquente
+  const themes = useMemo(() => {
+    const n = new Map<string, number>();
+    projects.forEach((x) => x.text?.themes.forEach((c) => n.set(c, (n.get(c) ?? 0) + 1)));
+    return [...n.keys()].sort((a, b) => n.get(b)! - n.get(a)!);
+  }, [projects]);
   const image = "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out";
   const cote = "sticky top-[calc(50dvh-6rem)] hidden animate-in fade-in duration-300 lg:[@media(hover:hover)]:block";
   return (
@@ -215,10 +222,12 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
         <p key={vu} className={cn(cote, "text-balance text-right text-2xl font-semibold leading-tight tracking-tight xl:text-3xl")}>{p?.title}</p>
       </div>
       <div className="mx-auto w-full max-w-[620px]">
-        {/* année et thèmes du dernier projet percuté, étalés sur la largeur des trois premières images */}
-        <p className="mb-2 flex min-h-5 flex-wrap justify-between gap-x-2 text-[11px] text-muted-foreground sm:text-sm">
-          {[percute?.text?.year, ...(percute?.text?.themes?.map((x) => t(lang, x)) ?? [])].filter(Boolean).map((x) => <span key={x}>{x}</span>)}
-        </p>
+        {/* toutes les catégories, étalées sur la largeur des images ; en noir, celles du projet survolé ou, sinon, du dernier percuté */}
+        <ul aria-label={t(lang, "catégories")} className="mb-3 flex flex-wrap justify-between gap-x-3 gap-y-0.5 text-xs sm:text-sm">
+          {themes.map((x) => (
+            <li key={x} className={cn("transition-colors duration-300", actifs?.includes(x) ? "text-foreground" : actifs ? "text-foreground/35" : "text-muted-foreground")}>{t(lang, x)}</li>
+          ))}
+        </ul>
       <ol aria-label={t(lang, "tous les projets")} onPointerLeave={() => setVu(null)} className="grid grid-cols-3 gap-1">
         {projects.map((p, i) => (
           <li key={p.slug}>
