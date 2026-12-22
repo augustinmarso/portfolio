@@ -17,23 +17,12 @@ function Bar({ active, milieu = false, retour = false }: { active: NavHref; mili
   const stage = pageCv(lang).sections[0].items[0]; // « stage recherché » : première ligne de cv.json
   return (
     <>
-      {/* data-melange : sur l'accueil, le clic remet les ronds au hasard */}
-      <Link href={loc(lang, "/")} data-melange className={cn("text-lg font-bold tracking-tight", active === "/" && "hidden sm:inline")}>
-        augustin marsollier
-      </Link>
-      {/* accueil : case où l'accueil pose ses tags (plateau) */}
-      {milieu && <div id="barre-milieu" className="hidden min-w-0 flex-1 justify-center sm:flex" />}
-      <div className="flex items-baseline gap-x-3 sm:gap-x-5">
-        <SiteNav active={active} />
-        <LangSwitch />
-      </div>
-      {/* Stage recherché : dates de cv.json. Accueil sur ordinateur : la ligne est dans le plateau, sur deux cases au hasard. */}
-      <div className={cn("flex basis-full flex-wrap justify-between gap-x-6 text-sm lowercase text-muted-foreground", active === "/" && "sm:hidden")}>
+      <div className={cn("flex items-baseline gap-x-2", active === "/" && "hidden sm:flex")}>
         {retour && (
           <Link
             href={loc(lang, "/")}
             aria-label={t(lang, "revenir à l'index des projets")}
-            className="-m-2 p-2 hover:text-foreground"
+            className="-m-2 self-center p-2 text-muted-foreground hover:text-foreground"
             onClick={async (e) => {
               if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // nouvel onglet : le navigateur s'en charge
               e.preventDefault();
@@ -52,10 +41,22 @@ function Bar({ active, milieu = false, retour = false }: { active: NavHref; mili
             <ArrowLeft aria-hidden className="size-5" />
           </Link>
         )}
-        <p>
-          {stage.what} · {stage.when}
-        </p>
+        {/* data-melange : sur l'accueil, le clic remet les ronds au hasard */}
+        <Link href={loc(lang, "/")} data-melange className="text-lg font-bold tracking-tight">
+          augustin marsollier
+        </Link>
       </div>
+      {/* accueil : case où l'accueil pose ses tags (plateau) */}
+      {milieu && <div id="barre-milieu" className="hidden min-w-0 flex-1 justify-center sm:flex" />}
+      <div className="flex items-baseline gap-x-3 sm:gap-x-5 lg:order-last">
+        <SiteNav active={active} />
+        <LangSwitch />
+      </div>
+      {/* Stage recherché : dates de cv.json. Accueil sur ordinateur : la ligne est dans le plateau, sur deux cases au hasard. */}
+      {/* à gauche du menu, sur la même ligne ; écran étroit : pas la place, elle passe dessous */}
+      <p className={cn("basis-full text-sm lowercase text-muted-foreground lg:ml-auto lg:basis-auto", active === "/" && "sm:hidden")}>
+        {stage.what} · {stage.when}
+      </p>
     </>
   );
 }
