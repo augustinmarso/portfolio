@@ -2137,6 +2137,12 @@
         "width": 1749,
         "height": 911,
         "sm": "/projects/les-mauvais-lundis/photoshop-sm.webp"
+      },
+      {
+        "src": "/projects/les-mauvais-lundis/moquette.webp",
+        "sm": "/projects/les-mauvais-lundis/moquette-sm.webp",
+        "width": 2000,
+        "height": 1500
       }
     ]
   },
