@@ -78,8 +78,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
   return (
     <>
       {hideCss && <style>{hideCss}</style>}
-      {/* ici et pas dans Dinosaure, chargé après coup : la page exportée est blanche tout de suite, sans éclair beige */}
-      {view === "dinosaure" && <style>{"html.ostensoir{--background:#fff;--foreground:#202124;--muted-foreground:#5f6368;--border:#dadce0}[data-decor]{display:none!important}"}</style>}
+      {view === "dinosaure" && <style>{"[data-decor]{display:none!important}"}</style>}
       {view === "canvas" ? (
         <InfiniteCanvas projects={projects} people={people} />
       ) : view === "cercle" ? (

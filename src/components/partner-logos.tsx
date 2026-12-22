@@ -8,7 +8,7 @@ export type Partner = { nom: string; logo: string; projet: string; ratio: number
 // sinon les logotypes très larges écrasent les emblèmes carrés. `scale` agrandit le tout.
 export const logoHeight = (ratio: number, scale = 1) => Math.round(Math.min(44, Math.sqrt(3000 / ratio)) * scale);
 
-// Tous de la couleur du texte (#433f78, filtre #logo-bleu de la mise en page), pleins même pour les logos clairs.
+// Tous de la couleur du texte (filtre #logo-bleu de la mise en page), pleins même pour les logos clairs.
 export function PartnerLogo({ p, scale }: { p: Partner; scale?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- petits logos fixes, aussi imprimés

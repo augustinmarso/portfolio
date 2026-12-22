@@ -43,13 +43,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // Une seule version des couleurs : bleu sur beige (classe « ostensoir »), demande d'Augustin du 16/12/2026
-    <html lang="fr" className="ostensoir h-full antialiased">
+    // Couleurs du site : noir et gris sur blanc. La classe « ostensoir » ici remettrait le bleu sur beige (globals.css).
+    <html lang="fr" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        {/* filtre des logos : leurs parties sombres deviennent bleu (#6b7cc4, un peu plus foncé que le bleu pâle #8a99d6 des pictos), le blanc devient transparent */}
+        {/* filtre des logos : leurs parties sombres prennent la couleur du texte (presque noir), le blanc devient transparent */}
         <svg aria-hidden width="0" height="0" className="absolute">
           <filter id="logo-bleu" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0 0 0 0 0.263  0 0 0 0 0.247  0 0 0 0 0.471  -0.6378 -2.1456 -0.2166 3 0" />
+            <feColorMatrix type="matrix" values="0 0 0 0 0.04  0 0 0 0 0.04  0 0 0 0 0.04  -0.6378 -2.1456 -0.2166 3 0" />
           </filter>
         </svg>
         <LoadingScreen />
