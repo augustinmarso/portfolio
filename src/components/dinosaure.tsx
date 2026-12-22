@@ -34,7 +34,9 @@ export function Dinosaure({ projects, people }: { projects: Project[]; people: b
   const [nuit, setNuit] = useState(false);
   // le fil n'apparaît qu'une fois le premier projet percuté, puis reste là (aussi au retour d'une page projet, dans le même onglet)
   const [trouve, setTrouve] = useState(() => { try { return sessionStorage.getItem(TROUVE) === "1"; } catch { return false; } });
-  const percute = useCallback(() => {
+  const [dernier, setDernier] = useState<string | null>(null); // dernier projet percuté
+  const percute = useCallback((slug: string) => {
+    setDernier(slug);
     setTrouve(true);
     try { sessionStorage.setItem(TROUVE, "1"); } catch {}
   }, []);
@@ -43,13 +45,13 @@ export function Dinosaure({ projects, people }: { projects: Project[]; people: b
       <style>{`html.ostensoir{${nuit ? NUIT : JOUR}}[data-decor]{display:none!important}`}</style>
       <div ref={page} tabIndex={-1} className="fixed inset-x-0 bottom-0 top-12 overflow-y-auto overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 sm:top-[52px]">
         <Jeu projects={projects} lang={lang} page={page} onNuit={setNuit} onProjet={percute} trouve={trouve} />
-        {trouve && <Fil projects={projects} people={people} lang={lang} />}
+        {trouve && <Fil projects={projects} people={people} lang={lang} percute={projects.find((x) => x.slug === dernier)} />}
       </div>
     </>
   );
 }
 
-function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boolean; projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null>; onNuit: (n: boolean) => void; onProjet: () => void }) {
+function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boolean; projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null>; onNuit: (n: boolean) => void; onProjet: (slug: string) => void }) {
   const zone = useRef<HTMLElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
   const jeu = useRef<Trex | null>(null);
@@ -66,7 +68,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
   const depart = useRef(cactus);
 
   useEffect(() => {
-    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); if (x) onProjet(); }, nuit: onNuit });
+    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); if (x) onProjet(x); }, nuit: onNuit });
     jeu.current = g;
     page.current?.focus({ preventScroll: true });
 
@@ -145,7 +147,6 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
         // la place du titre de la page : le nom du projet percuté
         <div role="status" className="w-full pt-5" style={{ maxWidth: largeur }}>
           <h2 className="text-balance text-[clamp(1.5rem,5vw,2.25rem)] font-medium leading-tight">{p ? p.title : t(lang, "Un ptérodactyle !")}</h2>
-          {p && <p className="mt-1 text-[15px] text-muted-foreground">{[p.text?.year, p.text?.themes?.map((x) => t(lang, x)).join(" · ")].filter(Boolean).join(" · ")}</p>}
           <div className="mt-2 flex flex-wrap gap-x-8 text-sm">
             {p && (
               <Link href={loc(lang, `/projets/${p.slug}`)} className="py-2.5 underline underline-offset-[6px] hover:no-underline">
@@ -183,7 +184,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
 // Tous les projets en grille par 3, comme un profil Instagram. Chaque image a ses deux versions (objet seul / avec les gens) :
 // le survol montre l'autre, l'interrupteur du bas les change toutes, et au doigt elles alternent.
 // Au survol, le titre apparaît à gauche de la grille, l'année et les thèmes à droite ; sans la place ou au doigt, le titre est sous l'image.
-function Fil({ projects, people, lang }: { projects: Project[]; people: boolean; lang: Lang }) {
+function Fil({ projects, people, lang, percute }: { percute?: Project; projects: Project[]; people: boolean; lang: Lang }) {
   const [vu, setVu] = useState<string | null>(null);
   const p = projects.find((x) => x.slug === vu);
   const image = "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out";
@@ -193,7 +194,12 @@ function Fil({ projects, people, lang }: { projects: Project[]; people: boolean;
       <div aria-hidden className="contents">
         <p key={vu} className={cn(cote, "text-balance text-right text-2xl font-semibold leading-tight tracking-tight xl:text-3xl")}>{p?.title}</p>
       </div>
-      <ol aria-label={t(lang, "tous les projets")} onPointerLeave={() => setVu(null)} className="mx-auto grid w-full max-w-[620px] grid-cols-3 gap-1">
+      <div className="mx-auto w-full max-w-[620px]">
+        {/* année et thèmes du dernier projet percuté, juste au-dessus des trois premières images */}
+        <p className="mb-2 min-h-5 text-sm text-muted-foreground">
+          {[percute?.text?.year, ...(percute?.text?.themes?.map((x) => t(lang, x)) ?? [])].filter(Boolean).join(" · ")}
+        </p>
+      <ol aria-label={t(lang, "tous les projets")} onPointerLeave={() => setVu(null)} className="grid grid-cols-3 gap-1">
         {projects.map((p, i) => (
           <li key={p.slug}>
             <Link
@@ -225,6 +231,7 @@ function Fil({ projects, people, lang }: { projects: Project[]; people: boolean;
           </li>
         ))}
       </ol>
+      </div>
       <div aria-hidden className="contents">
         <p key={vu} className={cn(cote, "text-sm text-muted-foreground")}>
           {p?.text?.year && <span className="block text-lg font-semibold text-foreground">{p.text.year}</span>}
