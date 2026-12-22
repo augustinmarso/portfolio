@@ -150,7 +150,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
   return (
     <section
       ref={zone}
-      aria-label={t(lang, "Jeu du dinosaure : chaque cactus est un projet")}
+      aria-label={t(lang, "Jeu du pélican : chaque cactus est un projet")}
       // au doigt : pendant la partie, toucher n'importe où fait sauter ; sinon la page défile normalement
       onPointerDown={(e) => { if (etat === "jeu" && e.button === 0) jeu.current?.saute(); }}
       onPointerUp={() => jeu.current?.lache()}
@@ -160,7 +160,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
       <canvas
         ref={toile}
         role="img"
-        aria-label={t(lang, "Dinosaure en pixels qui court et saute par-dessus les projets")}
+        aria-label={t(lang, "Pélican en pixels qui court et saute par-dessus les projets")}
         onClick={() => { if (etat !== "jeu") jeu.current?.saute(); }}
         className="shrink-0 cursor-pointer"
         style={{ width: largeur, height: HAUTEUR }}
@@ -189,7 +189,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
           <p className="mb-4 text-pretty sm:mb-6">{t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens.")}</p>
           <h3 className="text-foreground">
             <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer")}</span>
-            <span className="hidden [@media(hover:none)]:inline">{t(lang, "Touche le dinosaure pour jouer")}</span>
+            <span className="hidden [@media(hover:none)]:inline">{t(lang, "Touche le pélican pour jouer")}</span>
           </h3>
         </div>
       )}
