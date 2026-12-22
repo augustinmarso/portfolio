@@ -1,6 +1,6 @@
 // Le jeu du dinosaure de Chrome, porté depuis Chromium (components/neterror/resources/offline.js).
 // Copyright 2014 The Chromium Authors, licence BSD : public/dino/LICENSE.txt.
-// Mêmes constantes, même planche d'images, mêmes sons. Une seule différence de règle : chaque cactus est un projet
+// Mêmes constantes, mêmes sons, même planche d'images, où un pélican remplace le dinosaure (scripts/pelican.py). Une seule différence de règle : chaque cactus est un projet
 // détouré (public/projects/<slug>/dino.webp, tailles dans src/data/dino.json), tiré dans un paquet mélangé
 // pour que tous passent avant qu'un projet revienne.
 
@@ -38,8 +38,9 @@ const IMAGES = {
   baisse: { x: [264, 323], ms: 125 }, perdu: { x: [220], ms: MS },
 };
 const PHASES = [140, 120, 100, 60, 40, 20, 0];
-const B_DEBOUT: Boite[] = [[22, 0, 17, 16], [1, 18, 30, 9], [10, 35, 14, 8], [1, 24, 29, 5], [5, 30, 21, 4], [9, 34, 15, 4]];
-const B_BAISSE: Boite[] = [[1, 18, 55, 25]];
+// pélican : tête, bec, poche, cou, corps, pattes
+const B_DEBOUT: Boite[] = [[18, 1, 16, 8], [24, 7, 18, 10], [26, 17, 12, 4], [18, 9, 6, 12], [1, 22, 24, 12], [10, 34, 13, 10]];
+const B_BAISSE: Boite[] = [[1, 23, 55, 20]];
 const B_OISEAU: Boite[] = [[15, 15, 16, 5], [18, 21, 24, 6], [2, 14, 4, 3], [6, 10, 4, 7], [10, 8, 6, 9]];
 
 const hasard = (a: number, b: number) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -116,7 +117,7 @@ export class Trex {
       this.pret = true;
       this.boucle(performance.now());
     };
-    s.src = `${base}/dino/sprite.png`;
+    s.src = `${base}/dino/planche.png`;
     this.charge(cactus);
   }
 
