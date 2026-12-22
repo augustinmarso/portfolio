@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { InfiniteCanvas, type PeopleMode } from "@/components/infinite-canvas";
 import { PeopleSwitch } from "@/components/people-switch";
-import { cn } from "@/lib/utils";
+import { BoutonsTags, tagsDe } from "@/components/boutons-tags";
 import { t as tl } from "@/lib/i18n";
 import { useLang } from "@/lib/use-lang";
 import { YearRange } from "@/components/year-range";
@@ -17,17 +17,6 @@ import type { Project } from "@/lib/projects";
 import { Cercle } from "@/components/cercle";
 import { Plateau } from "@/components/plateau";
 import { aujourdhui, versVue, vueDuJour, type Accueil } from "@/lib/accueil";
-
-// tags du plateau, choisis par Augustin, rangés de la catégorie la plus fournie à la moins fournie
-const TAGS = ["jeu", "nature", "rituel", "mobilier", "service"];
-// un projet peut être dans plusieurs
-const NOM_TAG: Record<string, string> = { jeu: "jeux" };
-const tagsDe = (projects: Project[]) => {
-  const n = new Map<string, number>();
-  projects.forEach((p) => p.text?.themes.forEach((t) => n.set(t, (n.get(t) ?? 0) + 1)));
-  // « jeux » toujours en premier (demande d'Augustin), puis du plus fourni au moins fourni
-  return [...n].filter(([t]) => TAGS.includes(t)).sort((a, b) => +(b[0] === "jeu") - +(a[0] === "jeu") || b[1] - a[1] || a[0].localeCompare(b[0], "fr")).map(([t]) => t);
-};
 
 type View = "canvas" | "arborescence" | "cercle" | "plateau" | "dinosaure";
 
@@ -108,20 +97,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
       {/* plateau, sur ordinateur, dans la bande du haut : les catégories principales ; un clic met leurs ronds en avant, un second clic les remet tous pareils */}
       {view === "plateau" && milieu && createPortal(
         <div className="hidden min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] sm:flex max-xl:[mask-image:linear-gradient(to_right,black_82%,transparent)] max-xl:pr-6">
-          {tags.map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={tag === t}
-              onClick={() => setTag((v) => (v === t ? null : t))}
-              className={cn(
-                "border px-1.5 py-0.5 font-mono text-[11px] uppercase leading-4 tracking-[0.12em] transition-colors [text-shadow:0_0_3px_var(--background),0_0_6px_var(--background),0_0_10px_var(--background)]", // style des étiquettes « réf. · n° » des pages projet ; halo couleur du fond : lisible même sur un rond
-                tag === t ? "border-[#615d93] text-[#615d93]" : "border-transparent text-muted-foreground hover:text-foreground" // tag choisi : encadré bleu (celui du thème ostensoir)
-              )}
-            >
-              {tl(lang, NOM_TAG[t] ?? t)}
-            </button>
-          ))}
+          <BoutonsTags tags={tags} tag={tag} onChange={setTag} lang={lang} />
         </div>
       , milieu)}
 
