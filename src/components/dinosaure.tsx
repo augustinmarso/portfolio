@@ -146,13 +146,13 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
         <div role="status" className="w-full pt-5" style={{ maxWidth: largeur }}>
           <h2 className="text-balance text-[clamp(1.5rem,5vw,2.25rem)] font-medium leading-tight">{p ? p.title : t(lang, "Un ptérodactyle !")}</h2>
           {p && <p className="mt-1 text-[15px] text-muted-foreground">{[p.text?.year, p.text?.themes?.map((x) => t(lang, x)).join(" · ")].filter(Boolean).join(" · ")}</p>}
-          <div className="mt-4 flex flex-wrap gap-2 text-sm font-medium">
+          <div className="mt-2 flex flex-wrap gap-x-8 text-sm">
             {p && (
-              <Link href={loc(lang, `/projets/${p.slug}`)} className="inline-flex items-center rounded-full bg-foreground px-5 py-2.5 text-background hover:opacity-85">
+              <Link href={loc(lang, `/projets/${p.slug}`)} className="py-2.5 underline underline-offset-[6px] hover:no-underline">
                 {t(lang, "voir le projet")}
               </Link>
             )}
-            <button type="button" onClick={() => jeu.current?.rejoue()} className="inline-flex items-center rounded-full border border-border px-5 py-2.5 hover:bg-foreground/5">
+            <button type="button" onClick={() => jeu.current?.rejoue()} className="py-2.5 text-muted-foreground underline-offset-[6px] hover:text-foreground hover:underline">
               {t(lang, "rejouer")}
             </button>
           </div>
