@@ -195,9 +195,9 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
         <p key={vu} className={cn(cote, "text-balance text-right text-2xl font-semibold leading-tight tracking-tight xl:text-3xl")}>{p?.title}</p>
       </div>
       <div className="mx-auto w-full max-w-[620px]">
-        {/* année et thèmes du dernier projet percuté, juste au-dessus des trois premières images */}
-        <p className="mb-2 min-h-5 text-sm text-muted-foreground">
-          {[percute?.text?.year, ...(percute?.text?.themes?.map((x) => t(lang, x)) ?? [])].filter(Boolean).join(" · ")}
+        {/* année et thèmes du dernier projet percuté, étalés sur la largeur des trois premières images */}
+        <p className="mb-2 flex min-h-5 flex-wrap justify-between gap-x-2 text-[11px] text-muted-foreground sm:text-sm">
+          {[percute?.text?.year, ...(percute?.text?.themes?.map((x) => t(lang, x)) ?? [])].filter(Boolean).map((x) => <span key={x}>{x}</span>)}
         </p>
       <ol aria-label={t(lang, "tous les projets")} onPointerLeave={() => setVu(null)} className="grid grid-cols-3 gap-1">
         {projects.map((p, i) => (
