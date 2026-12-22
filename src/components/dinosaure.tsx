@@ -207,9 +207,11 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
   const tags = useMemo(() => tagsDe(projects), [projects]);
   const [tag, setTag] = useState<string | null>(null);
   // catégorie choisie : ses projets remontent en tête, les autres suivent, estompés
+  // les plus récents d'abord ; dans une même année, le dernier ajouté passe devant
   const range = useMemo(() => {
     const dedans = (x: Project) => !tag || !!x.text?.themes.includes(tag);
-    return [...projects.filter(dedans), ...projects.filter((x) => !dedans(x))];
+    const recents = [...projects].reverse().sort((a, b) => Number(b.text?.year ?? 0) - Number(a.text?.year ?? 0));
+    return [...recents.filter(dedans), ...recents.filter((x) => !dedans(x))];
   }, [projects, tag]);
   // les images glissent de leur ancienne place à la nouvelle
   const liste = useRef<HTMLOListElement>(null);
