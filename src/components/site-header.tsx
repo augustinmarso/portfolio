@@ -10,7 +10,7 @@ import { loc, t } from "@/lib/i18n";
 import { pageCv } from "@/lib/pages";
 import { useLang } from "@/lib/use-lang";
 
-// accueil, sur téléphone : le nom quitte la barre (il est en long sur le côté), les onglets restent seuls sur la ligne
+// accueil, sur téléphone : pas de nom, les onglets restent seuls sur la ligne (demande d'Augustin)
 function Bar({ active, milieu = false, retour = false }: { active: NavHref; milieu?: boolean; retour?: boolean }) {
   const lang = useLang();
   const router = useRouter();
@@ -53,10 +53,12 @@ function Bar({ active, milieu = false, retour = false }: { active: NavHref; mili
         <LangSwitch />
       </div>
       {/* Stage recherché : dates de cv.json. Accueil sur ordinateur : la ligne est dans le plateau, sur deux cases au hasard. */}
-      {/* à gauche du menu, sur la même ligne ; écran étroit : pas la place, elle passe dessous */}
-      <p className={cn("basis-full text-sm lowercase text-muted-foreground lg:ml-auto lg:basis-auto", active === "/" && "sm:hidden")}>
-        {stage.what} · {stage.when}
-      </p>
+      {/* à gauche du menu, sur la même ligne ; écran étroit : pas la place, elle passe dessous ; pas sur les pages projet (demande d'Augustin) */}
+      {!retour && (
+        <p className={cn("basis-full text-sm lowercase text-muted-foreground lg:ml-auto lg:basis-auto", active === "/" && "sm:hidden")}>
+          {stage.what} · {stage.when}
+        </p>
+      )}
     </>
   );
 }
@@ -65,7 +67,6 @@ const BAR = "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3"
 
 // Barre blanche fixée en haut : nom à gauche, menu à droite. La copie invisible garde sa place dans la page.
 export function SiteHeader({ active, className, retour }: { active: NavHref; className?: string; retour?: boolean }) {
-  const lang = useLang();
   return (
     <header className={className}>
       <div aria-hidden className={cn(BAR, "invisible")}>
@@ -74,12 +75,6 @@ export function SiteHeader({ active, className, retour }: { active: NavHref; cla
       <div className={cn(BAR, "fixed inset-x-0 top-0 z-50 bg-background px-4 sm:px-6")}>
         <Bar active={active} milieu={active === "/"} retour={retour} />
       </div>
-      {/* accueil sur téléphone : le nom en long sur le côté gauche, de bas en haut (ailleurs il couvrirait le texte) */}
-      {active === "/" && (
-        <Link href={loc(lang, "/")} className="fixed left-1.5 top-20 z-50 rotate-180 text-lg font-bold tracking-tight [writing-mode:vertical-rl] sm:hidden">
-          augustin marsollier
-        </Link>
-      )}
     </header>
   );
 }

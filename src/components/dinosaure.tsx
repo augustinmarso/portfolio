@@ -71,7 +71,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
     [projects]
   );
   const depart = useRef(cactus);
-  // la petite phrase sous le jeu fait venir le pélican
+  // la petite phrase sous le jeu fait venir le pélican (pas sur téléphone)
   const [perso, setPerso] = useState<Perso>(dernierPerso);
   const persoDepart = useRef(perso);
   const change = () => {
@@ -168,7 +168,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
       // au doigt : pendant la partie, toucher n'importe où fait sauter ; sinon la page défile normalement
       onPointerDown={(e) => { if (etat === "jeu" && e.button === 0) jeu.current?.saute(); }}
       onPointerUp={() => jeu.current?.lache()}
-      className={cn("flex min-h-[380px] flex-col items-center overflow-hidden pl-10 pr-4 pt-7 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
+      className={cn("flex min-h-[380px] flex-col items-center overflow-hidden px-4 pt-7 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
       style={{ minHeight: trouve ? "max(500px, calc(100% - 120px))" : "100%", fontFamily: POLICE, fontSynthesis: "none" }} // une fois la grille trouvée : les catégories et le haut des trois premières images dépassent en bas de l'écran
     >
       <canvas
@@ -205,7 +205,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
             <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer")}</span>
             <span className="hidden [@media(hover:none)]:inline">{t(lang, pelican ? "Touche le pélican pour jouer" : "Touche le dinosaure pour jouer")}</span>
           </h3>
-          <p className="mt-1 text-[9px] sm:text-[10px]">
+          <p className="mt-1 hidden text-[10px] sm:[@media(hover:hover)]:block">
             {pelican && <>{t(lang, "Ce n'est pas un dinosaure, c'est un pélican.")} </>}
             <button type="button" disabled={lance} onClick={change} className="cursor-pointer py-2.5 text-left underline underline-offset-4 hover:text-foreground">
               {t(lang, pelican ? "Revoir le dinosaure" : "C'est bien, le dinosaure. Mais si on veut, on a le pélican, qui est mon animal préféré.")}
@@ -217,9 +217,10 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
   );
 }
 
-// Tous les projets en grille par 3, comme un profil Instagram. Chaque image a ses deux versions (objet seul / avec les gens) :
+// Tous les projets en grille par 3 (par 2 sur téléphone), comme un profil Instagram. Chaque image a ses deux versions (objet seul / avec les gens) :
 // le survol montre l'autre, l'interrupteur du bas les change toutes, et au doigt elles alternent.
-// Au survol, le titre apparaît à gauche de la grille, l'année et les thèmes à droite, sur la ligne de l'image, et ils restent jusqu'au projet suivant ; sans la place ou au doigt, le titre est sous l'image.
+// Au survol, le titre apparaît à gauche de la grille, l'année et les thèmes à droite, sur la ligne de l'image, et ils restent jusqu'au projet suivant ; sans la place, il s'écrit sur l'image au survol ou, au doigt,
+// tant qu'on le garde posé dessus (relâcher n'ouvre alors pas le projet ; un toucher simple l'ouvre).
 function Fil({ projects, people, lang, percute }: { percute?: Project; projects: Project[]; people: boolean; lang: Lang }) {
   const [vu, setVu] = useState<string | null>(null);
   const p = projects.find((x) => x.slug === vu);
@@ -233,6 +234,10 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
     const recents = [...projects].reverse().sort((a, b) => Number(b.text?.year ?? 0) - Number(a.text?.year ?? 0));
     return [...recents.filter(dedans), ...recents.filter((x) => !dedans(x))];
   }, [projects, tag]);
+  const [tenu, setTenu] = useState<string | null>(null); // image sous le doigt maintenu
+  const appui = useRef({ minuteur: 0, doigt: false, long: false });
+  const lache = () => { clearTimeout(appui.current.minuteur); setTenu(null); };
+  useEffect(() => { const a = appui.current; return () => clearTimeout(a.minuteur); }, []);
   // les images glissent de leur ancienne place à la nouvelle
   const liste = useRef<HTMLOListElement>(null);
   const places = useRef(new Map<string, [number, number]>());
@@ -246,13 +251,13 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
     }
     places.current = apres;
   }, [range]);
-  // les textes de côté se calent sur la ligne de l'image, quelle que soit sa place (grille : 3 par ligne, 4 px entre les lignes)
+  // les textes de côté se calent sur la ligne de l'image, quelle que soit sa place (seulement sur grand écran : 3 par ligne, 4 px entre les lignes)
   const lignes = Math.ceil(range.length / 3), ligne = Math.floor(Math.max(0, range.findIndex((x) => x.slug === vu)) / 3);
   const calage = { top: `calc((100% + 4px) / ${lignes} * ${ligne})`, height: `calc((100% + 4px) / ${lignes} - 4px)`, width: "calc((100vw - 620px) / 2 - 4rem)" };
   const image = "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out";
   const cote = "absolute hidden flex-col justify-center transition-[top] duration-500 ease-[cubic-bezier(.23,1,.32,1)] lg:[@media(hover:hover)]:flex";
   return (
-    <div className="pb-24 pl-10 pr-2 duration-700 animate-in fade-in slide-in-from-bottom-8 motion-reduce:animate-none sm:px-20">
+    <div className="px-4 pb-24 duration-700 animate-in fade-in slide-in-from-bottom-8 motion-reduce:animate-none sm:px-20">
       <div className="mx-auto w-full max-w-[620px]">
         {/* les catégories du plateau, étalées sur la largeur des images : un clic en met une en avant ; en noir, la catégorie choisie ou, sinon, celles du projet survolé ou percuté */}
         <div role="group" aria-label={t(lang, "catégories")} className="mb-3 flex justify-between">
@@ -268,7 +273,7 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
               </p>
             </>
           )}
-      <ol ref={liste} aria-label={t(lang, "tous les projets")} className="grid grid-cols-3 gap-1">
+      <ol ref={liste} aria-label={t(lang, "tous les projets")} className="grid grid-cols-2 gap-1 sm:grid-cols-3">
         {range.map((p, i) => (
           <li key={p.slug} data-slug={p.slug} className={cn("transition-opacity duration-300", tag && !p.text?.themes.includes(tag) && "opacity-15 focus-within:opacity-100 hover:opacity-100")}>
             <Link
@@ -276,7 +281,18 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
               prefetch={false}
               onPointerEnter={(e) => { if (e.pointerType === "mouse") setVu(p.slug); }}
               onFocus={() => setVu(p.slug)}
-              className="group block outline-none"
+              draggable={false}
+              onPointerDown={(e) => {
+                const a = appui.current;
+                clearTimeout(a.minuteur);
+                a.long = false; a.doigt = e.pointerType === "touch";
+                if (a.doigt) a.minuteur = window.setTimeout(() => { a.long = true; setTenu(p.slug); }, 250);
+              }}
+              onPointerUp={lache}
+              onPointerCancel={lache} // le doigt fait défiler la page
+              onContextMenu={(e) => { if (appui.current.doigt) e.preventDefault(); }} // pas de menu du lien par-dessus le nom
+              onClick={(e) => { if (appui.current.long) { e.preventDefault(); appui.current.long = false; } }}
+              className="group block select-none outline-none [-webkit-touch-callout:none]"
             >
               <span className="relative block aspect-square overflow-hidden bg-foreground/5 group-focus-visible:ring-2 group-focus-visible:ring-foreground">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -293,8 +309,10 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
                     className={cn(image, people ? "opacity-100 [@media(hover:hover)]:group-hover:opacity-0" : "people-blink opacity-0 [@media(hover:hover)]:group-hover:opacity-100")}
                   />
                 )}
+                {/* en haut de l'image, pour que le doigt ne le cache pas */}
+                <span className={cn("absolute inset-x-0 top-0 bg-background/90 px-2.5 py-2 text-sm font-semibold leading-tight opacity-0 transition-opacity duration-200 lg:hidden [@media(hover:hover)]:group-hover:opacity-100", tenu === p.slug && "opacity-100")}>{p.title}</span>
               </span>
-              <span className="block pb-3 pt-1.5 text-xs font-semibold leading-tight sm:text-sm lg:[@media(hover:hover)]:sr-only">{p.title}</span>
+              <span className="sr-only hidden lg:block">{p.title}</span>
             </Link>
           </li>
         ))}

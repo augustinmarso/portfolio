@@ -85,7 +85,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
         // Cercle : les couvertures en anneau, le texte du site au milieu
         <Cercle projects={mapProjects} people={people} className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24" />
       ) : view === "plateau" ? (
-        <Plateau projects={mapProjects} people={people} tag={tag} className="fixed bottom-0 left-10 right-4 top-12 sm:left-2 sm:right-14 sm:top-[52px]" />
+        <Plateau projects={mapProjects} people={people} tag={tag} className="fixed bottom-0 left-4 right-4 top-12 sm:left-2 sm:right-14 sm:top-[52px]" />
       ) : view === "dinosaure" ? (
         // le jeu de Chrome, puis tous les projets en fil quand on descend
         <Dinosaure projects={mapProjects} people={people} />
