@@ -36,6 +36,8 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
   const video = project.video;
   // vidéo en boucle placée après la 1re planche (comme sur Behance) plutôt qu'en tête
   const boucleApres1 = project.slug === "porte-cle-jeton-de-caddie";
+  // film vertical : dans la colonne de côté, accroché pendant le défilement, comme les vidéos de téléphone
+  const boucleCote = !!video || project.slug === "les-mauvais-lundis";
   // De passager à équipier : le téléphone d'abord, accroché bien plus longtemps (sa vidéo dure plus d'une minute),
   // le voilier en 3D n'arrive qu'ensuite (demande d'Augustin du 19/12/2026). En largeurs d'écran (vw) : les planches
   // grandissent avec la largeur, la piste garde ainsi la même part de la page (≈ la moitié) sur tous les écrans.
@@ -231,7 +233,7 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
           className={cn(
             "animate-in fade-in slide-in-from-bottom-2 duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] fill-mode-backwards motion-reduce:animate-none delay-75",
             text?.accroche && "pb-10 md:col-start-1 md:row-span-2 md:row-start-1",
-            video || embedList.length
+            boucleCote || embedList.length
               ? "md:pb-4" // projets avec téléphone ou vidéos YouTube : le texte défile avec la page (sinon colonne figée, vidéos coupées)
               : "md:sticky md:top-[84px] md:self-start md:pb-4",
           )}
@@ -385,9 +387,12 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
               </figure>
             </div>
           )}
-          {video && project.boucle && (
+          {boucleCote && project.boucle && (
             <figure className="mt-12 md:sticky md:top-[84px]">
               <BoucleVideo video={project.boucle} label={`${project.title} ${tr("en 3D")}`} />
+              {text?.legendeBoucle && (
+                <figcaption className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{text.legendeBoucle}</figcaption>
+              )}
             </figure>
           )}
           {embedList.map((embed) => (
@@ -437,7 +442,7 @@ export function ProjectPageView({ project, lang = "fr" }: { project: Project; la
               {tr("produit final")}
             </h2>
           )}
-          {project.boucle && !video && !boucleApres1 && (
+          {project.boucle && !boucleCote && !boucleApres1 && (
             <figure>
               <BoucleVideo video={project.boucle} label={`${project.title} ${tr("en 3D")}`} />
               {text?.legendeBoucle && (
