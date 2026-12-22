@@ -83,11 +83,13 @@
     "de-passager-a-equipier",
     "points-de-vue",
     "porte-cle-jeton-de-caddie",
+    "quatre-pieds-par-terre",
     "robinet-chronometre"
   ],
   "sons": [
     "abracadabra",
-    "cylinder-chair"
+    "cylinder-chair",
+    "quatre-pieds-par-terre"
   ],
   "masques": [
     "compagnons-du-devoir",
