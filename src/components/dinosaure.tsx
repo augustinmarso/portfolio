@@ -222,7 +222,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
 // Tous les projets en grille par 3 (par 2 sur téléphone), comme un profil Instagram. Chaque image a ses deux versions (objet seul / avec les gens) :
 // le survol montre l'autre, l'interrupteur du bas les change toutes, et au doigt elles alternent.
 // Au survol, le titre apparaît à gauche de la grille, l'année et les thèmes à droite, sur la ligne de l'image, et ils restent jusqu'au projet suivant ; sans la place, il s'écrit sur l'image au survol ou, au doigt,
-// tant qu'on le garde posé dessus (relâcher n'ouvre alors pas le projet ; un toucher simple l'ouvre).
+// tant qu'on le garde posé dessus, avec la version « avec les gens » (relâcher n'ouvre alors pas le projet ; un toucher simple l'ouvre).
 function Fil({ projects, people, lang, percute }: { percute?: Project; projects: Project[]; people: boolean; lang: Lang }) {
   const [vu, setVu] = useState<string | null>(null);
   const p = projects.find((x) => x.slug === vu);
@@ -310,7 +310,7 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
                     decoding="async"
                     draggable={false}
                     style={{ animationDuration: `${7 + (i % 4)}s`, animationDelay: `${-(i * 1.7) % 7}s` }}
-                    className={cn(image, people ? "opacity-100 [@media(hover:hover)]:group-hover:opacity-0" : "people-blink opacity-0 [@media(hover:hover)]:group-hover:opacity-100")}
+                    className={cn(image, tenu === p.slug ? "opacity-100" : people ? "opacity-100 [@media(hover:hover)]:group-hover:opacity-0" : "people-blink opacity-0 [@media(hover:hover)]:group-hover:opacity-100")}
                   />
                 )}
                 {/* en haut de l'image, pour que le doigt ne le cache pas */}
