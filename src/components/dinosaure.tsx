@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { pageCv } from "@/lib/pages";
 import { asset, type Project } from "@/lib/projects";
 import { BoutonsTags, tagsDe } from "@/components/boutons-tags";
 import { HAUTEUR, LARGEUR, Trex, type Cactus, type Etat, type Perso } from "@/lib/trex";
@@ -169,7 +170,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
       onPointerDown={(e) => { if (etat === "jeu" && e.button === 0) jeu.current?.saute(); }}
       onPointerUp={() => jeu.current?.lache()}
       className={cn("flex min-h-[380px] flex-col items-center overflow-hidden px-4 pt-7 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
-      style={{ minHeight: trouve ? "max(500px, calc(100% - 120px))" : "100%", fontFamily: POLICE, fontSynthesis: "none" }} // une fois la grille trouvée : les catégories et le haut des trois premières images dépassent en bas de l'écran
+      style={{ minHeight: trouve ? "max(470px, calc(100% - 150px))" : "100%", fontFamily: POLICE, fontSynthesis: "none" }} // une fois la grille trouvée : la mention du stage, les catégories et le haut des premières images dépassent en bas de l'écran
     >
       <canvas
         ref={toile}
@@ -224,6 +225,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
 function Fil({ projects, people, lang, percute }: { percute?: Project; projects: Project[]; people: boolean; lang: Lang }) {
   const [vu, setVu] = useState<string | null>(null);
   const p = projects.find((x) => x.slug === vu);
+  const stage = pageCv(lang).sections[0].items[0]; // « stage recherché » : première ligne de cv.json
   const actifs = (p ?? percute)?.text?.themes;
   const tags = useMemo(() => tagsDe(projects), [projects]);
   const [tag, setTag] = useState<string | null>(null);
@@ -259,6 +261,7 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
   return (
     <div className="px-4 pb-24 duration-700 animate-in fade-in slide-in-from-bottom-8 motion-reduce:animate-none sm:px-20">
       <div className="mx-auto w-full max-w-[620px]">
+        <p className="mb-2 text-sm lowercase text-muted-foreground">{stage.what} · {stage.when}</p>
         {/* les catégories du plateau, étalées sur la largeur des images : un clic en met une en avant ; en noir, la catégorie choisie ou, sinon, celles du projet survolé ou percuté */}
         <div role="group" aria-label={t(lang, "catégories")} className="mb-3 flex justify-between">
           <BoutonsTags tags={tags} tag={tag} onChange={setTag} lang={lang} sansCadre actifs={tag ? undefined : actifs} className="py-1" />
