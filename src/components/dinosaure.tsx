@@ -169,15 +169,16 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
       // au doigt : pendant la partie, toucher n'importe où fait sauter ; sinon la page défile normalement
       onPointerDown={(e) => { if (etat === "jeu" && e.button === 0) jeu.current?.saute(); }}
       onPointerUp={() => jeu.current?.lache()}
-      className={cn("flex min-h-[380px] flex-col items-center overflow-hidden px-4 pt-7 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
+      // un clic n'importe où autour du jeu le lance (ou relance), sauf sur un lien ou un bouton ; la grille des projets est en dehors
+      onClick={(e) => { if (etat !== "jeu" && !(e.target as Element).closest("a,button") && window.getSelection()?.isCollapsed !== false) jeu.current?.saute(); }}
+      className={cn("flex min-h-[380px] cursor-pointer flex-col items-center overflow-hidden px-4 pt-7 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
       style={{ minHeight: trouve ? "max(470px, calc(100% - 150px))" : "100%", fontFamily: POLICE, fontSynthesis: "none" }} // une fois la grille trouvée : la mention du stage, les catégories et le haut des premières images dépassent en bas de l'écran
     >
       <canvas
         ref={toile}
         role="img"
         aria-label={t(lang, pelican ? "Pélican en pixels qui court et saute par-dessus les projets" : "Dinosaure en pixels qui court et saute par-dessus les projets")}
-        onClick={() => { if (etat !== "jeu") jeu.current?.saute(); }}
-        className="shrink-0 cursor-pointer"
+        className="shrink-0"
         style={{ width: largeur, height: HAUTEUR }}
       />
       {etat === "perdu" ? (
@@ -204,7 +205,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
           <p className="mb-4 text-pretty sm:mb-6">{t(lang, "Décrocher, je trouve ça important, et mes projets vont dans le même sens.")}</p>
           <h3 className="text-foreground">
             <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer")}</span>
-            <span className="hidden [@media(hover:none)]:inline">{t(lang, pelican ? "Touche le pélican pour jouer" : "Touche le dinosaure pour jouer")}</span>
+            <span className="hidden [@media(hover:none)]:inline">{t(lang, "Touche l'écran pour jouer")}</span>
           </h3>
           <p className="mt-1 hidden text-[10px] sm:[@media(hover:hover)]:block">
             {pelican && <>{t(lang, "Ce n'est pas un dinosaure, c'est un pélican.")} </>}
