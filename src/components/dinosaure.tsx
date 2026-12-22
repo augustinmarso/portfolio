@@ -53,6 +53,9 @@ export function Dinosaure({ projects, people }: { projects: Project[]; people: b
   );
 }
 
+// on commence avec le dinosaure ; le pélican reste en revenant d'un projet, et recharger la page remet le dinosaure
+let dernierPerso: Perso = "dinosaure";
+
 function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boolean; projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null>; onNuit: (n: boolean) => void; onProjet: (slug: string) => void }) {
   const zone = useRef<HTMLElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
@@ -68,15 +71,15 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
     [projects]
   );
   const depart = useRef(cactus);
-  // on commence avec le dinosaure ; la petite phrase sous le jeu fait venir le pélican, gardé pendant la visite
-  const [perso, setPerso] = useState<Perso>(() => { try { return sessionStorage.getItem("jeu-perso") === "pelican" ? "pelican" : "dinosaure"; } catch { return "dinosaure"; } });
+  // la petite phrase sous le jeu fait venir le pélican
+  const [perso, setPerso] = useState<Perso>(dernierPerso);
   const persoDepart = useRef(perso);
   const change = () => {
     const x: Perso = perso === "pelican" ? "dinosaure" : "pelican";
     setPerso(x);
     jeu.current?.incarne(x);
     page.current?.focus({ preventScroll: true }); // la barre d'espace relance le jeu, pas la phrase
-    try { sessionStorage.setItem("jeu-perso", x); } catch {}
+    dernierPerso = x;
   };
   const pelican = perso === "pelican";
 
@@ -205,7 +208,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
           <p className="mt-1 text-[9px] sm:text-[10px]">
             {pelican && <>{t(lang, "Ce n'est pas un dinosaure, c'est un pélican.")} </>}
             <button type="button" disabled={lance} onClick={change} className="cursor-pointer py-2.5 text-left underline underline-offset-4 hover:text-foreground">
-              {t(lang, pelican ? "Revoir le dinosaure" : "Le pélican est mon animal fétiche")}
+              {t(lang, pelican ? "Revoir le dinosaure" : "C'est bien, le dinosaure. Mais si on veut, on a le pélican, qui est mon animal préféré.")}
             </button>
           </p>
         </div>
