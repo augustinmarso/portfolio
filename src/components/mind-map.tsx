@@ -28,7 +28,7 @@ const dotRadius = (kind: Kind) => (kind === "root" ? 6 : kind === "theme" ? 5 : 
 const thumbW = (w: number, k: number) => (w < 600 ? 60 : 96 * k);
 
 // Couleur de la catégorie choisie : son point, son nom, ses liens et le contour de ses projets.
-const ACCENT = "#e0709a"; // rose des traits du site (--grid) : catégorie sélectionnée
+const ACCENT = "#e0709a"; // rose : catégorie sélectionnée
 
 type Kind = "root" | "theme" | "project";
 type N = SimulationNodeDatum & { id: string; kind: Kind; label: string; r: number; theme?: string; project?: Project };
