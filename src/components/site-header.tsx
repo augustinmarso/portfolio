@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SiteNav, type NavHref } from "@/components/site-nav";
 import { LangSwitch } from "@/components/lang-switch";
@@ -11,6 +13,7 @@ import { useLang } from "@/lib/use-lang";
 // accueil, sur téléphone : le nom quitte la barre (il est en long sur le côté), les onglets restent seuls sur la ligne
 function Bar({ active, milieu = false, retour = false }: { active: NavHref; milieu?: boolean; retour?: boolean }) {
   const lang = useLang();
+  const router = useRouter();
   const stage = pageCv(lang).sections[0].items[0]; // « stage recherché » : première ligne de cv.json
   return (
     <>
@@ -29,18 +32,24 @@ function Bar({ active, milieu = false, retour = false }: { active: NavHref; mili
         {retour && (
           <Link
             href={loc(lang, "/")}
-            className="hover:text-foreground"
-            onClick={(e) => {
+            aria-label={t(lang, "revenir à l'index des projets")}
+            className="-m-2 p-2 hover:text-foreground"
+            onClick={async (e) => {
+              if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // nouvel onglet : le navigateur s'en charge
+              e.preventDefault();
+              const fleche = e.currentTarget.firstElementChild!;
+              if (fleche.getAnimations().length) return; // second clic pendant le tour
+              // la flèche fait un tour sur elle-même, puis l'index s'ouvre
+              if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+                await fleche.animate({ rotate: ["0deg", "-360deg"] }, { duration: 450, easing: "ease-in-out", fill: "forwards" }).finished;
               // venu de l'index : le retour du navigateur le rend tel qu'il était (ronds, défilement)
               const nav = (window as { navigation?: { entries(): { url: string | null }[]; currentEntry: { index: number } } }).navigation;
               const avant = nav?.entries()[nav.currentEntry.index - 1]?.url;
-              if (avant && new URL(avant).pathname.replace(/\/$/, "") === loc(lang, "/").replace(/\/$/, "")) {
-                e.preventDefault();
-                window.history.back();
-              }
+              if (avant && new URL(avant).pathname.replace(/\/$/, "") === ((process.env.NEXT_PUBLIC_BASE_PATH ?? "") + loc(lang, "/")).replace(/\/$/, "")) window.history.back();
+              else router.push(loc(lang, "/"));
             }}
           >
-            ← {t(lang, "revenir à l'index des projets")}
+            <ArrowLeft aria-hidden className="size-5" />
           </Link>
         )}
         <p>
