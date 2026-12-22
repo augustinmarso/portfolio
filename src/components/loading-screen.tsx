@@ -23,15 +23,13 @@ function Jeu() {
         <i className={cn("absolute left-0 top-[95px] block h-[43px] w-[44px]", GRIS)} />
       </div>
       <div className="w-full max-w-[600px] pt-1 text-[13px] leading-normal sm:pt-3 sm:text-[15px] sm:leading-relaxed">
-        <Ligne l="w-[179px] sm:w-[497px]" className="text-xl sm:mb-3 sm:text-2xl" />
-        <Ligne l="w-[224px]" className="mb-2 text-xl sm:hidden" />
+        <Ligne l="w-[87vw] sm:w-[497px]" className="mb-2 text-[4.2vw] sm:mb-3 sm:text-2xl" />
         <Ligne l="w-[168px]" className="mb-4 mt-2 text-xs sm:mb-7 sm:mt-3" />
         <Ligne l="w-[240px] sm:w-[568px]" className="sm:mb-2" />
         <Ligne l="w-[246px]" className="mb-2 sm:hidden" />
         <Ligne l="w-[350px] sm:w-[519px]" />
         <Ligne l="w-[190px] sm:w-[82px]" className="mb-4 sm:mb-6" />
-        <Ligne l="w-[189px] sm:w-[444px]" />
-        <Ligne l="w-[218px]" className="sm:hidden" />
+        <Ligne l="w-[88vw] sm:w-[444px]" className="max-sm:text-[2.75vw]" />
         <Ligne l="w-[486px]" className="mt-3.5 hidden text-[10px] sm:[@media(hover:hover)]:flex" />
       </div>
     </div>
