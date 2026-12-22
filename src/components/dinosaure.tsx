@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { asset, type Project } from "@/lib/projects";
 import { HAUTEUR, LARGEUR, Trex, type Cactus, type Etat } from "@/lib/trex";
 import { loc, t, type Lang } from "@/lib/i18n";
@@ -23,6 +24,7 @@ const NUIT = "--background:#000;--foreground:#dfdedb;--muted-foreground:#a09c97;
 
 // typo du jeu (celle du score), pour le jeu et ses textes ; l'en-tête et la grille gardent la Scoutie du site
 const POLICE = '"Press Start 2P",monospace';
+const ENTREE = 2000; // ms entre le choc et l'entrée dans le projet : le temps de lire son nom
 const TROUVE = "dino-trouve";
 
 // Vue d'accueil « dinosaure » : en haut, le jeu et la mise en page de Chrome sans connexion, où chaque cactus est un projet
@@ -122,6 +124,24 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
   }, [onNuit, onProjet, page]);
 
   useEffect(() => { jeu.current?.charge(cactus); }, [cactus]);
+
+  // Perdu sur un projet : on y entre tout seul peu après. Rejouer, défiler vers la grille ou naviguer au clavier (Tab) l'annule.
+  const router = useRouter();
+  useEffect(() => {
+    if (etat !== "perdu" || !touche) return;
+    const el = page.current, url = loc(lang, `/projets/${touche}`);
+    router.prefetch(url);
+    const arret = () => clearTimeout(minuteur);
+    const tab = (e: KeyboardEvent) => { if (e.key === "Tab") arret(); };
+    const minuteur = setTimeout(() => router.push(url), ENTREE);
+    el?.addEventListener("scroll", arret);
+    window.addEventListener("keydown", tab);
+    return () => {
+      arret();
+      el?.removeEventListener("scroll", arret);
+      window.removeEventListener("keydown", tab);
+    };
+  }, [etat, touche, lang, page, router]);
 
   const lance = etat !== "attente";
   const p = projects.find((x) => x.slug === touche);
