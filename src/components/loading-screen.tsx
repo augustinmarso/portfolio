@@ -18,7 +18,7 @@ function Ligne({ l, className }: { l: string; className?: string }) {
 // accueil : mêmes marges et mêmes tailles que la vue dinosaure (dinosaure.tsx)
 function Jeu() {
   return (
-    <div className="flex flex-col items-center pl-10 pr-4 pt-7 sm:px-20 sm:pt-9">
+    <div className="flex flex-col items-center px-4 pt-7 sm:px-20 sm:pt-9">
       <div className="relative h-[150px] w-full max-w-[600px]">
         <i className={cn("absolute left-0 top-[95px] block h-[43px] w-[44px]", GRIS)} />
       </div>
@@ -27,10 +27,10 @@ function Jeu() {
         <Ligne l="w-[168px]" className="mb-4 mt-2 text-xs sm:mb-7 sm:mt-3" />
         <Ligne l="w-[240px] sm:w-[568px]" className="sm:mb-2" />
         <Ligne l="w-[246px]" className="mb-2 sm:hidden" />
-        <Ligne l="w-[298px] sm:w-[519px]" />
-        <Ligne l="w-[224px] sm:w-[82px]" className="mb-4 sm:mb-6" />
+        <Ligne l="w-[350px] sm:w-[519px]" />
+        <Ligne l="w-[190px] sm:w-[82px]" className="mb-4 sm:mb-6" />
         <Ligne l="w-[218px] sm:w-[234px]" />
-        <Ligne l="w-[317px] sm:w-[486px]" className="mt-3.5 text-[9px] sm:text-[10px]" />
+        <Ligne l="w-[486px]" className="mt-3.5 hidden text-[10px] sm:[@media(hover:hover)]:flex" />
       </div>
     </div>
   );
@@ -39,7 +39,7 @@ function Jeu() {
 // page projet : les textes à gauche, la phrase et les images à droite ; téléphone : la phrase, puis les textes
 function Projet() {
   return (
-    <div className="flex flex-col gap-12 px-4 pt-[9.5rem] sm:px-6 lg:flex-row lg:gap-28 lg:pt-8">
+    <div className="flex flex-col gap-12 px-4 pt-32 sm:px-6 lg:flex-row lg:gap-28 lg:pt-8">
       <div className="order-2 w-full shrink-0 lg:order-1 lg:w-[373px]">
         <Ligne l="w-40" className="mb-3 text-5xl" />
         <Ligne l="w-[212px]" className="mb-10" />
