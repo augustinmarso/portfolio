@@ -105,7 +105,7 @@ export class Trex {
     this.ctx = canvas.getContext("2d")!;
     try { this.record = Number(localStorage.getItem(RECORD)) || 0; } catch {}
     this.d.cligne = performance.now() + Math.random() * 7000;
-    for (const p of ["dinosaure", "pelican"] as const) this.planche(p);
+    this.planche(this.perso);
     this.charge(cactus);
   }
 
@@ -134,8 +134,8 @@ export class Trex {
     if (this.pret) this.dessine();
     else { this.pret = true; this.boucle(performance.now()); }
   }
-  // le personnage : le dinosaure de Chrome ou le pélican
-  incarne(p: Perso) { if (p !== this.perso) { this.perso = p; this.habille(); } }
+  // le personnage : le dinosaure de Chrome ou le pélican (gardé en réserve : plus rien ne le propose sur le site)
+  incarne(p: Perso) { if (p !== this.perso) { this.perso = p; if (this.planches[p]) this.habille(); else this.planche(p); } }
 
   // projets en jeu (la ligne des années peut en retirer)
   charge(cactus: Cactus[]) {

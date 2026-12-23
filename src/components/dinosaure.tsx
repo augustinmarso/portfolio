@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { pageCv } from "@/lib/pages";
 import { asset, type Project } from "@/lib/projects";
 import { BoutonsTags, tagsDe } from "@/components/boutons-tags";
-import { HAUTEUR, LARGEUR, Trex, type Cactus, type Etat, type Perso } from "@/lib/trex";
+import { HAUTEUR, LARGEUR, Trex, type Cactus, type Etat } from "@/lib/trex";
 import { loc, t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/use-lang";
 import { cn } from "@/lib/utils";
@@ -54,9 +54,6 @@ export function Dinosaure({ projects, people }: { projects: Project[]; people: b
   );
 }
 
-// on commence avec le dinosaure ; le pélican reste en revenant d'un projet, et recharger la page remet le dinosaure
-let dernierPerso: Perso = "dinosaure";
-
 function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boolean; projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null>; onNuit: (n: boolean) => void; onProjet: (slug: string) => void }) {
   const zone = useRef<HTMLElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
@@ -72,20 +69,9 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
     [projects]
   );
   const depart = useRef(cactus);
-  // la petite phrase sous le jeu fait venir le pélican (pas sur téléphone)
-  const [perso, setPerso] = useState<Perso>(dernierPerso);
-  const persoDepart = useRef(perso);
-  const change = () => {
-    const x: Perso = perso === "pelican" ? "dinosaure" : "pelican";
-    setPerso(x);
-    jeu.current?.incarne(x);
-    page.current?.focus({ preventScroll: true }); // la barre d'espace relance le jeu, pas la phrase
-    dernierPerso = x;
-  };
-  const pelican = perso === "pelican";
 
   useEffect(() => {
-    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); if (x) onProjet(x); }, nuit: onNuit }, persoDepart.current);
+    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); if (x) onProjet(x); }, nuit: onNuit });
     jeu.current = g;
     page.current?.focus({ preventScroll: true });
 
@@ -177,7 +163,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
       <canvas
         ref={toile}
         role="img"
-        aria-label={t(lang, pelican ? "Pélican en pixels qui court et saute par-dessus les projets" : "Dinosaure en pixels qui court et saute par-dessus les projets")}
+        aria-label={t(lang, "Dinosaure en pixels qui court et saute par-dessus les projets")}
         className="shrink-0"
         style={{ width: largeur, height: HAUTEUR }}
       />
@@ -207,12 +193,6 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
             <span className="[@media(hover:none)]:hidden">{t(lang, "Appuie sur espace pour jouer et découvrir mes projets")}</span>
             <span className="hidden [@media(hover:none)]:inline">{t(lang, "Tape sur le dinosaure pour jouer et découvrir mes projets")}</span>
           </h3>
-          <p className="mt-1 hidden text-[10px] sm:[@media(hover:hover)]:block">
-            {pelican && <>{t(lang, "Ce n'est pas un dinosaure, c'est un pélican.")} </>}
-            <button type="button" disabled={lance} onClick={change} className="cursor-pointer py-2.5 text-left underline underline-offset-4 hover:text-foreground">
-              {t(lang, pelican ? "Revoir le dinosaure" : "C'est bien, le dinosaure. Mais si on veut, on a le pélican, qui est mon animal préféré.")}
-            </button>
-          </p>
         </div>
       )}
     </section>
