@@ -30,7 +30,6 @@ function Jeu() {
         <Ligne l="w-[350px] sm:w-[519px]" />
         <Ligne l="w-[190px] sm:w-[82px]" className="mb-4 sm:mb-6" />
         <Ligne l="w-[88vw] sm:w-[444px]" className="max-sm:text-[2.75vw]" />
-        <Ligne l="w-[486px]" className="mt-3.5 hidden text-[10px] sm:[@media(hover:hover)]:flex" />
       </div>
     </div>
   );
