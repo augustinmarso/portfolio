@@ -16,8 +16,10 @@ import tailles from "@/data/dino.json";
 import rondsHd from "@/data/ronds-hd.json";
 // la même image encore plus grande (1 600 à 2 304 px), quand elle existe sur la page du projet
 import carreHd from "@/data/carre-hd.json";
-// en pleine page : un gros plan du projet plutôt que sa couverture ; sa miniature est plein-mini.webp
+// en pleine page : un gros plan du projet plutôt que sa couverture, et le point à garder au recadrage ; sa miniature est plein-mini.webp
 import pleinePage from "@/data/pleine-page.json";
+// recadrage carré de chaque couverture sur son objet (scripts/cadrage-carre.py)
+import cadrage from "@/data/cadrage.json";
 
 const hd = (p: Project) => {
   const f = ({ ...rondsHd, ...carreHd } as Record<string, string>)[p.slug];
@@ -195,11 +197,12 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
 // Le projet ouvert est noté dans l'entrée de l'historique : au retour (navigateur, ou flèche de l'en-tête), le carré se remet dessus.
 const note = (slug: string) => history.replaceState({ ...history.state, carre: slug }, "");
 
-const gros = (p: Project) => (pleinePage as Record<string, string>)[p.slug];
-const grande = (p: Project) => (gros(p) ? asset(`/projects/${p.slug}/${gros(p)}`) : hd(p));
+const gros = (p: Project) => (pleinePage as Record<string, { image: string; cadrage: string }>)[p.slug];
+const cadre = (p: Project) => ({ objectPosition: gros(p)?.cadrage ?? (cadrage as Record<string, string>)[p.slug] ?? "50% 50%" });
+const grande = (p: Project) => { const g = gros(p); return g ? asset(`/projects/${p.slug}/${g.image}`) : hd(p); };
 const mini = (p: Project) => (gros(p) ? asset(`/projects/${p.slug}/plein-mini.webp`) : p.cover.src);
 
-// Une grande image, de toute la hauteur de l'écran, toujours entière : ni coupée ni zoomée (demande d'Augustin). En descendant, elle reste en place et change d'un coup :
+// Une grande image, de toute la hauteur de l'écran, zoomée pour remplir toute la place à gauche des textes (demande d'Augustin). En descendant, elle reste en place et change d'un coup :
 // un cran de molette, un projet. Tous les textes sont ensemble à sa droite, collés à elle : le titre, l'année et les thèmes en haut, puis, à hauteur fixe, le stage et les catégories.
 // Si l'écran est étroit, le stage et les catégories passent au-dessus de l'image, et le titre s'écrit dessus au survol ou, au doigt,
 // tant qu'on le garde posé dessus (relâcher n'ouvre alors pas le projet ; un toucher simple l'ouvre).
@@ -265,7 +268,7 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
     </ul>
   );
   const url = (x: Project) => loc(lang, `/projets/${x.slug}`);
-  const image = "absolute inset-0 size-full object-contain object-top lg:[@media(min-aspect-ratio:7/5)]:object-right-top";
+  const image = "absolute inset-0 size-full object-cover";
   return (
     <section ref={zone} aria-label={t(lang, "tous les projets")} style={{ height: `calc(100cqh + ${(n - 1) * pas}px)` }}>
       {!menu && <style>{"[data-menu]:not(:has(:focus-visible)){translate:0 -100%}"}</style>}
@@ -309,15 +312,15 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
               onPointerCancel={lache} // le doigt fait défiler la page
               onContextMenu={(e) => { if (appui.current.doigt) e.preventDefault(); }} // pas de menu du lien par-dessus le nom
               onClick={(e) => { if (appui.current.long) { e.preventDefault(); appui.current.long = false; } else note(p.slug); }}
-              className="group block size-full select-none overflow-hidden outline-none [-webkit-touch-callout:none] group-has-[ol_:focus-visible]/carre:ring-2 group-has-[ol_:focus-visible]/carre:ring-foreground"
+              className="group block size-full select-none overflow-hidden bg-foreground/5 outline-none [-webkit-touch-callout:none] group-has-[ol_:focus-visible]/carre:ring-2 group-has-[ol_:focus-visible]/carre:ring-foreground"
             >
               {/* l'image affichée, et ses voisines déjà chargées mais cachées ; la miniature dessous, le temps que la HD arrive */}
               {range.map((x, i) => Math.abs(i - cur) <= 3 && (
                 <span key={x.slug} className={cn("absolute inset-0 overflow-hidden", i !== cur && "invisible")}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={mini(x)} alt="" decoding="sync" draggable={false} className={image} />
+                  <img src={mini(x)} alt="" decoding="sync" draggable={false} style={cadre(x)} className={image} />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={grande(x)} onLoad={(e) => { (e.currentTarget.previousElementSibling as HTMLElement).style.visibility = "hidden"; }} alt="" draggable={false} className={image} />
+                  <img src={grande(x)} alt="" draggable={false} style={cadre(x)} className={image} />
                 </span>
               ))}
               {/* en haut de l'image, pour que le doigt ne le cache pas */}
