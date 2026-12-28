@@ -29,8 +29,8 @@ function Jeu() {
         <Ligne l="w-[246px]" className="mb-4 sm:hidden" />
         <Ligne l="w-[88vw] sm:w-[444px]" className="max-sm:text-[2.75vw]" />
       </div>
-      {/* le haut de l'image en pleine page, qui dépasse en bas de l'écran */}
-      <i className={cn("absolute inset-x-0 bottom-0 block h-4 lg:[@media(min-aspect-ratio:7/5)]:h-24", GRIS)} />
+      {/* le haut du damier, qui dépasse en bas de l'écran */}
+      <i className={cn("absolute bottom-0 right-0 block h-4 w-full lg:h-24 lg:w-[min(88vw,184vh)]", GRIS)} />
     </div>
   );
 }
