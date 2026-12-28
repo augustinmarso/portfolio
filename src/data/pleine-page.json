@@ -1,70 +1,20 @@
 {
-  "gorillachoc": {
-    "image": "04.webp",
-    "cadrage": "52% 50%"
-  },
-  "le-choix-de-malo": {
-    "image": "05.webp",
-    "cadrage": "78% 50%"
-  },
-  "abracadabra": {
-    "image": "06.webp",
-    "cadrage": "45% 50%"
-  },
-  "collection-d-objets-liturgiques": {
-    "image": "06.webp",
-    "cadrage": "50% 41%"
-  },
-  "cylinder-chair": {
-    "image": "05.webp",
-    "cadrage": "10% 50%"
-  },
-  "kai": {
-    "image": "30.webp",
-    "cadrage": "60% 50%"
-  },
-  "la-societe-de-jeux": {
-    "image": "18.webp",
-    "cadrage": "50% 50%"
-  },
-  "le-jeu-de-la-grenouille": {
-    "image": "v3-04.webp",
-    "cadrage": "50% 60%"
-  },
-  "porte-cle-jeton-de-caddie": {
-    "image": "09.webp",
-    "cadrage": "30% 50%"
-  },
-  "ratp": {
-    "image": "v2-13.webp",
-    "cadrage": "45% 50%"
-  },
-  "les-mauvais-lundis": {
-    "image": "04.webp",
-    "cadrage": "38% 50%"
-  },
-  "robinet-chronometre": {
-    "image": "09.webp",
-    "cadrage": "55% 50%"
-  },
-  "cafetiere-au-beurre": {
-    "image": "ailette.webp",
-    "cadrage": "50% 50%"
-  },
-  "echappee": {
-    "image": "46.webp",
-    "cadrage": "60% 50%"
-  },
-  "open-mind": {
-    "image": "05.webp",
-    "cadrage": "50% 45%"
-  },
-  "montre-aiguilles-en-chaine": {
-    "image": "04.webp",
-    "cadrage": "50% 50%"
-  },
-  "quatre-pieds-par-terre": {
-    "image": "03.webp",
-    "cadrage": "60% 50%"
-  }
+  "gorillachoc": "04.webp",
+  "le-choix-de-malo": "05.webp",
+  "abracadabra": "06.webp",
+  "collection-d-objets-liturgiques": "06.webp",
+  "cylinder-chair": "05.webp",
+  "kai": "30.webp",
+  "la-societe-de-jeux": "18.webp",
+  "le-jeu-de-la-grenouille": "v3-04.webp",
+  "porte-cle-jeton-de-caddie": "hover.webp",
+  "ratp": "v2-13.webp",
+  "les-mauvais-lundis": "04.webp",
+  "robinet-chronometre": "09.webp",
+  "cafetiere-au-beurre": "ailette.webp",
+  "echappee": "46.webp",
+  "open-mind": "05.webp",
+  "montre-aiguilles-en-chaine": "04.webp",
+  "quatre-pieds-par-terre": "03.webp",
+  "points-de-vue": "plein.webp"
 }
