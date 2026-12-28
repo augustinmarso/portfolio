@@ -30,7 +30,7 @@ function Jeu() {
         <Ligne l="w-[88vw] sm:w-[444px]" className="max-sm:text-[2.75vw]" />
       </div>
       {/* le haut de l'image en pleine page, qui dépasse en bas de l'écran */}
-      <i className={cn("absolute inset-x-0 bottom-0 block h-4 lg:[@media(min-aspect-ratio:7/5)]:right-[22rem] lg:[@media(min-aspect-ratio:7/5)]:h-24", GRIS)} />
+      <i className={cn("absolute inset-x-0 bottom-0 block h-4 lg:[@media(min-aspect-ratio:7/5)]:h-24", GRIS)} />
     </div>
   );
 }

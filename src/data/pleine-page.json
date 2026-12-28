@@ -1,78 +1,82 @@
 {
   "gorillachoc": {
-    "image": "04.webp",
-    "cadrage": "52% 50%"
+    "image": "centre.webp"
   },
   "le-choix-de-malo": {
-    "image": "05.webp",
-    "cadrage": "78% 50%"
+    "image": "centre.webp"
   },
   "abracadabra": {
-    "image": "02.webp",
-    "cadrage": "50% 28%"
+    "image": "centre.webp",
+    "clair": true
   },
   "collection-d-objets-liturgiques": {
-    "image": "06.webp",
-    "cadrage": "50% 41%"
+    "image": "centre.webp",
+    "clair": true
   },
   "cylinder-chair": {
-    "image": "05.webp",
-    "cadrage": "10% 50%"
+    "image": "centre.webp",
+    "clair": true,
+    "telephone": "10%"
+  },
+  "fish-eye": {
+    "image": "centre.webp"
+  },
+  "ephemeride": {
+    "image": "centre.webp"
   },
   "kai": {
-    "image": "30.webp",
-    "cadrage": "60% 50%"
+    "image": "centre.webp",
+    "clair": true
   },
   "la-societe-de-jeux": {
-    "image": "18.webp",
-    "cadrage": "50% 50%"
+    "image": "centre.webp"
   },
   "le-jeu-de-la-grenouille": {
-    "image": "v3-04.webp",
-    "cadrage": "50% 60%"
+    "image": "centre.webp"
   },
   "porte-cle-jeton-de-caddie": {
-    "image": "plein.webp",
-    "cadrage": "60% 50%"
+    "image": "centre.webp"
   },
   "ratp": {
-    "image": "v2-13.webp",
-    "cadrage": "45% 50%"
+    "image": "centre.webp"
   },
   "les-mauvais-lundis": {
-    "image": "04.webp",
-    "cadrage": "38% 50%"
+    "image": "centre.webp",
+    "clair": true
   },
   "robinet-chronometre": {
-    "image": "09.webp",
-    "cadrage": "55% 50%"
+    "image": "centre.webp"
   },
   "cafetiere-au-beurre": {
-    "image": "ailette.webp",
-    "cadrage": "50% 50%"
+    "image": "centre.webp"
+  },
+  "de-passager-a-equipier": {
+    "image": "centre.webp"
   },
   "echappee": {
-    "image": "46.webp",
-    "cadrage": "60% 50%"
-  },
-  "open-mind": {
-    "image": "05.webp",
-    "cadrage": "50% 45%"
-  },
-  "montre-aiguilles-en-chaine": {
-    "image": "04.webp",
-    "cadrage": "50% 50%"
-  },
-  "quatre-pieds-par-terre": {
-    "image": "03.webp",
-    "cadrage": "60% 50%"
-  },
-  "points-de-vue": {
-    "image": "plein.webp",
-    "cadrage": "10% 60%"
+    "image": "centre.webp"
   },
   "ludilove": {
-    "image": "plein.webp",
-    "cadrage": "50% 24%"
+    "image": "centre.webp",
+    "clair": true
+  },
+  "open-mind": {
+    "image": "centre.webp"
+  },
+  "points-de-vue": {
+    "image": "centre.webp",
+    "telephone": "10%"
+  },
+  "montre-aiguilles-en-chaine": {
+    "image": "centre.webp"
+  },
+  "kit-fables-de-la-fontaine": {
+    "image": "centre.webp"
+  },
+  "quatre-pieds-par-terre": {
+    "image": "centre.webp"
+  },
+  "pied-a-terre": {
+    "image": "centre.webp"
   }
 }
