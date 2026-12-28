@@ -198,6 +198,14 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
   );
 }
 
+// Images entières, jamais recadrées : sur une ligne de n, toutes ont la même hauteur et se partagent la largeur selon leur format.
+const ECART = 4; // px entre les images
+const LARGE = 620; // largeur de la grille sur grand écran
+const format = (p: Project) => p.cover.width / p.cover.height;
+// somme des formats de chaque ligne de n (une dernière ligne incomplète compte des carrés, pour ne pas s'étirer)
+const sommes = (l: Project[], n: number) =>
+  Array.from({ length: Math.ceil(l.length / n) }, (_, k) => Array.from({ length: n }, (_, j) => (l[k * n + j] ? format(l[k * n + j]) : 1)).reduce((a, b) => a + b, 0));
+
 // Tous les projets en grille par 3 (par 2 sur téléphone), comme un profil Instagram. Chaque image a ses deux versions (objet seul / avec les gens) :
 // le survol montre l'autre, l'interrupteur du bas les change toutes, et au doigt elles alternent.
 // Au survol, le titre apparaît à gauche de la grille, l'année et les thèmes à droite, sur la ligne de l'image, et ils restent jusqu'au projet suivant ; sans la place, il s'écrit sur l'image au survol ou, au doigt,
@@ -233,9 +241,10 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
     }
     places.current = apres;
   }, [range]);
-  // les textes de côté se calent sur la ligne de l'image, quelle que soit sa place (seulement sur grand écran : 3 par ligne, 4 px entre les lignes)
-  const lignes = Math.ceil(range.length / 3), ligne = Math.floor(Math.max(0, range.findIndex((x) => x.slug === vu)) / 3);
-  const calage = { top: `calc((100% + 4px) / ${lignes} * ${ligne})`, height: `calc((100% + 4px) / ${lignes} - 4px)`, width: "calc((100vw - 620px) / 2 - 4rem)" };
+  const par2 = useMemo(() => sommes(range, 2), [range]), par3 = useMemo(() => sommes(range, 3), [range]);
+  // les textes de côté se calent sur la ligne de l'image, quelle que soit sa place (seulement sur grand écran : 3 par ligne, grille de 620 px)
+  const hauteurs = par3.map((x) => (LARGE - 2 * ECART) / x), ligne = Math.floor(Math.max(0, range.findIndex((x) => x.slug === vu)) / 3);
+  const calage = { top: hauteurs.slice(0, ligne).reduce((a, h) => a + h + ECART, 0), height: hauteurs[ligne], width: "calc((100vw - 620px) / 2 - 4rem)" };
   const image = "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out";
   const cote = "absolute hidden flex-col justify-center transition-[top] duration-500 ease-[cubic-bezier(.23,1,.32,1)] lg:[@media(hover:hover)]:flex";
   return (
@@ -256,9 +265,15 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
               </p>
             </>
           )}
-      <ol ref={liste} aria-label={t(lang, "tous les projets")} className="grid grid-cols-2 gap-1 sm:grid-cols-3">
+      <ol ref={liste} aria-label={t(lang, "tous les projets")} className="flex flex-wrap gap-1">
         {range.map((p, i) => (
-          <li key={p.slug} data-slug={p.slug} className={cn("transition-opacity duration-300", tag && !p.text?.themes.includes(tag) && "opacity-15 focus-within:opacity-100 hover:opacity-100")}>
+          <li
+            key={p.slug}
+            data-slug={p.slug}
+            // un centième de pixel en moins : l'arrondi ne doit pas renvoyer la dernière image à la ligne
+            style={{ "--p2": format(p) / par2[Math.floor(i / 2)], "--p3": format(p) / par3[Math.floor(i / 3)] } as React.CSSProperties}
+            className={cn("w-[calc((100%-4px)*var(--p2)-.02px)] transition-opacity duration-300 sm:w-[calc((100%-8px)*var(--p3)-.02px)]", tag && !p.text?.themes.includes(tag) && "opacity-15 focus-within:opacity-100 hover:opacity-100")}
+          >
             <Link
               href={loc(lang, `/projets/${p.slug}`)}
               prefetch={false}
@@ -277,7 +292,7 @@ function Fil({ projects, people, lang, percute }: { percute?: Project; projects:
               onClick={(e) => { if (appui.current.long) { e.preventDefault(); appui.current.long = false; } }}
               className="group block select-none outline-none [-webkit-touch-callout:none]"
             >
-              <span className="relative block aspect-square overflow-hidden bg-foreground/5 group-focus-visible:ring-2 group-focus-visible:ring-foreground">
+              <span style={{ aspectRatio: format(p) }} className="relative block overflow-hidden bg-foreground/5 group-focus-visible:ring-2 group-focus-visible:ring-foreground">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={hd(p)} alt="" loading="lazy" decoding="async" draggable={false} className={image} />
                 {p.hover && (
