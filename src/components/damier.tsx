@@ -9,21 +9,21 @@ import { asset, type Project } from "@/lib/projects";
 import { BoutonsTags, tagsDe } from "@/components/boutons-tags";
 import { loc, t, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-// une photo du projet recoupée autour de son point intéressant (scripts/centrer-accueil.py) : centre.webp, large, et tel.webp, en hauteur
-import pleinePage from "@/data/pleine-page.json";
+// recadrage carré de chaque couverture sur son objet (scripts/cadrage-carre.py)
+import cadrage from "@/data/cadrage.json";
+// versions HD des couvertures, même image que la miniature
+import rondsHd from "@/data/ronds-hd.json";
 
 // Le projet ouvert est noté dans l'entrée de l'historique : au retour (navigateur, ou flèche de l'en-tête), le damier se remet dessus.
 const note = (slug: string) => history.replaceState({ ...history.state, carre: slug }, "");
 
-// dans un carré, la photo en hauteur montre mieux ces objets que la photo large
-const EN_HAUTEUR = new Set(["le-jeu-de-la-grenouille", "echappee", "quatre-pieds-par-terre"]);
-const photo = (p: Project, mini?: boolean) => {
-  if (!(p.slug in pleinePage)) return p.cover.src;
-  const haut = EN_HAUTEUR.has(p.slug);
-  return asset(`/projects/${p.slug}/${mini ? (haut ? "tel-mini" : "plein-mini") : haut ? "tel" : "centre"}.webp`);
+const hd = (p: Project) => {
+  const f = (rondsHd as Record<string, string>)[p.slug];
+  return f ? asset(`/projects/${p.slug}/${f}`) : p.cover.src;
 };
-
-const ETIQUETTE = "font-mono text-[11px] uppercase leading-4 tracking-[0.06em]"; // les petits textes, comme sur une plaque de machine
+// l'image montrée au survol (des mains, quelqu'un qui utilise l'objet…), en grand quand elle existe parmi les photos du projet
+const SURVOL_HD: Record<string, string> = { gorillachoc: "03.webp", "le-choix-de-malo": "01.webp", "porte-cle-jeton-de-caddie": "plein.webp", ludilove: "plein.webp" };
+const survol = (p: Project) => p.hover && (SURVOL_HD[p.slug] ? asset(`/projects/${p.slug}/${SURVOL_HD[p.slug]}`) : p.hover.src);
 
 // Le créneau : [instant, position], en côtés de carré. La photo recule un peu, démarre, dépasse la case du titre en la longeant, puis s'y gare en marche arrière.
 const AVANCE = [[0, 0], [0.13, -0.05], [0.56, 1.1], [0.62, 1.1], [0.9, 0.985], [1, 1]];
@@ -46,14 +46,17 @@ function gare(img: HTMLImageElement, rangee: HTMLElement, sens: 1 | -1, depart: 
   // la photo, recadrée en carré comme à l'écran
   const carre = document.createElement("canvas"), cote = Math.round(c * dpr), m = Math.min(img.naturalWidth, img.naturalHeight);
   carre.width = carre.height = cote;
-  carre.getContext("2d")!.drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, cote, cote);
+  const [px, py] = getComputedStyle(img).objectPosition.split(" ").map((v) => parseFloat(v) / 100);
+  carre.getContext("2d")!.drawImage(img, (img.naturalWidth - m) * px, (img.naturalHeight - m) * py, m, m, 0, 0, cote, cote);
   const gauche = marge + (sens > 0 ? 0 : c), colonnes = Math.ceil(c / 3);
   const dessine = (tau: number) => {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, l, h);
     const point = (u: number) => { // u : 0 au bord gauche de la photo, 1 au bord droit
       const x = Math.min(1, Math.max(0, tau * (1 + RETARD) - RETARD * (sens > 0 ? 1 - u : u)));
-      return [gauche + (u + sens * (place(AVANCE, x) + depart * Math.max(0, 1 - x / 0.13))) * c, marge + place(ECART, x) * c];
+      // partie du survol, elle recule ; déjà tirée au doigt ou à la souris, elle repart de là où elle est
+      const avance = depart > 0.06 && x < 0.56 ? Math.max(depart, place(AVANCE, x)) : place(AVANCE, x) + (depart > 0.06 ? 0 : depart * Math.max(0, 1 - x / 0.13));
+      return [gauche + (u + sens * avance) * c, marge + place(ECART, x) * c];
     };
     let [x0, y0] = point(0);
     for (let k = 0; k < colonnes; k++) {
@@ -75,32 +78,44 @@ function gare(img: HTMLImageElement, rangee: HTMLElement, sens: 1 | -1, depart: 
   });
 }
 
-// Une rangée : la photo d'un côté, le titre de l'autre. Un premier clic gare la photo sur le titre, et la place laissée libre raconte le projet ; un second l'ouvre.
-// Au clavier et pour les lecteurs d'écran, c'est un lien ordinaire vers le projet.
-function Rangee({ p, i, n, lang }: { p: Project; i: number; n: number; lang: Lang }) {
-  const lien = useRef<HTMLAnchorElement>(null), boite = useRef<HTMLSpanElement>(null), hd = useRef<HTMLImageElement>(null), mini = useRef<HTMLImageElement>(null);
+// Une rangée : la photo d'un côté, le titre de l'autre. Au survol (ou le doigt posé dessus), l'autre image du projet apparaît.
+// Un clic, ou la photo tirée vers le titre, et elle vient s'y garer : le projet s'ouvre. Au clavier et pour les lecteurs d'écran, c'est un lien ordinaire.
+function Rangee({ p, i, lang, efface }: { p: Project; i: number; lang: Lang; efface: boolean }) {
+  const lien = useRef<HTMLAnchorElement>(null), boite = useRef<HTMLSpanElement>(null);
   const [etat, setEtat] = useState<"libre" | "roule" | "garee">("libre");
+  const [tenu, setTenu] = useState(false); // le doigt est maintenu sur la photo
+  const geste = useRef({ minuteur: 0, actif: false, doigt: false, long: false, x: 0, dx: 0 });
+  useEffect(() => { const a = geste.current; return () => clearTimeout(a.minuteur); }, []);
   const router = useRouter();
   const url = loc(lang, `/projets/${p.slug}`);
   const sens = i % 2 ? -1 : 1; // la photo est à gauche une fois sur deux
-  const clic = async (e: React.MouseEvent) => {
-    if (e.detail === 0 || e.metaKey || e.ctrlKey || e.shiftKey || etat === "garee") { note(p.slug); return; }
-    e.preventDefault();
-    if (etat === "roule") return;
+
+  const demarre = async () => {
+    if (etat !== "libre") return;
     router.prefetch(url);
-    const img = [hd.current!, mini.current!].find((x) => x.complete && x.naturalWidth);
-    if (!img || matchMedia("(prefers-reduced-motion: reduce)").matches) { setEtat("garee"); return; }
     const rangee = lien.current!, b = boite.current!;
-    const decale = b.getBoundingClientRect().left - rangee.getBoundingClientRect().left - (sens > 0 ? 0 : rangee.clientHeight); // déjà avancée par le survol
-    const manoeuvre = gare(img, rangee, sens, (decale * sens) / rangee.clientHeight);
-    flushSync(() => setEtat("roule"));
-    const toile = await manoeuvre;
-    flushSync(() => setEtat("garee"));
-    requestAnimationFrame(() => requestAnimationFrame(() => toile.remove()));
+    const visibles = [...b.querySelectorAll("img")].filter((x) => x.complete && x.naturalWidth && Number(getComputedStyle(x).opacity) > 0.5);
+    const img = visibles.at(-1); // celle du dessus
+    if (img && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const decale = b.getBoundingClientRect().left - rangee.getBoundingClientRect().left - (sens > 0 ? 0 : rangee.clientHeight); // déjà avancée, par le survol ou en la tirant
+      const manoeuvre = gare(img, rangee, sens, (decale * sens) / rangee.clientHeight);
+      flushSync(() => setEtat("roule"));
+      b.style.transform = "";
+      await manoeuvre; // le canevas reste, photo garée, jusqu'à ce que la page du projet arrive
+      if (!rangee.isConnected) return; // parti ailleurs entre-temps
+    }
+    setEtat("garee");
+    note(p.slug);
+    router.push(url);
   };
+  const lache = () => {
+    const a = geste.current;
+    clearTimeout(a.minuteur); a.actif = false; setTenu(false);
+  };
+  const remet = () => { if (boite.current) boite.current.style.transform = ""; };
   const cote = (droite: boolean) => cn("absolute top-0 size-[var(--c)]", droite ? "left-[var(--c)]" : "left-0");
-  const texte = "flex flex-col justify-between border border-foreground bg-background p-3 lg:p-5";
-  const titre = "text-balance font-semibold leading-[1.05] tracking-tight";
+  const image = "absolute inset-0 size-full object-cover", cadre = { objectPosition: (cadrage as Record<string, string>)[p.slug] };
+  const surv = survol(p);
   return (
     <Link
       ref={lien}
@@ -110,35 +125,56 @@ function Rangee({ p, i, n, lang }: { p: Project; i: number; n: number; lang: Lan
       data-projet={p.slug}
       data-etat={etat}
       draggable={false}
-      onClick={clic}
-      className={cn("group relative -mt-px block h-[var(--c)] w-[calc(2*var(--c))] select-none outline-none focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-foreground", etat === "roule" && "z-20")}
+      onPointerDown={(e) => {
+        const a = geste.current;
+        clearTimeout(a.minuteur);
+        Object.assign(a, { actif: e.button === 0 && boite.current!.contains(e.target as Node), doigt: e.pointerType === "touch", long: false, x: e.clientX, dx: 0 });
+        if (a.doigt) a.minuteur = window.setTimeout(() => { a.long = true; setTenu(true); }, 250);
+      }}
+      onPointerMove={(e) => {
+        const a = geste.current;
+        if (!a.actif || etat !== "libre") return;
+        a.dx = Math.min(0.9 * lien.current!.clientHeight, Math.max(0, (e.clientX - a.x) * sens)); // seulement vers le titre
+        if (a.dx > 8) clearTimeout(a.minuteur);
+        boite.current!.style.transform = a.dx > 8 ? `translateX(${a.dx * sens}px)` : "";
+      }}
+      onPointerUp={() => {
+        const a = geste.current;
+        lache();
+        if (a.doigt && a.dx > 30) demarre(); // à la souris, c'est le clic qui suit qui la lance
+        else if (a.doigt) remet();
+      }}
+      onPointerCancel={() => { lache(); remet(); }} // le doigt fait défiler la page
+      onPointerLeave={() => { if (!geste.current.doigt) { lache(); remet(); } }}
+      onContextMenu={(e) => { if (geste.current.doigt) e.preventDefault(); }} // pas de menu du lien par-dessus l'image
+      onClick={(e) => {
+        if (e.detail === 0 || e.metaKey || e.ctrlKey || e.shiftKey) { note(p.slug); return; }
+        e.preventDefault();
+        if (geste.current.long) geste.current.long = false; // le doigt était maintenu pour voir l'autre image
+        else demarre();
+      }}
+      className={cn("group relative block h-[var(--c)] w-[calc(2*var(--c))] touch-pan-y select-none outline-none transition-opacity duration-300 [-webkit-touch-callout:none] focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-foreground",
+        etat !== "libre" && "z-20", efface && "opacity-15 focus-visible:opacity-100 [@media(hover:hover)]:hover:opacity-100")}
     >
-      {/* sous la photo : le projet en quelques mots, visible une fois la photo garée en face */}
-      <span aria-hidden className={cn(cote(sens < 0), texte, etat === "libre" && "invisible")}>
-        <span className={cn(ETIQUETTE, "flex justify-between")}><span>n° {String(i + 1).padStart(2, "0")}/{n}</span><span>{p.text?.year}</span></span>
-        <span className="block min-h-0">
-          <span className={cn(titre, "block text-[clamp(1rem,2cqw,2rem)]")}>{p.title}</span>
-          {p.text?.accroche && <span className="mt-2 line-clamp-4 text-xs leading-snug text-muted-foreground lg:mt-4 lg:text-lg">{p.text.accroche}</span>}
-        </span>
-        <span className={ETIQUETTE}>{t(lang, "voir le projet")}</span>
-      </span>
-      <span aria-hidden className={cn(cote(sens > 0), texte)}>
-        <span className={cn(ETIQUETTE, "flex justify-between")}><span>n° {String(i + 1).padStart(2, "0")}/{n}</span><span>{p.text?.year}</span></span>
-        <span className={cn(titre, "block text-[clamp(1.25rem,4.4cqw,4.5rem)]")}>{p.title}</span>
-        <span className="text-xs leading-snug text-muted-foreground lg:text-sm">{p.text?.themes?.map((x) => t(lang, x)).join(" · ")}</span>
+      {/* le titre, en haut, collé à la photo */}
+      <span aria-hidden className={cn(cote(sens > 0), "block p-3 lg:p-8", sens < 0 && "text-right")}>
+        <span className="block text-balance text-lg font-semibold leading-tight tracking-tight sm:text-2xl lg:text-4xl">{p.title}</span>
+        {p.text?.year && <span className="mt-1 block font-semibold lg:mt-3 lg:text-lg">{p.text.year}</span>}
+        <span className="block text-xs text-muted-foreground sm:text-sm">{p.text?.themes?.map((x) => t(lang, x)).join(" · ")}</span>
       </span>
       <span
         ref={boite}
-        className={cn(cote(sens < 0 !== (etat === "garee")), "overflow-hidden bg-foreground/5",
-          etat === "roule" && "invisible",
-          // au survol, la photo avance d'un rien vers le titre
-          etat === "libre" && cn("transition-transform duration-300 ease-out", sens > 0 ? "[@media(hover:hover)]:group-hover:translate-x-[4%]" : "[@media(hover:hover)]:group-hover:-translate-x-[4%]"))}
+        className={cn(cote(sens < 0 !== (etat === "garee")), "z-[1] overflow-hidden bg-foreground/5", etat === "roule" && "invisible")}
       >
         {/* la miniature dessous, le temps que la grande arrive */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={mini} src={photo(p, true)} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+        <img src={p.cover.src} alt="" draggable={false} style={cadre} className={image} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={hd} src={photo(p)} alt="" loading={i < 2 ? undefined : "lazy"} draggable={false} className="absolute inset-0 size-full object-cover" />
+        <img src={hd(p)} alt="" loading={i < 2 ? undefined : "lazy"} draggable={false} style={cadre} className={image} />
+        {surv && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={surv} alt="" loading="lazy" draggable={false} style={cadre} className={cn(image, "transition-opacity duration-300 ease-out", tenu ? "opacity-100" : "opacity-0 [@media(hover:hover)]:group-hover:opacity-100")} />
+        )}
       </span>
     </Link>
   );
@@ -174,17 +210,17 @@ export function Damier({ projects, lang, page }: { projects: Project[]; lang: La
   }, []);
 
   return (
-    <section ref={zone} aria-label={t(lang, "tous les projets")} className="pb-[15cqh] [--c:50cqw] lg:[--c:min(44cqw,92cqh)]">
+    <section ref={zone} aria-label={t(lang, "tous les projets")} className="pb-[15cqh] pt-3 [--c:50cqw] lg:[--c:min(44cqw,92cqh)]">
       {!menu && <style>{"[data-menu]:not(:has(:focus-visible)){translate:0 -100%}"}</style>}
       <div className="ml-auto w-[calc(2*var(--c))]">
-        <div className="flex flex-col divide-y divide-foreground border border-foreground lg:flex-row lg:divide-x lg:divide-y-0">
-          <p className={cn(ETIQUETTE, "whitespace-nowrap px-3 py-2.5 text-muted-foreground max-sm:text-[10px] max-sm:tracking-normal lg:px-5")}>{stage.what} · {stage.when}</p>
-          {/* les catégories : un clic fait remonter les projets de l'une d'elles */}
-          <div role="group" aria-label={t(lang, "catégories")} className="flex flex-1 divide-x divide-foreground">
-            <BoutonsTags tags={tags} tag={tag} onChange={(x) => { setTag(x); zone.current?.scrollIntoView({ behavior: "smooth" }); }} lang={lang} sansCadre className={cn(ETIQUETTE, "flex-auto border-foreground py-2.5 aria-pressed:bg-foreground aria-pressed:text-background")} />
+        <div className="max-lg:px-4 lg:pr-8">
+          <p className="mb-2 text-sm lowercase text-muted-foreground">{stage.what} · {stage.when}</p>
+          {/* les catégories, étalées sur la largeur : un clic fait remonter les projets de l'une d'elles et estompe les autres */}
+          <div role="group" aria-label={t(lang, "catégories")} className="mb-3 flex justify-between">
+            <BoutonsTags tags={tags} tag={tag} onChange={(x) => { setTag(x); zone.current?.scrollIntoView({ behavior: "smooth" }); }} lang={lang} sansCadre className="py-1" />
           </div>
         </div>
-        {range.map((p, i) => <Rangee key={p.slug} p={p} i={i} n={range.length} lang={lang} />)}
+        {range.map((p, i) => <Rangee key={p.slug} p={p} i={i} lang={lang} efface={!!tag && !p.text?.themes.includes(tag)} />)}
       </div>
     </section>
   );
