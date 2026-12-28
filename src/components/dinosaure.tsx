@@ -16,6 +16,8 @@ import tailles from "@/data/dino.json";
 import rondsHd from "@/data/ronds-hd.json";
 // la même image encore plus grande (1 600 à 2 304 px), quand elle existe sur la page du projet
 import carreHd from "@/data/carre-hd.json";
+// en pleine page : un gros plan du projet plutôt que sa couverture, et le point à garder au recadrage ; sa miniature est plein-mini.webp
+import pleinePage from "@/data/pleine-page.json";
 // recadrage carré de chaque couverture sur son objet (scripts/cadrage-carre.py)
 import cadrage from "@/data/cadrage.json";
 
@@ -195,12 +197,10 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
 // Le projet ouvert est noté dans l'entrée de l'historique : au retour (navigateur, ou flèche de l'en-tête), le carré se remet dessus.
 const note = (slug: string) => history.replaceState({ ...history.state, carre: slug }, "");
 
-// en pleine page, une image en hauteur est coupée en haut et en bas : ce qu'il faut garder, quand ce n'est pas le milieu
-const PLEINE_PAGE: Record<string, string> = {
-  abracadabra: "50% 38%", "cafetiere-au-beurre": "50% 23%", "cylinder-chair": "50% 39%", "le-choix-de-malo": "50% 95%", ratp: "50% 5%",
-  gorillachoc: "50% 50%", echappee: "40% 15%", "quatre-pieds-par-terre": "50% 20%", "montre-aiguilles-en-chaine": "50% 35%",
-};
-const cadre = (p: Project) => ({ objectPosition: PLEINE_PAGE[p.slug] ?? (cadrage as Record<string, string>)[p.slug] ?? "50% 50%" });
+const gros = (p: Project) => (pleinePage as Record<string, { image: string; cadrage: string }>)[p.slug];
+const cadre = (p: Project) => ({ objectPosition: gros(p)?.cadrage ?? (cadrage as Record<string, string>)[p.slug] ?? "50% 50%" });
+const grande = (p: Project) => { const g = gros(p); return g ? asset(`/projects/${p.slug}/${g.image}`) : hd(p); };
+const mini = (p: Project) => (gros(p) ? asset(`/projects/${p.slug}/plein-mini.webp`) : p.cover.src);
 
 // L'image en pleine page : toute la largeur, toute la hauteur sous le menu. En descendant, elle reste en place et change d'un coup : un cran de molette, un projet.
 // Tous les textes sont ensemble dans un bloc blanc collé au menu, en haut à droite de l'image : le titre, l'année et les thèmes, puis, à hauteur fixe, le stage et les catégories.
@@ -238,7 +238,7 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
     const i = depart.current.findIndex((x) => x.slug === carre);
     if (i >= 0) page.current?.scrollTo({ top: zone.current!.offsetTop + i * pas });
     // toutes les miniatures d'avance : même en descendant vite, le carré n'est jamais vide
-    depart.current.forEach((x) => { new Image().src = x.cover.src; });
+    depart.current.forEach((x) => { new Image().src = mini(x); });
   }, [page, pas]);
 
   const [tenu, setTenu] = useState(false); // le doigt est maintenu sur l'image
@@ -306,9 +306,9 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
               {range.map((x, i) => Math.abs(i - cur) <= 3 && (
                 <span key={x.slug} className={cn("absolute inset-0 overflow-hidden", i !== cur && "invisible")}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={x.cover.src} alt="" decoding="sync" draggable={false} style={cadre(x)} className={cn(image, x.slug === "la-societe-de-jeux" && "bg-white object-contain")} />
+                  <img src={mini(x)} alt="" decoding="sync" draggable={false} style={cadre(x)} className={image} />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={hd(x)} alt="" draggable={false} style={cadre(x)} className={cn(image, x.slug === "la-societe-de-jeux" && "bg-white object-contain")} />
+                  <img src={grande(x)} alt="" draggable={false} style={cadre(x)} className={image} />
                 </span>
               ))}
               {/* en haut de l'image, pour que le doigt ne le cache pas */}
