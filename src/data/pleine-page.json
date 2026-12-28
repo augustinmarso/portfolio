@@ -1,18 +1,22 @@
 {
   "gorillachoc": {
     "image": "centre.webp",
-    "clair": true
+    "clair": true,
+    "telClair": true
   },
   "le-choix-de-malo": {
-    "image": "centre.webp"
+    "image": "centre.webp",
+    "telClair": true
   },
   "abracadabra": {
     "image": "centre.webp",
-    "clair": true
+    "clair": true,
+    "telClair": true
   },
   "collection-d-objets-liturgiques": {
     "image": "centre.webp",
-    "clair": true
+    "clair": true,
+    "telClair": true
   },
   "cylinder-chair": {
     "image": "centre.webp",
@@ -26,7 +30,8 @@
   },
   "kai": {
     "image": "centre.webp",
-    "clair": true
+    "clair": true,
+    "telClair": true
   },
   "la-societe-de-jeux": {
     "image": "centre.webp"
@@ -35,14 +40,16 @@
     "image": "centre.webp"
   },
   "porte-cle-jeton-de-caddie": {
-    "image": "centre.webp"
+    "image": "centre.webp",
+    "telClair": true
   },
   "ratp": {
     "image": "centre.webp"
   },
   "les-mauvais-lundis": {
     "image": "centre.webp",
-    "clair": true
+    "clair": true,
+    "telClair": true
   },
   "robinet-chronometre": {
     "image": "centre.webp"
@@ -58,7 +65,8 @@
   },
   "ludilove": {
     "image": "centre.webp",
-    "clair": true
+    "clair": true,
+    "telClair": true
   },
   "open-mind": {
     "image": "centre.webp"
@@ -70,7 +78,8 @@
     "image": "centre.webp"
   },
   "kit-fables-de-la-fontaine": {
-    "image": "centre.webp"
+    "image": "centre.webp",
+    "telClair": true
   },
   "quatre-pieds-par-terre": {
     "image": "centre.webp"

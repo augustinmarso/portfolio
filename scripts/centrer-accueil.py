@@ -1,7 +1,7 @@
 """Grandes photos de l'accueil : recoupe chaque photo pour que son point intéressant soit exactement au milieu.
 
 Écrit centre.webp et plein-mini.webp (écran large), tel.webp et tel-mini.webp (téléphone) dans le dossier de chaque projet, et src/data/pleine-page.json :
-la couleur des textes posés dessus (« clair » : blancs, sinon noirs).
+la couleur des textes posés dessus (« clair », et « telClair » au téléphone : blancs, sinon noirs).
 Lancer depuis la racine : python3 scripts/centrer-accueil.py
 """
 import json
@@ -36,32 +36,32 @@ POINTS = {
     "quatre-pieds-par-terre": ("03", .5, .58),
     "pied-a-terre": ("06", .54, .5),
 }
-# au téléphone, l'image est en hauteur : une autre photo, verticale autant que possible
+# au téléphone, l'image est en hauteur : une autre photo, verticale autant que possible ; le dernier nombre est le zoom
 TELEPHONE = {
-    "gorillachoc": ("06", .5, .55),
-    "le-choix-de-malo": ("02", .5, .5),
-    "abracadabra": ("02", .48, .4),
-    "collection-d-objets-liturgiques": ("06", .5, .505),
-    "cylinder-chair": ("01", .5, .5),
-    "fish-eye": ("21", .5, .53),
-    "ephemeride": ("09", .45, .5),
-    "kai": ("20", .5, .5),
-    "la-societe-de-jeux": ("18", .515, .51),
-    "le-jeu-de-la-grenouille": ("v3-02", .5, .5),
-    "porte-cle-jeton-de-caddie": ("08", .5, .5),
-    "ratp": ("v2-13", .5, .53),
-    "les-mauvais-lundis": ("01", .5, .5),
-    "robinet-chronometre": ("09", .57, .54),
-    "cafetiere-au-beurre": ("01", .5, .5),
-    "de-passager-a-equipier": ("01", .475, .5),
-    "echappee": ("25", .49, .5),
-    "ludilove": ("plein", .53, .45),
-    "open-mind": ("05", .5, .45),
-    "points-de-vue": ("plein", .45, .5),
-    "montre-aiguilles-en-chaine": ("07", .5, .5),
-    "kit-fables-de-la-fontaine": ("05", .47, .5),
-    "quatre-pieds-par-terre": ("01", .42, .55),
-    "pied-a-terre": ("32", .5, .55),
+    "gorillachoc": ("06", .5, .6, 1.35),
+    "le-choix-de-malo": ("02", .45, .55, 1.2),
+    "abracadabra": ("02", .48, .36, 1.5),
+    "collection-d-objets-liturgiques": ("06", .5, .45, 1.15),
+    "cylinder-chair": ("01", .55, .5, 1.15),
+    "fish-eye": ("21", .47, .55, 1.35),
+    "ephemeride": ("09", .45, .5, 1.15),
+    "kai": ("20", .5, .5, 1.6),
+    "la-societe-de-jeux": ("18", .515, .51, 1.15),
+    "le-jeu-de-la-grenouille": ("v3-02", .5, .55, 1.25),
+    "porte-cle-jeton-de-caddie": ("08", .5, .5, 1.1),
+    "ratp": ("v2-13", .5, .53, 1.15),
+    "les-mauvais-lundis": ("01", .5, .7, 1.7),
+    "robinet-chronometre": ("09", .57, .54, 1.1),
+    "cafetiere-au-beurre": ("01", .5, .5, 1.3),
+    "de-passager-a-equipier": ("01", .475, .55, 1.15),
+    "echappee": ("25", .49, .5, 1.2),
+    "ludilove": ("plein", .53, .42, 1.35),
+    "open-mind": ("05", .5, .45, 1.3),
+    "points-de-vue": ("plein", .35, .56, 1.35),
+    "montre-aiguilles-en-chaine": ("07", .5, .5, 1.6),
+    "kit-fables-de-la-fontaine": ("05", .47, .45, 1.25),
+    "quatre-pieds-par-terre": ("01", .4, .55, 1.45),
+    "pied-a-terre": ("32", .45, .6, 1.3),
 }
 # pour moins zoomer : le fond, quand il est uni ou flou, est prolongé sur les côtés jusqu'à ce rapport largeur / hauteur
 # (« bord » étire le bord de la photo, « miroir » la retourne)
@@ -106,6 +106,15 @@ def prolonge(im, x, rapport, mode):
     return large
 
 
+def clair(im, ecran_l, ecran_h, l, h):
+    """Vrai si des textes blancs se lisent mieux que des noirs dans la zone l × h, en haut à droite de l'écran."""
+    k = max(ecran_l / im.width, ecran_h / im.height)
+    droite, haut = (im.width + ecran_l / k) / 2, (im.height - ecran_h / k) / 2
+    zone = im.crop((round(droite - l / k), round(haut), round(droite), round(haut + h / k))).resize((88, 55))
+    ls = sorted(lum(zone.getpixel((i, j))) for i in range(88) for j in range(55))
+    return 1.05 / (ls[int(.9 * len(ls))] + .05) > (ls[int(.1 * len(ls))] + .05) / .05
+
+
 def lum(p):
     c = [v / 255 / 12.92 if v <= 10 else ((v / 255 + .055) / 1.055) ** 2.4 for v in p]
     return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
@@ -124,31 +133,26 @@ for slug, (photo, x, y) in POINTS.items():
         dx = min(x, 1 - x) * w
         im = im.crop((round(x * w - dx), 0, round(x * w + dx), im.height))
     im.save(d / "centre.webp", quality=88, method=6)
-    # la zone des textes, en haut à droite d'un écran large (1920 × 940) : textes blancs ou noirs, le plus lisible des deux
-    w, h = im.size
-    k = max(1920 / w, 940 / h)
-    droite, haut = (w + 1920 / k) / 2, (h - 940 / k) / 2
-    zone = im.crop((round(droite - 352 / k), round(haut), round(droite), round(haut + 220 / k))).resize((88, 55))
-    ls = sorted(lum(p) for p in (zone.getpixel((i, j)) for i in range(88) for j in range(55)))
-    blanc, noir = 1.05 / (ls[int(.9 * len(ls))] + .05), (ls[int(.1 * len(ls))] + .05) / .05
-    sortie[slug] = {"image": "centre.webp", **({"clair": True} if blanc > noir else {})}
-    print(f"{slug:34} {w}x{h} contraste blanc {blanc:4.1f} noir {noir:4.1f}")
+    sortie[slug] = {"image": "centre.webp", **({"clair": True} if clair(im, 1920, 940, 352, 220) else {})}
+    print(slug, im.size)
     im.thumbnail((480, 480))
     im.save(d / "plein-mini.webp", quality=60)
 
-    photo, x, y = TELEPHONE[slug]
+    photo, x, y, zoom = TELEPHONE[slug]
     im = Image.open(d / f"{photo}.webp").convert("RGB")
     w, h = im.size
-    dy = min(y, 1 - y) * h
+    dy = min(min(y, 1 - y) * h, h / 2 / zoom)
     dx = min(min(x, 1 - x) * w, dy * .8)  # au plus large 4/5 : le reste ne se voit jamais
     if slug == "la-societe-de-jeux":  # fond blanc : prolongé en haut et en bas pour voir tout le livret
-        dx = .33 * w
+        dx = .33 * w / zoom * 1.1
         haut = Image.new("RGB", (w, round(2 * dx * 1.5)), im.getpixel((2, 2)))
         haut.paste(im, (0, round(haut.height / 2 - y * h)))
         im, dy, y = haut, haut.height / 2, .5
         h = haut.height
     im = im.crop((round(x * w - dx), round(y * h - dy), round(x * w + dx), round(y * h + dy)))
     im.save(d / "tel.webp", quality=84, method=6)
+    if clair(im, 390, 750, 390, 90):
+        sortie[slug]["telClair"] = True
     im.thumbnail((400, 400))
     im.save(d / "tel-mini.webp", quality=60)
 (RACINE / "src/data/pleine-page.json").write_text(json.dumps(sortie, indent=2) + "\n", encoding="utf-8")
