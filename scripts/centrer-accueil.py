@@ -14,7 +14,7 @@ POINTS = {
     "gorillachoc": ("04", .5, .54),
     "le-choix-de-malo": ("05", .57, .52),
     "abracadabra": ("02", .5, .36),
-    "collection-d-objets-liturgiques": ("06", .5, .505),
+    "collection-d-objets-liturgiques": ("06", .5, .4325),
     "cylinder-chair": ("05", .5, .61),
     "fish-eye": ("13", .44, .52),
     "ephemeride": ("09", .5, .5),
@@ -41,7 +41,7 @@ TELEPHONE = {
     "gorillachoc": ("06", .5, .6, 1.35),
     "le-choix-de-malo": ("02", .45, .55, 1.2),
     "abracadabra": ("02", .48, .36, 1.5),
-    "collection-d-objets-liturgiques": ("06", .5, .45, 1.15),
+    "collection-d-objets-liturgiques": ("06", .5, .4325, 1.6),
     "cylinder-chair": ("01", .55, .5, 1.15),
     "fish-eye": ("21", .47, .55, 1.35),
     "ephemeride": ("09", .45, .5, 1.15),
@@ -121,11 +121,14 @@ def lum(p):
 
 
 sortie = {}
+# écran large : photos resserrées en hauteur (le disque de l'ostensoir remplit l'écran)
+ZOOM = {"collection-d-objets-liturgiques": 1.88}
+
 for slug, (photo, x, y) in POINTS.items():
     d = RACINE / "public/projects" / slug
     im = Image.open(d / f"{photo}.webp").convert("RGB")
     w, h = im.size
-    dy = min(y, 1 - y) * h
+    dy = min(min(y, 1 - y) * h, h / 2 / ZOOM.get(slug, 1))
     im = im.crop((0, round(y * h - dy), w, round(y * h + dy)))
     if slug in PROLONGE:
         im = prolonge(im, x, *PROLONGE[slug])
