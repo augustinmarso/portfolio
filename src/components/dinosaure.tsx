@@ -307,7 +307,7 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
   const teinte = (x?: Project) => (x && (large ? gros(x)?.clair : gros(x)?.telClair)
     ? "text-foreground [--background:#000] [--foreground:#fff] [--muted-foreground:rgb(255_255_255/.8)] [--plaque:rgb(0_0_0/.6)]"
     : "text-foreground [--background:#fff] [--foreground:#000] [--muted-foreground:rgb(0_0_0/.72)] [--plaque:rgb(255_255_255/.68)]");
-  // comme une plaque signalétique de machine : angles droits, cases séparées par des filets, rivets et bande hachurée
+  // comme une plaque signalétique de machine : angles droits, cases séparées par des filets, rivets
   const rivet = <span className="size-2.5 shrink-0 rounded-full border border-current [background:linear-gradient(45deg,transparent_42%,currentColor_42%,currentColor_58%,transparent_58%)]" />;
   const titre = p && <p className="text-balance text-2xl font-semibold leading-tight tracking-tight">{p.title}</p>;
   const textes = (
@@ -330,9 +330,6 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
         <BoutonsTags tags={tags} tag={tag} onChange={(x) => { setTag(x); va(0, rang ? "instant" : "smooth"); }} lang={lang} sansCadre actifs={tag ? undefined : p?.text?.themes} className={cn(ETIQUETTE, "flex-auto border-foreground py-2.5 aria-pressed:bg-foreground aria-pressed:text-background")} />
       </div>
       {!large && tenu ? <div aria-hidden className="px-3 py-3">{titre}</div> : tag && <div className="pointer-events-auto px-3 py-2">{liste}</div>}
-      <div className="flex items-center gap-3 px-3 py-1.5">
-        {rivet}<span className="h-2 flex-1 opacity-70 [background:repeating-linear-gradient(135deg,currentColor_0_2px,transparent_2px_7px)]" />{rivet}
-      </div>
     </div>
   );
   // au clavier et pour les lecteurs d'écran : la liste de tous les projets ; en choisir un l'affiche
