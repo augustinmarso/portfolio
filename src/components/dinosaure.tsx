@@ -16,8 +16,8 @@ import tailles from "@/data/dino.json";
 import rondsHd from "@/data/ronds-hd.json";
 // la même image encore plus grande (1 600 à 2 304 px), quand elle existe sur la page du projet
 import carreHd from "@/data/carre-hd.json";
-// en pleine page : une photo du projet recoupée autour de son point intéressant, la couleur des textes posés dessus et le cadrage au téléphone
-// (scripts/centrer-accueil.py) ; sa miniature est plein-mini.webp
+// en pleine page : une photo du projet recoupée autour de son point intéressant, la couleur des textes posés dessus ;
+// au téléphone, une autre photo, verticale (scripts/centrer-accueil.py)
 import pleinePage from "@/data/pleine-page.json";
 
 const hd = (p: Project) => {
@@ -196,10 +196,10 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
 // Le projet ouvert est noté dans l'entrée de l'historique : au retour (navigateur, ou flèche de l'en-tête), le carré se remet dessus.
 const note = (slug: string) => history.replaceState({ ...history.state, carre: slug }, "");
 
-const gros = (p: Project) => (pleinePage as Record<string, { image: string; clair?: boolean; telephone?: string }>)[p.slug];
-const cadre = (p: Project) => ({ "--cadre": gros(p)?.telephone ?? "50%" }) as React.CSSProperties;
-const grande = (p: Project) => { const g = gros(p); return g ? asset(`/projects/${p.slug}/${g.image}`) : hd(p); };
-const mini = (p: Project) => (gros(p) ? asset(`/projects/${p.slug}/plein-mini.webp`) : p.cover.src);
+const gros = (p: Project) => (pleinePage as Record<string, { image: string; clair?: boolean }>)[p.slug];
+const LARGE = "(min-width: 1024px) and (min-aspect-ratio: 7/5)"; // les textes sont posés sur l'image ; sinon, image du téléphone
+const grande = (p: Project, large: boolean) => { const g = gros(p); return g ? asset(`/projects/${p.slug}/${large ? g.image : "tel.webp"}`) : hd(p); };
+const mini = (p: Project, large: boolean) => (gros(p) ? asset(`/projects/${p.slug}/${large ? "plein" : "tel"}-mini.webp`) : p.cover.src);
 
 // Une grande image, de toute la largeur et de toute la hauteur de l'écran, centrée sur son point intéressant. En descendant, elle reste en place et change d'un coup :
 // un cran de molette, un projet. Tous les textes sont ensemble, posés dessus en haut à droite, en blanc ou en noir selon la photo, avec un léger voile fondu dans le coin pour rester lisibles :
@@ -244,7 +244,8 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
     const i = depart.current.findIndex((x) => x.slug === carre);
     if (i >= 0) page.current?.scrollTo({ top: zone.current!.offsetTop + i * pas });
     // toutes les miniatures d'avance : même en descendant vite, le carré n'est jamais vide
-    depart.current.forEach((x) => { new Image().src = mini(x); });
+    const large = matchMedia(LARGE).matches;
+    depart.current.forEach((x) => { new Image().src = mini(x, large); });
   }, [page, pas]);
 
   const [tenu, setTenu] = useState(false); // le doigt est maintenu sur l'image
@@ -263,7 +264,7 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
     </ul>
   );
   const url = (x: Project) => loc(lang, `/projets/${x.slug}`);
-  const image = "absolute inset-0 size-full object-cover object-[var(--cadre)] lg:[@media(min-aspect-ratio:7/5)]:object-center";
+  const image = "absolute inset-0 size-full object-cover";
   return (
     <section ref={zone} aria-label={t(lang, "tous les projets")} style={{ height: `calc(100cqh + ${n * pas}px)` }}>
       {!menu && <style>{"[data-menu]:not(:has(:focus-visible)){translate:0 -100%}"}</style>}
@@ -315,10 +316,12 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
               {/* l'image affichée, et ses voisines déjà chargées mais cachées ; la miniature dessous, le temps que la HD arrive */}
               {range.map((x, i) => Math.abs(i - cur) <= 3 && (
                 <span key={x.slug} className={cn("absolute inset-0 overflow-hidden", i !== cur && "invisible")}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={mini(x)} alt="" decoding="sync" draggable={false} style={cadre(x)} className={image} />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={grande(x)} alt="" draggable={false} style={cadre(x)} className={image} />
+                  {[mini, grande].map((f, k) => (
+                    <picture key={k}>
+                      <source media={LARGE} srcSet={f(x, true)} />
+                      <img src={f(x, false)} alt="" decoding={k ? undefined : "sync"} draggable={false} className={image} />
+                    </picture>
+                  ))}
                 </span>
               ))}
               {/* en haut de l'image, pour que le doigt ne le cache pas */}

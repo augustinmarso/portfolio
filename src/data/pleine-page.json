@@ -1,6 +1,7 @@
 {
   "gorillachoc": {
-    "image": "centre.webp"
+    "image": "centre.webp",
+    "clair": true
   },
   "le-choix-de-malo": {
     "image": "centre.webp"
@@ -15,8 +16,7 @@
   },
   "cylinder-chair": {
     "image": "centre.webp",
-    "clair": true,
-    "telephone": "10%"
+    "clair": true
   },
   "fish-eye": {
     "image": "centre.webp"
@@ -64,8 +64,7 @@
     "image": "centre.webp"
   },
   "points-de-vue": {
-    "image": "centre.webp",
-    "telephone": "10%"
+    "image": "centre.webp"
   },
   "montre-aiguilles-en-chaine": {
     "image": "centre.webp"
