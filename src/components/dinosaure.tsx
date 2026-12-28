@@ -221,7 +221,9 @@ function Lien({ href, slug, className, onTenu, children }: { href: string; slug:
         a.long = false; a.doigt = e.pointerType === "touch";
         if (a.doigt) a.minuteur = window.setTimeout(() => { a.long = true; onTenu(true); }, 250);
       }}
-      onPointerUp={lache}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") onTenu(true); }}
+      onPointerLeave={lache}
+      onPointerUp={(e) => { if (e.pointerType !== "mouse") lache(); }}
       onPointerCancel={lache} // le doigt fait défiler la page
       onContextMenu={(e) => { if (appui.current.doigt) e.preventDefault(); }} // pas de menu du lien par-dessus le nom
       onClick={(e) => { if (appui.current.long) { e.preventDefault(); appui.current.long = false; } else note(slug); }}
@@ -232,11 +234,13 @@ function Lien({ href, slug, className, onTenu, children }: { href: string; slug:
   );
 }
 
+const ETIQUETTE = "font-mono text-[11px] uppercase leading-4 tracking-[0.06em]"; // les petits textes de la plaque
+
 // Une grande image, de toute la largeur et de toute la hauteur de l'écran, centrée sur son point intéressant. En descendant, elle reste en place et change d'un coup :
-// un cran de molette, un projet. Tous les textes sont ensemble, posés dessus en haut à droite, en blanc ou en noir selon la photo, avec un léger voile fondu dans le coin pour rester lisibles :
-// le titre, l'année et les thèmes, puis, à hauteur fixe, le stage et les catégories.
+// un cran de molette, un projet. Tous les textes sont ensemble en haut à droite, dans une plaque translucide, en blanc ou en noir selon la photo :
+// le numéro, l'année, le titre et les thèmes, puis, à hauteur fixe, le stage et les catégories.
 // Si l'écran est étroit (téléphone), on défile en plein écran : chaque projet occupe tout l'écran et un glissement du doigt passe au suivant ;
-// le stage et les catégories restent posés en haut, et le titre s'écrit dessous au survol ou, au doigt, tant qu'on le garde posé
+// la plaque reste en haut avec le stage et les catégories, et le titre s'y ajoute au survol ou, au doigt, tant qu'on le garde posé
 // (relâcher n'ouvre alors pas le projet ; un toucher simple l'ouvre).
 function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null> }) {
   const zone = useRef<HTMLElement>(null);
@@ -301,25 +305,34 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
   const url = (x: Project) => loc(lang, `/projets/${x.slug}`);
   // couleur des textes posés sur la photo
   const teinte = (x?: Project) => (x && (large ? gros(x)?.clair : gros(x)?.telClair)
-    ? "text-foreground [--foreground:#fff] [--muted-foreground:rgb(255_255_255/.85)] [--voile:rgb(0_0_0/.6)] [text-shadow:0_0_12px_rgb(0_0_0/.55)]"
-    : "text-foreground [--foreground:#000] [--muted-foreground:rgb(0_0_0/.75)] [--voile:rgb(255_255_255/.6)] [text-shadow:0_0_12px_rgb(255_255_255/.6)]");
+    ? "text-foreground [--background:#000] [--foreground:#fff] [--muted-foreground:rgb(255_255_255/.8)] [--plaque:rgb(0_0_0/.6)]"
+    : "text-foreground [--background:#fff] [--foreground:#000] [--muted-foreground:rgb(0_0_0/.72)] [--plaque:rgb(255_255_255/.68)]");
+  // comme une plaque signalétique de machine : angles droits, cases séparées par des filets, rivets et bande hachurée
+  const rivet = <span className="size-2.5 shrink-0 rounded-full border border-current [background:linear-gradient(45deg,transparent_42%,currentColor_42%,currentColor_58%,transparent_58%)]" />;
+  const titre = p && <p className="text-balance text-2xl font-semibold leading-tight tracking-tight">{p.title}</p>;
   const textes = (
-    <div className={cn("pointer-events-none absolute right-0 top-0 z-10 max-h-[100cqh] overflow-y-auto transition-[padding] duration-200", menu ? "pt-[calc(var(--menu)+.75rem)]" : "pt-3",
-      large ? "w-[34rem] pb-24 pl-[13rem] pr-6 [background:radial-gradient(farthest-side_at_100%_0,var(--voile),var(--voile)_35%,transparent)]" : "left-0 px-4 pb-12 [background:linear-gradient(var(--voile),transparent)]",
-      teinte(p))}>
+    <div className={cn("pointer-events-none absolute z-10 divide-y divide-foreground overflow-y-auto border border-foreground bg-[var(--plaque)] backdrop-blur-md transition-[top] duration-200", large ? "right-4 max-h-[calc(100cqh-2rem)] w-[23rem]" : "inset-x-2 max-h-[60cqh]",
+      menu ? "top-[calc(var(--menu)+.5rem)]" : large ? "top-4" : "top-2", teinte(p))}>
       {p && large && (
-        <div aria-hidden className="min-h-[8.75rem]">
-          <p className="text-balance text-2xl font-semibold leading-tight tracking-tight">{p.title}</p>
-          {p.text?.year && <p className="mt-2 text-lg font-semibold">{p.text.year}</p>}
-          <p className="text-sm text-muted-foreground">{p.text?.themes?.map((x) => t(lang, x)).join(" · ")}</p>
-        </div>
+        <>
+          <p aria-hidden className={cn(ETIQUETTE, "flex items-center gap-3 px-3 py-2")}>
+            {rivet}<span>n° {String(cur + 1).padStart(2, "0")}/{n}</span><span className="ml-auto">{p.text?.year}</span>{rivet}
+          </p>
+          <div aria-hidden className="min-h-[8.25rem] px-3 py-3">
+            {titre}
+            <p className="mt-2 text-sm text-muted-foreground">{p.text?.themes?.map((x) => t(lang, x)).join(" · ")}</p>
+          </div>
+        </>
       )}
-      <p className="mb-2 text-sm lowercase text-muted-foreground">{stage.what} · {stage.when}</p>
+      <p className={cn(ETIQUETTE, "whitespace-nowrap px-3 py-2 text-muted-foreground max-sm:text-[10px] max-sm:tracking-normal")}>{stage.what} · {stage.when}</p>
       {/* les catégories : un clic en met une en avant ; en avant, la catégorie choisie ou, sinon, celles du projet affiché */}
-      <div role="group" aria-label={t(lang, "catégories")} className="pointer-events-auto mb-3 flex justify-between">
-        <BoutonsTags tags={tags} tag={tag} onChange={(x) => { setTag(x); va(0, rang ? "instant" : "smooth"); }} lang={lang} sansCadre actifs={tag ? undefined : p?.text?.themes} className="py-1" />
+      <div role="group" aria-label={t(lang, "catégories")} className="pointer-events-auto flex divide-x divide-foreground">
+        <BoutonsTags tags={tags} tag={tag} onChange={(x) => { setTag(x); va(0, rang ? "instant" : "smooth"); }} lang={lang} sansCadre actifs={tag ? undefined : p?.text?.themes} className={cn(ETIQUETTE, "flex-auto border-foreground py-2.5 aria-pressed:bg-foreground aria-pressed:text-background")} />
       </div>
-      {tag && <div className={cn("pointer-events-auto mb-3", tenu && "invisible")}>{liste}</div>}
+      {!large && tenu ? <div aria-hidden className="px-3 py-3">{titre}</div> : tag && <div className="pointer-events-auto px-3 py-2">{liste}</div>}
+      <div className="flex items-center gap-3 px-3 py-1.5">
+        {rivet}<span className="h-2 flex-1 opacity-70 [background:repeating-linear-gradient(135deg,currentColor_0_2px,transparent_2px_7px)]" />{rivet}
+      </div>
     </div>
   );
   // au clavier et pour les lecteurs d'écran : la liste de tous les projets ; en choisir un l'affiche
@@ -351,10 +364,8 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
         )}
       </div>
       {!large && range.map((x, i) => (
-        <Lien key={x.slug} href={url(x)} slug={x.slug} onTenu={setTenu} className={cn(teinte(x), "h-[100cqh] snap-start snap-always")}>
+        <Lien key={x.slug} href={url(x)} slug={x.slug} onTenu={setTenu} className="h-[100cqh] snap-start snap-always">
           {photo(x, Math.abs(i - cur) <= 2)}
-          {/* sous les catégories, pour que le doigt ne le cache pas */}
-          <span className={cn("absolute inset-x-0 top-[5.25rem] text-balance px-4 text-2xl font-semibold leading-tight tracking-tight opacity-0 transition-opacity duration-200 [@media(hover:hover)]:group-hover:opacity-100", tenu && "opacity-100")}>{x.title}</span>
         </Lien>
       ))}
     </section>
