@@ -29,8 +29,8 @@ function Jeu() {
         <Ligne l="w-[246px]" className="mb-4 sm:hidden" />
         <Ligne l="w-[88vw] sm:w-[444px]" className="max-sm:text-[2.75vw]" />
       </div>
-      {/* le haut du grand carré, qui dépasse en bas de l'écran */}
-      <i className={cn("absolute bottom-0 left-[calc((100vw-var(--c))/2)] block h-[70px] w-[var(--c)] [--c:min(100vw,max(100dvh-9.5rem,16rem))] lg:[@media(min-aspect-ratio:7/5)]:left-[calc((100vw-var(--c))*.3)] lg:[@media(min-aspect-ratio:7/5)]:h-[14.5rem] lg:[@media(min-aspect-ratio:7/5)]:[--c:calc(100dvh-4rem)]", GRIS)} />
+      {/* le haut de l'image en pleine page, qui dépasse en bas de l'écran */}
+      <i className={cn("absolute inset-x-0 bottom-0 block h-4 lg:[@media(min-aspect-ratio:7/5)]:right-[22rem] lg:[@media(min-aspect-ratio:7/5)]:h-24", GRIS)} />
     </div>
   );
 }

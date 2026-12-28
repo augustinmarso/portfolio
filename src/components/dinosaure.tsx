@@ -40,7 +40,7 @@ export function Dinosaure({ projects }: { projects: Project[] }) {
   return (
     <>
       {nuit && <style>{`html:root:root{${NUIT}}`}</style>}
-      <div ref={page} tabIndex={-1} className="fixed inset-x-0 bottom-0 top-12 overflow-y-auto overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 [container-type:size] sm:top-[52px]">
+      <div ref={page} tabIndex={-1} className="fixed inset-x-0 bottom-0 top-12 overflow-y-auto overflow-x-hidden overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 [container-type:size] sm:top-[52px]">
         <Jeu projects={projects} lang={lang} page={page} onNuit={setNuit} />
         <Carre projects={projects} lang={lang} page={page} />
       </div>
@@ -151,7 +151,7 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
       onPointerUp={() => jeu.current?.lache()}
       // un clic n'importe où autour du jeu le lance (ou relance), sauf sur un lien ou un bouton ; le carré des projets est en dehors
       onClick={(e) => { if (etat !== "jeu" && !(e.target as Element).closest("a,button") && window.getSelection()?.isCollapsed !== false) jeu.current?.saute(); }}
-      className={cn("flex min-h-[max(400px,calc(100%-150px))] cursor-pointer flex-col lg:[@media(min-aspect-ratio:7/5)]:min-h-[max(400px,calc(100%-14.5rem))] items-center overflow-hidden px-4 pt-7 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
+      className={cn("flex min-h-[max(400px,calc(100%-6rem))] cursor-pointer flex-col items-center overflow-hidden px-4 pt-7 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
       style={{ fontFamily: POLICE, fontSynthesis: "none" }} // hauteur : la mention du stage, les catégories et le haut du grand carré dépassent en bas de l'écran
     >
       <canvas
@@ -195,11 +195,16 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
 // Le projet ouvert est noté dans l'entrée de l'historique : au retour (navigateur, ou flèche de l'en-tête), le carré se remet dessus.
 const note = (slug: string) => history.replaceState({ ...history.state, carre: slug }, "");
 
-const cadre = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
+// en pleine page, une image en hauteur est coupée en haut et en bas : ce qu'il faut garder, quand ce n'est pas le milieu
+const PLEINE_PAGE: Record<string, string> = {
+  abracadabra: "50% 38%", "cafetiere-au-beurre": "50% 23%", "cylinder-chair": "50% 39%", "le-choix-de-malo": "50% 95%", ratp: "50% 5%",
+  gorillachoc: "50% 50%", echappee: "40% 15%", "quatre-pieds-par-terre": "50% 20%", "montre-aiguilles-en-chaine": "50% 35%",
+};
+const cadre = (p: Project) => ({ objectPosition: PLEINE_PAGE[p.slug] ?? (cadrage as Record<string, string>)[p.slug] ?? "50% 50%" });
 
-// Un très grand carré, de toute la hauteur sous le menu, un peu à gauche du milieu de l'écran. En descendant, il reste en place et change d'image d'un coup :
-// un cran de molette, un projet. Tous les textes sont collés à sa droite : le titre, l'année et les thèmes en haut, puis, à hauteur fixe, le stage et les catégories.
-// Si l'écran n'est pas assez large, le carré prend toute la largeur, le stage et les catégories passent au-dessus, et le titre s'écrit sur l'image au survol ou, au doigt,
+// L'image en pleine page : toute la largeur, toute la hauteur sous le menu. En descendant, elle reste en place et change d'un coup : un cran de molette, un projet.
+// Tous les textes sont ensemble dans un bloc blanc collé au menu, en haut à droite de l'image : le titre, l'année et les thèmes, puis, à hauteur fixe, le stage et les catégories.
+// Si l'écran est étroit, le stage et les catégories passent au-dessus de l'image, et le titre s'écrit dessus au survol ou, au doigt,
 // tant qu'on le garde posé dessus (relâcher n'ouvre alors pas le projet ; un toucher simple l'ouvre).
 function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null> }) {
   const zone = useRef<HTMLElement>(null);
@@ -241,7 +246,7 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
   const lache = () => { clearTimeout(appui.current.minuteur); setTenu(false); };
   useEffect(() => { const a = appui.current; return () => clearTimeout(a.minuteur); }, []);
 
-  // catégorie choisie : ses projets en liste sous les catégories (sous le carré si l'écran est étroit) ; un clic affiche le projet dans le carré
+  // catégorie choisie : ses projets en liste sous les catégories (sous l'image si l'écran est étroit) ; un clic affiche le projet
   const liste = tag && (
     <ul aria-label={t(lang, "projets de la catégorie")} className="flex flex-wrap gap-x-4 text-sm lg:[@media(min-aspect-ratio:7/5)]:block">
       {range.map((x, i) => x.text?.themes.includes(tag) && (
@@ -255,23 +260,24 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
   const image = "absolute inset-0 size-full object-cover";
   return (
     <section ref={zone} aria-label={t(lang, "tous les projets")} style={{ height: `calc(100cqh + ${(n - 1) * pas}px)` }}>
-      {/* --c : le côté du carré, toute la largeur ou, sur un écran large, toute la hauteur sous le menu */}
-      <div className="sticky top-0 mx-auto flex h-[100cqh] w-[var(--c)] flex-col [--c:min(100cqw,max(100cqh-6.25rem,16rem))] lg:[@media(min-aspect-ratio:7/5)]:ml-[calc((100cqw-var(--c))*.3)] lg:[@media(min-aspect-ratio:7/5)]:[--c:calc(100cqh-.75rem)]">
-        <div className="px-4 pt-3 lg:[@media(min-aspect-ratio:7/5)]:absolute lg:[@media(min-aspect-ratio:7/5)]:left-full lg:[@media(min-aspect-ratio:7/5)]:top-[10.5rem] lg:[@media(min-aspect-ratio:7/5)]:w-[calc((100cqw-var(--c))*.7)] lg:[@media(min-aspect-ratio:7/5)]:pl-4 lg:[@media(min-aspect-ratio:7/5)]:pr-6 lg:[@media(min-aspect-ratio:7/5)]:pt-0">
-          <p className="mb-2 text-sm lowercase text-muted-foreground">{stage.what} · {stage.when}</p>
-          {/* les catégories : un clic en met une en avant ; en noir, la catégorie choisie ou, sinon, celles du projet affiché */}
-          <div role="group" aria-label={t(lang, "catégories")} className="mb-3 flex justify-between lg:[@media(min-aspect-ratio:7/5)]:flex-wrap lg:[@media(min-aspect-ratio:7/5)]:justify-start lg:[@media(min-aspect-ratio:7/5)]:gap-x-4">
-            <BoutonsTags tags={tags} tag={tag} onChange={(x) => { setTag(x); va(0, rang ? "instant" : "smooth"); }} lang={lang} sansCadre actifs={tag ? undefined : p?.text?.themes} className="py-1" />
-          </div>
-          <div className="hidden max-h-[calc(100cqh-17.5rem)] overflow-y-auto lg:[@media(min-aspect-ratio:7/5)]:block">{liste}</div>
-        </div>
-        {p && (
-          <div className="group/carre relative aspect-square w-full shrink-0">
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-full hidden w-[calc((100cqw-var(--c))*.7)] flex-col pl-4 pr-6 lg:[@media(min-aspect-ratio:7/5)]:flex">
-              <p className="-mt-1 text-balance text-xl font-semibold leading-tight tracking-tight xl:text-3xl">{p.title}</p>
+      <div className="sticky top-0 flex h-[100cqh] flex-col">
+        <div className="px-4 pt-3 lg:[@media(min-aspect-ratio:7/5)]:absolute lg:[@media(min-aspect-ratio:7/5)]:right-0 lg:[@media(min-aspect-ratio:7/5)]:top-0 lg:[@media(min-aspect-ratio:7/5)]:z-10 lg:[@media(min-aspect-ratio:7/5)]:max-h-full lg:[@media(min-aspect-ratio:7/5)]:w-[22rem] lg:[@media(min-aspect-ratio:7/5)]:overflow-y-auto lg:[@media(min-aspect-ratio:7/5)]:bg-background lg:[@media(min-aspect-ratio:7/5)]:pr-6 lg:[@media(min-aspect-ratio:7/5)]:pt-0">
+          {p && (
+            <div aria-hidden className="hidden min-h-[8.75rem] lg:[@media(min-aspect-ratio:7/5)]:block">
+              <p className="text-balance text-2xl font-semibold leading-tight tracking-tight">{p.title}</p>
               {p.text?.year && <p className="mt-2 text-lg font-semibold">{p.text.year}</p>}
               <p className="text-sm text-muted-foreground">{p.text?.themes?.map((x) => t(lang, x)).join(" · ")}</p>
             </div>
+          )}
+          <p className="mb-2 text-sm lowercase text-muted-foreground">{stage.what} · {stage.when}</p>
+          {/* les catégories : un clic en met une en avant ; en noir, la catégorie choisie ou, sinon, celles du projet affiché */}
+          <div role="group" aria-label={t(lang, "catégories")} className="mb-3 flex justify-between">
+            <BoutonsTags tags={tags} tag={tag} onChange={(x) => { setTag(x); va(0, rang ? "instant" : "smooth"); }} lang={lang} sansCadre actifs={tag ? undefined : p?.text?.themes} className="py-1" />
+          </div>
+          {tag && <div className="mb-3 hidden lg:[@media(min-aspect-ratio:7/5)]:block">{liste}</div>}
+        </div>
+        {p && (
+          <div className="group/carre relative min-h-0 flex-1">
             {/* au clavier et pour les lecteurs d'écran : la liste de tous les projets ; en choisir un l'affiche dans le carré */}
             <ol className="sr-only">
               {range.map((x, i) => (
@@ -300,9 +306,9 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
               {range.map((x, i) => Math.abs(i - cur) <= 3 && (
                 <span key={x.slug} className={cn("absolute inset-0 overflow-hidden", i !== cur && "invisible")}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={x.cover.src} alt="" decoding="sync" draggable={false} style={cadre(x)} className={image} />
+                  <img src={x.cover.src} alt="" decoding="sync" draggable={false} style={cadre(x)} className={cn(image, x.slug === "la-societe-de-jeux" && "bg-white object-contain")} />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={hd(x)} alt="" draggable={false} style={cadre(x)} className={image} />
+                  <img src={hd(x)} alt="" draggable={false} style={cadre(x)} className={cn(image, x.slug === "la-societe-de-jeux" && "bg-white object-contain")} />
                 </span>
               ))}
               {/* en haut de l'image, pour que le doigt ne le cache pas */}
@@ -310,7 +316,7 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
             </Link>
           </div>
         )}
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-10 pt-3 lg:[@media(min-aspect-ratio:7/5)]:hidden">{liste}</div>
+        {tag && <div className="max-h-[40%] shrink-0 overflow-y-auto px-4 pb-10 pt-3 lg:[@media(min-aspect-ratio:7/5)]:hidden">{liste}</div>}
       </div>
     </section>
   );
