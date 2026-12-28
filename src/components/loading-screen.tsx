@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 // Écran de chargement, seulement à l'arrivée sur le site (il fait partie du HTML de départ, donc il s'affiche avant
-// même le JavaScript) : un squelette, des blocs gris à la place de ce qui arrive. L'en-tête, lui, est déjà là, au-dessus.
+// même le JavaScript) : un squelette, des blocs gris à la place de ce qui arrive. L'en-tête, lui, est déjà là, au-dessus, sauf sur l'accueil, où le menu n'arrive qu'à la fin (dinosaure.tsx).
 // Disparaît en fondu dès que la page est chargée (au moins 0,4 s, au plus 3 s) ; sans JavaScript, un fondu CSS le retire.
 
 const GRIS = "bg-foreground/10";
@@ -112,7 +112,8 @@ export function LoadingScreen() {
     <div
       aria-hidden
       className={cn(
-        "loading-screen fixed inset-0 z-40 overflow-hidden bg-background pt-12 transition-opacity duration-300 ease-out sm:pt-[52px]",
+        "loading-screen fixed inset-0 overflow-hidden bg-background pt-12 transition-opacity duration-300 ease-out sm:pt-[52px]",
+        accueil ? "z-[60]" : "z-40",
         hidden && "pointer-events-none opacity-0"
       )}
     >
