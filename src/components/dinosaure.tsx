@@ -223,19 +223,14 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
   const [rang, setRang] = useState(0);
   const cur = Math.min(rang, n - 1), p = range[cur];
 
-  // le menu du site s'en va quand on descend, pour laisser tout l'écran à l'image, et revient dès qu'on remonte
-  const [menu, setMenu] = useState(true);
-  const [colle, setColle] = useState(false); // l'image est arrivée en haut : le menu, s'il est là, passe dessus
-  const avant = useRef(0);
+  // le menu du site reste caché, pour laisser tout l'écran au jeu et aux images : il n'arrive qu'à la toute fin, un cran après le dernier projet (ou au clavier)
+  const [menu, setMenu] = useState(false);
   useEffect(() => {
     const el = page.current!;
     const suit = () => {
       const y = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, el.scrollTop)), haut = zone.current!.offsetTop; // sans le rebond des téléphones
       setRang(Math.max(0, Math.min(n - 1, Math.round((y - haut) / pas))));
-      if (y < 8 || y < avant.current) setMenu(true);
-      else if (y > avant.current) setMenu(false);
-      avant.current = y;
-      setColle(y > haut - 40);
+      setMenu(y > haut + (n - 0.5) * pas);
     };
     el.addEventListener("scroll", suit, { passive: true });
     return () => el.removeEventListener("scroll", suit);
@@ -270,10 +265,10 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
   const url = (x: Project) => loc(lang, `/projets/${x.slug}`);
   const image = "absolute inset-0 size-full object-cover";
   return (
-    <section ref={zone} aria-label={t(lang, "tous les projets")} style={{ height: `calc(100cqh + ${(n - 1) * pas}px)` }}>
+    <section ref={zone} aria-label={t(lang, "tous les projets")} style={{ height: `calc(100cqh + ${n * pas}px)` }}>
       {!menu && <style>{"[data-menu]:not(:has(:focus-visible)){translate:0 -100%}"}</style>}
       <div className="sticky top-0 flex h-[100cqh] flex-col">
-        <div className={cn("px-4 transition-[padding] duration-200", menu && colle ? "pt-[calc(var(--menu)+.75rem)]" : "pt-3", "lg:[@media(min-aspect-ratio:7/5)]:absolute lg:[@media(min-aspect-ratio:7/5)]:right-0 lg:[@media(min-aspect-ratio:7/5)]:top-0 lg:[@media(min-aspect-ratio:7/5)]:z-10 lg:[@media(min-aspect-ratio:7/5)]:max-h-full lg:[@media(min-aspect-ratio:7/5)]:w-[22rem] lg:[@media(min-aspect-ratio:7/5)]:overflow-y-auto lg:[@media(min-aspect-ratio:7/5)]:bg-background lg:[@media(min-aspect-ratio:7/5)]:pr-6")}>
+        <div className={cn("px-4 transition-[padding] duration-200", menu ? "pt-[calc(var(--menu)+.75rem)]" : "pt-3", "lg:[@media(min-aspect-ratio:7/5)]:absolute lg:[@media(min-aspect-ratio:7/5)]:right-0 lg:[@media(min-aspect-ratio:7/5)]:top-0 lg:[@media(min-aspect-ratio:7/5)]:z-10 lg:[@media(min-aspect-ratio:7/5)]:max-h-full lg:[@media(min-aspect-ratio:7/5)]:w-[22rem] lg:[@media(min-aspect-ratio:7/5)]:overflow-y-auto lg:[@media(min-aspect-ratio:7/5)]:bg-background lg:[@media(min-aspect-ratio:7/5)]:pr-6")}>
           {p && (
             <div aria-hidden className="hidden min-h-[8.75rem] lg:[@media(min-aspect-ratio:7/5)]:block">
               <p className="text-balance text-2xl font-semibold leading-tight tracking-tight">{p.title}</p>
