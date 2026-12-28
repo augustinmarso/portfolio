@@ -25,10 +25,8 @@ function Jeu() {
       <div className="w-full max-w-[600px] pt-1 text-[13px] leading-normal sm:pt-3 sm:text-[15px] sm:leading-relaxed">
         <Ligne l="w-[87vw] sm:w-[497px]" className="mb-2 text-[4.2vw] sm:mb-3 sm:text-2xl" />
         <Ligne l="w-[168px]" className="mb-4 mt-2 text-xs sm:mb-7 sm:mt-3" />
-        <Ligne l="w-[240px] sm:w-[568px]" className="sm:mb-2" />
-        <Ligne l="w-[246px]" className="mb-2 sm:hidden" />
-        <Ligne l="w-[350px] sm:w-[519px]" />
-        <Ligne l="w-[190px] sm:w-[82px]" className="mb-4 sm:mb-6" />
+        <Ligne l="w-[240px] sm:w-[568px]" className="sm:mb-6" />
+        <Ligne l="w-[246px]" className="mb-4 sm:hidden" />
         <Ligne l="w-[88vw] sm:w-[444px]" className="max-sm:text-[2.75vw]" />
       </div>
     </div>
