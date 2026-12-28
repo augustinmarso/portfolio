@@ -193,7 +193,7 @@ export function Damier({ projects, lang, page }: { projects: Project[]; lang: La
     return [...recents.filter(dedans), ...recents.filter((x) => !dedans(x))];
   }, [projects, tag]);
 
-  // le menu du site reste caché, pour laisser tout l'écran au jeu et aux images : il n'arrive qu'à la toute fin (ou au clavier)
+  // le nom, en haut, reste caché, pour laisser tout l'écran au jeu et aux images : il n'arrive qu'à la toute fin (ou au clavier)
   const [menu, setMenu] = useState(false);
   useEffect(() => {
     const el = page.current!;
@@ -212,6 +212,11 @@ export function Damier({ projects, lang, page }: { projects: Project[]; lang: La
   return (
     <section ref={zone} aria-label={t(lang, "tous les projets")} className="pb-[15cqh] pt-3 [--c:50cqw] lg:[--c:min(44cqw,92cqh)]">
       {!menu && <style>{"[data-menu]:not(:has(:focus-visible)){translate:0 -100%}"}</style>}
+      {/* du menu, il ne reste ici que le nom, sans fond, qui s'inverse sur les photos ; écran étroit : tout en bas, sous le dernier projet, pour ne pas couvrir un titre. Au clavier, le menu entier revient. */}
+      <style>{`[data-menu]:not(:has(:focus-visible)){background:none;color:#fff;mix-blend-mode:difference;pointer-events:none}
+[data-menu]:not(:has(:focus-visible))>:first-child{pointer-events:auto}
+[data-menu]:not(:has(:focus-visible))>:not(:first-child){opacity:0}
+@media(max-width:1023.98px){[data-menu]:not(:has(:focus-visible)){top:auto;bottom:2rem${menu ? "" : ";visibility:hidden"}}}`}</style>
       <div className="ml-auto w-[calc(2*var(--c))]">
         <div className="max-lg:px-4 lg:pr-8">
           <p className="mb-2 text-sm lowercase text-muted-foreground">{stage.what} · {stage.when}</p>
