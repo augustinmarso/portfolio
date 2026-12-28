@@ -52,7 +52,7 @@ function Bar({ active, milieu = false, retour = false }: { active: NavHref; mili
         <SiteNav active={active} />
         <LangSwitch />
       </div>
-      {/* Stage recherché : dates de cv.json. Accueil : la ligne est au-dessus de la grille (dinosaure.tsx), ou dans le plateau sur deux cases au hasard. */}
+      {/* Stage recherché : dates de cv.json. Accueil : la ligne est au-dessus du grand carré (dinosaure.tsx), ou dans le plateau sur deux cases au hasard. */}
       {/* à gauche du menu, sur la même ligne ; écran étroit : pas la place, elle passe dessous ; pas sur les pages projet (demande d'Augustin) */}
       {!retour && active !== "/" && (
         <p className="basis-full text-sm lowercase text-muted-foreground lg:ml-auto lg:basis-auto">
