@@ -307,16 +307,15 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
   const teinte = (x?: Project) => (x && (large ? gros(x)?.clair : gros(x)?.telClair)
     ? "text-foreground [--background:#000] [--foreground:#fff] [--muted-foreground:rgb(255_255_255/.8)] [--plaque:rgb(0_0_0/.6)]"
     : "text-foreground [--background:#fff] [--foreground:#000] [--muted-foreground:rgb(0_0_0/.72)] [--plaque:rgb(255_255_255/.68)]");
-  // comme une plaque signalétique de machine : angles droits, cases séparées par des filets, rivets
-  const rivet = <span className="size-2.5 shrink-0 rounded-full border border-current [background:linear-gradient(45deg,transparent_42%,currentColor_42%,currentColor_58%,transparent_58%)]" />;
+  // comme une plaque signalétique de machine : angles droits et cases séparées par des filets
   const titre = p && <p className="text-balance text-2xl font-semibold leading-tight tracking-tight">{p.title}</p>;
   const textes = (
     <div className={cn("pointer-events-none absolute z-10 divide-y divide-foreground overflow-y-auto border border-foreground bg-[var(--plaque)] backdrop-blur-md transition-[top] duration-200", large ? "right-4 max-h-[calc(100cqh-2rem)] w-[23rem]" : "inset-x-2 max-h-[60cqh]",
       menu ? "top-[calc(var(--menu)+.5rem)]" : large ? "top-4" : "top-2", teinte(p))}>
       {p && large && (
         <>
-          <p aria-hidden className={cn(ETIQUETTE, "flex items-center gap-3 px-3 py-2")}>
-            {rivet}<span>n° {String(cur + 1).padStart(2, "0")}/{n}</span><span className="ml-auto">{p.text?.year}</span>{rivet}
+          <p aria-hidden className={cn(ETIQUETTE, "flex justify-between px-3 py-2")}>
+            <span>n° {String(cur + 1).padStart(2, "0")}/{n}</span><span>{p.text?.year}</span>
           </p>
           <div aria-hidden className="min-h-[8.25rem] px-3 py-3">
             {titre}
