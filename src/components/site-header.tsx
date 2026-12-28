@@ -72,7 +72,8 @@ export function SiteHeader({ active, className, retour }: { active: NavHref; cla
       <div aria-hidden className={cn(BAR, "invisible")}>
         <Bar active={active} retour={retour} />
       </div>
-      <div className={cn(BAR, "fixed inset-x-0 top-0 z-50 bg-background px-4 sm:px-6")}>
+      {/* data-menu : l'accueil la fait sortir de l'écran quand on descend (dinosaure.tsx) */}
+      <div data-menu className={cn(BAR, "fixed inset-x-0 top-0 z-50 bg-background px-4 transition-[translate] duration-200 motion-reduce:transition-none sm:px-6")}>
         <Bar active={active} milieu={active === "/"} retour={retour} />
       </div>
     </header>

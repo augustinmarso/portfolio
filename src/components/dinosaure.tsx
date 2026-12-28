@@ -42,7 +42,7 @@ export function Dinosaure({ projects }: { projects: Project[] }) {
   return (
     <>
       {nuit && <style>{`html:root:root{${NUIT}}`}</style>}
-      <div ref={page} tabIndex={-1} className="fixed inset-x-0 bottom-0 top-12 overflow-y-auto overflow-x-hidden overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 [container-type:size] sm:top-[52px]">
+      <div ref={page} tabIndex={-1} className="fixed inset-0 overflow-y-auto overflow-x-hidden overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 [container-type:size] [--menu:3rem] sm:[--menu:52px]">
         <Jeu projects={projects} lang={lang} page={page} onNuit={setNuit} />
         <Carre projects={projects} lang={lang} page={page} />
       </div>
@@ -153,7 +153,7 @@ function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang
       onPointerUp={() => jeu.current?.lache()}
       // un clic n'importe où autour du jeu le lance (ou relance), sauf sur un lien ou un bouton ; le carré des projets est en dehors
       onClick={(e) => { if (etat !== "jeu" && !(e.target as Element).closest("a,button") && window.getSelection()?.isCollapsed !== false) jeu.current?.saute(); }}
-      className={cn("flex min-h-[max(400px,calc(100%-6rem))] cursor-pointer flex-col items-center overflow-hidden px-4 pt-7 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
+      className={cn("flex min-h-[max(28rem,calc(100%-6rem))] cursor-pointer flex-col items-center overflow-hidden px-4 pt-[calc(var(--menu)+1.75rem)] sm:px-20 sm:pt-[calc(var(--menu)+2.25rem)]", etat === "jeu" && "touch-none select-none")}
       style={{ fontFamily: POLICE, fontSynthesis: "none" }} // hauteur : la mention du stage, les catégories et le haut du grand carré dépassent en bas de l'écran
     >
       <canvas
@@ -202,8 +202,8 @@ const cadre = (p: Project) => ({ objectPosition: gros(p)?.cadrage ?? (cadrage as
 const grande = (p: Project) => { const g = gros(p); return g ? asset(`/projects/${p.slug}/${g.image}`) : hd(p); };
 const mini = (p: Project) => (gros(p) ? asset(`/projects/${p.slug}/plein-mini.webp`) : p.cover.src);
 
-// L'image en pleine page : toute la largeur, toute la hauteur sous le menu. En descendant, elle reste en place et change d'un coup : un cran de molette, un projet.
-// Tous les textes sont ensemble dans un bloc blanc collé au menu, en haut à droite de l'image : le titre, l'année et les thèmes, puis, à hauteur fixe, le stage et les catégories.
+// L'image en pleine page : toute la largeur et toute la hauteur de l'écran. En descendant, elle reste en place et change d'un coup : un cran de molette, un projet.
+// Tous les textes sont ensemble dans un bloc blanc en haut à droite de l'image : le titre, l'année et les thèmes, puis, à hauteur fixe, le stage et les catégories.
 // Si l'écran est étroit, le stage et les catégories passent au-dessus de l'image, et le titre s'écrit dessus au survol ou, au doigt,
 // tant qu'on le garde posé dessus (relâcher n'ouvre alors pas le projet ; un toucher simple l'ouvre).
 function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null> }) {
@@ -223,9 +223,20 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
   const [rang, setRang] = useState(0);
   const cur = Math.min(rang, n - 1), p = range[cur];
 
+  // le menu du site s'en va quand on descend, pour laisser tout l'écran à l'image, et revient dès qu'on remonte
+  const [menu, setMenu] = useState(true);
+  const [colle, setColle] = useState(false); // l'image est arrivée en haut : le menu, s'il est là, passe dessus
+  const avant = useRef(0);
   useEffect(() => {
     const el = page.current!;
-    const suit = () => setRang(Math.max(0, Math.min(n - 1, Math.round((el.scrollTop - zone.current!.offsetTop) / pas))));
+    const suit = () => {
+      const y = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, el.scrollTop)), haut = zone.current!.offsetTop; // sans le rebond des téléphones
+      setRang(Math.max(0, Math.min(n - 1, Math.round((y - haut) / pas))));
+      if (y < 8 || y < avant.current) setMenu(true);
+      else if (y > avant.current) setMenu(false);
+      avant.current = y;
+      setColle(y > haut - 40);
+    };
     el.addEventListener("scroll", suit, { passive: true });
     return () => el.removeEventListener("scroll", suit);
   }, [n, pas, page]);
@@ -260,8 +271,9 @@ function Carre({ projects, lang, page }: { projects: Project[]; lang: Lang; page
   const image = "absolute inset-0 size-full object-cover";
   return (
     <section ref={zone} aria-label={t(lang, "tous les projets")} style={{ height: `calc(100cqh + ${(n - 1) * pas}px)` }}>
+      {!menu && <style>{"[data-menu]:not(:has(:focus-visible)){translate:0 -100%}"}</style>}
       <div className="sticky top-0 flex h-[100cqh] flex-col">
-        <div className="px-4 pt-3 lg:[@media(min-aspect-ratio:7/5)]:absolute lg:[@media(min-aspect-ratio:7/5)]:right-0 lg:[@media(min-aspect-ratio:7/5)]:top-0 lg:[@media(min-aspect-ratio:7/5)]:z-10 lg:[@media(min-aspect-ratio:7/5)]:max-h-full lg:[@media(min-aspect-ratio:7/5)]:w-[22rem] lg:[@media(min-aspect-ratio:7/5)]:overflow-y-auto lg:[@media(min-aspect-ratio:7/5)]:bg-background lg:[@media(min-aspect-ratio:7/5)]:pr-6 lg:[@media(min-aspect-ratio:7/5)]:pt-0">
+        <div className={cn("px-4 transition-[padding] duration-200", menu && colle ? "pt-[calc(var(--menu)+.75rem)]" : "pt-3", "lg:[@media(min-aspect-ratio:7/5)]:absolute lg:[@media(min-aspect-ratio:7/5)]:right-0 lg:[@media(min-aspect-ratio:7/5)]:top-0 lg:[@media(min-aspect-ratio:7/5)]:z-10 lg:[@media(min-aspect-ratio:7/5)]:max-h-full lg:[@media(min-aspect-ratio:7/5)]:w-[22rem] lg:[@media(min-aspect-ratio:7/5)]:overflow-y-auto lg:[@media(min-aspect-ratio:7/5)]:bg-background lg:[@media(min-aspect-ratio:7/5)]:pr-6")}>
           {p && (
             <div aria-hidden className="hidden min-h-[8.75rem] lg:[@media(min-aspect-ratio:7/5)]:block">
               <p className="text-balance text-2xl font-semibold leading-tight tracking-tight">{p.title}</p>
