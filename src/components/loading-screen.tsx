@@ -29,6 +29,8 @@ function Jeu() {
         <Ligne l="w-[246px]" className="mb-4 sm:hidden" />
         <Ligne l="w-[88vw] sm:w-[444px]" className="max-sm:text-[2.75vw]" />
       </div>
+      {/* le haut du grand carré, qui dépasse en bas de l'écran */}
+      <i className={cn("absolute bottom-0 left-[calc((100vw-var(--c))/2)] block h-[70px] w-[var(--c)] [--c:min(100vw-2rem,max(100dvh-9.5rem,16rem))] lg:[@media(min-aspect-ratio:7/5)]:left-[calc((100vw-var(--c))*.3)]", GRIS)} />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { pageCv } from "@/lib/pages";
@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 import tailles from "@/data/dino.json";
 // versions HD des couvertures, même image que la miniature
 import rondsHd from "@/data/ronds-hd.json";
+// recadrage carré de chaque couverture sur son objet (scripts/cadrage-carre.py)
+import cadrage from "@/data/cadrage.json";
 
 const hd = (p: Project) => {
   const f = (rondsHd as Record<string, string>)[p.slug];
@@ -23,38 +25,28 @@ const hd = (p: Project) => {
 // La nuit, les couleurs de la vue s'inversent (celles du jour sont celles du site, noir sur blanc).
 const NUIT = "--background:#000;--foreground:#dfdedb;--muted-foreground:#a09c97;--border:#3c4043";
 
-// typo du jeu (celle du score), pour le jeu et ses textes ; l'en-tête et la grille gardent la Scoutie du site
+// typo du jeu (celle du score), pour le jeu et ses textes ; l'en-tête et le carré gardent la Scoutie du site
 const POLICE = '"Press Start 2P",monospace';
 const ENTREE = 700; // ms entre le choc et l'entrée dans le projet : à peine le temps de lire son nom
-const TROUVE = "dino-trouve";
 
 // Vue d'accueil « dinosaure » : en haut, le jeu et la mise en page de Chrome sans connexion, où chaque cactus est un projet
-// détouré ; foncer dedans donne son nom. Le premier projet percuté fait apparaître en dessous
-// tous les projets en grille par 3, à la façon d'Instagram.
+// détouré ; foncer dedans donne son nom. En dessous, un très grand carré où les projets se suivent quand on descend.
 export function Dinosaure({ projects, people }: { projects: Project[]; people: boolean }) {
   const lang = useLang();
   const page = useRef<HTMLDivElement>(null);
   const [nuit, setNuit] = useState(false);
-  // le fil n'apparaît qu'une fois le premier projet percuté, puis reste là (aussi au retour d'une page projet, dans le même onglet)
-  const [trouve, setTrouve] = useState(() => { try { return sessionStorage.getItem(TROUVE) === "1"; } catch { return false; } });
-  const [dernier, setDernier] = useState<string | null>(null); // dernier projet percuté
-  const percute = useCallback((slug: string) => {
-    setDernier(slug);
-    setTrouve(true);
-    try { sessionStorage.setItem(TROUVE, "1"); } catch {}
-  }, []);
   return (
     <>
       {nuit && <style>{`html:root:root{${NUIT}}`}</style>}
-      <div ref={page} tabIndex={-1} className="fixed inset-x-0 bottom-0 top-12 overflow-y-auto overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 sm:top-[52px]">
-        <Jeu projects={projects} lang={lang} page={page} onNuit={setNuit} onProjet={percute} trouve={trouve} />
-        {trouve && <Fil projects={projects} people={people} lang={lang} percute={projects.find((x) => x.slug === dernier)} />}
+      <div ref={page} tabIndex={-1} className="fixed inset-x-0 bottom-0 top-12 overflow-y-auto overscroll-contain bg-background text-foreground outline-none transition-colors duration-1000 [container-type:size] sm:top-[52px]">
+        <Jeu projects={projects} lang={lang} page={page} onNuit={setNuit} />
+        <Carre projects={projects} people={people} lang={lang} page={page} />
       </div>
     </>
   );
 }
 
-function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boolean; projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null>; onNuit: (n: boolean) => void; onProjet: (slug: string) => void }) {
+function Jeu({ projects, lang, page, onNuit }: { projects: Project[]; lang: Lang; page: React.RefObject<HTMLDivElement | null>; onNuit: (n: boolean) => void }) {
   const zone = useRef<HTMLElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
   const jeu = useRef<Trex | null>(null);
@@ -71,7 +63,7 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
   const depart = useRef(cactus);
 
   useEffect(() => {
-    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); if (x) onProjet(x); }, nuit: onNuit });
+    const g = new Trex(toile.current!, asset(""), depart.current, { etat: (e, x) => { setEtat(e); setTouche(x); }, nuit: onNuit });
     jeu.current = g;
     page.current?.focus({ preventScroll: true });
 
@@ -122,11 +114,11 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
       g.detruit();
       jeu.current = null;
     };
-  }, [onNuit, onProjet, page]);
+  }, [onNuit, page]);
 
   useEffect(() => { jeu.current?.charge(cactus); }, [cactus]);
 
-  // Perdu sur un projet : on y entre tout seul peu après. Rejouer, cliquer, défiler vers la grille ou naviguer au clavier (Tab) l'annule.
+  // Perdu sur un projet : on y entre tout seul peu après. Rejouer, cliquer, défiler vers le carré ou naviguer au clavier (Tab) l'annule.
   const router = useRouter();
   useEffect(() => {
     if (etat !== "perdu" || !touche) return;
@@ -155,10 +147,10 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
       // au doigt : pendant la partie, toucher n'importe où fait sauter ; sinon la page défile normalement
       onPointerDown={(e) => { if (etat === "jeu" && e.button === 0) jeu.current?.saute(); }}
       onPointerUp={() => jeu.current?.lache()}
-      // un clic n'importe où autour du jeu le lance (ou relance), sauf sur un lien ou un bouton ; la grille des projets est en dehors
+      // un clic n'importe où autour du jeu le lance (ou relance), sauf sur un lien ou un bouton ; le carré des projets est en dehors
       onClick={(e) => { if (etat !== "jeu" && !(e.target as Element).closest("a,button") && window.getSelection()?.isCollapsed !== false) jeu.current?.saute(); }}
       className={cn("flex min-h-[380px] cursor-pointer flex-col items-center overflow-hidden px-4 pt-7 sm:px-20 sm:pt-9", etat === "jeu" && "touch-none select-none")}
-      style={{ minHeight: trouve ? "max(470px, calc(100% - 150px))" : "100%", fontFamily: POLICE, fontSynthesis: "none" }} // une fois la grille trouvée : la mention du stage, les catégories et le haut des premières images dépassent en bas de l'écran
+      style={{ minHeight: "max(470px, calc(100% - 150px))", fontFamily: POLICE, fontSynthesis: "none" }} // la mention du stage, les catégories et le haut du grand carré dépassent en bas de l'écran
     >
       <canvas
         ref={toile}
@@ -198,125 +190,122 @@ function Jeu({ projects, lang, page, onNuit, onProjet, trouve }: { trouve: boole
   );
 }
 
-// Images entières, jamais recadrées : sur une ligne de n, toutes ont la même hauteur et se partagent la largeur selon leur format.
-const ECART = 4; // px entre les images
-const LARGE = 620; // largeur de la grille sur grand écran
-const format = (p: Project) => p.cover.width / p.cover.height;
-// somme des formats de chaque ligne de n (une dernière ligne incomplète compte des carrés, pour ne pas s'étirer)
-const sommes = (l: Project[], n: number) =>
-  Array.from({ length: Math.ceil(l.length / n) }, (_, k) => Array.from({ length: n }, (_, j) => (l[k * n + j] ? format(l[k * n + j]) : 1)).reduce((a, b) => a + b, 0));
+// Le projet ouvert est noté dans l'entrée de l'historique : au retour (navigateur, ou flèche de l'en-tête), le carré se remet dessus.
+const note = (slug: string) => history.replaceState({ ...history.state, carre: slug }, "");
 
-// Tous les projets en grille par 3 (par 2 sur téléphone), comme un profil Instagram. Chaque image a ses deux versions (objet seul / avec les gens) :
-// le survol montre l'autre, l'interrupteur du bas les change toutes, et au doigt elles alternent.
-// Au survol, le titre apparaît à gauche de la grille, l'année et les thèmes à droite, sur la ligne de l'image, et ils restent jusqu'au projet suivant ; sans la place, il s'écrit sur l'image au survol ou, au doigt,
+const cadre = (p: Project) => ({ objectPosition: (cadrage as Record<string, string>)[p.slug] });
+
+// Un très grand carré, un peu à gauche du milieu de l'écran (la place des textes, à droite). En descendant, il reste en place et change d'image d'un coup : un cran de molette, un projet.
+// Chaque image a ses deux versions (objet seul / avec les gens) : le survol montre l'autre, l'interrupteur du bas les change toutes, et au doigt elles alternent.
+// Le titre, l'année et les thèmes sont ensemble, à droite du carré ; si l'écran n'est pas assez large, le titre s'écrit sur l'image au survol ou, au doigt,
 // tant qu'on le garde posé dessus, avec la version « avec les gens » (relâcher n'ouvre alors pas le projet ; un toucher simple l'ouvre).
-function Fil({ projects, people, lang, percute }: { percute?: Project; projects: Project[]; people: boolean; lang: Lang }) {
-  const [vu, setVu] = useState<string | null>(null);
-  const p = projects.find((x) => x.slug === vu);
+function Carre({ projects, people, lang, page }: { projects: Project[]; people: boolean; lang: Lang; page: React.RefObject<HTMLDivElement | null> }) {
+  const zone = useRef<HTMLElement>(null);
   const stage = pageCv(lang).sections[0].items[0]; // « stage recherché » : première ligne de cv.json
-  const actifs = (p ?? percute)?.text?.themes;
   const tags = useMemo(() => tagsDe(projects), [projects]);
   const [tag, setTag] = useState<string | null>(null);
-  // catégorie choisie : ses projets remontent en tête, les autres suivent, estompés
-  // les plus récents d'abord ; dans une même année, le dernier ajouté passe devant
+  // les plus récents d'abord ; dans une même année, le dernier ajouté passe devant ; les projets de la catégorie choisie remontent en tête
   const range = useMemo(() => {
     const dedans = (x: Project) => !tag || !!x.text?.themes.includes(tag);
     const recents = [...projects].reverse().sort((a, b) => Number(b.text?.year ?? 0) - Number(a.text?.year ?? 0));
     return [...recents.filter(dedans), ...recents.filter((x) => !dedans(x))];
   }, [projects, tag]);
-  const [tenu, setTenu] = useState<string | null>(null); // image sous le doigt maintenu
+  const n = range.length;
+  // px à défiler pour changer d'image : un cran de molette ; au doigt un peu plus, pour ne pas en sauter
+  const [pas] = useState(() => (matchMedia("(hover: none)").matches ? 160 : 100));
+  const [rang, setRang] = useState(0);
+  const cur = Math.min(rang, n - 1), p = range[cur];
+
+  useEffect(() => {
+    const el = page.current!;
+    const suit = () => setRang(Math.max(0, Math.min(n - 1, Math.round((el.scrollTop - zone.current!.offsetTop) / pas))));
+    el.addEventListener("scroll", suit, { passive: true });
+    return () => el.removeEventListener("scroll", suit);
+  }, [n, pas, page]);
+  const va = (i: number, behavior: ScrollBehavior = "instant") => page.current?.scrollTo({ top: zone.current!.offsetTop + i * pas, behavior });
+
+  const depart = useRef(range);
+  useEffect(() => {
+    const { carre, ...reste } = history.state ?? {};
+    if (carre) history.replaceState(reste, ""); // une seule fois : recharger la page repart du jeu
+    const i = depart.current.findIndex((x) => x.slug === carre);
+    if (i >= 0) page.current?.scrollTo({ top: zone.current!.offsetTop + i * pas });
+    // toutes les miniatures d'avance : même en descendant vite, le carré n'est jamais vide
+    depart.current.forEach((x) => { new Image().src = x.cover.src; });
+  }, [page, pas]);
+
+  const [tenu, setTenu] = useState(false); // le doigt est maintenu sur l'image
   const appui = useRef({ minuteur: 0, doigt: false, long: false });
-  const lache = () => { clearTimeout(appui.current.minuteur); setTenu(null); };
+  const lache = () => { clearTimeout(appui.current.minuteur); setTenu(false); };
   useEffect(() => { const a = appui.current; return () => clearTimeout(a.minuteur); }, []);
-  // les images glissent de leur ancienne place à la nouvelle
-  const liste = useRef<HTMLOListElement>(null);
-  const places = useRef(new Map<string, [number, number]>());
-  useLayoutEffect(() => {
-    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const avant = places.current, apres = new Map<string, [number, number]>();
-    for (const li of liste.current!.children as Iterable<HTMLElement>) {
-      const slug = li.dataset.slug!, x = li.offsetLeft, y = li.offsetTop, a = avant.get(slug);
-      apres.set(slug, [x, y]);
-      if (a && !calme && (a[0] !== x || a[1] !== y)) li.animate([{ transform: `translate(${a[0] - x}px,${a[1] - y}px)` }, { transform: "none" }], { duration: 500, easing: "cubic-bezier(.23,1,.32,1)" });
-    }
-    places.current = apres;
-  }, [range]);
-  const par2 = useMemo(() => sommes(range, 2), [range]), par3 = useMemo(() => sommes(range, 3), [range]);
-  // les textes de côté se calent sur la ligne de l'image, quelle que soit sa place (seulement sur grand écran : 3 par ligne, grille de 620 px)
-  const hauteurs = par3.map((x) => (LARGE - 2 * ECART) / x), ligne = Math.floor(Math.max(0, range.findIndex((x) => x.slug === vu)) / 3);
-  const calage = { top: hauteurs.slice(0, ligne).reduce((a, h) => a + h + ECART, 0), height: hauteurs[ligne], width: "calc((100vw - 620px) / 2 - 4rem)" };
-  const image = "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out";
-  const cote = "absolute hidden flex-col justify-center transition-[top] duration-500 ease-[cubic-bezier(.23,1,.32,1)] lg:[@media(hover:hover)]:flex";
+
+  const url = (x: Project) => loc(lang, `/projets/${x.slug}`);
+  const image = "absolute inset-0 size-full object-cover";
   return (
-    <div className="px-4 pb-24 duration-700 animate-in fade-in slide-in-from-bottom-8 motion-reduce:animate-none sm:px-20">
-      <div className="mx-auto w-full max-w-[620px]">
+    <section ref={zone} aria-label={t(lang, "tous les projets")} style={{ height: `calc(100cqh + ${(n - 1) * pas}px)` }}>
+      {/* le côté du carré : toute la hauteur sous les catégories, ou toute la largeur sur téléphone */}
+      <div className="sticky top-0 mx-auto lg:[@media(min-aspect-ratio:7/5)]:ml-[calc((100cqw-var(--c))*.3)] h-[100cqh] w-[var(--c)] overflow-visible pt-3 [--c:min(100cqw-2rem,max(100cqh-6.25rem,16rem))]">
         <p className="mb-2 text-sm lowercase text-muted-foreground">{stage.what} · {stage.when}</p>
-        {/* les catégories du plateau, étalées sur la largeur des images : un clic en met une en avant ; en noir, la catégorie choisie ou, sinon, celles du projet survolé ou percuté */}
+        {/* les catégories du plateau, étalées sur la largeur du carré : un clic en met une en avant ; en noir, la catégorie choisie ou, sinon, celles du projet affiché */}
         <div role="group" aria-label={t(lang, "catégories")} className="mb-3 flex justify-between">
-          <BoutonsTags tags={tags} tag={tag} onChange={setTag} lang={lang} sansCadre actifs={tag ? undefined : actifs} className="py-1" />
+          <BoutonsTags tags={tags} tag={tag} onChange={(x) => { setTag(x); va(0, rang ? "instant" : "smooth"); }} lang={lang} sansCadre actifs={tag ? undefined : p?.text?.themes} className="py-1" />
         </div>
-        <div className="relative">
-          {p && (
-            <>
-              <p aria-hidden style={calage} className={cn(cote, "right-full mr-8 text-balance text-right text-xl font-semibold leading-tight tracking-tight xl:text-3xl")}>{p.title}</p>
-              <p aria-hidden style={calage} className={cn(cote, "left-full ml-8 text-sm text-muted-foreground")}>
-                {p.text?.year && <span className="block text-lg font-semibold text-foreground">{p.text.year}</span>}
-                <span>{p.text?.themes?.map((x) => t(lang, x)).join(" · ")}</span>
-              </p>
-            </>
-          )}
-      <ol ref={liste} aria-label={t(lang, "tous les projets")} className="flex flex-wrap gap-1">
-        {range.map((p, i) => (
-          <li
-            key={p.slug}
-            data-slug={p.slug}
-            // un centième de pixel en moins : l'arrondi ne doit pas renvoyer la dernière image à la ligne
-            style={{ "--p2": format(p) / par2[Math.floor(i / 2)], "--p3": format(p) / par3[Math.floor(i / 3)] } as React.CSSProperties}
-            className={cn("w-[calc((100%-4px)*var(--p2)-.02px)] transition-opacity duration-300 sm:w-[calc((100%-8px)*var(--p3)-.02px)]", tag && !p.text?.themes.includes(tag) && "opacity-15 focus-within:opacity-100 hover:opacity-100")}
-          >
+        {p && (
+          <div className="group/carre relative aspect-square">
+            <div aria-hidden className="absolute inset-y-0 left-full ml-8 hidden w-[calc((100cqw-var(--c))*.7-3.5rem)] flex-col justify-center lg:[@media(min-aspect-ratio:7/5)]:flex">
+              <p className="text-balance text-xl font-semibold leading-tight tracking-tight xl:text-3xl">{p.title}</p>
+              {p.text?.year && <p className="mt-3 text-lg font-semibold">{p.text.year}</p>}
+              <p className="text-sm text-muted-foreground">{p.text?.themes?.map((x) => t(lang, x)).join(" · ")}</p>
+            </div>
+            {/* au clavier et pour les lecteurs d'écran : la liste de tous les projets ; en choisir un l'affiche dans le carré */}
+            <ol className="sr-only">
+              {range.map((x, i) => (
+                <li key={x.slug}><Link href={url(x)} prefetch={false} onFocus={() => va(i)} onClick={() => note(x.slug)}>{x.title}</Link></li>
+              ))}
+            </ol>
             <Link
-              href={loc(lang, `/projets/${p.slug}`)}
+              href={url(p)}
               prefetch={false}
-              onPointerEnter={(e) => { if (e.pointerType === "mouse") setVu(p.slug); }}
-              onFocus={() => setVu(p.slug)}
+              aria-hidden
+              tabIndex={-1}
               draggable={false}
               onPointerDown={(e) => {
                 const a = appui.current;
                 clearTimeout(a.minuteur);
                 a.long = false; a.doigt = e.pointerType === "touch";
-                if (a.doigt) a.minuteur = window.setTimeout(() => { a.long = true; setTenu(p.slug); }, 250);
+                if (a.doigt) a.minuteur = window.setTimeout(() => { a.long = true; setTenu(true); }, 250);
               }}
               onPointerUp={lache}
               onPointerCancel={lache} // le doigt fait défiler la page
               onContextMenu={(e) => { if (appui.current.doigt) e.preventDefault(); }} // pas de menu du lien par-dessus le nom
-              onClick={(e) => { if (appui.current.long) { e.preventDefault(); appui.current.long = false; } }}
-              className="group block select-none outline-none [-webkit-touch-callout:none]"
+              onClick={(e) => { if (appui.current.long) { e.preventDefault(); appui.current.long = false; } else note(p.slug); }}
+              className="group block size-full select-none overflow-hidden bg-foreground/5 outline-none [-webkit-touch-callout:none] group-has-[ol_:focus-visible]/carre:ring-2 group-has-[ol_:focus-visible]/carre:ring-foreground"
             >
-              <span style={{ aspectRatio: format(p) }} className="relative block overflow-hidden bg-foreground/5 group-focus-visible:ring-2 group-focus-visible:ring-foreground">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={hd(p)} alt="" loading="lazy" decoding="async" draggable={false} className={image} />
-                {p.hover && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={p.hover.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    style={{ animationDuration: `${7 + (i % 4)}s`, animationDelay: `${-(i * 1.7) % 7}s` }}
-                    className={cn(image, tenu === p.slug ? "opacity-100" : people ? "opacity-100 [@media(hover:hover)]:group-hover:opacity-0" : "people-blink opacity-0 [@media(hover:hover)]:group-hover:opacity-100")}
-                  />
-                )}
-                {/* en haut de l'image, pour que le doigt ne le cache pas */}
-                <span className={cn("absolute inset-x-0 top-0 bg-background/90 px-2.5 py-2 text-sm font-semibold leading-tight opacity-0 transition-opacity duration-200 lg:hidden [@media(hover:hover)]:group-hover:opacity-100", tenu === p.slug && "opacity-100")}>{p.title}</span>
-              </span>
-              <span className="sr-only hidden lg:block">{p.title}</span>
+              {/* l'image affichée, et ses voisines déjà chargées mais cachées ; la miniature dessous, le temps que la HD arrive */}
+              {range.map((x, i) => Math.abs(i - cur) <= 3 && (
+                <span key={x.slug} className={cn("absolute inset-0 overflow-hidden", i !== cur && "invisible")}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={x.cover.src} alt="" decoding="sync" draggable={false} style={cadre(x)} className={image} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={hd(x)} alt="" draggable={false} style={cadre(x)} className={image} />
+                  {x.hover && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={x.hover.src}
+                      alt=""
+                      draggable={false}
+                      style={{ ...cadre(x), animationDuration: "8s" }}
+                      className={cn(image, "transition-opacity duration-300 ease-out", i === cur && tenu ? "opacity-100" : people ? "opacity-100 [@media(hover:hover)]:group-hover:opacity-0" : cn("opacity-0", i === cur && "people-blink [@media(hover:hover)]:group-hover:opacity-100"))}
+                    />
+                  )}
+                </span>
+              ))}
+              {/* en haut de l'image, pour que le doigt ne le cache pas */}
+              <span className={cn("absolute inset-x-0 top-0 bg-background/90 px-3 py-2.5 font-semibold leading-tight opacity-0 transition-opacity duration-200 lg:[@media(min-aspect-ratio:7/5)]:hidden [@media(hover:hover)]:group-hover:opacity-100", tenu && "opacity-100")}>{p.title}</span>
             </Link>
-          </li>
-        ))}
-      </ol>
-        </div>
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   );
 }

@@ -4,7 +4,7 @@ import type { Project } from "@/lib/projects";
 import { t as tl, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-// tags du plateau et de la grille du dinosaure, choisis par Augustin, rangés de la catégorie la plus fournie à la moins fournie
+// tags du plateau et du carré de la vue dinosaure, choisis par Augustin, rangés de la catégorie la plus fournie à la moins fournie
 const TAGS = ["jeu", "nature", "rituel", "mobilier", "service"];
 // un projet peut être dans plusieurs
 const NOM_TAG: Record<string, string> = { jeu: "jeux" };

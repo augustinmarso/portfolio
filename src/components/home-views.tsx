@@ -87,7 +87,7 @@ export function HomeViews({ projects, initial, accueil }: { projects: Project[];
       ) : view === "plateau" ? (
         <Plateau projects={mapProjects} people={people} tag={tag} className="fixed bottom-0 left-4 right-4 top-12 sm:left-2 sm:right-14 sm:top-[52px]" />
       ) : view === "dinosaure" ? (
-        // le jeu de Chrome, puis tous les projets en fil quand on descend
+        // le jeu de Chrome, puis tous les projets dans un grand carré quand on descend
         <Dinosaure projects={mapProjects} people={people} />
       ) : (
         <div className="fixed bottom-24 left-4 right-16 top-16 sm:bottom-16 sm:left-6 sm:right-24">
